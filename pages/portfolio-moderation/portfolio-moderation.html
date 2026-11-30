@@ -1,0 +1,3275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portfolios — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <script src="/assets/js/rapider-components.js" defer></script>
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5641cc;
+      --accent-soft: #f0ecfb;
+      --accent-border: #dcd5fa;
+      --hero-bg: #252840;
+      --hero-border: #333756;
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d8deea;
+      --ok: #16805c;
+      --ok-soft: #e7f6f0;
+      --warn: #b4690e;
+      --warn-soft: #fff4e5;
+      --danger: #c2364a;
+      --danger-soft: #fdecee;
+      --info: #2d6ca8;
+      --info-soft: #ebf3fb;
+      --radius-card: 14px;
+      --radius-sm: 9px;
+      --radius-tag: 5px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+    }
+
+    .suite-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--accent-border);
+    }
+
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+    }
+
+    .suite-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #67728a;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--subtle);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: #f3f0ff;
+      color: #53389e;
+      font-weight: 600;
+    }
+
+    .nav-item svg, .nav-item i {
+      width: 15px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .sidebar-foot strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Workspace */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 24px 32px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: #c7d0e0; }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover {
+      background: #a82b3d;
+      border-color: #a82b3d;
+    }
+
+    .btn.soft-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .btn.soft-accent:hover { background: #e6defa; }
+
+    .btn.soft-danger {
+      background: var(--danger-soft);
+      border-color: #f4c6ce;
+      color: var(--danger);
+    }
+
+    .btn.soft-danger:hover { background: #fbdde2; }
+
+    .btn.soft-ok {
+      background: var(--ok-soft);
+      border-color: #bde6d6;
+      color: var(--ok);
+    }
+
+    .btn.soft-ok:hover { background: #d5efe5; }
+
+    .btn.active-toggle {
+      background: var(--hero-bg);
+      border-color: var(--hero-bg);
+      color: #ffffff !important;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn-icon-danger {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 7px;
+      border: 1px solid #f2cbd2;
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .btn-icon-danger:hover {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag-ok { background: var(--ok-soft); color: var(--ok); }
+    .tag-warn { background: var(--warn-soft); color: var(--warn); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-neutral { background: #eef1f7; color: #556177; }
+
+    /* Top Stage-Flow Governance Strip */
+    .moderation-top {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: stretch;
+    }
+
+    .hero-card {
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 700;
+    }
+
+    .hero-kpi-val {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      line-height: 1.15;
+      color: #ffffff;
+      margin-top: 3px;
+    }
+
+    .hero-kpi-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.74);
+      margin-top: 4px;
+    }
+
+    .hero-foot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      flex-wrap: wrap;
+    }
+
+    .hero-hold-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(194, 54, 74, 0.24);
+      border: 1px solid rgba(244, 152, 166, 0.45);
+      color: #ffd6dc;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .hero-hold-chip.cleared {
+      background: rgba(22, 128, 92, 0.24);
+      border-color: rgba(110, 231, 183, 0.4);
+      color: #a7f3d0;
+    }
+
+    .btn-hero-inspect {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff !important;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-hero-inspect:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* 4-Stage Pipeline Flow Strip */
+    .stage-flow-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .flow-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .flow-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .flow-step {
+      text-align: left;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 13px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+    }
+
+    .flow-step:hover {
+      border-color: var(--accent-border);
+      background: #f5f2fd;
+    }
+
+    .flow-step.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .flow-step-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .flow-step-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+
+    .flow-step-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flow-step-count {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.7px;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .flow-step-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* FERPA Photo Hold Alert Strip */
+    .ferpa-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: var(--danger-soft);
+      border: 1px solid #f3c4cb;
+      border-left: 4px solid var(--danger);
+      border-radius: var(--radius-card);
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .ferpa-banner.visible { display: flex; }
+
+    .ferpa-banner-main {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .ferpa-banner-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #ffffff;
+      border: 1px solid #f3c4cb;
+      color: var(--danger);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ferpa-banner-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #8f1d2f;
+    }
+
+    .ferpa-banner-desc {
+      font-size: 12.5px;
+      color: #6b2430;
+      margin-top: 2px;
+    }
+
+    .ferpa-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Workbench Toolbar */
+    .workbench-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--subtle);
+      min-width: 240px;
+      flex: 1.3;
+      max-width: 340px;
+    }
+
+    .search-box i, .search-box svg {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .filter-select {
+      padding: 7px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--subtle);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      max-width: 210px;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .view-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .view-btn.active {
+      background: var(--hero-bg);
+      color: #ffffff !important;
+    }
+
+    /* Active Filter Tags Bar */
+    .active-filters-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .active-filters-bar.visible { display: flex; }
+
+    .active-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .clear-all-link {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .clear-all-link:hover { text-decoration: underline; }
+
+    /* Kanban Board & Card Craft */
+    .kanban-shell {
+      min-height: 440px;
+    }
+
+    .fallback-kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(250px, 1fr));
+      gap: 14px;
+      align-items: start;
+    }
+
+    .fb-col {
+      background: #f8f9fc;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      display: flex;
+      flex-direction: column;
+      min-height: 360px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .fb-col.drag-over {
+      border-color: var(--accent);
+      background: #f3effd;
+    }
+
+    .fb-col-head {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .fb-col-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .fb-col-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 99px;
+      flex-shrink: 0;
+    }
+
+    .fb-col-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .fb-col-count {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: rgba(23, 33, 55, 0.08);
+      color: var(--ink);
+    }
+
+    .fb-col-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .fb-empty-col {
+      padding: 22px 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.55);
+    }
+
+    .kcard-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      cursor: grab;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .kcard-wrap:hover {
+      border-color: var(--accent-border);
+    }
+
+    .kcard-wrap.has-ferpa-hold {
+      border-color: #f0b4bd;
+      border-left: 3px solid var(--danger);
+    }
+
+    /* When rendered inside <rapider-kanban>, avoid double border padding */
+    rapider-kanban .kcard-wrap {
+      border: 0;
+      padding: 0;
+      background: transparent;
+    }
+
+    .kcard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .kcard-code {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .kcard-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+      cursor: pointer;
+    }
+
+    .kcard-title:hover {
+      color: var(--accent);
+    }
+
+    .kcard-student-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+    }
+
+    .student-link {
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .student-link:hover {
+      text-decoration: underline;
+    }
+
+    .kcard-reflection {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--subtle);
+      border-radius: 7px;
+      padding: 7px 9px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      line-height: 1.4;
+    }
+
+    .kcard-skills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .kcard-ferpa-alert {
+      background: var(--danger-soft);
+      border: 1px solid #f3c4cb;
+      color: #8f1d2f;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .kcard-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .kcard-foot-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    /* List View Table */
+    .table-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 920px;
+    }
+
+    table.ds-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 14px;
+      white-space: nowrap;
+    }
+
+    table.ds-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 13px;
+    }
+
+    table.ds-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    table.ds-table tbody tr:hover td {
+      background: #fafbfe;
+    }
+
+    .primary-id-link {
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .primary-id-link:hover {
+      text-decoration: underline;
+    }
+
+    .table-actions-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 42px 24px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .empty-state.visible { display: block; }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .empty-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 6px;
+    }
+
+    .empty-desc {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 460px;
+      margin: 0 auto 16px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.45);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 640px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 22px 48px rgba(23, 33, 55, 0.22);
+    }
+
+    .modal-card.wide { max-width: 760px; }
+    .modal-card.narrow { max-width: 460px; }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .modal-head p {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-row { margin-bottom: 12px; }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .field-control {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 11px;
+      background: var(--card);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .field-control:focus {
+      outline: 2px solid var(--accent-border);
+      border-color: var(--accent);
+    }
+
+    .media-preview-box {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .skill-picker-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-toggle-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+      color: var(--ink);
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .skill-toggle-chip.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .guardian-panel {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .guardian-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .guardian-row:last-child { border-bottom: 0; }
+
+    .modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Toast */
+    .toast-stack {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 400px;
+    }
+
+    .toast-item {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border: 1px solid var(--hero-border);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(23, 33, 55, 0.22);
+    }
+
+    .toast-item.error { background: var(--danger); border-color: var(--danger); }
+    .toast-item.warn { background: #92400e; border-color: #b45309; }
+
+    @media (max-width: 1180px) {
+      .moderation-top { grid-template-columns: 1fr; }
+      .flow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fallback-kanban-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 768px) {
+      .shell { grid-template-columns: 1fr !important; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 248px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 18px 16px 36px; }
+      .flow-steps { grid-template-columns: 1fr; }
+      .fallback-kanban-grid { grid-template-columns: 1fr; }
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="sidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <span class="suite-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="suite-title">Classroom &amp; Family</div>
+          <div class="suite-sub">Oakridge EDU Suite</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Classroom">
+        <div class="nav-group-label">Classroom</div>
+        <a class="nav-item" href="#/classroom-pulse" data-route="classroom-pulse">
+          <i class="fas fa-bolt" aria-hidden="true"></i><span>Classroom &amp; PBIS Live</span>
+        </a>
+        <a class="nav-item active" href="#/portfolio-moderation" data-route="portfolio-moderation">
+          <i class="fas fa-layer-group" aria-hidden="true"></i><span>Student Portfolios</span>
+        </a>
+        <a class="nav-item" href="#/behavior-ledger" data-route="behavior-ledger">
+          <i class="fas fa-clipboard-list" aria-hidden="true"></i><span>Behavior &amp; SEL History</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Family Engagement">
+        <div class="nav-group-label">Family Engagement</div>
+        <a class="nav-item" href="#/stories-broadcasts" data-route="stories-broadcasts">
+          <i class="fas fa-bullhorn" aria-hidden="true"></i><span>Class &amp; School Stories</span>
+        </a>
+        <a class="nav-item" href="#/family-messages" data-route="family-messages">
+          <i class="fas fa-comments" aria-hidden="true"></i><span>Two-Way Family Inbox</span>
+        </a>
+        <a class="nav-item" href="#/slips-conferences" data-route="slips-conferences">
+          <i class="fas fa-file-signature" aria-hidden="true"></i><span>Slips, Sign-Ups &amp; Conferences</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Governance">
+        <div class="nav-group-label">Governance</div>
+        <a class="nav-item" href="#/engagement-analytics" data-route="engagement-analytics">
+          <i class="fas fa-chart-line" aria-hidden="true"></i><span>Walk-the-Halls Analytics</span>
+        </a>
+        <a class="nav-item" href="#/rubrics-templates" data-route="rubrics-templates">
+          <i class="fas fa-award" aria-hidden="true"></i><span>PBIS Rubrics &amp; Templates</span>
+        </a>
+        <a class="nav-item" href="#/comm-safety-policies" data-route="comm-safety-policies">
+          <i class="fas fa-shield-alt" aria-hidden="true"></i><span>Quiet Hours &amp; Safety Audit</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>#161 SIS &amp; FERPA Live</strong>
+        Custodial blocks &amp; photo directory opt-outs gate every family publication automatically.
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;max-width:1580px;margin:0 auto;padding:24px 32px 48px;box-sizing:border-box">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" aria-label="Open navigation">
+              <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div>
+              <span class="eyebrow">EDU · MULTIMODAL PORTFOLIOS &amp; FERPA GATE</span>
+              <h1 class="page-title">Student Portfolios</h1>
+              <p class="subtitle">Pre-publish teacher moderation queue, curriculum skill alignment, and #161 FERPA photo compliance across Grade 4 &amp; Grade 7.</p>
+            </div>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn soft-ok" id="btnBatchApproveReady">
+              <i class="fas fa-check-double" aria-hidden="true"></i><span>Approve Cleared Queue</span>
+            </button>
+            <button type="button" class="btn primary" id="btnSubmitArtifact" style="color: #ffffff !important;">
+              <i class="fas fa-plus" aria-hidden="true"></i><span>+ Submit Artifact</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Stage-Flow Governance Strip -->
+        <section class="moderation-top" aria-label="Portfolio moderation pipeline metrics">
+          <div class="hero-card">
+            <div>
+              <div class="hero-top-row">
+                <span class="hero-kpi-label">Published to Custodial Feeds</span>
+                <span class="tag" style="background:rgba(255,255,255,0.12);color:#e5e0ff;">
+                  <i class="fas fa-heart" aria-hidden="true"></i>
+                  <span class="tabular" id="heroReactionsCount">7 Family Reactions</span>
+                </span>
+              </div>
+              <div class="hero-kpi-val tabular" id="heroPublishedMetric">2 / 6 Live</div>
+              <div class="hero-kpi-sub" id="heroPublishedSub">Guardians view only approved artifacts for linked custodial learners.</div>
+            </div>
+            <div class="hero-foot-row">
+              <span class="hero-hold-chip" id="heroFerpaChip">
+                <i class="fas fa-shield-exclamation" aria-hidden="true"></i>
+                <span id="heroFerpaChipText">1 FERPA Photo Hold</span>
+              </span>
+              <button type="button" class="btn-hero-inspect" id="btnInspectFerpaHero">Inspect Hold</button>
+            </div>
+          </div>
+
+          <div class="stage-flow-card">
+            <div class="flow-header">
+              <span class="flow-title">Moderation Stage Pipeline (Click any stage to filter)</span>
+              <span class="subtitle" style="margin:0;font-size:12px;" id="pipelineVisibleCounter">Showing 6 of 6 artifacts</span>
+            </div>
+            <div class="flow-steps" role="group" aria-label="Filter by moderation stage">
+              <button type="button" class="flow-step" data-flow-stage="DRAFT">
+                <div class="flow-step-top">
+                  <span class="flow-step-label"><span class="flow-step-dot" style="background:#6e798f;"></span>Draft</span>
+                  <span class="tag tag-neutral">Student</span>
+                </div>
+                <div class="flow-step-count tabular" id="countDraft">1</div>
+                <div class="flow-step-sub">Hidden from family portals while learner drafts</div>
+              </button>
+
+              <button type="button" class="flow-step" data-flow-stage="SUBMITTED_FOR_REVIEW">
+                <div class="flow-step-top">
+                  <span class="flow-step-label"><span class="flow-step-dot" style="background:#b4690e;"></span>Submitted for Review</span>
+                  <span class="tag tag-warn">Queue</span>
+                </div>
+                <div class="flow-step-count tabular" id="countReview">2</div>
+                <div class="flow-step-sub" id="subReviewMeta">1 ready · 1 FERPA hold</div>
+              </button>
+
+              <button type="button" class="flow-step" data-flow-stage="NEEDS_REVISION">
+                <div class="flow-step-top">
+                  <span class="flow-step-label"><span class="flow-step-dot" style="background:#2d6ca8;"></span>Needs Revision</span>
+                  <span class="tag tag-info">Coach</span>
+                </div>
+                <div class="flow-step-count tabular" id="countRevision">1</div>
+                <div class="flow-step-sub">Returned with teacher revision notes</div>
+              </button>
+
+              <button type="button" class="flow-step" data-flow-stage="PUBLISHED_TO_FAMILY">
+                <div class="flow-step-top">
+                  <span class="flow-step-label"><span class="flow-step-dot" style="background:#16805c;"></span>Published to Family</span>
+                  <span class="tag tag-ok">Live</span>
+                </div>
+                <div class="flow-step-count tabular" id="countPublished">2</div>
+                <div class="flow-step-sub">Auto-translated skills &amp; encouragement open</div>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- FERPA Photo Hold Alert Banner -->
+        <section class="ferpa-banner visible" id="ferpaHoldBanner" role="status" aria-label="FERPA photo compliance hold">
+          <div class="ferpa-banner-main">
+            <span class="ferpa-banner-icon"><i class="fas fa-user-shield" aria-hidden="true"></i></span>
+            <div>
+              <div class="ferpa-banner-title" id="ferpaBannerTitle">FERPA Photo Hold Blocking Publication (PORT-2026-305)</div>
+              <div class="ferpa-banner-desc" id="ferpaBannerDesc">Jayden Brooks's group photo includes Mateo Delgado, who has #161 ferpaDirectoryOptOut = true. Dragging to Published to Family is blocked until cropped and cleared.</div>
+            </div>
+          </div>
+          <div class="ferpa-banner-actions">
+            <button type="button" class="btn btn-sm soft-danger" id="btnFilterFerpaOnly">Show Held Items</button>
+            <button type="button" class="btn btn-sm danger" id="btnResolveFerpaBanner" style="color: #ffffff !important;">
+              <i class="fas fa-crop-simple" aria-hidden="true"></i><span>Crop &amp; Clear Hold</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Toolbar, Filters, View Toggle & Active Filter Tags -->
+        <section class="workbench-panel" aria-label="Portfolio filters and view switch">
+          <div class="toolbar-row">
+            <div class="filter-controls">
+              <div class="search-box">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="search" id="portfolioSearchInput" placeholder="Search title, code (PORT-2026), student, or reflection..." aria-label="Search portfolio artifacts">
+              </div>
+
+              <select id="filterSection" class="filter-select" aria-label="Filter by course section">
+                <option value="ALL">All Sections</option>
+              </select>
+
+              <select id="filterSkill" class="filter-select" aria-label="Filter by curriculum skill">
+                <option value="ALL">All LRN Skills</option>
+              </select>
+
+              <select id="filterMediaType" class="filter-select" aria-label="Filter by media type">
+                <option value="ALL">All Media Types</option>
+                <option value="IMAGE">Image</option>
+                <option value="VIDEO">Video</option>
+                <option value="AUDIO">Audio</option>
+                <option value="DOCUMENT">Document</option>
+                <option value="JOURNAL_TEXT">Journal Text</option>
+              </select>
+
+              <select id="filterStage" class="filter-select" aria-label="Filter by moderation stage">
+                <option value="ALL">All Stages</option>
+                <option value="DRAFT">Draft</option>
+                <option value="SUBMITTED_FOR_REVIEW">Submitted for Review</option>
+                <option value="NEEDS_REVISION">Needs Revision</option>
+                <option value="PUBLISHED_TO_FAMILY">Published to Family</option>
+              </select>
+
+              <button type="button" class="btn btn-sm" id="btnToggleFerpaOnly" aria-pressed="false">
+                <i class="fas fa-shield-halved" aria-hidden="true"></i><span>FERPA Holds Only</span>
+              </button>
+            </div>
+
+            <div class="view-switcher" role="group" aria-label="Portfolio view mode">
+              <button type="button" class="view-btn active" id="btnViewKanban" aria-pressed="true">
+                <i class="fas fa-columns" aria-hidden="true"></i><span>Kanban Board</span>
+              </button>
+              <button type="button" class="view-btn" id="btnViewList" aria-pressed="false">
+                <i class="fas fa-list" aria-hidden="true"></i><span>List View</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="active-filters-bar" id="activeFilterTagsBar" aria-live="polite">
+            <span class="active-label">Active:</span>
+            <div id="activeFilterChipsHost" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"></div>
+            <button type="button" class="clear-all-link" id="btnClearAllFilters">
+              <i class="fas fa-times-circle" aria-hidden="true"></i><span>Clear all</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- View A: <rapider-kanban> Moderation Board -->
+        <section id="kanbanViewWrap" class="kanban-shell" aria-label="Portfolio moderation kanban board">
+          <rapider-kanban id="portfolioKanban" scroll-mode="page" layout-mode="fit" active-group-by-field="moderationStage"></rapider-kanban>
+          <div id="kanbanFallbackBoard" class="fallback-kanban-grid" aria-label="Portfolio moderation columns"></div>
+        </section>
+
+        <!-- View B: Secondary Differentiated List View -->
+        <section id="listViewWrap" class="table-card" style="display:none;" aria-label="Portfolio moderation list view">
+          <div class="table-wrap">
+            <table class="ds-table">
+              <thead>
+                <tr>
+                  <th>Artifact &amp; Media</th>
+                  <th>Student &amp; Section</th>
+                  <th>Curriculum Skills (LRN)</th>
+                  <th>Moderation Stage</th>
+                  <th>FERPA &amp; Family</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="portfolioTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyPortfolioState">
+          <div class="empty-icon"><i class="fas fa-folder-open" aria-hidden="true"></i></div>
+          <h2 class="empty-title">No student portfolio artifacts match your active filters</h2>
+          <p class="empty-desc">Clear your search or stage/skill filters to inspect all Grade 4 and Grade 7 submissions, or submit a new multimodal portfolio artifact.</p>
+          <div style="display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+            <button type="button" class="btn" id="btnEmptyClearFilters">Clear all</button>
+            <button type="button" class="btn primary" id="btnEmptySubmitArtifact" style="color: #ffffff !important;">+ Submit Artifact</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal 1: Review / Moderate Portfolio Artifact -->
+  <div class="modal-backdrop" id="reviewArtifactModal" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <div>
+          <h2 id="reviewModalTitle">Moderate Portfolio Artifact</h2>
+          <p id="reviewModalMeta">Inspect student reflection, assign curriculum skill tags, and verify FERPA clearance.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnCloseReviewModal" aria-label="Close moderation modal">×</button>
+      </div>
+
+      <div class="media-preview-box">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+            <span class="tag tag-info" id="reviewMediaBadge">IMAGE</span>
+            <span class="kcard-code tabular" id="reviewCodeLabel">PORT-2026-301</span>
+            <span id="reviewFerpaStatusPill"></span>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);" id="reviewDriveRef"></div>
+        </div>
+        <a class="btn btn-sm" id="linkOpenPortfolioDrawer" href="#/portfolio-conference-drawer">
+          <i class="fas fa-up-right-from-square" aria-hidden="true"></i><span>Open Full Drawer</span>
+        </a>
+      </div>
+
+      <form id="reviewArtifactForm">
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label class="field-label" for="revTitleInput">Artifact Title</label>
+            <input type="text" id="revTitleInput" class="field-control" required>
+          </div>
+          <div class="form-row">
+            <label class="field-label" for="revStageSelect">Moderation Stage</label>
+            <select id="revStageSelect" class="field-control">
+              <option value="DRAFT">DRAFT — Student Drafting</option>
+              <option value="SUBMITTED_FOR_REVIEW">SUBMITTED_FOR_REVIEW — Teacher Queue</option>
+              <option value="NEEDS_REVISION">NEEDS_REVISION — Return to Student</option>
+              <option value="PUBLISHED_TO_FAMILY">PUBLISHED_TO_FAMILY — Live on Custodial Feed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="field-label" for="revReflectionInput">Student Reflection</label>
+          <textarea id="revReflectionInput" class="field-control" rows="2"></textarea>
+        </div>
+
+        <div class="form-row">
+          <label class="field-label">Curriculum Skills &amp; Standards (LrnSkillDefinition)</label>
+          <div class="skill-picker-grid" id="revSkillPicker"></div>
+        </div>
+
+        <div class="form-row">
+          <label class="field-label" for="revTeacherFeedback">Teacher Coaching &amp; Moderation Feedback</label>
+          <textarea id="revTeacherFeedback" class="field-control" rows="2" placeholder="Add rubric praise or revision guidance..."></textarea>
+        </div>
+
+        <div class="guardian-panel" id="reviewGuardianPanel">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+            <strong style="font-size:12.5px;">Custodial Family Visibility &amp; Encouragement (CMP-009 / CMP-021)</strong>
+            <span class="tag tag-ok tabular" id="reviewReactionBadge">0 Reactions</span>
+          </div>
+          <div id="reviewGuardianRows"></div>
+        </div>
+
+        <div class="modal-foot">
+          <button type="button" class="btn soft-danger" id="btnReviewOpenFerpa" style="display:none;">
+            <i class="fas fa-crop-simple" aria-hidden="true"></i><span>Resolve FERPA Photo Hold</span>
+          </button>
+          <div style="display:flex;gap:8px;margin-left:auto;">
+            <button type="button" class="btn" id="btnCancelReviewModal">Cancel</button>
+            <button type="submit" class="btn primary" id="btnSaveModeration" style="color: #ffffff !important;">Save Moderation</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: FERPA Photo Hold Clearance -->
+  <div class="modal-backdrop" id="ferpaModal" role="dialog" aria-modal="true" aria-labelledby="ferpaModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="ferpaModalTitle">FERPA Multi-Student Photo Gate</h2>
+          <p id="ferpaModalSub">Verify background students with #161 ferpaDirectoryOptOut = true are cropped or blurred.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnCloseFerpaModal" aria-label="Close FERPA modal">×</button>
+      </div>
+
+      <div class="kcard-ferpa-alert" style="margin-bottom:14px;">
+        <i class="fas fa-triangle-exclamation" style="margin-top:2px;" aria-hidden="true"></i>
+        <div id="ferpaAlertDetail"></div>
+      </div>
+
+      <form id="ferpaClearForm">
+        <div class="form-row">
+          <label class="field-label" for="ferpaCroppedDriveInput">Cropped / Redacted Files Ref</label>
+          <input type="text" id="ferpaCroppedDriveInput" class="field-control" required>
+        </div>
+        <div class="form-row">
+          <label class="field-label" for="ferpaNoteInput">Compliance Audit Note</label>
+          <input type="text" id="ferpaNoteInput" class="field-control" required>
+        </div>
+        <label style="display:flex;align-items:flex-start;gap:9px;font-size:12.5px;background:var(--subtle);padding:10px 12px;border-radius:9px;border:1px solid var(--border);cursor:pointer;">
+          <input type="checkbox" id="chkFerpaAttest" style="margin-top:3px;" required>
+          <span>I confirm all learners with <code>ferpaDirectoryOptOut = true</code> have been cropped or obscured, and this artifact is safe for custodial family publication.</span>
+        </label>
+
+        <div class="modal-foot">
+          <button type="button" class="btn" id="btnCancelFerpaModal">Cancel</button>
+          <button type="submit" class="btn primary" id="btnConfirmFerpaClear" style="color: #ffffff !important;">
+            <i class="fas fa-shield-check" aria-hidden="true"></i><span>Confirm FERPA Clear &amp; Publish</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Submit New Portfolio Artifact -->
+  <div class="modal-backdrop" id="submitArtifactModal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="submitModalTitle">Submit Multimodal Portfolio Artifact</h2>
+          <p>Create a new student artifact in the teacher moderation workflow.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnCloseSubmitModal" aria-label="Close submission modal">×</button>
+      </div>
+
+      <form id="submitArtifactForm">
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label class="field-label" for="subStudentSelect">Student Learner</label>
+            <select id="subStudentSelect" class="field-control" required></select>
+          </div>
+          <div class="form-row">
+            <label class="field-label" for="subSectionSelect">Course Section</label>
+            <select id="subSectionSelect" class="field-control" required></select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label class="field-label" for="subTitleInput">Artifact Title</label>
+            <input type="text" id="subTitleInput" class="field-control" placeholder="e.g., Solar Oven Insulation Lab Graph" required>
+          </div>
+          <div class="form-row">
+            <label class="field-label" for="subMediaSelect">Media Type</label>
+            <select id="subMediaSelect" class="field-control">
+              <option value="IMAGE">IMAGE — Photo / Lab Capture</option>
+              <option value="VIDEO">VIDEO — Screencast / Demo</option>
+              <option value="AUDIO">AUDIO — Oral Reading / Reflection</option>
+              <option value="DOCUMENT">DOCUMENT — Lab PDF / Worksheet</option>
+              <option value="JOURNAL_TEXT">JOURNAL_TEXT — Written Entry</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-row">
+            <label class="field-label" for="subDriveInput">Files / Drive Reference</label>
+            <input type="text" id="subDriveInput" class="field-control" value="drive://edu-portfolios/2026/new-artifact.jpg" required>
+          </div>
+          <div class="form-row">
+            <label class="field-label" for="subStageSelect">Initial Stage</label>
+            <select id="subStageSelect" class="field-control">
+              <option value="SUBMITTED_FOR_REVIEW">SUBMITTED_FOR_REVIEW</option>
+              <option value="DRAFT">DRAFT</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="field-label" for="subSkillSelect">Primary Curriculum Skill (LrnSkillDefinition)</label>
+          <select id="subSkillSelect" class="field-control"></select>
+        </div>
+
+        <div class="form-row">
+          <label class="field-label" for="subReflectionInput">Student Reflection</label>
+          <textarea id="subReflectionInput" class="field-control" rows="2" placeholder="What did the learner discover, build, or revise?" required></textarea>
+        </div>
+
+        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;background:var(--subtle);padding:9px 11px;border-radius:9px;border:1px solid var(--border);cursor:pointer;">
+          <input type="checkbox" id="subFerpaClearedChk" checked>
+          <span>Single-student work or zero FERPA directory opt-out peers visible</span>
+        </label>
+
+        <div class="modal-foot">
+          <a class="btn btn-sm" href="#/portfolio-conference-drawer" id="linkFullSubmissionDrawer">Open Split Composer Drawer</a>
+          <div style="display:flex;gap:8px;margin-left:auto;">
+            <button type="button" class="btn" id="btnCancelSubmitModal">Cancel</button>
+            <button type="submit" class="btn primary" id="btnSaveNewArtifact" style="color: #ffffff !important;">Submit Artifact</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 4: Custom Delete Confirmation -->
+  <div class="modal-backdrop" id="rapiderConfirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card narrow">
+      <div class="modal-head">
+        <div>
+          <h2 id="confirmModalTitle">Delete Portfolio Artifact</h2>
+          <p>Soft-delete this artifact from the classroom moderation board.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnCloseConfirmModal" aria-label="Close deletion modal">×</button>
+      </div>
+      <p id="confirmModalMessage" style="margin:0 0 14px;font-size:13.5px;color:var(--ink);"></p>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btnCancelConfirmModal">Cancel</button>
+        <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Delete Artifact</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 5: Ask Rapider Grounded AI Moderation Assistant -->
+  <div class="modal-backdrop" id="askRapiderModal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="aiModalTitle"><i class="fas fa-wand-magic-sparkles" style="color:var(--accent);margin-right:6px;" aria-hidden="true"></i>Ask Rapider — Portfolio Moderation</h2>
+          <p>Grounded strictly in live EduPortfolioArtifact, LrnSkillDefinition, and #161 FERPA flags.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnCloseAiModal" aria-label="Close AI modal">×</button>
+      </div>
+      <div id="aiSummaryCard" style="background:var(--subtle);border:1px solid var(--border);border-radius:11px;padding:14px;font-size:13px;line-height:1.55;margin-bottom:12px;"></div>
+      <form id="askRapiderForm" style="display:flex;gap:8px;">
+        <input type="text" id="aiPromptInput" class="field-control" value="Review the 2 artifacts in SUBMITTED_FOR_REVIEW, explain why PORT-2026-305 is blocked by the #161 FERPA directory opt-out gate, and summarize skill alignment for PORT-2026-302." aria-label="Ask Rapider prompt">
+        <button type="submit" class="btn primary" id="btnSendAiPrompt" style="color: #ffffff !important;">Analyze</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const FILTER_STORAGE_KEY = 'portfolio_moderation_filters';
+
+      const STAGE_COLUMNS = [
+        { label: 'Draft', value: 'DRAFT', color: '#6e798f', headerBgColor: '#f1f4f9', titleColor: '#374151' },
+        { label: 'Submitted for Review', value: 'SUBMITTED_FOR_REVIEW', color: '#b4690e', headerBgColor: '#fff6e8', titleColor: '#92400e' },
+        { label: 'Needs Revision', value: 'NEEDS_REVISION', color: '#2d6ca8', headerBgColor: '#ebf3fb', titleColor: '#1e4e79' },
+        { label: 'Published to Family', value: 'PUBLISHED_TO_FAMILY', color: '#16805c', headerBgColor: '#e7f6f0', titleColor: '#116146' }
+      ];
+
+      const STAGE_META = {
+        DRAFT: { label: 'Draft', tagClass: 'tag-neutral' },
+        SUBMITTED_FOR_REVIEW: { label: 'Submitted for Review', tagClass: 'tag-warn' },
+        NEEDS_REVISION: { label: 'Needs Revision', tagClass: 'tag-info' },
+        PUBLISHED_TO_FAMILY: { label: 'Published to Family', tagClass: 'tag-ok' }
+      };
+
+      const MEDIA_ICONS = {
+        IMAGE: 'fas fa-image',
+        VIDEO: 'fas fa-video',
+        AUDIO: 'fas fa-microphone',
+        DOCUMENT: 'fas fa-file-pdf',
+        JOURNAL_TEXT: 'fas fa-book-open'
+      };
+
+      const FALLBACK_SECTIONS = [
+        { id: 'sec-g4-hr-204', sectionCode: 'G4-HR-204', title: 'Grade 4 Homeroom — Rm 204', leadTeacherName: 'Ms. Elena Rostova' },
+        { id: 'sec-g7-stem-112', sectionCode: 'G7-STEM-112', title: 'Grade 7 STEM Robotics — Rm 112', leadTeacherName: 'Mr. Marcus Vance' },
+        { id: 'sec-g4-sci-206', sectionCode: 'G4-SCI-206', title: 'Grade 4 Earth Science Lab — Rm 206', leadTeacherName: 'Ms. Elena Rostova' },
+        { id: 'sec-g7-ela-118', sectionCode: 'G7-ELA-118', title: 'Grade 7 Humanities & Civic Debate — Rm 118', leadTeacherName: 'Ms. Hannah Park' }
+      ];
+
+      const FALLBACK_STUDENTS = [
+        { id: 'stu-sofia-401', studentNumber: 'STU-2026-401', fullName: 'Sofia Rivera', gradeLevelOrYear: 'Grade 4', ferpaDirectoryOptOut: false, custodyAlertFlag: true, primarySectionName: 'Grade 4 Homeroom — Rm 204' },
+        { id: 'stu-liam-402', studentNumber: 'STU-2026-402', fullName: 'Liam Chen', gradeLevelOrYear: 'Grade 4', ferpaDirectoryOptOut: false, custodyAlertFlag: false, primarySectionName: 'Grade 4 Homeroom — Rm 204' },
+        { id: 'stu-amira-701', studentNumber: 'STU-2026-701', fullName: 'Amira Al-Mansoor', gradeLevelOrYear: 'Grade 7', ferpaDirectoryOptOut: false, custodyAlertFlag: false, primarySectionName: 'Grade 7 STEM Robotics — Rm 112' },
+        { id: 'stu-noah-403', studentNumber: 'STU-2026-403', fullName: 'Noah Kowalski', gradeLevelOrYear: 'Grade 4', ferpaDirectoryOptOut: false, custodyAlertFlag: false, primarySectionName: 'Grade 4 Homeroom — Rm 204' },
+        { id: 'stu-jayden-702', studentNumber: 'STU-2026-702', fullName: 'Jayden Brooks', gradeLevelOrYear: 'Grade 7', ferpaDirectoryOptOut: false, custodyAlertFlag: false, primarySectionName: 'Grade 7 STEM Robotics — Rm 112' },
+        { id: 'stu-maya-404', studentNumber: 'STU-2026-404', fullName: 'Maya Lin-ata', gradeLevelOrYear: 'Grade 4', ferpaDirectoryOptOut: false, custodyAlertFlag: false, primarySectionName: 'Grade 4 Homeroom — Rm 204' },
+        { id: 'stu-mateo-703', studentNumber: 'STU-2026-703', fullName: 'Mateo Delgado', gradeLevelOrYear: 'Grade 7', ferpaDirectoryOptOut: true, custodyAlertFlag: false, primarySectionName: 'Grade 7 STEM Robotics — Rm 112' }
+      ];
+
+      const FALLBACK_SKILLS = [
+        { id: 'skl-ngss-4-ess2-1', code: 'NGSS-4-ESS2-1', label: 'NGSS 4-ESS2-1 Earth Systems & Scientific Inquiry', category: 'SCIENCE' },
+        { id: 'skl-ccss-math-4', code: 'CCSS-MATH-4-NF-A1', label: 'CCSS.MATH.4.NF.A.1 Equivalent Fractions', category: 'MATHEMATICS' },
+        { id: 'skl-csta-2-ap-12', code: 'CSTA-2-AP-12', label: 'CSTA 2-AP-12 Control Structures & Engineering Design', category: 'COMPUTER_SCIENCE' },
+        { id: 'skl-ccss-ela-w4', code: 'CCSS-ELA-W4-1', label: 'CCSS.ELA-LITERACY.W.4.1 Opinion Writing & Oral Fluency', category: 'LITERACY' },
+        { id: 'skl-ngss-ms-ets1', code: 'NGSS-MS-ETS1-4', label: 'NGSS MS-ETS1-4 Iterative Testing & Structural Analysis', category: 'ENGINEERING' },
+        { id: 'skl-sel-rel-01', code: 'SEL-REL-01', label: 'SEL: Relationship Skills & Lab Collaboration', category: 'SEL_PBIS' }
+      ];
+
+      const FALLBACK_GUARDIANS = [
+        { id: 'grd-maria-rivera', studentId: 'stu-sofia-401', guardianName: 'Maria Elena Rivera', relationshipType: 'MOTHER', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'es', reachabilityStatus: 'REACHABLE' },
+        { id: 'grd-carlos-rivera', studentId: 'stu-sofia-401', guardianName: 'Carlos Rivera', relationshipType: 'FATHER', hasCustody: false, nonContactRestriction: true, preferredLanguageCode: 'es', reachabilityStatus: 'CUSTODY_BLOCKED' },
+        { id: 'grd-wei-chen', studentId: 'stu-liam-402', guardianName: 'Wei Chen', relationshipType: 'FATHER', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'zh', reachabilityStatus: 'REACHABLE' },
+        { id: 'grd-nadia-almansoor', studentId: 'stu-amira-701', guardianName: 'Nadia Al-Mansoor', relationshipType: 'MOTHER', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'ar', reachabilityStatus: 'REACHABLE' },
+        { id: 'grd-hannah-kowalski', studentId: 'stu-noah-403', guardianName: 'Hannah Kowalski', relationshipType: 'MOTHER', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'en', reachabilityStatus: 'REACHABLE' },
+        { id: 'grd-derek-brooks', studentId: 'stu-jayden-702', guardianName: 'Derek Brooks', relationshipType: 'FATHER', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'en', reachabilityStatus: 'REACHABLE' },
+        { id: 'grd-linh-nguyen', studentId: 'stu-maya-404', guardianName: 'Linh Nguyen', relationshipType: 'MOTHER', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'vi', reachabilityStatus: 'REACHABLE' },
+        { id: 'grd-rosa-delgado', studentId: 'stu-mateo-703', guardianName: 'Rosa Delgado', relationshipType: 'MOTHER', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'es', reachabilityStatus: 'UNREACHED_BOUNCED' }
+      ];
+
+      const FALLBACK_ARTIFACTS = [
+        {
+          id: 'art-port-301',
+          artifactCode: 'PORT-2026-301',
+          studentId: 'stu-sofia-401',
+          studentName: 'Sofia Rivera',
+          sectionId: 'sec-g4-hr-204',
+          sectionName: 'Grade 4 Homeroom — Rm 204',
+          title: 'Watershed Filtration Lab Model & pH Data Chart',
+          mediaType: 'IMAGE',
+          driveFileId: 'drive://edu-portfolios/2026/sofia-watershed-lab.jpg',
+          skillIds: ['skl-ngss-4-ess2-1'],
+          skillTags: 'NGSS 4-ESS2-1 Earth Systems, Scientific Inquiry',
+          studentReflection: 'We tested gravel, sand, and activated charcoal layers. Our charcoal filter reduced turbidity from 85 NTU to 12 NTU!',
+          teacherFeedback: 'Exemplary data table and clear hypothesis testing, Sofia! Ready to share at Thursday parent conferences.',
+          moderationStage: 'PUBLISHED_TO_FAMILY',
+          ferpaCleared: true,
+          ferpaWarningNote: 'Single student work — Custodial Guardian (Maria Rivera) verified',
+          familyReactionCount: 3,
+          publishedAt: '2026-05-12T14:30:00Z',
+          status: 'PUBLISHED_TO_FAMILY',
+          version: 2,
+          isDeleted: false
+        },
+        {
+          id: 'art-port-302',
+          artifactCode: 'PORT-2026-302',
+          studentId: 'stu-liam-402',
+          studentName: 'Liam Chen',
+          sectionId: 'sec-g4-hr-204',
+          sectionName: 'Grade 4 Homeroom — Rm 204',
+          title: 'Visual Fractions & Equivalent Denominators Explainer',
+          mediaType: 'VIDEO',
+          driveFileId: 'drive://edu-portfolios/2026/liam-fractions-explainer.mp4',
+          skillIds: ['skl-ccss-math-4'],
+          skillTags: 'CCSS.MATH.4.NF.A.1 Equivalent Fractions, Mathematical Communication',
+          studentReflection: 'I recorded a 90-second screencast showing why 3/4 equals 9/12 using fraction bar models.',
+          teacherFeedback: 'Pending final teacher review before publishing to family feed.',
+          moderationStage: 'SUBMITTED_FOR_REVIEW',
+          ferpaCleared: true,
+          ferpaWarningNote: 'FERPA Cleared — No other students visible in video',
+          familyReactionCount: 0,
+          publishedAt: null,
+          status: 'SUBMITTED_FOR_REVIEW',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'art-port-303',
+          artifactCode: 'PORT-2026-303',
+          studentId: 'stu-amira-701',
+          studentName: 'Amira Al-Mansoor',
+          sectionId: 'sec-g7-stem-112',
+          sectionName: 'Grade 7 STEM Robotics — Rm 112',
+          title: 'Autonomous Line-Follower PID Sensor Code & Demo',
+          mediaType: 'VIDEO',
+          driveFileId: 'drive://edu-portfolios/2026/amira-robotics-pid.mp4',
+          skillIds: ['skl-csta-2-ap-12'],
+          skillTags: 'CSTA 2-AP-12 Control Structures, Engineering Design',
+          studentReflection: 'Our robot overshot sharp corners until we tuned the proportional sensor gain from 1.8 to 1.2.',
+          teacherFeedback: 'Outstanding root-cause debugging and engineering reflection!',
+          moderationStage: 'PUBLISHED_TO_FAMILY',
+          ferpaCleared: true,
+          ferpaWarningNote: 'FERPA Cleared — Custodial household verified',
+          familyReactionCount: 4,
+          publishedAt: '2026-05-11T16:45:00Z',
+          status: 'PUBLISHED_TO_FAMILY',
+          version: 2,
+          isDeleted: false
+        },
+        {
+          id: 'art-port-304',
+          artifactCode: 'PORT-2026-304',
+          studentId: 'stu-noah-403',
+          studentName: 'Noah Kowalski',
+          sectionId: 'sec-g4-hr-204',
+          sectionName: 'Grade 4 Homeroom — Rm 204',
+          title: 'Persuasive Essay Audio Reading: Protecting Local Pollinators',
+          mediaType: 'AUDIO',
+          driveFileId: 'drive://edu-portfolios/2026/noah-pollinators-audio.m4a',
+          skillIds: ['skl-ccss-ela-w4'],
+          skillTags: 'CCSS.ELA-LITERACY.W.4.1 Opinion Writing, Oral Fluency',
+          studentReflection: 'I practiced reading my three evidence paragraphs aloud with expression.',
+          teacherFeedback: 'Great hook and vocal pacing! Please add your concluding call-to-action sentence and resubmit.',
+          moderationStage: 'NEEDS_REVISION',
+          ferpaCleared: true,
+          ferpaWarningNote: 'Audio only — FERPA directory opt-out check passed',
+          familyReactionCount: 0,
+          publishedAt: null,
+          status: 'NEEDS_REVISION',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'art-port-305',
+          artifactCode: 'PORT-2026-305',
+          studentId: 'stu-jayden-702',
+          studentName: 'Jayden Brooks',
+          sectionId: 'sec-g7-stem-112',
+          sectionName: 'Grade 7 STEM Robotics — Rm 112',
+          title: 'Group Bridge Truss Stress-Test Photo & Lab Journal',
+          mediaType: 'IMAGE',
+          driveFileId: 'drive://edu-portfolios/2026/jayden-bridge-truss.jpg',
+          skillIds: ['skl-ngss-ms-ets1'],
+          skillTags: 'NGSS MS-ETS1-4 Iterative Testing, Structural Load Analysis',
+          studentReflection: 'Our balsa wood Pratt truss held 14.5 kg before buckling at the center joint.',
+          teacherFeedback: 'HOLD: Background photo includes Mateo Delgado (#161 ferpaDirectoryOptOut = true). Crop to bridge structure before publishing.',
+          moderationStage: 'SUBMITTED_FOR_REVIEW',
+          ferpaCleared: false,
+          ferpaWarningNote: 'FERPA PHOTO HOLD: Tagged peer Mateo Delgado has Directory Opt-Out active',
+          familyReactionCount: 0,
+          publishedAt: null,
+          status: 'SUBMITTED_FOR_REVIEW',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'art-port-306',
+          artifactCode: 'PORT-2026-306',
+          studentId: 'stu-maya-404',
+          studentName: 'Maya Lin-ata',
+          sectionId: 'sec-g4-hr-204',
+          sectionName: 'Grade 4 Homeroom — Rm 204',
+          title: 'California Missions Historical Primary Source Journal',
+          mediaType: 'JOURNAL_TEXT',
+          driveFileId: 'drive://edu-portfolios/2026/maya-history-journal.pdf',
+          skillIds: ['skl-ccss-ela-w4'],
+          skillTags: 'HSS-4.2 Historical Inquiry, Primary Source Analysis',
+          studentReflection: 'Drafting my comparison of daily agricultural tools and irrigation systems.',
+          teacherFeedback: 'Student is still drafting paragraph 2.',
+          moderationStage: 'DRAFT',
+          ferpaCleared: true,
+          ferpaWarningNote: 'FERPA Cleared',
+          familyReactionCount: 0,
+          publishedAt: null,
+          status: 'DRAFT',
+          version: 1,
+          isDeleted: false
+        }
+      ];
+
+      const state = {
+        artifacts: [],
+        sections: [],
+        students: [],
+        skills: [],
+        guardians: [],
+        viewMode: 'kanban',
+        filters: {
+          search: '',
+          sectionId: 'ALL',
+          skillId: 'ALL',
+          mediaType: 'ALL',
+          stage: 'ALL',
+          ferpaHoldOnly: false
+        },
+        activeReviewId: null,
+        selectedSkillIds: [],
+        activeFerpaId: null,
+        pendingDeleteId: null,
+        totalBackendCount: null
+      };
+
+      function escapeHtml(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.escapeHtml = escapeHtml;
+
+      function showToast(message, type) {
+        const stack = document.getElementById('toastStack');
+        if (!stack) return;
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: type || 'success', message: message });
+        }
+        const el = document.createElement('div');
+        el.className = 'toast-item' + (type === 'error' ? ' error' : type === 'warn' ? ' warn' : '');
+        el.innerHTML = '<span>' + escapeHtml(message) + '</span>';
+        stack.appendChild(el);
+        setTimeout(() => {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3600);
+      }
+      window.showToast = showToast;
+
+      function clearEntitySwrCache(entityName) {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+            window.rapiderApi.clearCache(entityName);
+          }
+          const toDelete = [];
+          for (let i = 0; i < sessionStorage.length; i++) {
+            const k = sessionStorage.key(i);
+            if (k && (k.indexOf('swr_find_' + entityName) === 0 || k.indexOf('swr_count_' + entityName) === 0 || k.indexOf(entityName) !== -1)) {
+              toDelete.push(k);
+            }
+          }
+          toDelete.forEach((k) => sessionStorage.removeItem(k));
+        } catch (_) {}
+      }
+
+      function saveFilterState() {
+        try {
+          sessionStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({
+            viewMode: state.viewMode,
+            filters: state.filters
+          }));
+        } catch (_) {}
+      }
+
+      function restoreFilterState() {
+        try {
+          const raw = sessionStorage.getItem(FILTER_STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.filters) {
+            state.filters = Object.assign({}, state.filters, parsed.filters);
+          }
+          if (parsed && (parsed.viewMode === 'kanban' || parsed.viewMode === 'list')) {
+            state.viewMode = parsed.viewMode;
+          }
+        } catch (_) {}
+      }
+
+      function navigateToRoute(routeParts) {
+        saveFilterState();
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(routeParts);
+          return;
+        }
+        window.location.hash = '#/' + routeParts.map((p) => encodeURIComponent(p)).join('/');
+      }
+
+      function lookupStudent(artifact) {
+        return state.students.find((s) => s.id === artifact.studentId || s.fullName === artifact.studentName) || null;
+      }
+
+      function lookupSection(artifact) {
+        return state.sections.find((sec) => sec.id === artifact.sectionId || sec.title === artifact.sectionName) || null;
+      }
+
+      function resolveArtifactSkills(artifact) {
+        const ids = Array.isArray(artifact.skillIds) ? artifact.skillIds : [];
+        const matched = ids
+          .map((sid) => state.skills.find((sk) => sk.id === sid || sk.code === sid))
+          .filter(Boolean);
+        if (matched.length > 0) return matched;
+        if (artifact.skillTags) {
+          return String(artifact.skillTags)
+            .split(',')
+            .map((t) => t.trim())
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((label) => ({ id: label, code: label.split(' ')[0], label: label }));
+        }
+        return [];
+      }
+
+      function getFilteredArtifacts() {
+        const f = state.filters;
+        const term = (f.search || '').trim().toLowerCase();
+        return state.artifacts.filter((item) => {
+          if (!item || item.isDeleted === true) return false;
+          if (f.sectionId !== 'ALL') {
+            const sec = lookupSection(item);
+            const matchSec = item.sectionId === f.sectionId || (sec && sec.id === f.sectionId);
+            if (!matchSec) return false;
+          }
+          if (f.skillId !== 'ALL') {
+            const targetSkill = state.skills.find((s) => s.id === f.skillId);
+            const hasId = Array.isArray(item.skillIds) && item.skillIds.includes(f.skillId);
+            const hasTagText = targetSkill && String(item.skillTags || '').toLowerCase().includes(String(targetSkill.code || '').replace(/-/g, ' ').toLowerCase());
+            const hasCode = targetSkill && String(item.skillTags || '').toLowerCase().includes(String(targetSkill.code || '').toLowerCase());
+            if (!hasId && !hasTagText && !hasCode) return false;
+          }
+          if (f.mediaType !== 'ALL' && item.mediaType !== f.mediaType) return false;
+          if (f.stage !== 'ALL' && item.moderationStage !== f.stage) return false;
+          if (f.ferpaHoldOnly && item.ferpaCleared !== false) return false;
+          if (term) {
+            const hay = [
+              item.artifactCode,
+              item.title,
+              item.studentName,
+              item.sectionName,
+              item.skillTags,
+              item.studentReflection,
+              item.teacherFeedback
+            ].join(' ').toLowerCase();
+            if (!hay.includes(term)) return false;
+          }
+          return true;
+        });
+      }
+
+      function clearAllFilters() {
+        state.filters.search = '';
+        state.filters.sectionId = 'ALL';
+        state.filters.skillId = 'ALL';
+        state.filters.mediaType = 'ALL';
+        state.filters.stage = 'ALL';
+        state.filters.ferpaHoldOnly = false;
+        syncFilterControlsFromState();
+        saveFilterState();
+        renderAll();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      function syncFilterControlsFromState() {
+        const searchEl = document.getElementById('portfolioSearchInput');
+        const secEl = document.getElementById('filterSection');
+        const skillEl = document.getElementById('filterSkill');
+        const mediaEl = document.getElementById('filterMediaType');
+        const stageEl = document.getElementById('filterStage');
+        const ferpaBtn = document.getElementById('btnToggleFerpaOnly');
+
+        if (searchEl) searchEl.value = state.filters.search;
+        if (secEl) secEl.value = state.filters.sectionId;
+        if (skillEl) skillEl.value = state.filters.skillId;
+        if (mediaEl) mediaEl.value = state.filters.mediaType;
+        if (stageEl) stageEl.value = state.filters.stage;
+        if (ferpaBtn) {
+          ferpaBtn.classList.toggle('active-toggle', state.filters.ferpaHoldOnly);
+          ferpaBtn.setAttribute('aria-pressed', state.filters.ferpaHoldOnly ? 'true' : 'false');
+        }
+      }
+
+      function populateFilterDropdowns() {
+        const secEl = document.getElementById('filterSection');
+        const skillEl = document.getElementById('filterSkill');
+        if (secEl) {
+          const cur = state.filters.sectionId;
+          secEl.innerHTML = '<option value="ALL">All Sections</option>' +
+            state.sections.map((s) => '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(s.sectionCode + ' · ' + s.title.split('—')[0].trim()) + '</option>').join('');
+          secEl.value = cur;
+        }
+        if (skillEl) {
+          const cur = state.filters.skillId;
+          skillEl.innerHTML = '<option value="ALL">All LRN Skills</option>' +
+            state.skills.map((sk) => '<option value="' + escapeHtml(sk.id) + '">' + escapeHtml(sk.code + ' · ' + (sk.label || '').slice(0, 34)) + '</option>').join('');
+          skillEl.value = cur;
+        }
+      }
+
+      function renderTopSummaryAndBanner() {
+        const all = state.artifacts.filter((a) => a && a.isDeleted !== true);
+        const byStage = { DRAFT: 0, SUBMITTED_FOR_REVIEW: 0, NEEDS_REVISION: 0, PUBLISHED_TO_FAMILY: 0 };
+        let reactions = 0;
+        const heldItems = [];
+
+        all.forEach((a) => {
+          if (byStage[a.moderationStage] !== undefined) byStage[a.moderationStage]++;
+          reactions += Number(a.familyReactionCount || 0);
+          if (a.ferpaCleared === false) heldItems.push(a);
+        });
+
+        const totalCount = state.totalBackendCount != null && state.totalBackendCount >= all.length ? all.length : all.length;
+        const heroVal = document.getElementById('heroPublishedMetric');
+        const heroReact = document.getElementById('heroReactionsCount');
+        const heroChip = document.getElementById('heroFerpaChip');
+        const heroChipText = document.getElementById('heroFerpaChipText');
+        const btnInspect = document.getElementById('btnInspectFerpaHero');
+
+        if (heroVal) heroVal.textContent = byStage.PUBLISHED_TO_FAMILY + ' / ' + totalCount + ' Live';
+        if (heroReact) heroReact.textContent = reactions + ' Family Reactions';
+
+        if (heroChip && heroChipText) {
+          if (heldItems.length > 0) {
+            heroChip.classList.remove('cleared');
+            heroChipText.textContent = heldItems.length + ' FERPA Photo Hold';
+            if (btnInspect) btnInspect.style.display = 'inline-flex';
+          } else {
+            heroChip.classList.add('cleared');
+            heroChipText.textContent = '0 FERPA Holds · All Cleared';
+            if (btnInspect) btnInspect.style.display = 'none';
+          }
+        }
+
+        const cDraft = document.getElementById('countDraft');
+        const cReview = document.getElementById('countReview');
+        const cRev = document.getElementById('countRevision');
+        const cPub = document.getElementById('countPublished');
+        const subRev = document.getElementById('subReviewMeta');
+
+        if (cDraft) cDraft.textContent = String(byStage.DRAFT);
+        if (cReview) cReview.textContent = String(byStage.SUBMITTED_FOR_REVIEW);
+        if (cRev) cRev.textContent = String(byStage.NEEDS_REVISION);
+        if (cPub) cPub.textContent = String(byStage.PUBLISHED_TO_FAMILY);
+
+        const reviewHeld = all.filter((a) => a.moderationStage === 'SUBMITTED_FOR_REVIEW' && a.ferpaCleared === false).length;
+        const reviewReady = Math.max(0, byStage.SUBMITTED_FOR_REVIEW - reviewHeld);
+        if (subRev) {
+          subRev.textContent = reviewReady + ' ready · ' + reviewHeld + ' FERPA hold';
+        }
+
+        document.querySelectorAll('.flow-step').forEach((btn) => {
+          const st = btn.getAttribute('data-flow-stage');
+          btn.classList.toggle('active', state.filters.stage === st);
+        });
+
+        const banner = document.getElementById('ferpaHoldBanner');
+        const bTitle = document.getElementById('ferpaBannerTitle');
+        const bDesc = document.getElementById('ferpaBannerDesc');
+        if (banner) {
+          if (heldItems.length > 0) {
+            const first = heldItems[0];
+            banner.classList.add('visible');
+            if (bTitle) bTitle.textContent = 'FERPA Photo Hold Blocking Publication (' + first.artifactCode + ')';
+            if (bDesc) bDesc.textContent = first.studentName + ' — ' + (first.ferpaWarningNote || 'Tagged peer has #161 ferpaDirectoryOptOut = true. Crop and confirm clearance before publishing.');
+          } else {
+            banner.classList.remove('visible');
+          }
+        }
+      }
+
+      function renderActiveFilterTags() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        const host = document.getElementById('activeFilterChipsHost');
+        if (!bar || !host) return;
+
+        const chips = [];
+        const f = state.filters;
+        if (f.search.trim()) {
+          chips.push({ key: 'search', label: 'Search: "' + f.search.trim() + '"' });
+        }
+        if (f.sectionId !== 'ALL') {
+          const sec = state.sections.find((s) => s.id === f.sectionId);
+          chips.push({ key: 'sectionId', label: 'Section: "' + (sec ? sec.sectionCode : f.sectionId) + '"' });
+        }
+        if (f.skillId !== 'ALL') {
+          const sk = state.skills.find((s) => s.id === f.skillId);
+          chips.push({ key: 'skillId', label: 'Skill: "' + (sk ? sk.code : f.skillId) + '"' });
+        }
+        if (f.mediaType !== 'ALL') {
+          chips.push({ key: 'mediaType', label: 'Media: "' + f.mediaType + '"' });
+        }
+        if (f.stage !== 'ALL') {
+          chips.push({ key: 'stage', label: 'Status: "' + f.stage + '"' });
+        }
+        if (f.ferpaHoldOnly) {
+          chips.push({ key: 'ferpaHoldOnly', label: 'FERPA: "Photo Hold Active"' });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          host.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        host.innerHTML = chips.map((c) => (
+          '<span class="filter-chip">' +
+            '<span>' + escapeHtml(c.label) + '</span>' +
+            '<button type="button" data-dismiss-filter="' + escapeHtml(c.key) + '" aria-label="Remove filter">✕</button>' +
+          '</span>'
+        )).join('');
+
+        host.querySelectorAll('[data-dismiss-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const k = btn.getAttribute('data-dismiss-filter');
+            if (k === 'search') state.filters.search = '';
+            else if (k === 'ferpaHoldOnly') state.filters.ferpaHoldOnly = false;
+            else state.filters[k] = 'ALL';
+            syncFilterControlsFromState();
+            saveFilterState();
+            renderAll();
+          });
+        });
+      }
+
+      function buildKanbanCardHtml(item) {
+        const student = lookupStudent(item);
+        const section = lookupSection(item);
+        const skills = resolveArtifactSkills(item).slice(0, 2);
+        const mediaIcon = MEDIA_ICONS[item.mediaType] || 'fas fa-file';
+        const isHeld = item.ferpaCleared === false;
+        const studentId = item.studentId || (student ? student.id : 'stu-sofia-401');
+        const sectionCode = section ? section.sectionCode : (item.sectionName || '').split('—')[0].trim();
+
+        const skillBadges = skills.map((sk) => (
+          '<span class="tag" title="' + escapeHtml(sk.label) + '">' + escapeHtml(sk.code) + '</span>'
+        )).join('');
+
+        const custodyBadge = student && student.custodyAlertFlag
+          ? '<span class="tag tag-warn" title="Custodial Non-Contact Shield Active"><i class="fas fa-user-lock" aria-hidden="true"></i> Custody Shield</span>'
+          : '';
+
+        const ferpaNotice = isHeld
+          ? '<div class="kcard-ferpa-alert"><i class="fas fa-triangle-exclamation" style="margin-top:2px;" aria-hidden="true"></i><span><strong>FERPA PHOTO HOLD:</strong> ' + escapeHtml(item.ferpaWarningNote || 'Peer directory opt-out detected.') + '</span></div>'
+          : '';
+
+        let footAction = '';
+        if (isHeld) {
+          footAction = '<button type="button" class="btn btn-sm danger" data-card-ferpa="' + escapeHtml(item.id) + '" style="color:#ffffff !important;"><i class="fas fa-crop-simple" aria-hidden="true"></i><span>Crop &amp; Clear</span></button>';
+        } else if (item.moderationStage === 'SUBMITTED_FOR_REVIEW') {
+          footAction = '<button type="button" class="btn btn-sm soft-ok" data-card-approve="' + escapeHtml(item.id) + '"><i class="fas fa-check" aria-hidden="true"></i><span>Publish</span></button>';
+        } else if (item.moderationStage === 'PUBLISHED_TO_FAMILY') {
+          footAction = '<span class="tag tag-ok tabular"><i class="fas fa-heart" aria-hidden="true"></i> ' + Number(item.familyReactionCount || 0) + ' family</span>';
+        }
+
+        return (
+          '<div class="kcard-wrap' + (isHeld ? ' has-ferpa-hold' : '') + '" data-card-id="' + escapeHtml(item.id) + '">' +
+            '<div class="kcard-top">' +
+              '<span class="kcard-code tabular">' + escapeHtml(item.artifactCode || 'PORT-2026') + '</span>' +
+              '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">' +
+                '<span class="tag tag-info"><i class="' + escapeHtml(mediaIcon) + '" aria-hidden="true"></i> ' + escapeHtml(item.mediaType || 'IMAGE') + '</span>' +
+                (isHeld ? '<span class="tag tag-danger"><i class="fas fa-ban" aria-hidden="true"></i> FERPA HOLD</span>' : '<span class="tag tag-ok"><i class="fas fa-shield-check" aria-hidden="true"></i> Cleared</span>') +
+              '</div>' +
+            '</div>' +
+            '<div class="kcard-title" data-card-review="' + escapeHtml(item.id) + '">' + escapeHtml(item.title) + '</div>' +
+            '<div class="kcard-student-row">' +
+              '<a class="student-link" href="#/student-engagement-detail/' + encodeURIComponent(studentId) + '" data-nav-student="' + encodeURIComponent(studentId) + '">' + escapeHtml(item.studentName) + '</a>' +
+              '<span>' + escapeHtml(sectionCode) + '</span>' +
+              custodyBadge +
+            '</div>' +
+            '<div class="kcard-reflection">' + escapeHtml(item.studentReflection || '') + '</div>' +
+            '<div class="kcard-skills">' + skillBadges + '</div>' +
+            ferpaNotice +
+            '<div class="kcard-foot">' +
+              footAction +
+              '<div class="kcard-foot-actions">' +
+                '<button type="button" class="btn btn-sm" data-card-review="' + escapeHtml(item.id) + '"><i class="fas fa-edit" aria-hidden="true"></i><span>Review</span></button>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      async function handleStageTransition(itemId, targetStage) {
+        const artifact = state.artifacts.find((a) => a.id === itemId);
+        if (!artifact) return false;
+        if (artifact.moderationStage === targetStage) return true;
+
+        if (targetStage === 'PUBLISHED_TO_FAMILY' && artifact.ferpaCleared === false) {
+          showToast('Blocked by #161 FERPA Photo Hold: crop and clear "' + artifact.artifactCode + '" before publishing to families.', 'warn');
+          syncKanbanData(getFilteredArtifacts());
+          openFerpaModal(artifact.id);
+          return false;
+        }
+
+        const prevStage = artifact.moderationStage;
+        const prevPublishedAt = artifact.publishedAt;
+        const nowIso = new Date().toISOString();
+
+        artifact.moderationStage = targetStage;
+        artifact.status = targetStage;
+        artifact.version = Number(artifact.version || 1) + 1;
+        if (targetStage === 'PUBLISHED_TO_FAMILY') {
+          artifact.publishedAt = artifact.publishedAt || nowIso;
+        }
+
+        renderAll();
+
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('EduPortfolioArtifact', artifact.id, {
+              moderationStage: targetStage,
+              status: targetStage,
+              publishedAt: artifact.publishedAt,
+              version: artifact.version
+            });
+            clearEntitySwrCache('EduPortfolioArtifact');
+            if (typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'EduPortfolioArtifact', id: artifact.id, moderationStage: targetStage });
+            }
+          }
+          showToast('Moved "' + artifact.artifactCode + '" to ' + (STAGE_META[targetStage]?.label || targetStage) + '.', 'success');
+          return true;
+        } catch (err) {
+          artifact.moderationStage = prevStage;
+          artifact.status = prevStage;
+          artifact.publishedAt = prevPublishedAt;
+          renderAll();
+          showToast('Could not persist stage transition: ' + (err && err.message ? err.message : 'Unknown error'), 'error');
+          return false;
+        }
+      }
+
+      function wireCardInlineActions(container) {
+        if (!container) return;
+        container.querySelectorAll('[data-nav-student]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const sid = decodeURIComponent(link.getAttribute('data-nav-student') || '');
+            if (sid) navigateToRoute(['student-engagement-detail', sid]);
+          });
+        });
+        container.querySelectorAll('[data-card-ferpa]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openFerpaModal(btn.getAttribute('data-card-ferpa'));
+          });
+        });
+        container.querySelectorAll('[data-card-approve]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            handleStageTransition(btn.getAttribute('data-card-approve'), 'PUBLISHED_TO_FAMILY');
+          });
+        });
+        container.querySelectorAll('[data-card-review]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openReviewModal(el.getAttribute('data-card-review'));
+          });
+        });
+      }
+
+      function renderFallbackKanban(items) {
+        const host = document.getElementById('kanbanFallbackBoard');
+        if (!host) return;
+        host.innerHTML = STAGE_COLUMNS.map((col) => {
+          const colItems = items.filter((i) => i.moderationStage === col.value);
+          const cardsHtml = colItems.length > 0
+            ? colItems.map((it) => '<div draggable="true" data-drag-id="' + escapeHtml(it.id) + '">' + buildKanbanCardHtml(it) + '</div>').join('')
+            : '<div class="fb-empty-col">No artifacts in ' + escapeHtml(col.label) + '</div>';
+          return (
+            '<div class="fb-col" data-drop-stage="' + escapeHtml(col.value) + '">' +
+              '<div class="fb-col-head" style="background:' + escapeHtml(col.headerBgColor) + ';border-top:3px solid ' + escapeHtml(col.color) + ';">' +
+                '<div class="fb-col-title-wrap">' +
+                  '<span class="fb-col-dot" style="background:' + escapeHtml(col.color) + ';"></span>' +
+                  '<span class="fb-col-title" style="color:' + escapeHtml(col.titleColor) + ';">' + escapeHtml(col.label) + '</span>' +
+                '</div>' +
+                '<span class="fb-col-count tabular">' + colItems.length + '</span>' +
+              '</div>' +
+              '<div class="fb-col-body">' + cardsHtml + '</div>' +
+            '</div>'
+          );
+        }).join('');
+
+        wireCardInlineActions(host);
+
+        let draggedId = null;
+        host.querySelectorAll('[data-drag-id]').forEach((card) => {
+          card.addEventListener('dragstart', (e) => {
+            draggedId = card.getAttribute('data-drag-id');
+            if (e.dataTransfer) e.dataTransfer.setData('text/plain', draggedId);
+          });
+        });
+
+        host.querySelectorAll('[data-drop-stage]').forEach((colEl) => {
+          colEl.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            colEl.classList.add('drag-over');
+          });
+          colEl.addEventListener('dragleave', () => colEl.classList.remove('drag-over'));
+          colEl.addEventListener('drop', (e) => {
+            e.preventDefault();
+            colEl.classList.remove('drag-over');
+            const id = draggedId || (e.dataTransfer ? e.dataTransfer.getData('text/plain') : '');
+            const stage = colEl.getAttribute('data-drop-stage');
+            if (id && stage) handleStageTransition(id, stage);
+            draggedId = null;
+          });
+        });
+      }
+
+      function syncKanbanData(items) {
+        const kanban = document.getElementById('portfolioKanban');
+        const fallback = document.getElementById('kanbanFallbackBoard');
+        const isWebComponentReady = Boolean(window.customElements && window.customElements.get('rapider-kanban'));
+
+        if (kanban && isWebComponentReady) {
+          kanban.style.display = 'block';
+          if (fallback) fallback.style.display = 'none';
+          kanban.groupByOptions = [{
+            label: 'Moderation Stage',
+            field: 'moderationStage',
+            columns: STAGE_COLUMNS
+          }];
+          kanban.activeGroupByField = 'moderationStage';
+          kanban.cardRenderer = buildKanbanCardHtml;
+          kanban.items = items.map((x) => Object.assign({}, x));
+          setTimeout(() => wireCardInlineActions(kanban), 40);
+        } else {
+          if (kanban) kanban.style.display = 'none';
+          if (fallback) {
+            fallback.style.display = 'grid';
+            renderFallbackKanban(items);
+          }
+        }
+      }
+
+      function renderListView(items) {
+        const tbody = document.getElementById('portfolioTableBody');
+        if (!tbody) return;
+
+        tbody.innerHTML = items.map((item) => {
+          const student = lookupStudent(item);
+          const section = lookupSection(item);
+          const skills = resolveArtifactSkills(item).slice(0, 2);
+          const mediaIcon = MEDIA_ICONS[item.mediaType] || 'fas fa-file';
+          const stageMeta = STAGE_META[item.moderationStage] || { label: item.moderationStage, tagClass: 'tag-neutral' };
+          const studentId = item.studentId || (student ? student.id : 'stu-sofia-401');
+          const isHeld = item.ferpaCleared === false;
+
+          return (
+            '<tr data-row-id="' + escapeHtml(item.id) + '">' +
+              '<td>' +
+                '<div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">' +
+                  '<span class="tag tag-info"><i class="' + escapeHtml(mediaIcon) + '" aria-hidden="true"></i> ' + escapeHtml(item.mediaType || 'IMAGE') + '</span>' +
+                  '<span class="kcard-code tabular">' + escapeHtml(item.artifactCode || '') + '</span>' +
+                '</div>' +
+                '<a class="primary-id-link" href="#/student-engagement-detail/' + encodeURIComponent(studentId) + '" data-row-student="' + encodeURIComponent(studentId) + '">' + escapeHtml(item.title) + '</a>' +
+                '<div style="font-size:12px;color:var(--muted);margin-top:3px;max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escapeHtml(item.studentReflection || '') + '</div>' +
+              '</td>' +
+              '<td>' +
+                '<a class="primary-id-link" href="#/student-engagement-detail/' + encodeURIComponent(studentId) + '" data-row-student="' + encodeURIComponent(studentId) + '">' + escapeHtml(item.studentName) + '</a>' +
+                '<div style="font-size:12px;color:var(--muted);margin-top:2px;">' + escapeHtml(section ? section.sectionCode + ' · ' + section.title.split('—')[0].trim() : item.sectionName) + '</div>' +
+                (student && student.custodyAlertFlag ? '<span class="tag tag-warn" style="margin-top:4px;"><i class="fas fa-user-lock" aria-hidden="true"></i> Custody Shield</span>' : '') +
+              '</td>' +
+              '<td>' +
+                '<div style="display:flex;flex-wrap:wrap;gap:5px;max-width:220px;">' +
+                  skills.map((sk) => '<span class="tag">' + escapeHtml(sk.code) + '</span>').join('') +
+                '</div>' +
+              '</td>' +
+              '<td>' +
+                '<span class="tag ' + escapeHtml(stageMeta.tagClass) + '">' + escapeHtml(stageMeta.label) + '</span>' +
+              '</td>' +
+              '<td>' +
+                (isHeld
+                  ? '<span class="tag tag-danger"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> FERPA PHOTO HOLD</span>' +
+                    '<div style="margin-top:5px;"><button type="button" class="btn btn-sm danger" data-row-ferpa="' + escapeHtml(item.id) + '" style="color:#ffffff !important;">Crop &amp; Clear</button></div>'
+                  : '<span class="tag tag-ok"><i class="fas fa-shield-check" aria-hidden="true"></i> FERPA Cleared</span>' +
+                    '<div style="font-size:12px;color:var(--muted);margin-top:4px;" class="tabular"><i class="fas fa-heart" style="color:var(--danger);margin-right:4px;" aria-hidden="true"></i>' + Number(item.familyReactionCount || 0) + ' family reactions</div>') +
+              '</td>' +
+              '<td>' +
+                '<div class="table-actions-cell">' +
+                  '<button type="button" class="btn btn-sm" data-row-edit="' + escapeHtml(item.id) + '"><i class="fas fa-edit" aria-hidden="true"></i><span>Review / Edit</span></button>' +
+                  '<button type="button" class="btn btn-sm btn-icon-danger" title="Delete" aria-label="Delete" data-row-delete="' + escapeHtml(item.id) + '"><i class="fas fa-trash-alt" aria-hidden="true"></i></button>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+
+        tbody.querySelectorAll('[data-row-student]').forEach((link) => {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const sid = decodeURIComponent(link.getAttribute('data-row-student') || '');
+            if (sid) navigateToRoute(['student-engagement-detail', sid]);
+          });
+        });
+
+        tbody.querySelectorAll('[data-row-ferpa]').forEach((btn) => {
+          btn.addEventListener('click', () => openFerpaModal(btn.getAttribute('data-row-ferpa')));
+        });
+
+        tbody.querySelectorAll('[data-row-edit]').forEach((btn) => {
+          btn.addEventListener('click', () => openReviewModal(btn.getAttribute('data-row-edit')));
+        });
+
+        tbody.querySelectorAll('[data-row-delete]').forEach((btn) => {
+          btn.addEventListener('click', () => openDeleteModal(btn.getAttribute('data-row-delete')));
+        });
+      }
+
+      function renderAll() {
+        renderTopSummaryAndBanner();
+        renderActiveFilterTags();
+
+        const filtered = getFilteredArtifacts();
+        const total = state.artifacts.filter((a) => a && a.isDeleted !== true).length;
+        const counter = document.getElementById('pipelineVisibleCounter');
+        if (counter) counter.textContent = 'Showing ' + filtered.length + ' of ' + total + ' artifacts';
+
+        const kanbanWrap = document.getElementById('kanbanViewWrap');
+        const listWrap = document.getElementById('listViewWrap');
+        const emptyEl = document.getElementById('emptyPortfolioState');
+        const btnKanban = document.getElementById('btnViewKanban');
+        const btnList = document.getElementById('btnViewList');
+
+        if (btnKanban && btnList) {
+          btnKanban.classList.toggle('active', state.viewMode === 'kanban');
+          btnKanban.setAttribute('aria-pressed', state.viewMode === 'kanban' ? 'true' : 'false');
+          btnList.classList.toggle('active', state.viewMode === 'list');
+          btnList.setAttribute('aria-pressed', state.viewMode === 'list' ? 'true' : 'false');
+        }
+
+        if (filtered.length === 0) {
+          if (kanbanWrap) kanbanWrap.style.display = 'none';
+          if (listWrap) listWrap.style.display = 'none';
+          if (emptyEl) emptyEl.classList.add('visible');
+          return;
+        }
+
+        if (emptyEl) emptyEl.classList.remove('visible');
+        if (state.viewMode === 'kanban') {
+          if (kanbanWrap) kanbanWrap.style.display = 'block';
+          if (listWrap) listWrap.style.display = 'none';
+          syncKanbanData(filtered);
+        } else {
+          if (kanbanWrap) kanbanWrap.style.display = 'none';
+          if (listWrap) listWrap.style.display = 'block';
+          renderListView(filtered);
+        }
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function openReviewModal(artifactId) {
+        const item = state.artifacts.find((a) => a.id === artifactId);
+        if (!item) return;
+        state.activeReviewId = item.id;
+        state.selectedSkillIds = Array.isArray(item.skillIds) ? [...item.skillIds] : [];
+
+        document.getElementById('reviewModalTitle').textContent = (item.artifactCode || 'Portfolio') + ' — ' + item.title;
+        document.getElementById('reviewModalMeta').textContent = item.studentName + ' · ' + item.sectionName;
+        document.getElementById('reviewMediaBadge').textContent = item.mediaType || 'IMAGE';
+        document.getElementById('reviewCodeLabel').textContent = item.artifactCode || '';
+        document.getElementById('reviewDriveRef').textContent = item.driveFileId || 'drive://edu-portfolios/2026/artifact';
+
+        const ferpaPill = document.getElementById('reviewFerpaStatusPill');
+        const btnFerpa = document.getElementById('btnReviewOpenFerpa');
+        if (item.ferpaCleared === false) {
+          ferpaPill.innerHTML = '<span class="tag tag-danger"><i class="fas fa-ban" aria-hidden="true"></i> FERPA PHOTO HOLD</span>';
+          btnFerpa.style.display = 'inline-flex';
+        } else {
+          ferpaPill.innerHTML = '<span class="tag tag-ok"><i class="fas fa-shield-check" aria-hidden="true"></i> FERPA Cleared</span>';
+          btnFerpa.style.display = 'none';
+        }
+
+        const drawerLink = document.getElementById('linkOpenPortfolioDrawer');
+        if (drawerLink) {
+          drawerLink.setAttribute('href', '#/portfolio-conference-drawer/' + encodeURIComponent(item.id));
+        }
+
+        document.getElementById('revTitleInput').value = item.title || '';
+        document.getElementById('revStageSelect').value = item.moderationStage || 'SUBMITTED_FOR_REVIEW';
+        document.getElementById('revReflectionInput').value = item.studentReflection || '';
+        document.getElementById('revTeacherFeedback').value = item.teacherFeedback || '';
+
+        const picker = document.getElementById('revSkillPicker');
+        picker.innerHTML = state.skills.map((sk) => {
+          const isSel = state.selectedSkillIds.includes(sk.id) || String(item.skillTags || '').includes(sk.code);
+          if (isSel && !state.selectedSkillIds.includes(sk.id)) state.selectedSkillIds.push(sk.id);
+          return '<button type="button" class="skill-toggle-chip' + (isSel ? ' selected' : '') + '" data-pick-skill="' + escapeHtml(sk.id) + '">' + escapeHtml(sk.code) + '</button>';
+        }).join('');
+
+        picker.querySelectorAll('[data-pick-skill]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const sid = btn.getAttribute('data-pick-skill');
+            const idx = state.selectedSkillIds.indexOf(sid);
+            if (idx >= 0) {
+              state.selectedSkillIds.splice(idx, 1);
+              btn.classList.remove('selected');
+            } else {
+              state.selectedSkillIds.push(sid);
+              btn.classList.add('selected');
+            }
+          });
+        });
+
+        const reactBadge = document.getElementById('reviewReactionBadge');
+        reactBadge.textContent = Number(item.familyReactionCount || 0) + ' Reactions';
+
+        const guardianRows = document.getElementById('reviewGuardianRows');
+        const linkedGuardians = state.guardians.filter((g) => g.studentId === item.studentId || g.studentName === item.studentName);
+        if (linkedGuardians.length === 0) {
+          guardianRows.innerHTML = '<div class="guardian-row"><span>Authorized custodial guardians verified via #161 SIS</span><span class="tag tag-ok">Eligible</span></div>';
+        } else {
+          guardianRows.innerHTML = linkedGuardians.map((g) => {
+            const blocked = g.nonContactRestriction === true || g.hasCustody === false;
+            return (
+              '<div class="guardian-row">' +
+                '<div><strong>' + escapeHtml(g.guardianName) + '</strong> <span style="color:var(--muted);">(' + escapeHtml(g.relationshipType || 'GUARDIAN') + ' · ' + escapeHtml(g.preferredLanguageCode || 'en') + ')</span></div>' +
+                (blocked
+                  ? '<span class="tag tag-danger"><i class="fas fa-ban" aria-hidden="true"></i> Excluded (Custody Block)</span>'
+                  : '<span class="tag tag-ok"><i class="fas fa-check" aria-hidden="true"></i> Family Feed Eligible</span>') +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        openModal('reviewArtifactModal');
+      }
+
+      function openFerpaModal(artifactId) {
+        const held = state.artifacts.find((a) => a.id === artifactId) || state.artifacts.find((a) => a.ferpaCleared === false);
+        if (!held) {
+          showToast('All portfolio artifacts are currently FERPA cleared.', 'info');
+          return;
+        }
+        state.activeFerpaId = held.id;
+        document.getElementById('ferpaModalSub').textContent = held.artifactCode + ' · ' + held.studentName + ' (' + held.sectionName + ')';
+        document.getElementById('ferpaAlertDetail').innerHTML =
+          '<strong>' + escapeHtml(held.title) + '</strong><br>' +
+          escapeHtml(held.ferpaWarningNote || 'Tagged peer has #161 ferpaDirectoryOptOut = true.');
+        const baseRef = held.driveFileId || 'drive://edu-portfolios/2026/artifact.jpg';
+        document.getElementById('ferpaCroppedDriveInput').value = baseRef.includes('-cropped') ? baseRef : baseRef.replace(/(\.[a-z0-9]+)$/i, '-cropped$1');
+        document.getElementById('ferpaNoteInput').value = 'Cropped to student project only; directory opt-out peer excluded.';
+        document.getElementById('chkFerpaAttest').checked = false;
+        openModal('ferpaModal');
+      }
+
+      function openSubmitModal() {
+        const stuSel = document.getElementById('subStudentSelect');
+        const secSel = document.getElementById('subSectionSelect');
+        const skSel = document.getElementById('subSkillSelect');
+
+        stuSel.innerHTML = state.students.map((s) => '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(s.fullName + ' (' + s.studentNumber + ')') + '</option>').join('');
+        secSel.innerHTML = state.sections.map((s) => '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(s.sectionCode + ' — ' + s.title.split('—')[0].trim()) + '</option>').join('');
+        skSel.innerHTML = state.skills.map((sk) => '<option value="' + escapeHtml(sk.id) + '">' + escapeHtml(sk.code + ' — ' + sk.label) + '</option>').join('');
+
+        document.getElementById('subTitleInput').value = '';
+        document.getElementById('subReflectionInput').value = '';
+        document.getElementById('subFerpaClearedChk').checked = true;
+        openModal('submitArtifactModal');
+      }
+
+      function openDeleteModal(artifactId) {
+        const item = state.artifacts.find((a) => a.id === artifactId);
+        if (!item) return;
+        state.pendingDeleteId = item.id;
+        document.getElementById('confirmModalMessage').textContent =
+          'Are you sure you want to remove "' + item.title + '" (' + item.artifactCode + ')? Custodial feeds will no longer display this artifact.';
+        openModal('rapiderConfirmModal');
+      }
+
+      function renderGroundedAiSummary(customPrompt) {
+        const all = state.artifacts.filter((a) => a && a.isDeleted !== true);
+        const reviewItems = all.filter((a) => a.moderationStage === 'SUBMITTED_FOR_REVIEW');
+        const heldItems = all.filter((a) => a.ferpaCleared === false);
+        const liam = all.find((a) => a.artifactCode === 'PORT-2026-302') || reviewItems[0];
+
+        const lines = [];
+        if (customPrompt) {
+          lines.push('<div style="font-size:11.5px;color:var(--muted);margin-bottom:8px;"><strong>Prompt:</strong> ' + escapeHtml(customPrompt) + '</div>');
+        }
+        lines.push('<strong>1. Moderation Queue Readiness (' + reviewItems.length + ' items):</strong> ');
+        if (liam) {
+          lines.push(escapeHtml(liam.artifactCode) + ' (<em>' + escapeHtml(liam.studentName) + '</em> — ' + escapeHtml(liam.title) + ') is FERPA-cleared and aligned to <code>' + escapeHtml(liam.skillTags || 'CCSS.MATH.4.NF.A.1') + '</code>. Ready for immediate family publication.<br><br>');
+        }
+        lines.push('<strong>2. #161 FERPA Directory Opt-Out Block (' + heldItems.length + ' held):</strong> ');
+        if (heldItems.length > 0) {
+          const h = heldItems[0];
+          lines.push(escapeHtml(h.artifactCode) + ' (<em>' + escapeHtml(h.studentName) + '</em>) is gated from <code>PUBLISHED_TO_FAMILY</code> because <strong>' + escapeHtml(h.ferpaWarningNote) + '</strong>. Use <em>Crop &amp; Clear Hold</em> after verifying redaction.<br><br>');
+        } else {
+          lines.push('All submitted portfolio artifacts have passed FERPA peer clearance.<br><br>');
+        }
+        lines.push('<strong>3. Revision Coaching &amp; Custody Shield:</strong> <code>PORT-2026-304</code> (Noah Kowalski) awaits a concluding call-to-action sentence; <code>PORT-2026-301</code> (Sofia Rivera) enforces non-contact exclusion on Carlos Rivera while sharing with Maria Elena Rivera.');
+
+        document.getElementById('aiSummaryCard').innerHTML = lines.join('');
+      }
+
+      async function loadInitialData() {
+        let artifactsData = null;
+        let sectionsData = null;
+        let studentsData = null;
+        let skillsData = null;
+        let guardiansData = null;
+        let artifactCount = null;
+
+        if (window.rapiderApi) {
+          try {
+            const [artRes, countRes, secRes, stuRes, sklRes, grdRes] = await Promise.all([
+              typeof window.rapiderApi.findSWR === 'function' ? window.rapiderApi.findSWR('EduPortfolioArtifact', { order: ['artifactCode ASC'] }) : Promise.resolve(null),
+              typeof window.rapiderApi.countSWR === 'function' ? window.rapiderApi.countSWR('EduPortfolioArtifact', {}) : Promise.resolve(null),
+              typeof window.rapiderApi.findSWR === 'function' ? window.rapiderApi.findSWR('EduCourseSection', {}) : Promise.resolve(null),
+              typeof window.rapiderApi.findSWR === 'function' ? window.rapiderApi.findSWR('EduStudentProfile', {}) : Promise.resolve(null),
+              typeof window.rapiderApi.findSWR === 'function' ? window.rapiderApi.findSWR('LrnSkillDefinition', {}) : Promise.resolve(null),
+              typeof window.rapiderApi.findSWR === 'function' ? window.rapiderApi.findSWR('EduGuardianLink', {}) : Promise.resolve(null)
+            ]);
+            artifactsData = artRes;
+            artifactCount = countRes;
+            sectionsData = secRes;
+            studentsData = stuRes;
+            skillsData = sklRes;
+            guardiansData = grdRes;
+          } catch (_) {}
+        }
+
+        const normalize = (res, fallback) => {
+          const arr = Array.isArray(res) ? res : (res && Array.isArray(res.data) ? res.data : null);
+          if (arr && arr.length > 0) return arr.filter((r) => r && r.isDeleted !== true);
+          return fallback.map((x) => Object.assign({}, x));
+        };
+
+        state.sections = normalize(sectionsData, FALLBACK_SECTIONS);
+        state.students = normalize(studentsData, FALLBACK_STUDENTS);
+        state.skills = normalize(skillsData, FALLBACK_SKILLS);
+        state.guardians = normalize(guardiansData, FALLBACK_GUARDIANS);
+        state.artifacts = normalize(artifactsData, FALLBACK_ARTIFACTS);
+        state.totalBackendCount = typeof artifactCount === 'number' ? artifactCount : (artifactCount && typeof artifactCount.count === 'number' ? artifactCount.count : state.artifacts.length);
+
+        populateFilterDropdowns();
+        syncFilterControlsFromState();
+        renderAll();
+      }
+
+      function bindEvents() {
+        // Mobile drawer
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
+        const btnMenu = document.getElementById('btnMobileMenu');
+        if (btnMenu && sidebar && backdrop) {
+          btnMenu.addEventListener('click', () => {
+            sidebar.classList.add('open');
+            backdrop.classList.add('open');
+          });
+          backdrop.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            backdrop.classList.remove('open');
+          });
+        }
+
+        // View switcher
+        document.getElementById('btnViewKanban').addEventListener('click', () => {
+          state.viewMode = 'kanban';
+          saveFilterState();
+          renderAll();
+        });
+        document.getElementById('btnViewList').addEventListener('click', () => {
+          state.viewMode = 'list';
+          saveFilterState();
+          renderAll();
+        });
+
+        // Search & Filter controls
+        document.getElementById('portfolioSearchInput').addEventListener('input', (e) => {
+          state.filters.search = e.target.value || '';
+          saveFilterState();
+          renderAll();
+        });
+        document.getElementById('filterSection').addEventListener('change', (e) => {
+          state.filters.sectionId = e.target.value || 'ALL';
+          saveFilterState();
+          renderAll();
+        });
+        document.getElementById('filterSkill').addEventListener('change', (e) => {
+          state.filters.skillId = e.target.value || 'ALL';
+          saveFilterState();
+          renderAll();
+        });
+        document.getElementById('filterMediaType').addEventListener('change', (e) => {
+          state.filters.mediaType = e.target.value || 'ALL';
+          saveFilterState();
+          renderAll();
+        });
+        document.getElementById('filterStage').addEventListener('change', (e) => {
+          state.filters.stage = e.target.value || 'ALL';
+          saveFilterState();
+          renderAll();
+        });
+        document.getElementById('btnToggleFerpaOnly').addEventListener('click', () => {
+          state.filters.ferpaHoldOnly = !state.filters.ferpaHoldOnly;
+          syncFilterControlsFromState();
+          saveFilterState();
+          renderAll();
+        });
+
+        // Pipeline Flow stage clicks
+        document.querySelectorAll('.flow-step').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const stage = btn.getAttribute('data-flow-stage');
+            state.filters.stage = state.filters.stage === stage ? 'ALL' : stage;
+            syncFilterControlsFromState();
+            saveFilterState();
+            renderAll();
+          });
+        });
+
+        // Clear all buttons
+        document.getElementById('btnClearAllFilters').addEventListener('click', clearAllFilters);
+        document.getElementById('btnEmptyClearFilters').addEventListener('click', clearAllFilters);
+
+        // FERPA banner & hero triggers
+        document.getElementById('btnInspectFerpaHero').addEventListener('click', () => openFerpaModal());
+        document.getElementById('btnResolveFerpaBanner').addEventListener('click', () => openFerpaModal());
+        document.getElementById('btnFilterFerpaOnly').addEventListener('click', () => {
+          state.filters.ferpaHoldOnly = true;
+          syncFilterControlsFromState();
+          saveFilterState();
+          renderAll();
+        });
+
+        // Submit Artifact triggers
+        document.getElementById('btnSubmitArtifact').addEventListener('click', openSubmitModal);
+        document.getElementById('btnEmptySubmitArtifact').addEventListener('click', openSubmitModal);
+
+        // Batch approve ready queue (strictly skips FERPA holds)
+        document.getElementById('btnBatchApproveReady').addEventListener('click', async () => {
+          const ready = state.artifacts.filter((a) => a && a.isDeleted !== true && a.moderationStage === 'SUBMITTED_FOR_REVIEW' && a.ferpaCleared !== false);
+          if (ready.length === 0) {
+            showToast('No FERPA-cleared items waiting in Submitted for Review.', 'info');
+            return;
+          }
+          for (const item of ready) {
+            await handleStageTransition(item.id, 'PUBLISHED_TO_FAMILY');
+          }
+          const heldCount = state.artifacts.filter((a) => a.moderationStage === 'SUBMITTED_FOR_REVIEW' && a.ferpaCleared === false).length;
+          if (heldCount > 0) {
+            showToast('Published ' + ready.length + ' cleared artifact(s); skipped ' + heldCount + ' FERPA-held item(s).', 'warn');
+          }
+        });
+
+        // <rapider-kanban> drag/drop and click
+        const kanbanEl = document.getElementById('portfolioKanban');
+        if (kanbanEl) {
+          kanbanEl.addEventListener('itemDrop', (e) => {
+            const detail = e && e.detail ? e.detail : null;
+            if (!detail || !detail.item) return;
+            handleStageTransition(detail.item.id, detail.newValue);
+          });
+          kanbanEl.addEventListener('itemClick', (e) => {
+            const item = e && e.detail ? e.detail : null;
+            if (item && item.id) openReviewModal(item.id);
+          });
+        }
+
+        if (window.customElements && typeof window.customElements.whenDefined === 'function') {
+          window.customElements.whenDefined('rapider-kanban').then(() => {
+            if (state.viewMode === 'kanban') syncKanbanData(getFilteredArtifacts());
+          }).catch(() => {});
+        }
+
+        // Review modal handlers
+        document.getElementById('btnCloseReviewModal').addEventListener('click', () => closeModal('reviewArtifactModal'));
+        document.getElementById('btnCancelReviewModal').addEventListener('click', () => closeModal('reviewArtifactModal'));
+        document.getElementById('btnReviewOpenFerpa').addEventListener('click', () => {
+          closeModal('reviewArtifactModal');
+          openFerpaModal(state.activeReviewId);
+        });
+        document.getElementById('linkOpenPortfolioDrawer').addEventListener('click', (e) => {
+          e.preventDefault();
+          if (state.activeReviewId) navigateToRoute(['portfolio-conference-drawer', state.activeReviewId]);
+        });
+
+        document.getElementById('reviewArtifactForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const item = state.artifacts.find((a) => a.id === state.activeReviewId);
+          if (!item) return;
+
+          const nextStage = document.getElementById('revStageSelect').value;
+          if (nextStage === 'PUBLISHED_TO_FAMILY' && item.ferpaCleared === false) {
+            showToast('Cannot publish "' + item.artifactCode + '" while FERPA Photo Hold is active.', 'warn');
+            closeModal('reviewArtifactModal');
+            openFerpaModal(item.id);
+            return;
+          }
+
+          const saveBtn = document.getElementById('btnSaveModeration');
+          const origText = saveBtn.innerHTML;
+          saveBtn.disabled = true;
+          saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving...</span>';
+
+          const chosenSkills = state.selectedSkillIds
+            .map((sid) => state.skills.find((s) => s.id === sid))
+            .filter(Boolean);
+          const nextTags = chosenSkills.length > 0 ? chosenSkills.map((s) => s.label).join(', ') : item.skillTags;
+
+          const patch = {
+            title: document.getElementById('revTitleInput').value.trim() || item.title,
+            studentReflection: document.getElementById('revReflectionInput').value.trim(),
+            teacherFeedback: document.getElementById('revTeacherFeedback').value.trim(),
+            moderationStage: nextStage,
+            status: nextStage,
+            skillIds: [...state.selectedSkillIds],
+            skillTags: nextTags,
+            publishedAt: nextStage === 'PUBLISHED_TO_FAMILY' ? (item.publishedAt || new Date().toISOString()) : item.publishedAt,
+            version: Number(item.version || 1) + 1
+          };
+
+          const snapshot = Object.assign({}, item);
+          Object.assign(item, patch);
+          renderAll();
+
+          try {
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('EduPortfolioArtifact', item.id, patch);
+              clearEntitySwrCache('EduPortfolioArtifact');
+              if (typeof window.rapiderApi.broadcast === 'function') {
+                window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'EduPortfolioArtifact', id: item.id });
+              }
+            }
+            closeModal('reviewArtifactModal');
+            showToast('Updated "' + item.artifactCode + '" moderation & skill tags.', 'success');
+          } catch (err) {
+            Object.assign(item, snapshot);
+            renderAll();
+            showToast('Save failed: ' + (err && err.message ? err.message : 'Unknown error'), 'error');
+          } finally {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = origText;
+          }
+        });
+
+        // FERPA clearance form
+        document.getElementById('btnCloseFerpaModal').addEventListener('click', () => closeModal('ferpaModal'));
+        document.getElementById('btnCancelFerpaModal').addEventListener('click', () => closeModal('ferpaModal'));
+        document.getElementById('ferpaClearForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const item = state.artifacts.find((a) => a.id === state.activeFerpaId);
+          if (!item) return;
+
+          const btn = document.getElementById('btnConfirmFerpaClear');
+          const origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Clearing...</span>';
+
+          const patch = {
+            driveFileId: document.getElementById('ferpaCroppedDriveInput').value.trim() || item.driveFileId,
+            ferpaCleared: true,
+            ferpaWarningNote: 'FERPA Cleared — ' + (document.getElementById('ferpaNoteInput').value.trim() || 'Cropped & verified'),
+            teacherFeedback: 'FERPA crop verified. Approved for custodial family feed.',
+            moderationStage: 'PUBLISHED_TO_FAMILY',
+            status: 'PUBLISHED_TO_FAMILY',
+            publishedAt: new Date().toISOString(),
+            version: Number(item.version || 1) + 1
+          };
+
+          const snapshot = Object.assign({}, item);
+          Object.assign(item, patch);
+          renderAll();
+
+          try {
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('EduPortfolioArtifact', item.id, patch);
+              clearEntitySwrCache('EduPortfolioArtifact');
+            }
+            closeModal('ferpaModal');
+            showToast('FERPA clearance verified and "' + item.artifactCode + '" published to family feed.', 'success');
+          } catch (err) {
+            Object.assign(item, snapshot);
+            renderAll();
+            showToast('FERPA clearance update failed: ' + (err && err.message ? err.message : 'Error'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        // Submit new artifact form
+        document.getElementById('btnCloseSubmitModal').addEventListener('click', () => closeModal('submitArtifactModal'));
+        document.getElementById('btnCancelSubmitModal').addEventListener('click', () => closeModal('submitArtifactModal'));
+        document.getElementById('linkFullSubmissionDrawer').addEventListener('click', (e) => {
+          e.preventDefault();
+          navigateToRoute(['portfolio-conference-drawer']);
+        });
+        document.getElementById('submitArtifactForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById('btnSaveNewArtifact');
+          const origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Submitting...</span>';
+
+          const stuId = document.getElementById('subStudentSelect').value;
+          const secId = document.getElementById('subSectionSelect').value;
+          const skillId = document.getElementById('subSkillSelect').value;
+          const stuObj = state.students.find((s) => s.id === stuId);
+          const secObj = state.sections.find((s) => s.id === secId);
+          const skObj = state.skills.find((s) => s.id === skillId);
+          const cleared = document.getElementById('subFerpaClearedChk').checked;
+          const stage = document.getElementById('subStageSelect').value;
+          const nextNum = 307 + state.artifacts.length;
+
+          const newItem = {
+            id: 'art-port-' + Date.now(),
+            artifactCode: 'PORT-2026-' + nextNum,
+            studentId: stuId,
+            studentName: stuObj ? stuObj.fullName : 'Student Learner',
+            sectionId: secId,
+            sectionName: secObj ? secObj.title : 'Grade 4 Homeroom — Rm 204',
+            title: document.getElementById('subTitleInput').value.trim(),
+            mediaType: document.getElementById('subMediaSelect').value,
+            driveFileId: document.getElementById('subDriveInput').value.trim(),
+            skillIds: skillId ? [skillId] : [],
+            skillTags: skObj ? skObj.label : 'Curriculum Inquiry',
+            studentReflection: document.getElementById('subReflectionInput').value.trim(),
+            teacherFeedback: cleared ? 'Submitted to moderation queue.' : 'HOLD: Verify peer FERPA directory opt-out before publishing.',
+            moderationStage: stage,
+            ferpaCleared: cleared,
+            ferpaWarningNote: cleared ? 'FERPA Cleared — Single learner work' : 'FERPA PHOTO HOLD: Requires background crop review',
+            familyReactionCount: 0,
+            publishedAt: null,
+            status: stage,
+            version: 1,
+            isDeleted: false
+          };
+
+          try {
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              const payload = Object.assign({}, newItem);
+              delete payload.id;
+              const created = await window.rapiderApi.create('EduPortfolioArtifact', payload);
+              if (created && created.id) newItem.id = created.id;
+              clearEntitySwrCache('EduPortfolioArtifact');
+              if (typeof window.rapiderApi.broadcast === 'function') {
+                window.rapiderApi.broadcast('RECORD_CREATED', { entity: 'EduPortfolioArtifact', id: newItem.id });
+              }
+            }
+            state.artifacts.unshift(newItem);
+            renderAll();
+            closeModal('submitArtifactModal');
+            showToast('Submitted "' + newItem.artifactCode + '" to ' + newItem.moderationStage + '.', 'success');
+          } catch (err) {
+            showToast('Could not submit artifact: ' + (err && err.message ? err.message : 'Error'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        // Custom delete confirmation modal
+        document.getElementById('btnCloseConfirmModal').addEventListener('click', () => closeModal('rapiderConfirmModal'));
+        document.getElementById('btnCancelConfirmModal').addEventListener('click', () => closeModal('rapiderConfirmModal'));
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async () => {
+          const targetId = state.pendingDeleteId;
+          if (!targetId) return;
+          const btn = document.getElementById('rapiderConfirmOkBtn');
+          const origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Deleting...</span>';
+
+          const prevList = [...state.artifacts];
+          state.artifacts = state.artifacts.filter((a) => a.id !== targetId);
+          renderAll();
+
+          try {
+            if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+              await window.rapiderApi.deleteById('EduPortfolioArtifact', targetId);
+              clearEntitySwrCache('EduPortfolioArtifact');
+            }
+            closeModal('rapiderConfirmModal');
+            showToast('Portfolio artifact deleted.', 'success');
+          } catch (err) {
+            state.artifacts = prevList;
+            renderAll();
+            showToast('Delete failed: ' + (err && err.message ? err.message : 'Error'), 'error');
+          } finally {
+            state.pendingDeleteId = null;
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        // Ask Rapider AI modal
+        document.getElementById('btnAskRapider').addEventListener('click', () => {
+          renderGroundedAiSummary('');
+          openModal('askRapiderModal');
+        });
+        document.getElementById('btnCloseAiModal').addEventListener('click', () => closeModal('askRapiderModal'));
+        document.getElementById('askRapiderForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const prompt = document.getElementById('aiPromptInput').value.trim();
+          const btn = document.getElementById('btnSendAiPrompt');
+          const origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Analyzing...</span>';
+          try {
+            if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+                appSlug: 'classroom-management-and-parent-communication',
+                route: 'portfolio-moderation',
+                prompt: prompt,
+                artifactCount: state.artifacts.length
+              });
+            }
+            renderGroundedAiSummary(prompt);
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+      }
+
+      restoreFilterState();
+      bindEvents();
+      loadInitialData();
+    })();
+  </script>
+</body>
+</html>

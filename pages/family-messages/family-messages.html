@@ -1,0 +1,3603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Two-Way Family Inbox — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <script src="/assets/js/rapider-components.js" defer></script>
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5641cc;
+      --accent-soft: #f0ecfb;
+      --accent-border: #dcd5fa;
+      --hero-bg: #252840;
+      --hero-border: #333756;
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d8deea;
+      --ok: #16805c;
+      --ok-soft: #e7f6f0;
+      --warn: #b4690e;
+      --warn-soft: #fff4e5;
+      --danger: #c2364a;
+      --danger-soft: #fdecee;
+      --info: #2d6ca8;
+      --info-soft: #ebf3fb;
+      --radius-card: 14px;
+      --radius-sm: 9px;
+      --radius-tag: 5px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+    }
+
+    .suite-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--accent-border);
+    }
+
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+    }
+
+    .suite-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #67728a;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--subtle);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: #f3f0ff;
+      color: #53389e;
+      font-weight: 600;
+    }
+
+    .nav-item svg, .nav-item i {
+      width: 15px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .sidebar-foot strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Workspace */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 24px 32px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: #c7d0e0; }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+    .btn.danger:hover {
+      background: #a92b3d;
+      border-color: #a92b3d;
+    }
+
+    .btn.soft-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .btn.soft-accent:hover { background: #e6defa; }
+
+    .btn.soft-warn {
+      background: var(--warn-soft);
+      border-color: #f3d7ad;
+      color: var(--warn);
+    }
+    .btn.soft-warn:hover { background: #fbe8cb; }
+
+    .btn.soft-danger {
+      background: var(--danger-soft);
+      border-color: #f2cfd5;
+      color: var(--danger);
+    }
+
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+    .btn-xs { padding: 3px 8px; font-size: 11px; border-radius: 6px; }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag-ok { background: var(--ok-soft); color: var(--ok); }
+    .tag-warn { background: var(--warn-soft); color: var(--warn); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-neutral { background: #eef1f7; color: #556177; }
+
+    /* Top Quiet Hours & #161 Truancy Status Strip */
+    .status-strip {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .hero-strip {
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      padding: 16px 20px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hero-toggle-btn:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .hero-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-window-val {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: #ffffff;
+    }
+
+    .hero-window-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .hero-chips {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-tag);
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .truancy-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .truancy-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .truancy-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .truancy-body {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .truancy-body strong { color: var(--ink); }
+
+    .truancy-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 3-Pane Split Inbox Workspace */
+    .inbox-workspace {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr) 336px;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .pane {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    /* Left Pane: Threads Triage */
+    .pane-threads {
+      max-height: 820px;
+    }
+
+    .threads-top {
+      padding: 14px 14px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .threads-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pane-heading {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      background: var(--card);
+    }
+
+    .search-box i {
+      color: var(--muted);
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      width: 100%;
+      min-width: 0;
+      outline: none;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .triage-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .triage-pill {
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .triage-pill:hover {
+      background: var(--subtle);
+      color: var(--ink);
+    }
+
+    .triage-pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .active-filter-bar {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 12px;
+      background: var(--subtle);
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+    }
+    .active-filter-bar.visible { display: flex; }
+
+    .active-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 7px;
+      border-radius: var(--radius-tag);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+    }
+
+    .btn-clear-all {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 4px;
+    }
+    .btn-clear-all:hover { text-decoration: underline; }
+
+    .thread-list {
+      overflow-y: auto;
+      flex: 1;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .thread-card {
+      width: 100%;
+      text-align: left;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 10px;
+      padding: 10px 11px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .thread-card:hover {
+      background: var(--subtle);
+      border-color: var(--border);
+    }
+
+    .thread-card.active {
+      background: #f5f3ff;
+      border-color: var(--accent-border);
+    }
+
+    .thread-card.blocked {
+      background: #fffafb;
+      border-color: #f5dce0;
+    }
+    .thread-card.blocked.active {
+      background: var(--danger-soft);
+      border-color: #eab7bf;
+    }
+
+    .thread-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .thread-who {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .avatar.blocked {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #f2cfd5;
+    }
+
+    .avatar.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border-color: #f3d7ad;
+    }
+
+    .thread-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .thread-student {
+      font-size: 11.5px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .thread-time {
+      font-size: 11px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .thread-preview {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .thread-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .threads-empty {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+    }
+
+    /* Center Pane: Bilingual Conversation */
+    .pane-chat {
+      min-height: 700px;
+      max-height: 820px;
+    }
+
+    .chat-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chat-identity {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .chat-guardian-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .chat-sub-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .student-profile-link {
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .student-profile-link:hover { text-decoration: underline; }
+
+    .lang-mode-switch {
+      display: inline-flex;
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-mode-btn {
+      border: 0;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .lang-mode-btn.active {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    .context-banner {
+      padding: 10px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+
+    .context-banner.warn {
+      background: var(--warn-soft);
+      border-bottom-color: #f3d7ad;
+      color: #6b3f07;
+    }
+
+    .context-banner.info {
+      background: var(--info-soft);
+      border-bottom-color: #cfe2f5;
+      color: #19446c;
+    }
+
+    .context-banner.danger {
+      background: var(--danger-soft);
+      border-bottom-color: #f2cfd5;
+      color: #7c1c2a;
+    }
+
+    .context-banner.ok {
+      background: var(--ok-soft);
+      border-bottom-color: #bfe8d8;
+      color: #0f563e;
+    }
+
+    .context-banner-copy {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .chat-stream {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px;
+      background: var(--subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 82%;
+      gap: 4px;
+    }
+
+    .msg-row.inbound { align-self: flex-start; }
+    .msg-row.outbound { align-self: flex-end; }
+    .msg-row.system {
+      align-self: center;
+      max-width: 92%;
+      width: 100%;
+    }
+
+    .msg-bubble {
+      border-radius: 12px;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .msg-row.outbound .msg-bubble {
+      background: #f5f3ff;
+      border-color: var(--accent-border);
+    }
+
+    .msg-row.system .msg-bubble {
+      background: #f1f4fa;
+      border-color: var(--border-strong);
+      font-size: 12px;
+      padding: 9px 13px;
+    }
+
+    .msg-row.safety-flagged .msg-bubble {
+      background: var(--danger-soft);
+      border-color: #e6aeb7;
+    }
+
+    .msg-bubble-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .msg-sender {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .msg-lang-toggle {
+      border: 0;
+      background: transparent;
+      color: var(--info);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0;
+    }
+    .msg-lang-toggle:hover { text-decoration: underline; }
+
+    .msg-translated-box {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .msg-translated-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 2px;
+      display: block;
+    }
+
+    .msg-meta {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 0 2px;
+    }
+
+    .safety-alert-inline {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #e4aeb7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--danger);
+    }
+
+    /* Composer Area */
+    .composer-area {
+      border-top: 1px solid var(--border);
+      padding: 12px 16px 14px;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .composer-locked {
+      border-radius: 10px;
+      background: var(--danger-soft);
+      border: 1px solid #f2cfd5;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #7c1c2a;
+      font-size: 12.5px;
+    }
+
+    .quick-prompts {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .quick-chip {
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .quick-chip:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .composer-textarea {
+      width: 100%;
+      min-height: 76px;
+      max-height: 160px;
+      resize: vertical;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.45;
+      outline: none;
+      background: var(--card);
+    }
+    .composer-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .live-translate-preview {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--info-soft);
+      border: 1px solid #cfe2f5;
+      font-size: 12px;
+      color: var(--ink);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .composer-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .composer-controls-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .delivery-select {
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12px;
+      background: var(--subtle);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .segment-pill {
+      font-size: 11px;
+      color: var(--muted);
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .composer-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Right Pane: Household Custody, Phone Relay & AI Tone Coach */
+    .pane-inspector {
+      background: transparent;
+      border: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .inspector-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .inspector-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .inspector-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+    }
+
+    .custody-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .custody-cell {
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+    }
+    .custody-cell-label {
+      color: var(--muted);
+      font-size: 10.5px;
+      display: block;
+    }
+    .custody-cell-val {
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 1px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .custody-cell-val.ok { color: var(--ok); }
+    .custody-cell-val.danger { color: var(--danger); }
+    .custody-cell-val.warn { color: var(--warn); }
+
+    .relay-box {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .phone-field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .fallback-phone-row {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--card);
+      overflow: hidden;
+    }
+    .fallback-phone-prefix {
+      padding: 7px 9px;
+      background: var(--subtle);
+      border-right: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .fallback-phone-input {
+      border: 0;
+      padding: 7px 10px;
+      width: 100%;
+      font-size: 12.5px;
+      outline: none;
+      background: transparent;
+    }
+
+    .coach-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .coach-stat {
+      padding: 8px 10px;
+      border-radius: 9px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+    }
+    .coach-stat-label {
+      font-size: 10.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+    .coach-stat-val {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .coach-advice-box {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 12px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .safety-scan-row {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .safety-scan-row.flagged {
+      background: var(--danger-soft);
+      border-color: #f2cfd5;
+      color: var(--danger);
+    }
+
+    /* Native <dialog> Modals */
+    dialog {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--ink);
+      width: min(520px, calc(100vw - 32px));
+      max-width: calc(100vw - 32px);
+      box-shadow: 0 22px 48px rgba(23, 33, 55, 0.24);
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(23, 33, 55, 0.48);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dialog-close {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dialog-close:hover { background: var(--subtle); color: var(--ink); }
+
+    .dialog-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input:not([type="checkbox"]):not([type="radio"]),
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13px;
+      background: var(--card);
+      outline: none;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .dialog-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Toast Notifications (Popover API + Fallback) */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 390px;
+      pointer-events: none;
+    }
+
+    .toast-popover {
+      position: static;
+      margin: 0;
+      inset: auto;
+      pointer-events: auto;
+      background: var(--hero-bg);
+      color: #ffffff;
+      border: 1px solid var(--hero-border);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(23, 33, 55, 0.24);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      transition-behavior: allow-discrete;
+    }
+
+    .toast-popover.error {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+    .toast-popover.ok {
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+
+    [popover]:is(:popover-open, .\:popover-open) {
+      display: flex;
+    }
+
+    @supports not selector(:popover-open) {
+      [popover]:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toast-popover,
+      .btn,
+      .sidebar {
+        transition: none !important;
+      }
+    }
+
+    .toast-close-btn {
+      border: 0;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .toast-close-btn:hover { background: rgba(255, 255, 255, 0.26); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1240px) {
+      .inbox-workspace {
+        grid-template-columns: 280px minmax(0, 1fr);
+      }
+      .pane-inspector {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .status-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .inbox-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pane-threads {
+        max-height: 360px;
+      }
+      .pane-inspector {
+        grid-template-columns: 1fr;
+      }
+      .page { padding: 20px 20px 40px; }
+    }
+
+    @media (max-width: 768px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 248px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 18px 16px 36px; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="sidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <span class="suite-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="suite-title">Classroom &amp; Family</div>
+          <div class="suite-sub">Oakridge EDU Suite</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Classroom">
+        <div class="nav-group-label">Classroom</div>
+        <a class="nav-item" href="#/classroom-pulse" data-route="classroom-pulse">
+          <i class="fas fa-bolt" aria-hidden="true"></i><span>Classroom &amp; PBIS Live</span>
+        </a>
+        <a class="nav-item" href="#/portfolio-moderation" data-route="portfolio-moderation">
+          <i class="fas fa-layer-group" aria-hidden="true"></i><span>Student Portfolios</span>
+        </a>
+        <a class="nav-item" href="#/behavior-ledger" data-route="behavior-ledger">
+          <i class="fas fa-clipboard-list" aria-hidden="true"></i><span>Behavior &amp; SEL History</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Family Engagement">
+        <div class="nav-group-label">Family Engagement</div>
+        <a class="nav-item" href="#/stories-broadcasts" data-route="stories-broadcasts">
+          <i class="fas fa-bullhorn" aria-hidden="true"></i><span>Class &amp; School Stories</span>
+        </a>
+        <a class="nav-item active" href="#/family-messages" data-route="family-messages" aria-current="page">
+          <i class="fas fa-comments" aria-hidden="true"></i><span>Two-Way Family Inbox</span>
+        </a>
+        <a class="nav-item" href="#/slips-conferences" data-route="slips-conferences">
+          <i class="fas fa-file-signature" aria-hidden="true"></i><span>Slips, Sign-Ups &amp; Conferences</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Governance">
+        <div class="nav-group-label">Governance</div>
+        <a class="nav-item" href="#/engagement-analytics" data-route="engagement-analytics">
+          <i class="fas fa-chart-line" aria-hidden="true"></i><span>Walk-the-Halls Analytics</span>
+        </a>
+        <a class="nav-item" href="#/rubrics-templates" data-route="rubrics-templates">
+          <i class="fas fa-award" aria-hidden="true"></i><span>PBIS Rubrics &amp; Templates</span>
+        </a>
+        <a class="nav-item" href="#/comm-safety-policies" data-route="comm-safety-policies">
+          <i class="fas fa-shield-alt" aria-hidden="true"></i><span>Quiet Hours &amp; Safety Audit</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>#161 SIS &amp; FERPA Live</strong>
+        Educator personal numbers are masked behind workspace relays; custody non-contact locks apply automatically.
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;max-width:1580px;margin:0 auto;padding:24px 32px 48px;box-sizing:border-box">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div>
+              <span class="eyebrow">EDU · MASKED FAMILY MESSAGING &amp; TRANSLATION</span>
+              <h1 class="page-title">Two-Way Family Inbox</h1>
+              <p class="subtitle">Communicate with custodial households over masked SMS and in-app threads with instant 100+ language translation, Quiet Hours protection, and #161 attendance relay.</p>
+            </div>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span>Ask Rapider</span>
+            </button>
+            <a class="btn" href="#/comm-safety-policies">
+              <i class="fas fa-moon" aria-hidden="true"></i><span>Quiet Hours Policy</span>
+            </a>
+            <button type="button" class="btn primary" id="btnNewMessage" style="color: #ffffff !important;">
+              <i class="fas fa-paper-plane" aria-hidden="true"></i><span>+ New Family Message</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Quiet Hours & #161 Truancy Status Strip -->
+        <section class="status-strip" aria-label="Quiet Hours and #161 attendance sync status">
+          <div class="hero-strip">
+            <div class="hero-top-row">
+              <span class="hero-eyebrow" id="heroPolicyCode">
+                <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                <span>POL-EDU-01 · Oakridge Elementary &amp; Middle Campus</span>
+              </span>
+              <button type="button" class="hero-toggle-btn" id="btnToggleQuietMode">
+                <i class="fas fa-moon" aria-hidden="true"></i>
+                <span id="quietModeToggleLabel">Quiet Hours Active (20:45 · Silent Hold)</span>
+              </button>
+            </div>
+            <div class="hero-title-row">
+              <div class="hero-window-val tabular" id="heroQuietWindow">Quiet Hours: 17:30 – 07:30 &amp; Weekends</div>
+              <div class="hero-window-sub" id="heroQuietExplain">Off-hours guardian replies queue silently without pinging staff until 07:30 AM.</div>
+            </div>
+            <div class="hero-chips tabular" id="heroChipsRow">
+              <span class="hero-chip"><i class="fas fa-check-circle" aria-hidden="true"></i> 6 Reachable</span>
+              <span class="hero-chip"><i class="fas fa-clock" aria-hidden="true"></i> 1 Quiet Hold</span>
+              <span class="hero-chip"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> 1 Unreached</span>
+              <span class="hero-chip"><i class="fas fa-ban" aria-hidden="true"></i> 1 Custody Blocked</span>
+              <span class="hero-chip"><i class="fas fa-mask" aria-hidden="true"></i> 100% Relays Masked</span>
+            </div>
+          </div>
+
+          <div class="truancy-card">
+            <div class="truancy-head">
+              <span class="truancy-label">
+                <i class="fas fa-user-clock" style="color: var(--warn);" aria-hidden="true"></i>
+                <span>#161 SIS Attendance Outreach Sync</span>
+              </span>
+              <span class="tag tag-warn" id="truancyStatusTag">Period 1 Unexcused</span>
+            </div>
+            <div class="truancy-body" id="truancyCardBody">
+              <strong>Jayden Brooks</strong> (Grade 7 STEM Robotics) marked <span class="mono">UNEXCUSED_ABSENT</span> (55 min) on May 12. Masked SMS dispatched to <strong>Derek Brooks</strong> at <span class="tabular">09:15 AM</span>; parent dental reply ready to relay.
+            </div>
+            <div class="truancy-foot">
+              <span class="tag tag-info"><i class="fas fa-link" aria-hidden="true"></i> edu.attendance.unexcusedRecorded.v1</span>
+              <button type="button" class="btn btn-sm soft-accent" id="btnJumpTruancy">
+                <span>Open Attendance Thread</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3-Pane Split Inbox Workspace -->
+        <section class="inbox-workspace" aria-label="Masked two-way family messaging workspace">
+          <!-- Pane 1: Left Thread Triage Rail -->
+          <div class="pane pane-threads">
+            <div class="threads-top">
+              <div class="threads-title-row">
+                <h2 class="pane-heading">Custodial Threads</h2>
+                <span class="tag tag-neutral tabular" id="threadCountTag">8 Households</span>
+              </div>
+              <div class="search-box">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="search" id="threadSearchInput" placeholder="Search guardian, student, language..." aria-label="Search guardian threads">
+              </div>
+              <div class="triage-pills" role="group" aria-label="Filter household threads">
+                <button type="button" class="triage-pill active" data-triage="ALL">All</button>
+                <button type="button" class="triage-pill" data-triage="QUIET_HOLD">Quiet Hold</button>
+                <button type="button" class="triage-pill" data-triage="ATTENDANCE">#161 Attendance</button>
+                <button type="button" class="triage-pill" data-triage="UNREACHED">Unreached</button>
+                <button type="button" class="triage-pill" data-triage="CUSTODY_BLOCKED">Custody Blocked</button>
+              </div>
+            </div>
+
+            <div class="active-filter-bar" id="activeFilterTagsBar" aria-live="polite"></div>
+
+            <div class="thread-list" id="threadList" role="listbox" aria-label="Guardian conversations"></div>
+          </div>
+
+          <!-- Pane 2: Center Bilingual Conversation Stream & Composer -->
+          <div class="pane pane-chat">
+            <div class="chat-header" id="chatHeader"></div>
+            <div class="context-banner info" id="chatContextBanner"></div>
+            <div class="chat-stream" id="chatStream" aria-live="polite"></div>
+            <div class="composer-area" id="composerArea">
+              <div id="composerLockedView" class="composer-locked" style="display: none;">
+                <i class="fas fa-lock" style="margin-top: 2px;" aria-hidden="true"></i>
+                <div>
+                  <strong>Outbound Messaging Permanently Locked (#161 Custody Restriction)</strong>
+                  <div id="composerLockedReason">This contact has <span class="mono">nonContactRestriction = true</span> in #161 SIS. Portal access, SMS relays, and teacher messages are blocked server-side.</div>
+                </div>
+              </div>
+
+              <div id="composerActiveView" style="display: flex; flex-direction: column; gap: 9px;">
+                <div class="quick-prompts" aria-label="Quick educator message starters">
+                  <button type="button" class="quick-chip" data-template="homework">Warm Homework Reply</button>
+                  <button type="button" class="quick-chip" data-template="museum">Museum Slip Reminder</button>
+                  <button type="button" class="quick-chip" data-template="conference">Conference Prep</button>
+                  <button type="button" class="quick-chip" data-template="attendance">Attendance Check-In</button>
+                  <button type="button" class="quick-chip" data-template="safety_test">Test Safety Keyword Scan</button>
+                </div>
+
+                <textarea id="composerInput" class="composer-textarea" placeholder="Write your message in plain English (Grades 6–8 readability translates cleanly into the family's home language)..." aria-label="Compose message to guardian"></textarea>
+
+                <div class="live-translate-preview" id="liveTranslatePreview">
+                  <i class="fas fa-language" style="color: var(--info); margin-top: 2px;" aria-hidden="true"></i>
+                  <div style="min-width: 0; flex: 1;">
+                    <strong id="livePreviewLangLabel">Auto-Translated Preview (Vietnamese · vi):</strong>
+                    <span id="livePreviewBody">Type a reply above to preview the localized translation sent via masked relay.</span>
+                  </div>
+                </div>
+
+                <div class="composer-footer">
+                  <div class="composer-controls-left">
+                    <select id="deliveryModeSelect" class="delivery-select" aria-label="Delivery schedule mode">
+                      <option value="QUEUED_QUIET_HOURS">Queue for 07:30 Quiet Hours End</option>
+                      <option value="IMMEDIATE_MASKED">In-App + Masked SMS Now</option>
+                      <option value="IN_APP_ONLY">In-App Portal Only</option>
+                    </select>
+                    <span class="segment-pill tabular" id="smsSegmentReadout">GSM-7 · 1 segment</span>
+                  </div>
+                  <div class="composer-controls-right">
+                    <button type="button" class="btn btn-sm" id="btnRunToneCoach">
+                      <i class="fas fa-spell-check" aria-hidden="true"></i><span>Tone Check</span>
+                    </button>
+                    <button type="button" class="btn btn-sm primary" id="btnSendMessage" style="color: #ffffff !important;">
+                      <i class="fas fa-paper-plane" aria-hidden="true"></i><span>Send Translated Message</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pane 3: Right Custody, Masked Phone Relay & AI Tone Coach Rail -->
+          <aside class="pane-inspector" aria-label="Household custody, SMS relay, and AI tone coach">
+            <!-- Card 1: Custody & FERPA Gate -->
+            <div class="inspector-card" id="inspectorCustodyCard">
+              <div class="inspector-head">
+                <h2 class="inspector-title"><i class="fas fa-shield-alt" style="color: var(--accent);" aria-hidden="true"></i><span>Household &amp; Custody Gate</span></h2>
+                <span class="tag tag-ok" id="inspectorReachTag">REACHABLE</span>
+              </div>
+              <div id="inspectorStudentSummary" style="font-size: 12.5px; color: var(--muted);"></div>
+              <div class="custody-grid" id="inspectorCustodyGrid"></div>
+            </div>
+
+            <!-- Card 2: Masked SMS Relay & <rapider-phone-input> -->
+            <div class="inspector-card" id="inspectorRelayCard">
+              <div class="inspector-head">
+                <h2 class="inspector-title"><i class="fas fa-phone-volume" style="color: var(--info);" aria-hidden="true"></i><span>Masked SMS Reach Preview</span></h2>
+                <span class="tag tag-info" id="inspectorLocaleTag">vi</span>
+              </div>
+              <div class="relay-box">
+                <div style="display: flex; justify-content: space-between; gap: 6px;">
+                  <span style="color: var(--muted);">Educator Relay Mask:</span>
+                  <strong class="mono tabular" id="educatorRelayMask">+14155550901</strong>
+                </div>
+                <div style="font-size: 11px; color: var(--muted);">Personal educator mobile numbers are never disclosed to families.</div>
+              </div>
+              <div class="phone-field-wrap">
+                <span class="field-label">Guardian Masked SMS Endpoint</span>
+                <rapider-phone-input id="guardianRelayPhone" default-country="US"></rapider-phone-input>
+                <div id="guardianRelayMeta" style="font-size: 11.5px; color: var(--muted);"></div>
+              </div>
+              <button type="button" class="btn btn-sm" id="btnSaveGuardianPhone">
+                <i class="fas fa-check" aria-hidden="true"></i><span>Update SMS Endpoint</span>
+              </button>
+            </div>
+
+            <!-- Card 3: AI Tone, Reading-Level & Cultural Clarity Coach -->
+            <div class="inspector-card" id="inspectorAiCoachCard">
+              <div class="inspector-head">
+                <h2 class="inspector-title"><i class="fas fa-wand-magic-sparkles" style="color: var(--accent);" aria-hidden="true"></i><span>AI Tone &amp; Clarity Coach</span></h2>
+                <span class="tag tag-ok" id="coachStatusTag">Translation-Ready</span>
+              </div>
+              <div class="coach-metrics">
+                <div class="coach-stat">
+                  <div class="coach-stat-label">Reading Level</div>
+                  <div class="coach-stat-val tabular" id="coachGradeVal">Grade 6.4</div>
+                </div>
+                <div class="coach-stat">
+                  <div class="coach-stat-label">Tone Profile</div>
+                  <div class="coach-stat-val" id="coachToneVal">Warm &amp; Clear</div>
+                </div>
+              </div>
+              <div class="coach-advice-box" id="coachAdviceText">
+                Draft uses short, supportive sentences ideal for clean translation. Educator click is always required before sending.
+              </div>
+              <button type="button" class="btn btn-sm soft-accent" id="btnApplyCoachRewrite" style="display: none;">
+                <i class="fas fa-sparkles" aria-hidden="true"></i><span>Apply Clearer Rewrite</span>
+              </button>
+              <div class="safety-scan-row" id="safetyScanRow">
+                <span><i class="fas fa-radar" aria-hidden="true"></i> <span id="safetyScanLabel">Safety Keyword Scan: 0 Policy Matches</span></span>
+                <button type="button" class="btn btn-xs danger" id="btnEscalateSafety" style="display: none; color: #ffffff !important;">Route #161</button>
+              </div>
+            </div>
+
+            <!-- Card 4: Immutable FOIA Archive & Policy -->
+            <div class="inspector-card" id="inspectorPolicyCard">
+              <div class="inspector-head">
+                <h2 class="inspector-title"><i class="fas fa-box-archive" style="color: var(--muted);" aria-hidden="true"></i><span>FOIA Archive &amp; Compliance</span></h2>
+                <span class="tag tag-neutral tabular">7-Year Retain</span>
+              </div>
+              <div style="font-size: 12px; color: var(--muted); line-height: 1.45;">
+                Append-only <span class="mono">projectChannelMessage</span> transcript retains source text, translated copy, and relay timestamps under <strong style="color: var(--ink);">POL-EDU-01</strong>.
+              </div>
+              <a class="btn btn-sm" href="#/comm-safety-policies">
+                <span>Open Quiet Hours &amp; Safety Audit</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </aside>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Native Modal: New Family Message -->
+  <dialog id="newMessageDialog" closedby="any" aria-labelledby="newMsgDialogTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="newMsgDialogTitle">Start Masked Family Conversation</h1>
+      <button type="button" class="dialog-close" id="btnCloseNewMsgDialog" aria-label="Close dialog">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="newMessageForm">
+      <div class="dialog-body">
+        <div class="field">
+          <label for="newMsgGuardianSelect">Authorized Custodial Guardian (Custody-Blocked Contacts Excluded)</label>
+          <select id="newMsgGuardianSelect" required autofocus></select>
+        </div>
+        <div class="field">
+          <label for="newMsgPurposeSelect">Message Purpose</label>
+          <select id="newMsgPurposeSelect">
+            <option value="TWO_WAY_EDUCATOR_CHAT">General Classroom &amp; Learning Check-In</option>
+            <option value="ATTENDANCE_ALERT">#161 Attendance &amp; Tardy Follow-Up</option>
+            <option value="CONFERENCE_COORDINATION">Conference &amp; Interpreter Coordination</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="newMsgDraftInput">Initial Message (Auto-Translated to Household Language)</label>
+          <textarea id="newMsgDraftInput" rows="3" required placeholder="Hello! Sharing a quick update from classroom today..."></textarea>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="btnCancelNewMsg">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSubmitNewMsg" style="color: #ffffff !important;">Open &amp; Queue Draft</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Modal: Safety Keyword Escalation Confirmation -->
+  <dialog id="safetyEscalateDialog" closedby="any" aria-labelledby="safetyDialogTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="safetyDialogTitle">Route Safety Flag to Counselor &amp; #161 Case</h1>
+      <button type="button" class="dialog-close" id="btnCloseSafetyDialog" aria-label="Close dialog">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p style="margin: 0; font-size: 13px; color: var(--muted); line-height: 1.5;" id="safetyDialogMessage">
+        This message matched a district safety keyword pattern. Routing creates an immediate high-priority Rapider Home WorkItem for Campus Counselor Ms. Priya Nair and opens an #161 Success Case while retaining an immutable FOIA transcript.
+      </p>
+      <div class="field">
+        <label for="safetyNoteInput">Educator Triage Context for Counselor</label>
+        <textarea id="safetyNoteInput" rows="3" placeholder="Describe immediate classroom observation or student check-in status..."></textarea>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="btnCancelSafety" autofocus>Cancel</button>
+      <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Escalate &amp; Create #161 Case</button>
+    </div>
+  </dialog>
+
+  <!-- Accessible Screen Reader Live Region & Toast Container -->
+  <p class="sr-only">Screen reader announcements</p>
+  <div id="srLiveRegion" aria-live="polite" class="sr-only"></div>
+  <div role="region" aria-label="Notifications" id="toastRegion" class="toast-region"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var LANGUAGE_NAMES = {
+        en: 'English',
+        es: 'Spanish',
+        zh: 'Mandarin',
+        ar: 'Arabic',
+        vi: 'Vietnamese'
+      };
+
+      var PREVIEW_DOMAIN_CATALOG = {
+        policies: [
+          {
+            id: 'pol-edu-01',
+            policyCode: 'POL-EDU-01',
+            policyName: 'Oakridge Elementary & Middle Standard Quiet Hours & FERPA Shield',
+            campusName: 'Oakridge Elementary & Middle Campus',
+            quietHoursStartLocal: '17:30',
+            quietHoursEndLocal: '07:30',
+            quietWeekendsEnabled: true,
+            allowStudentDirectChatGrades6To12: true,
+            safetyKeywordPatterns: ['self-harm', 'bullying', 'threat', 'weapon', 'unsafe'],
+            archiveRetentionYears: 7,
+            custodyPreFlightGate: 'HARD_BLOCK_NON_CONTACT_AND_FERPA_OPTOUT',
+            status: 'ACTIVE'
+          }
+        ],
+        students: [
+          { id: 'stu-401', studentNumber: 'STU-2026-401', fullName: 'Sofia Rivera', gradeLevelOrYear: 'Grade 4', primarySectionName: 'Grade 4 Homeroom — Rm 204', ferpaDirectoryOptOut: false, custodyAlertFlag: true },
+          { id: 'stu-402', studentNumber: 'STU-2026-402', fullName: 'Liam Chen', gradeLevelOrYear: 'Grade 4', primarySectionName: 'Grade 4 Homeroom — Rm 204', ferpaDirectoryOptOut: false, custodyAlertFlag: false },
+          { id: 'stu-701', studentNumber: 'STU-2026-701', fullName: 'Amira Al-Mansoor', gradeLevelOrYear: 'Grade 7', primarySectionName: 'Grade 7 STEM Robotics — Rm 112', ferpaDirectoryOptOut: false, custodyAlertFlag: false },
+          { id: 'stu-403', studentNumber: 'STU-2026-403', fullName: 'Noah Kowalski', gradeLevelOrYear: 'Grade 4', primarySectionName: 'Grade 4 Homeroom — Rm 204', ferpaDirectoryOptOut: false, custodyAlertFlag: false },
+          { id: 'stu-702', studentNumber: 'STU-2026-702', fullName: 'Jayden Brooks', gradeLevelOrYear: 'Grade 7', primarySectionName: 'Grade 7 STEM Robotics — Rm 112', ferpaDirectoryOptOut: false, custodyAlertFlag: false },
+          { id: 'stu-404', studentNumber: 'STU-2026-404', fullName: 'Maya Lin-ata', gradeLevelOrYear: 'Grade 4', primarySectionName: 'Grade 4 Homeroom — Rm 204', ferpaDirectoryOptOut: false, custodyAlertFlag: false },
+          { id: 'stu-703', studentNumber: 'STU-2026-703', fullName: 'Mateo Delgado', gradeLevelOrYear: 'Grade 7', primarySectionName: 'Grade 7 STEM Robotics — Rm 112', ferpaDirectoryOptOut: true, custodyAlertFlag: false }
+        ],
+        guardians: [
+          {
+            id: 'grd-406', studentId: 'stu-404', studentName: 'Maya Lin-ata', guardianName: 'Linh Nguyen',
+            relationshipType: 'MOTHER', householdTier: 'PRIMARY', phoneE164: '+14155550146',
+            email: 'linh.nguyen@example.org', hasCustody: true, pickupAuthorized: true,
+            nonContactRestriction: false, portalAccessEnabled: true, preferredLanguageCode: 'vi',
+            reachabilityStatus: 'REACHABLE', status: 'ACTIVE', relayMask: '+14155550901',
+            educatorName: 'Ms. Elena Rostova', sectionCode: 'G4-HR-204'
+          },
+          {
+            id: 'grd-405', studentId: 'stu-702', studentName: 'Jayden Brooks', guardianName: 'Derek Brooks',
+            relationshipType: 'FATHER', householdTier: 'PRIMARY', phoneE164: '+14155550145',
+            email: 'derek.brooks@example.org', hasCustody: true, pickupAuthorized: true,
+            nonContactRestriction: false, portalAccessEnabled: true, preferredLanguageCode: 'en',
+            reachabilityStatus: 'REACHABLE', status: 'ACTIVE', relayMask: '+14155550900',
+            educatorName: 'Mr. Marcus Vance', sectionCode: 'G7-STEM-112'
+          },
+          {
+            id: 'grd-401', studentId: 'stu-401', studentName: 'Sofia Rivera', guardianName: 'Maria Elena Rivera',
+            relationshipType: 'MOTHER', householdTier: 'PRIMARY', phoneE164: '+14155550141',
+            email: 'maria.rivera@example.org', hasCustody: true, pickupAuthorized: true,
+            nonContactRestriction: false, portalAccessEnabled: true, preferredLanguageCode: 'es',
+            reachabilityStatus: 'REACHABLE', status: 'ACTIVE', relayMask: '+14155550901',
+            educatorName: 'Ms. Elena Rostova', sectionCode: 'G4-HR-204'
+          },
+          {
+            id: 'grd-402', studentId: 'stu-402', studentName: 'Liam Chen', guardianName: 'Wei Chen',
+            relationshipType: 'FATHER', householdTier: 'PRIMARY', phoneE164: '+14155550142',
+            email: 'wei.chen@example.org', hasCustody: true, pickupAuthorized: true,
+            nonContactRestriction: false, portalAccessEnabled: true, preferredLanguageCode: 'zh',
+            reachabilityStatus: 'REACHABLE', status: 'ACTIVE', relayMask: '+14155550901',
+            educatorName: 'Ms. Elena Rostova', sectionCode: 'G4-HR-204'
+          },
+          {
+            id: 'grd-403', studentId: 'stu-701', studentName: 'Amira Al-Mansoor', guardianName: 'Nadia Al-Mansoor',
+            relationshipType: 'MOTHER', householdTier: 'PRIMARY', phoneE164: '+14155550143',
+            email: 'nadia.almansoor@example.org', hasCustody: true, pickupAuthorized: true,
+            nonContactRestriction: false, portalAccessEnabled: true, preferredLanguageCode: 'ar',
+            reachabilityStatus: 'REACHABLE', status: 'ACTIVE', relayMask: '+14155550902',
+            educatorName: 'Mr. Marcus Vance', sectionCode: 'G7-STEM-112'
+          },
+          {
+            id: 'grd-404', studentId: 'stu-403', studentName: 'Noah Kowalski', guardianName: 'Hannah Kowalski',
+            relationshipType: 'MOTHER', householdTier: 'PRIMARY', phoneE164: '+14155550144',
+            email: 'hannah.kowalski@example.org', hasCustody: true, pickupAuthorized: true,
+            nonContactRestriction: false, portalAccessEnabled: true, preferredLanguageCode: 'en',
+            reachabilityStatus: 'REACHABLE', status: 'ACTIVE', relayMask: '+14155550901',
+            educatorName: 'Ms. Elena Rostova', sectionCode: 'G4-HR-204'
+          },
+          {
+            id: 'grd-407', studentId: 'stu-703', studentName: 'Mateo Delgado', guardianName: 'Rosa Delgado',
+            relationshipType: 'MOTHER', householdTier: 'PRIMARY', phoneE164: '+14155550147',
+            email: 'rosa.delgado.old@bounced.invalid', hasCustody: true, pickupAuthorized: true,
+            nonContactRestriction: false, portalAccessEnabled: false, preferredLanguageCode: 'es',
+            reachabilityStatus: 'UNREACHED_BOUNCED', status: 'NEEDS_CONTACT_UPDATE', relayMask: '+14155550902',
+            educatorName: 'Mr. Marcus Vance', sectionCode: 'G7-STEM-112'
+          },
+          {
+            id: 'grd-408', studentId: 'stu-401', studentName: 'Sofia Rivera', guardianName: 'Carlos Rivera',
+            relationshipType: 'FATHER', householdTier: 'RESTRICTED', phoneE164: '+14155550199',
+            email: 'carlos.rivera@example.org', hasCustody: false, pickupAuthorized: false,
+            nonContactRestriction: true, portalAccessEnabled: false, preferredLanguageCode: 'es',
+            reachabilityStatus: 'CUSTODY_BLOCKED', status: 'RESTRICTED', relayMask: '+14155550901',
+            educatorName: 'Ms. Elena Rostova', sectionCode: 'G4-HR-204'
+          }
+        ],
+        attendance: [
+          {
+            id: 'att-702',
+            studentId: 'stu-702',
+            studentName: 'Jayden Brooks',
+            attendanceDate: '2026-05-12',
+            periodOrMode: 'Period 1',
+            status: 'UNEXCUSED_ABSENT',
+            minutesMissed: 55,
+            excuseReasonCode: 'AWAITING_GUARDIAN_REPLY'
+          }
+        ],
+        cases: [
+          { id: 'cas-409', caseCode: 'CASE-161-409', studentId: 'stu-702', studentName: 'Jayden Brooks', stage: 'OPEN_COUNSELOR_REVIEW', severity: 'HIGH', status: 'OPEN' },
+          { id: 'cas-411', caseCode: 'CASE-161-411', studentId: 'stu-703', studentName: 'Mateo Delgado', stage: 'REGISTRAR_OUTREACH', severity: 'MEDIUM', status: 'OPEN' },
+          { id: 'cas-402', caseCode: 'CASE-161-402', studentId: 'stu-401', studentName: 'Sofia Rivera', stage: 'VERIFIED_LOCKED', severity: 'LOW', status: 'CLOSED' }
+        ],
+        smsMessages: [
+          {
+            id: 'sms-vi-01',
+            name: 'SMS-VI Homework Thread Inbound (Linh Nguyen)',
+            purpose: 'TWO_WAY_MASKED_INBOUND',
+            body: 'Cô ơi, tối nay Maya có cần mang bộ thí nghiệm về nhà không ạ?',
+            translatedEnglish: 'Ms. Rostova, does Maya need to bring the science experiment kit home tonight?',
+            locale: 'vi',
+            consentPurpose: 'TWO_WAY_EDUCATOR_CHAT',
+            senderId: '+14155550146',
+            scheduledAt: '2026-05-12T20:45:00Z',
+            encoding: 'UCS_2',
+            estimatedSegments: 2,
+            status: 'QUEUED_QUIET_HOURS'
+          },
+          {
+            id: 'sms-en-01',
+            name: 'SMS-EN Unexcused Absence P1 Outreach (Derek Brooks)',
+            purpose: 'ATTENDANCE_TRUANCY_SYNC_161',
+            body: '[Oakridge Attendance] Jayden Brooks was marked unexcused absent for Period 1 on May 12. Reply to submit a parent excuse note for #161 SIS verification.',
+            locale: 'en',
+            consentPurpose: 'ATTENDANCE_ALERT',
+            senderId: '+14155550900',
+            scheduledAt: '2026-05-12T09:15:00Z',
+            encoding: 'GSM_7',
+            estimatedSegments: 1,
+            status: 'DELIVERED'
+          },
+          {
+            id: 'sms-es-01',
+            name: 'SMS-ES Watershed Showcase (Maria Rivera)',
+            purpose: 'CLASS_STORY_TRANSLATED',
+            body: '[Oakridge G4] ¡Nuestros científicos de 4º grado construyeron filtros de agua hoy! Recuerden zapatos cómodos para el museo el viernes.',
+            translatedEnglish: '[Oakridge G4] Our Grade 4 scientists built water filters today! Remember comfortable shoes for Friday\'s museum trip.',
+            locale: 'es',
+            consentPurpose: 'SCHOOL_COMMUNICATION',
+            senderId: '+14155550901',
+            scheduledAt: '2026-05-12T15:10:00Z',
+            encoding: 'GSM_7',
+            estimatedSegments: 1,
+            status: 'DELIVERED'
+          },
+          {
+            id: 'sms-ar-01',
+            name: 'SMS-AR Robotics Invitational (Nadia Al-Mansoor)',
+            purpose: 'GRADE_BROADCAST_TRANSLATED',
+            body: '[Oakridge G7] ندعو العائلات لحضور عرض الروبوتات المستقل يوم الأربعاء الساعة 4:00 مساءً في الصالة الرياضية.',
+            translatedEnglish: '[Oakridge G7] Families are invited to attend the autonomous robotics showcase Wednesday at 4:00 PM in the gymnasium.',
+            locale: 'ar',
+            consentPurpose: 'SCHOOL_COMMUNICATION',
+            senderId: '+14155550902',
+            scheduledAt: '2026-05-11T16:00:00Z',
+            encoding: 'UCS_2',
+            estimatedSegments: 2,
+            status: 'DELIVERED'
+          }
+        ]
+      };
+
+      var state = {
+        guardians: [],
+        studentsById: {},
+        studentsByName: {},
+        policies: [],
+        attendanceRecords: [],
+        successCases: [],
+        smsMessages: [],
+        threadsByGuardianId: {},
+        activeGuardianId: '',
+        searchTerm: '',
+        triageFilter: 'ALL',
+        langViewMode: 'BILINGUAL',
+        quietHoursActive: true,
+        expandedOriginalIds: {},
+        pendingRewriteText: '',
+        liaisonAssignedIds: {}
+      };
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function initials(name) {
+        var parts = String(name || 'GU').trim().split(/\s+/);
+        return ((parts[0] ? parts[0][0] : '') + (parts[1] ? parts[1][0] : '')).toUpperCase() || 'GU';
+      }
+
+      function formatShortTime(isoStr) {
+        if (!isoStr) return 'Now';
+        var d = new Date(isoStr);
+        if (isNaN(d.getTime())) return String(isoStr);
+        var hh = d.getUTCHours();
+        var mm = String(d.getUTCMinutes()).padStart(2, '0');
+        var ampm = hh >= 12 ? 'PM' : 'AM';
+        var h12 = hh % 12 || 12;
+        return h12 + ':' + mm + ' ' + ampm;
+      }
+
+      function showToast(message, type) {
+        var isObj = message && typeof message === 'object';
+        var text = isObj ? String(message.message || '') : String(message || '');
+        var tone = isObj ? String(message.type || 'info') : String(type || 'info');
+
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({ type: tone === 'ok' ? 'success' : tone, message: text });
+          } catch (_) {}
+        }
+
+        var region = document.getElementById('toastRegion');
+        var live = document.getElementById('srLiveRegion');
+        if (live) live.textContent = text;
+        if (typeof navigator !== 'undefined' && typeof document.ariaNotify === 'function') {
+          try { document.ariaNotify(text); } catch (_) {}
+        }
+        if (!region) return;
+
+        var toastEl = document.createElement('div');
+        var tid = 'toast-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+        toastEl.id = tid;
+        toastEl.className = 'toast-popover ' + (tone === 'error' ? 'error' : tone === 'ok' || tone === 'success' ? 'ok' : '');
+        toastEl.setAttribute('popover', 'manual');
+        toastEl.innerHTML = '<span>' + esc(text) + '</span>' +
+          '<button type="button" class="toast-close-btn" popovertarget="' + tid + '" popovertargetaction="hide">Close</button>';
+
+        region.appendChild(toastEl);
+        try {
+          if (typeof toastEl.showPopover === 'function') {
+            toastEl.showPopover();
+          } else {
+            toastEl.classList.add(':popover-open');
+          }
+        } catch (_) {
+          toastEl.classList.add(':popover-open');
+        }
+
+        var closeBtn = toastEl.querySelector('.toast-close-btn');
+        var removeToast = function () {
+          try {
+            if (typeof toastEl.hidePopover === 'function' && toastEl.matches(':popover-open')) {
+              toastEl.hidePopover();
+            }
+          } catch (_) {}
+          if (toastEl.parentNode) toastEl.parentNode.removeChild(toastEl);
+        };
+        if (closeBtn) closeBtn.addEventListener('click', removeToast);
+
+        setTimeout(function () {
+          if (toastEl.contains(document.activeElement)) return;
+          removeToast();
+        }, 4200);
+      }
+      window.toast = showToast;
+
+      function navigateToStudent(studentId) {
+        if (!studentId) return;
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(['student-engagement-detail', studentId]);
+        } else {
+          window.location.hash = '#/student-engagement-detail/' + encodeURIComponent(studentId);
+        }
+      }
+
+      function getPhoneElValue(el) {
+        if (!el) return '';
+        if (typeof el.value === 'string') return el.value.trim();
+        var inner = el.querySelector('input');
+        return inner ? inner.value.trim() : (el.getAttribute('value') || '').trim();
+      }
+
+      function setPhoneElValue(el, val, disabled) {
+        if (!el) return;
+        try {
+          el.value = val || '';
+        } catch (_) {}
+        el.setAttribute('value', val || '');
+        var inner = el.querySelector('input');
+        if (inner) {
+          inner.value = val || '';
+          inner.disabled = Boolean(disabled);
+        }
+      }
+
+      function ensurePhoneComponentFallback() {
+        var phoneEl = document.getElementById('guardianRelayPhone');
+        if (!phoneEl) return;
+        if (typeof customElements !== 'undefined' && customElements.get('rapider-phone-input')) return;
+        if (phoneEl.querySelector('input')) return;
+
+        var wrap = document.createElement('div');
+        wrap.className = 'fallback-phone-row';
+        wrap.innerHTML = '<span class="fallback-phone-prefix">🇺🇸 E.164</span>' +
+          '<input type="tel" class="fallback-phone-input" aria-label="Guardian SMS phone endpoint" placeholder="+1 (415) 555-0100">';
+        phoneEl.appendChild(wrap);
+        var input = wrap.querySelector('input');
+        Object.defineProperty(phoneEl, 'value', {
+          configurable: true,
+          get: function () { return input.value; },
+          set: function (v) { input.value = v || ''; }
+        });
+        var activeG = getActiveGuardian();
+        if (activeG) {
+          input.value = activeG.phoneE164 || '';
+          input.disabled = Boolean(activeG.nonContactRestriction);
+        }
+      }
+
+      function translatePreviewText(englishText, targetLocale) {
+        var text = String(englishText || '').trim();
+        if (!text) return 'Type a reply above to preview the localized translation sent via masked relay.';
+        if (targetLocale === 'en') return text;
+
+        var lower = text.toLowerCase();
+        if (targetLocale === 'vi') {
+          if (lower.indexOf('kit') > -1 || lower.indexOf('experiment') > -1 || lower.indexOf('lab') > -1) {
+            return 'Chào gia đình Maya — tối nay con không cần mang bộ thí nghiệm về nhà đâu ạ. Chúng tôi sẽ giữ an toàn tại Phòng 204 cho buổi ngày mai!';
+          }
+          if (lower.indexOf('museum') > -1 || lower.indexOf('slip') > -1) {
+            return 'Nhắc nhở nhẹ: vui lòng ký phiếu đồng ý tham quan Bảo tàng Lịch sử Tự nhiên trước thứ Năm nhé ạ.';
+          }
+          return '[Bản dịch tiếng Việt tự động] ' + text;
+        }
+        if (targetLocale === 'es') {
+          if (lower.indexOf('museum') > -1 || lower.indexOf('slip') > -1) {
+            return 'Recordatorio amable: gracias por firmar el permiso del Museo de Historia Natural y confirmar como acompañante.';
+          }
+          if (lower.indexOf('conference') > -1) {
+            return 'Nos vemos en nuestra conferencia de 15 minutos el jueves a las 4:00 PM con intérprete de español confirmado.';
+          }
+          return '[Traducción automática al español] ' + text;
+        }
+        if (targetLocale === 'zh') {
+          if (lower.indexOf('fraction') > -1 || lower.indexOf('video') > -1) {
+            return 'Liam 今天的等值分数讲解视频非常出色，很快就会发布到家庭作品集！';
+          }
+          return '[自动中文翻译] ' + text;
+        }
+        if (targetLocale === 'ar') {
+          return '[ترجمة عربية تلقائية] ' + text;
+        }
+        return text;
+      }
+
+      function analyzeDraftToneAndSafety(text) {
+        var raw = String(text || '').trim();
+        var policy = state.policies[0] || PREVIEW_DOMAIN_CATALOG.policies[0];
+        var patterns = Array.isArray(policy.safetyKeywordPatterns) ? policy.safetyKeywordPatterns : ['self-harm', 'bullying', 'threat', 'weapon', 'unsafe'];
+
+        var lower = raw.toLowerCase();
+        var matchedKeywords = patterns.filter(function (kw) {
+          return kw && lower.indexOf(String(kw).toLowerCase()) > -1;
+        });
+
+        var words = raw ? raw.split(/\s+/).filter(Boolean) : [];
+        var sentences = raw ? raw.split(/[.!?]+/).filter(function (s) { return s.trim().length > 0; }) : [];
+        var avgWordsPerSentence = sentences.length > 0 ? words.length / sentences.length : words.length;
+        var longWords = words.filter(function (w) { return w.replace(/[^a-zA-Z]/g, '').length >= 9; }).length;
+        var gradeScore = raw
+          ? Math.min(12.5, Math.max(4.5, 4.4 + avgWordsPerSentence * 0.16 + longWords * 0.45))
+          : 6.4;
+
+        var jargonMatches = [];
+        var jargonList = ['mtss', 'iep', 'non-compliant', 'behavioral deficit', 'touch base', 'ballpark', 'unexcused truancy'];
+        jargonList.forEach(function (j) {
+          if (lower.indexOf(j) > -1) jargonMatches.push(j);
+        });
+
+        var toneLabel = 'Warm & Clear';
+        var statusLabel = 'Translation-Ready';
+        var statusClass = 'tag-ok';
+        var advice = 'Draft uses clear, family-friendly phrasing ideal for 100+ language translation. Educator confirmation is required before sending.';
+        var rewrite = '';
+
+        if (!raw) {
+          advice = 'Start typing or choose a template to score Grade 6–8 readability, tone clarity, and safety keyword compliance.';
+        } else if (matchedKeywords.length > 0) {
+          toneLabel = 'Safety Review';
+          statusLabel = 'Policy Flagged';
+          statusClass = 'tag-danger';
+          advice = 'Detected safety keyword (' + matchedKeywords.join(', ') + '). Keep tone calm and escalate immediately to Campus Counselor Ms. Priya Nair via #161 Case.';
+        } else if (jargonMatches.length > 0 || gradeScore > 8.5) {
+          toneLabel = 'Too Technical';
+          statusLabel = 'Simplify for Translation';
+          statusClass = 'tag-warn';
+          advice = 'Detected school jargon or dense sentences (Grade ' + gradeScore.toFixed(1) + '). Simplify terms so automated translation stays accurate.';
+          rewrite = raw
+            .replace(/\bMTSS\b/gi, 'extra learning support')
+            .replace(/\bIEP\b/gi, 'learning support plan')
+            .replace(/\bnon-compliant\b/gi, 'needing a quick reminder')
+            .replace(/\btouch base\b/gi, 'check in')
+            .replace(/\bbehavioral deficit\b/gi, 'classroom focus goal')
+            .replace(/\bunexcused truancy\b/gi, 'missed class today');
+          if (rewrite === raw) {
+            rewrite = 'Hello! I wanted to share a quick update and partner with you to support your child this week. Please let me know what works best for your family.';
+          }
+        } else if (lower.indexOf('failed') > -1 || lower.indexOf('must immediately') > -1 || lower.indexOf('unacceptable') > -1) {
+          toneLabel = 'Direct · Soften';
+          statusLabel = 'Tone Suggestion';
+          statusClass = 'tag-warn';
+          advice = 'Consider leading with a shared strength before requesting action to maintain strong family trust.';
+          rewrite = 'Hello! Thank you for partnering with us. Could we check in together about today\'s classroom update so we can best support your child?';
+        }
+
+        var isNonAscii = /[^\u0000-\u007f]/.test(raw);
+        var segmentSize = isNonAscii ? 70 : 160;
+        var segments = raw ? Math.max(1, Math.ceil(raw.length / segmentSize)) : 1;
+
+        return {
+          grade: gradeScore.toFixed(1),
+          toneLabel: toneLabel,
+          statusLabel: statusLabel,
+          statusClass: statusClass,
+          advice: advice,
+          rewrite: rewrite,
+          matchedKeywords: matchedKeywords,
+          encoding: isNonAscii ? 'UCS-2' : 'GSM-7',
+          segments: segments
+        };
+      }
+
+      function buildInitialThreads() {
+        var threads = {};
+        var smsBySender = {};
+        state.smsMessages.forEach(function (m) {
+          if (m && m.senderId) smsBySender[m.senderId] = m;
+        });
+
+        state.guardians.forEach(function (g) {
+          var msgs = [];
+          var stuName = g.studentName || (state.studentsById[g.studentId] ? state.studentsById[g.studentId].fullName : 'Student');
+
+          if (g.nonContactRestriction) {
+            msgs.push({
+              id: 'sys-' + g.id,
+              direction: 'system',
+              senderName: '#161 Custody & FERPA Gate',
+              body: 'Court-ordered non-contact restriction verified (CASE-161-402). All outbound broadcasts, slips, and two-way SMS payloads to this contact are permanently blocked.',
+              locale: 'en',
+              timestamp: '2026-01-15T09:00:00Z',
+              channelMeta: 'Server-Side Enforcement · 0 Payloads Sent',
+              status: 'BLOCKED'
+            });
+          } else if (g.preferredLanguageCode === 'vi') {
+            msgs.push({
+              id: 'm-vi-0',
+              direction: 'outbound',
+              senderName: 'Ms. Elena Rostova (Grade 4)',
+              body: 'Our Grade 4 scientists built multi-layer water filters today! Remember comfortable shoes for Friday\'s Natural History Museum trip.',
+              translatedTarget: 'Các nhà khoa học lớp 4 của chúng ta hôm nay đã chế tạo bộ lọc nước nhiều lớp! Quý phụ huynh nhớ cho con mang giày thoải mái cho chuyến đi bảo tàng thứ Sáu nhé.',
+              locale: 'vi',
+              timestamp: '2026-05-12T15:10:00Z',
+              channelMeta: 'Masked Relay +14155550901 · Delivered',
+              status: 'DELIVERED'
+            });
+            var viSms = smsBySender[g.phoneE164] || state.smsMessages.find(function (s) { return s.locale === 'vi'; });
+            msgs.push({
+              id: 'm-vi-1',
+              direction: 'inbound',
+              senderName: g.guardianName + ' (Masked SMS)',
+              body: viSms ? viSms.body.replace(/\s*\(Held until.*?\)\s*/i, '') : 'Cô ơi, tối nay Maya có cần mang bộ thí nghiệm về nhà không ạ?',
+              translatedEnglish: 'Ms. Rostova, does Maya need to bring the science experiment kit home tonight?',
+              locale: 'vi',
+              timestamp: '2026-05-12T20:45:00Z',
+              channelMeta: 'UCS-2 · 2 seg · Queued Quiet Hours (Hold until 07:30)',
+              status: 'QUEUED_QUIET_HOURS'
+            });
+          } else if (g.studentName === 'Jayden Brooks') {
+            var att = state.attendanceRecords.find(function (a) { return a.studentId === g.studentId || a.studentName === 'Jayden Brooks'; });
+            var isExcused = att && att.status === 'EXCUSED_ABSENT';
+            msgs.push({
+              id: 'm-en-1',
+              direction: 'system',
+              senderName: '#161 Attendance Outreach (CMP-016)',
+              body: '[Oakridge Attendance] Jayden Brooks was marked unexcused absent for Period 1 on May 12. Reply to submit a parent excuse note for #161 SIS verification.',
+              locale: 'en',
+              timestamp: '2026-05-12T09:15:00Z',
+              channelMeta: 'Masked SMS +14155550900 · Delivered',
+              status: 'DELIVERED'
+            });
+            msgs.push({
+              id: 'm-en-2',
+              direction: 'inbound',
+              senderName: g.guardianName + ' (Masked SMS)',
+              body: 'Sorry for the late note — Jayden had a 8:30 AM dental appointment and is on his way back for Period 3 with a clinic slip.',
+              locale: 'en',
+              timestamp: '2026-05-12T09:24:00Z',
+              channelMeta: 'GSM-7 · 1 seg · ' + (isExcused ? 'Relayed to #161 SIS (Verified)' : 'Awaiting Educator #161 Relay'),
+              status: isExcused ? 'DELIVERED' : 'NEEDS_SIS_RELAY'
+            });
+          } else if (g.preferredLanguageCode === 'es' && g.reachabilityStatus === 'UNREACHED_BOUNCED') {
+            msgs.push({
+              id: 'm-es-bounced',
+              direction: 'system',
+              senderName: 'Unreached Household Radar (CMP-022)',
+              body: 'Email bounced (' + (g.email || 'bounced') + ') and portal access is inactive for 30+ days. Linked to #161 case CASE-161-411 for Bilingual Liaison follow-up.',
+              locale: 'es',
+              timestamp: '2026-05-10T10:30:00Z',
+              channelMeta: 'SMTP Bounce · FERPA Photo Opt-Out Active',
+              status: 'BOUNCED'
+            });
+          } else if (g.preferredLanguageCode === 'es') {
+            msgs.push({
+              id: 'm-es-1',
+              direction: 'outbound',
+              senderName: 'Ms. Elena Rostova (Grade 4)',
+              body: 'Our Grade 4 scientists built water filters today! Remember comfortable shoes for Friday\'s museum trip.',
+              translatedTarget: '¡Nuestros científicos de 4º grado construyeron filtros de agua hoy! Recuerden zapatos cómodos para el museo el viernes.',
+              locale: 'es',
+              timestamp: '2026-05-12T15:10:00Z',
+              channelMeta: 'Masked SMS +14155550901 · Delivered',
+              status: 'DELIVERED'
+            });
+            msgs.push({
+              id: 'm-es-2',
+              direction: 'inbound',
+              senderName: g.guardianName + ' (In-App + SMS)',
+              body: '¡Qué orgullo! Ya firmé el permiso del museo y me anoté como acompañante del Grupo A. Nos vemos el jueves a las 4:00 PM.',
+              translatedEnglish: 'So proud! I already signed the museum permission slip and signed up as Chaperone for Group A. See you Thursday at 4:00 PM.',
+              locale: 'es',
+              timestamp: '2026-05-12T15:42:00Z',
+              channelMeta: 'Spanish (es) · Conference Interpreter Confirmed',
+              status: 'DELIVERED'
+            });
+          } else if (g.preferredLanguageCode === 'zh') {
+            msgs.push({
+              id: 'm-zh-1',
+              direction: 'outbound',
+              senderName: 'Ms. Elena Rostova (Grade 4)',
+              body: 'Liam earned +3 PBIS points for Perseverance Through Challenge explaining equivalent fractions today!',
+              translatedTarget: 'Liam 今天在课堂上讲解等值分数表现出色，获得了 +3 PBIS 坚持不懈奖励分！',
+              locale: 'zh',
+              timestamp: '2026-05-12T11:08:00Z',
+              channelMeta: 'Masked Relay +14155550901 · Delivered',
+              status: 'DELIVERED'
+            });
+            msgs.push({
+              id: 'm-zh-2',
+              direction: 'inbound',
+              senderName: g.guardianName + ' (In-App)',
+              body: '谢谢老师！Liam 回家还在练习分数视频，周四家长会我们可以看他的作品集吗？',
+              translatedEnglish: 'Thank you, Ms. Rostova! Liam has been practicing his fractions video at home — can we review his portfolio during Thursday\'s conference?',
+              locale: 'zh',
+              timestamp: '2026-05-12T16:05:00Z',
+              channelMeta: 'Mandarin (zh) · CONF-THU-1620 Booked',
+              status: 'DELIVERED'
+            });
+          } else if (g.preferredLanguageCode === 'ar') {
+            msgs.push({
+              id: 'm-ar-1',
+              direction: 'outbound',
+              senderName: 'Mr. Marcus Vance (Grade 7 STEM)',
+              body: 'Families are invited to attend the autonomous robotics showcase Wednesday at 4:00 PM in the gymnasium.',
+              translatedTarget: 'ندعو العائلات لحضور عرض الروبوتات المستقل يوم الأربعاء الساعة 4:00 مساءً في الصالة الرياضية.',
+              locale: 'ar',
+              timestamp: '2026-05-11T16:00:00Z',
+              channelMeta: 'Masked SMS +14155550902 · Delivered',
+              status: 'DELIVERED'
+            });
+            msgs.push({
+              id: 'm-ar-2',
+              direction: 'inbound',
+              senderName: g.guardianName + ' (Masked SMS)',
+              body: 'شكراً أستاذ ماركوس! أميرة متحمسة جداً لعرض الروبوت يوم الأربعاء.',
+              translatedEnglish: 'Thank you, Mr. Vance! Amira is very excited to present her autonomous robot on Wednesday.',
+              locale: 'ar',
+              timestamp: '2026-05-11T16:28:00Z',
+              channelMeta: 'Arabic (ar) · UCS-2 · Delivered',
+              status: 'DELIVERED'
+            });
+          } else {
+            msgs.push({
+              id: 'm-noah-1',
+              direction: 'outbound',
+              senderName: 'Ms. Elena Rostova (Grade 4)',
+              body: 'Thank you for submitting the museum fee waiver request for ' + stuName + '. Principal Sterling approved #WI-802 privately.',
+              locale: 'en',
+              timestamp: '2026-05-12T08:15:00Z',
+              channelMeta: 'In-App Portal · Confidential Waiver Confirmed',
+              status: 'DELIVERED'
+            });
+          }
+
+          threads[g.id] = msgs;
+        });
+
+        state.threadsByGuardianId = threads;
+      }
+
+      function normalizeGuardian(raw, idx) {
+        var student = state.studentsById[raw.studentId] || state.studentsByName[raw.studentName] || null;
+        var sName = raw.studentName || (student ? student.fullName : 'Student');
+        var gName = raw.guardianName || raw.relationshipType || 'Custodial Guardian';
+        var lang = raw.preferredLanguageCode || 'en';
+        var reach = raw.reachabilityStatus || (raw.nonContactRestriction ? 'CUSTODY_BLOCKED' : 'REACHABLE');
+        var isGrade7 = (student && String(student.gradeLevelOrYear).indexOf('7') > -1) || sName === 'Jayden Brooks' || sName === 'Amira Al-Mansoor' || sName === 'Mateo Delgado';
+
+        return Object.assign({}, raw, {
+          id: raw.id || ('grd-row-' + idx),
+          studentId: raw.studentId || (student ? student.id : 'stu-401'),
+          studentName: sName,
+          guardianName: gName,
+          preferredLanguageCode: lang,
+          reachabilityStatus: reach,
+          relayMask: raw.relayMask || (isGrade7 ? '+14155550902' : '+14155550901'),
+          educatorName: raw.educatorName || (isGrade7 ? 'Mr. Marcus Vance' : 'Ms. Elena Rostova'),
+          sectionCode: raw.sectionCode || (isGrade7 ? 'G7-STEM-112' : 'G4-HR-204')
+        });
+      }
+
+      async function hydrateDomainData() {
+        var api = window.rapiderApi;
+        var loadedGuardians = [];
+        var loadedStudents = [];
+        var loadedSms = [];
+        var loadedAttendance = [];
+        var loadedPolicies = [];
+        var loadedCases = [];
+
+        if (api && typeof api.findSWR === 'function') {
+          try {
+            var results = await Promise.all([
+              Promise.resolve(api.findSWR('EduGuardianLink', {})).catch(function () { return []; }),
+              Promise.resolve(api.findSWR('EduStudentProfile', {})).catch(function () { return []; }),
+              Promise.resolve(api.findSWR('MktSmsMessage', {})).catch(function () { return []; }),
+              Promise.resolve(api.findSWR('EduAttendanceRecord', {})).catch(function () { return []; }),
+              Promise.resolve(api.findSWR('EduCommPolicy', {})).catch(function () { return []; }),
+              Promise.resolve(api.findSWR('EduSuccessCase', {})).catch(function () { return []; }),
+              typeof api.countSWR === 'function'
+                ? Promise.resolve(api.countSWR('EduGuardianLink', {})).catch(function () { return 0; })
+                : Promise.resolve(0)
+            ]);
+            loadedGuardians = Array.isArray(results[0]) ? results[0].filter(function (r) { return r && r.isDeleted !== true; }) : [];
+            loadedStudents = Array.isArray(results[1]) ? results[1].filter(function (r) { return r && r.isDeleted !== true; }) : [];
+            loadedSms = Array.isArray(results[2]) ? results[2].filter(function (r) { return r && r.isDeleted !== true; }) : [];
+            loadedAttendance = Array.isArray(results[3]) ? results[3].filter(function (r) { return r && r.isDeleted !== true; }) : [];
+            loadedPolicies = Array.isArray(results[4]) ? results[4].filter(function (r) { return r && r.isDeleted !== true; }) : [];
+            loadedCases = Array.isArray(results[5]) ? results[5].filter(function (r) { return r && r.isDeleted !== true; }) : [];
+          } catch (_) {}
+        }
+
+        var students = loadedStudents.length > 0 ? loadedStudents : PREVIEW_DOMAIN_CATALOG.students;
+        state.studentsById = {};
+        state.studentsByName = {};
+        students.forEach(function (s) {
+          state.studentsById[s.id] = s;
+          state.studentsByName[s.fullName] = s;
+        });
+
+        var rawGuardians = loadedGuardians.length > 0 ? loadedGuardians : PREVIEW_DOMAIN_CATALOG.guardians;
+        state.guardians = rawGuardians.map(normalizeGuardian);
+        // Prioritize Linh Nguyen first in inbox preview if present
+        state.guardians.sort(function (a, b) {
+          var score = function (g) {
+            if (g.guardianName === 'Linh Nguyen') return 0;
+            if (g.studentName === 'Jayden Brooks') return 1;
+            if (g.reachabilityStatus === 'UNREACHED_BOUNCED') return 6;
+            if (g.nonContactRestriction) return 7;
+            return 3;
+          };
+          return score(a) - score(b);
+        });
+
+        state.policies = loadedPolicies.length > 0 ? loadedPolicies : PREVIEW_DOMAIN_CATALOG.policies;
+        state.attendanceRecords = loadedAttendance.length > 0 ? loadedAttendance : PREVIEW_DOMAIN_CATALOG.attendance;
+        state.successCases = loadedCases.length > 0 ? loadedCases : PREVIEW_DOMAIN_CATALOG.cases;
+        state.smsMessages = loadedSms.length > 0 ? loadedSms : PREVIEW_DOMAIN_CATALOG.smsMessages;
+
+        buildInitialThreads();
+
+        if (!state.activeGuardianId && state.guardians.length > 0) {
+          state.activeGuardianId = state.guardians[0].id;
+        }
+      }
+
+      function getActiveGuardian() {
+        return state.guardians.find(function (g) { return g.id === state.activeGuardianId; }) || state.guardians[0] || null;
+      }
+
+      function getFilteredGuardians() {
+        var term = state.searchTerm.trim().toLowerCase();
+        var triage = state.triageFilter;
+
+        return state.guardians.filter(function (g) {
+          if (triage === 'QUIET_HOLD') {
+            var msgs = state.threadsByGuardianId[g.id] || [];
+            var hasHold = msgs.some(function (m) { return m.status === 'QUEUED_QUIET_HOURS'; });
+            if (!hasHold) return false;
+          } else if (triage === 'ATTENDANCE') {
+            var hasAtt = state.attendanceRecords.some(function (a) {
+              return (a.studentId === g.studentId || a.studentName === g.studentName) && String(a.status).indexOf('ABSENT') > -1;
+            });
+            if (!hasAtt) return false;
+          } else if (triage === 'UNREACHED') {
+            if (g.reachabilityStatus !== 'UNREACHED_BOUNCED') return false;
+          } else if (triage === 'CUSTODY_BLOCKED') {
+            if (!g.nonContactRestriction && g.reachabilityStatus !== 'CUSTODY_BLOCKED') return false;
+          }
+
+          if (!term) return true;
+          var langName = (LANGUAGE_NAMES[g.preferredLanguageCode] || '').toLowerCase();
+          return (
+            String(g.guardianName || '').toLowerCase().indexOf(term) > -1 ||
+            String(g.studentName || '').toLowerCase().indexOf(term) > -1 ||
+            String(g.preferredLanguageCode || '').toLowerCase().indexOf(term) > -1 ||
+            langName.indexOf(term) > -1 ||
+            String(g.sectionCode || '').toLowerCase().indexOf(term) > -1
+          );
+        });
+      }
+
+      function renderTopStatusStrip() {
+        var policy = state.policies[0] || PREVIEW_DOMAIN_CATALOG.policies[0];
+        var reachable = state.guardians.filter(function (g) { return !g.nonContactRestriction && g.reachabilityStatus === 'REACHABLE'; }).length;
+        var unreached = state.guardians.filter(function (g) { return g.reachabilityStatus === 'UNREACHED_BOUNCED'; }).length;
+        var blocked = state.guardians.filter(function (g) { return Boolean(g.nonContactRestriction); }).length;
+        var holdCount = 0;
+        Object.keys(state.threadsByGuardianId).forEach(function (gid) {
+          if ((state.threadsByGuardianId[gid] || []).some(function (m) { return m.status === 'QUEUED_QUIET_HOURS'; })) {
+            holdCount++;
+          }
+        });
+
+        document.getElementById('heroPolicyCode').innerHTML =
+          '<i class="fas fa-shield-halved" aria-hidden="true"></i><span>' +
+          esc(policy.policyCode || 'POL-EDU-01') + ' · ' + esc(policy.campusName || 'Oakridge Campus') + '</span>';
+
+        document.getElementById('heroQuietWindow').textContent =
+          'Quiet Hours: ' + (policy.quietHoursStartLocal || '17:30') + ' – ' + (policy.quietHoursEndLocal || '07:30') +
+          (policy.quietWeekendsEnabled ? ' & Weekends' : '');
+
+        var toggleLabel = document.getElementById('quietModeToggleLabel');
+        var explain = document.getElementById('heroQuietExplain');
+        var modeSelect = document.getElementById('deliveryModeSelect');
+        if (state.quietHoursActive) {
+          toggleLabel.textContent = 'Quiet Hours Active (20:45 · Silent Hold)';
+          explain.textContent = 'Off-hours guardian replies queue silently without pinging staff until ' + (policy.quietHoursEndLocal || '07:30') + ' AM.';
+          if (modeSelect && modeSelect.value === 'IMMEDIATE_MASKED') modeSelect.value = 'QUEUED_QUIET_HOURS';
+        } else {
+          toggleLabel.textContent = 'Office Hours Open (07:30–17:30)';
+          explain.textContent = 'Live two-way masked delivery active. Outbound messages dispatch immediately over MKT relays.';
+          if (modeSelect && modeSelect.value === 'QUEUED_QUIET_HOURS') modeSelect.value = 'IMMEDIATE_MASKED';
+        }
+
+        document.getElementById('heroChipsRow').innerHTML =
+          '<span class="hero-chip"><i class="fas fa-check-circle" aria-hidden="true"></i> ' + reachable + ' Reachable</span>' +
+          '<span class="hero-chip"><i class="fas fa-clock" aria-hidden="true"></i> ' + holdCount + ' Quiet Hold</span>' +
+          '<span class="hero-chip"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> ' + unreached + ' Unreached</span>' +
+          '<span class="hero-chip"><i class="fas fa-ban" aria-hidden="true"></i> ' + blocked + ' Custody Blocked</span>' +
+          '<span class="hero-chip"><i class="fas fa-mask" aria-hidden="true"></i> 100% Relays Masked</span>';
+
+        var att = state.attendanceRecords.find(function (a) { return a.studentName === 'Jayden Brooks' || String(a.status).indexOf('ABSENT') > -1; });
+        var tagEl = document.getElementById('truancyStatusTag');
+        var bodyEl = document.getElementById('truancyCardBody');
+        if (att && att.status === 'EXCUSED_ABSENT') {
+          tagEl.className = 'tag tag-ok';
+          tagEl.textContent = 'Excused · Synced #161';
+          bodyEl.innerHTML = '<strong>Jayden Brooks</strong> Period 1 medical excuse relayed back to <strong>#161 SIS</strong> (<span class="mono">EXCUSED_ABSENT</span> · Dental Verified).';
+        } else {
+          tagEl.className = 'tag tag-warn';
+          tagEl.textContent = 'Period 1 Unexcused';
+          bodyEl.innerHTML = '<strong>Jayden Brooks</strong> (Grade 7 STEM Robotics) marked <span class="mono">UNEXCUSED_ABSENT</span> (55 min) on May 12. Masked SMS dispatched to <strong>Derek Brooks</strong> at <span class="tabular">09:15 AM</span>; parent dental reply ready to relay.';
+        }
+      }
+
+      function renderActiveFilterTags() {
+        var bar = document.getElementById('activeFilterTagsBar');
+        var chips = [];
+        if (state.searchTerm.trim()) {
+          chips.push('<span class="filter-chip">Search: "' + esc(state.searchTerm.trim()) + '" <button type="button" data-clear-filter="search" aria-label="Remove search filter"><i class="fas fa-times" aria-hidden="true"></i></button></span>');
+        }
+        if (state.triageFilter !== 'ALL') {
+          var labels = {
+            QUIET_HOLD: 'Quiet Hold',
+            ATTENDANCE: '#161 Attendance',
+            UNREACHED: 'Unreached',
+            CUSTODY_BLOCKED: 'Custody Blocked'
+          };
+          chips.push('<span class="filter-chip">Triage: "' + esc(labels[state.triageFilter] || state.triageFilter) + '" <button type="button" data-clear-filter="triage" aria-label="Remove triage filter"><i class="fas fa-times" aria-hidden="true"></i></button></span>');
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML = '<span class="active-label">Active:</span>' + chips.join('') +
+          '<button type="button" class="btn-clear-all" id="btnClearAllFilters"><i class="fas fa-times-circle" aria-hidden="true"></i><span>Clear all</span></button>';
+      }
+
+      window.clearAllFilters = function () {
+        state.searchTerm = '';
+        state.triageFilter = 'ALL';
+        var searchEl = document.getElementById('threadSearchInput');
+        if (searchEl) searchEl.value = '';
+        document.querySelectorAll('.triage-pill').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-triage') === 'ALL');
+        });
+        renderThreadList();
+      };
+
+      function renderThreadList() {
+        renderActiveFilterTags();
+        var list = getFilteredGuardians();
+        var container = document.getElementById('threadList');
+        document.getElementById('threadCountTag').textContent = list.length + ' of ' + state.guardians.length;
+
+        if (list.length === 0) {
+          container.innerHTML = '<div class="threads-empty">' +
+            '<p style="margin:0 0 10px;">No household threads match your active filters.</p>' +
+            '<button type="button" class="btn btn-sm soft-accent" id="btnEmptyClearThreads">Clear all filters</button>' +
+            '</div>';
+          var emptyBtn = document.getElementById('btnEmptyClearThreads');
+          if (emptyBtn) emptyBtn.addEventListener('click', window.clearAllFilters);
+          return;
+        }
+
+        container.innerHTML = list.map(function (g) {
+          var msgs = state.threadsByGuardianId[g.id] || [];
+          var lastMsg = msgs[msgs.length - 1];
+          var isActive = g.id === state.activeGuardianId;
+          var isBlocked = Boolean(g.nonContactRestriction);
+          var isUnreached = g.reachabilityStatus === 'UNREACHED_BOUNCED';
+          var hasQuietHold = msgs.some(function (m) { return m.status === 'QUEUED_QUIET_HOURS'; });
+          var att = state.attendanceRecords.find(function (a) { return a.studentId === g.studentId || a.studentName === g.studentName; });
+          var hasTruancy = att && att.status === 'UNEXCUSED_ABSENT';
+
+          var avatarCls = isBlocked ? 'avatar blocked' : (isUnreached ? 'avatar warn' : 'avatar');
+          var cardCls = 'thread-card' + (isActive ? ' active' : '') + (isBlocked ? ' blocked' : '');
+
+          var badges = ['<span class="tag tag-neutral">' + esc((g.preferredLanguageCode || 'en').toUpperCase()) + '</span>'];
+          if (isBlocked) {
+            badges.push('<span class="tag tag-danger"><i class="fas fa-lock" aria-hidden="true"></i> Custody Blocked</span>');
+          } else if (isUnreached) {
+            badges.push('<span class="tag tag-warn"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Unreached</span>');
+          } else if (hasQuietHold) {
+            badges.push('<span class="tag tag-warn"><i class="fas fa-moon" aria-hidden="true"></i> Quiet Hold · 07:30</span>');
+          } else if (hasTruancy) {
+            badges.push('<span class="tag tag-info"><i class="fas fa-user-clock" aria-hidden="true"></i> #161 Absence P1</span>');
+          }
+
+          var previewText = lastMsg ? (lastMsg.translatedEnglish || lastMsg.body) : 'Start masked conversation';
+          var timeLabel = lastMsg ? formatShortTime(lastMsg.timestamp) : '';
+
+          return '<button type="button" class="' + cardCls + '" data-guardian-id="' + esc(g.id) + '" role="option" aria-selected="' + (isActive ? 'true' : 'false') + '">' +
+            '<div class="thread-top">' +
+              '<div class="thread-who">' +
+                '<span class="' + avatarCls + '">' + esc(initials(g.guardianName)) + '</span>' +
+                '<div style="min-width:0;">' +
+                  '<div class="thread-name">' + esc(g.guardianName) + '</div>' +
+                  '<div class="thread-student">' + esc(g.studentName) + ' · ' + esc(g.sectionCode) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<span class="thread-time tabular">' + esc(timeLabel) + '</span>' +
+            '</div>' +
+            '<div class="thread-preview">' + esc(previewText) + '</div>' +
+            '<div class="thread-badges">' + badges.join('') + '</div>' +
+          '</button>';
+        }).join('');
+      }
+
+      function renderChatHeaderAndBanner(g) {
+        var header = document.getElementById('chatHeader');
+        var banner = document.getElementById('chatContextBanner');
+        if (!g) return;
+
+        var langLabel = LANGUAGE_NAMES[g.preferredLanguageCode] || g.preferredLanguageCode;
+        var avatarCls = g.nonContactRestriction ? 'avatar blocked' : (g.reachabilityStatus === 'UNREACHED_BOUNCED' ? 'avatar warn' : 'avatar');
+
+        header.innerHTML =
+          '<div class="chat-identity">' +
+            '<span class="' + avatarCls + '">' + esc(initials(g.guardianName)) + '</span>' +
+            '<div style="min-width:0;">' +
+              '<div class="chat-guardian-name">' +
+                '<span>' + esc(g.guardianName) + '</span>' +
+                '<span class="tag tag-neutral">' + esc(g.relationshipType || 'GUARDIAN') + '</span>' +
+                '<span class="tag tag-info"><i class="fas fa-language" aria-hidden="true"></i> ' + esc(langLabel) + ' (' + esc(g.preferredLanguageCode) + ')</span>' +
+              '</div>' +
+              '<div class="chat-sub-meta">' +
+                '<span>Student: <a class="student-profile-link" href="#/student-engagement-detail/' + encodeURIComponent(g.studentId) + '" data-student-id="' + esc(g.studentId) + '">' + esc(g.studentName) + '</a></span>' +
+                '<span>·</span>' +
+                '<span>Relay: <span class="mono tabular">' + esc(g.relayMask) + '</span></span>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="lang-mode-switch" role="group" aria-label="Translation display mode">' +
+            '<button type="button" class="lang-mode-btn ' + (state.langViewMode === 'BILINGUAL' ? 'active' : '') + '" data-lang-mode="BILINGUAL">Bilingual</button>' +
+            '<button type="button" class="lang-mode-btn ' + (state.langViewMode === 'ENGLISH' ? 'active' : '') + '" data-lang-mode="ENGLISH">English</button>' +
+            '<button type="button" class="lang-mode-btn ' + (state.langViewMode === 'ORIGINAL' ? 'active' : '') + '" data-lang-mode="ORIGINAL">Original</button>' +
+          '</div>';
+
+        var msgs = state.threadsByGuardianId[g.id] || [];
+        var hasQuietHold = msgs.some(function (m) { return m.status === 'QUEUED_QUIET_HOURS'; });
+        var att = state.attendanceRecords.find(function (a) { return a.studentId === g.studentId || a.studentName === g.studentName; });
+
+        if (g.nonContactRestriction) {
+          banner.className = 'context-banner danger';
+          banner.innerHTML =
+            '<div class="context-banner-copy">' +
+              '<i class="fas fa-ban" aria-hidden="true"></i>' +
+              '<span><strong>Custody Restriction Active (#161 CASE-161-402):</strong> <span class="mono">nonContactRestriction = true</span>. Outbound messaging, SMS relays, and portal notifications are permanently blocked.</span>' +
+            '</div>' +
+            '<span class="tag tag-danger">0 Payloads Sent</span>';
+        } else if (g.reachabilityStatus === 'UNREACHED_BOUNCED') {
+          var assigned = Boolean(state.liaisonAssignedIds[g.id]);
+          banner.className = 'context-banner warn';
+          banner.innerHTML =
+            '<div class="context-banner-copy">' +
+              '<i class="fas fa-triangle-exclamation" aria-hidden="true"></i>' +
+              '<span><strong>Unreached Household (CMP-022):</strong> Email bounced (<span class="mono">' + esc(g.email) + '</span>) and portal inactive. Linked to <span class="mono">CASE-161-411</span>.</span>' +
+            '</div>' +
+            '<button type="button" class="btn btn-sm ' + (assigned ? 'soft-accent' : 'primary') + '" id="btnAssignLiaison" ' + (assigned ? '' : 'style="color: #ffffff !important;"') + '>' +
+              '<i class="fas fa-user-check" aria-hidden="true"></i><span>' + (assigned ? 'Liaison Assigned (David Morales)' : 'Assign Bilingual Liaison') + '</span>' +
+            '</button>';
+        } else if (att && att.status === 'UNEXCUSED_ABSENT') {
+          banner.className = 'context-banner info';
+          banner.innerHTML =
+            '<div class="context-banner-copy">' +
+              '<i class="fas fa-user-clock" aria-hidden="true"></i>' +
+              '<span><strong>#161 Attendance Outreach (CMP-016):</strong> Parent replied with dental clinic excuse for Period 1 absence on May 12.</span>' +
+            '</div>' +
+            '<button type="button" class="btn btn-sm primary" id="btnRelayExcuse" style="color: #ffffff !important;">' +
+              '<i class="fas fa-check-double" aria-hidden="true"></i><span>Approve &amp; Relay Excuse to #161 SIS</span>' +
+            '</button>';
+        } else if (att && att.status === 'EXCUSED_ABSENT') {
+          banner.className = 'context-banner ok';
+          banner.innerHTML =
+            '<div class="context-banner-copy">' +
+              '<i class="fas fa-check-circle" aria-hidden="true"></i>' +
+              '<span><strong>#161 Attendance Verified:</strong> Period 1 absence updated to <span class="mono">EXCUSED_ABSENT</span> (<span class="mono">' + esc(att.excuseReasonCode || 'MEDICAL_VERIFIED') + '</span>).</span>' +
+            '</div>' +
+            '<span class="tag tag-ok">Synced with #161</span>';
+        } else if (hasQuietHold) {
+          banner.className = 'context-banner warn';
+          banner.innerHTML =
+            '<div class="context-banner-copy">' +
+              '<i class="fas fa-moon" aria-hidden="true"></i>' +
+              '<span><strong>Quiet Hours Hold (POL-EDU-01 · 17:30–07:30):</strong> Guardian SMS arrived at 20:45 local time. Staff push notification was held silently; scheduled reply delivers at 07:30 AM.</span>' +
+            '</div>' +
+            '<span class="tag tag-warn">Silent Queue</span>';
+        } else {
+          banner.className = 'context-banner ok';
+          banner.innerHTML =
+            '<div class="context-banner-copy">' +
+              '<i class="fas fa-shield-check" aria-hidden="true"></i>' +
+              '<span><strong>Verified Custodial Household:</strong> Auto-translation active (<span class="mono">' + esc(g.preferredLanguageCode) + ' ↔ en</span>) with masked SMS relay &amp; 7-year FOIA archive.</span>' +
+            '</div>' +
+            '<span class="tag tag-ok">Custody Verified</span>';
+        }
+      }
+
+      function renderChatStream(g) {
+        var stream = document.getElementById('chatStream');
+        if (!g) {
+          stream.innerHTML = '<div class="threads-empty">Select a custodial household thread on the left to begin a masked, auto-translated conversation.</div>';
+          return;
+        }
+        var msgs = state.threadsByGuardianId[g.id] || [];
+        if (msgs.length === 0) {
+          stream.innerHTML = '<div class="threads-empty">No messages in this household thread yet. Draft an auto-translated note below.</div>';
+          return;
+        }
+
+        var policy = state.policies[0] || PREVIEW_DOMAIN_CATALOG.policies[0];
+        var safetyWords = Array.isArray(policy.safetyKeywordPatterns) ? policy.safetyKeywordPatterns : ['self-harm', 'bullying', 'threat', 'weapon', 'unsafe'];
+
+        stream.innerHTML = msgs.map(function (m) {
+          var isRtl = m.locale === 'ar';
+          var hasAlt = Boolean(m.translatedEnglish || m.translatedTarget);
+          var isFlipped = Boolean(state.expandedOriginalIds[m.id]);
+
+          var primaryText = m.body;
+          var secondaryLabel = '';
+          var secondaryText = '';
+          var primaryDir = isRtl ? ' dir="rtl"' : '';
+
+          if (hasAlt) {
+            if (state.langViewMode === 'ENGLISH') {
+              primaryText = m.translatedEnglish || m.body;
+              primaryDir = '';
+              if (isFlipped) {
+                secondaryLabel = 'Original (' + (LANGUAGE_NAMES[m.locale] || m.locale) + ')';
+                secondaryText = m.translatedTarget || m.body;
+              }
+            } else if (state.langViewMode === 'ORIGINAL') {
+              primaryText = m.translatedTarget || m.body;
+              if (isFlipped) {
+                secondaryLabel = m.translatedEnglish ? 'English Translation' : 'Translated (' + (LANGUAGE_NAMES[m.locale] || m.locale) + ')';
+                secondaryText = m.translatedEnglish || m.translatedTarget || m.body;
+              }
+            } else {
+              // BILINGUAL default
+              if (m.direction === 'inbound') {
+                primaryText = m.body;
+                secondaryLabel = 'English Auto-Translation';
+                secondaryText = m.translatedEnglish || '';
+              } else {
+                primaryText = m.body;
+                secondaryLabel = 'Sent in ' + (LANGUAGE_NAMES[m.locale] || m.locale);
+                secondaryText = m.translatedTarget || '';
+              }
+            }
+          }
+
+          var combinedLower = (String(m.body || '') + ' ' + String(m.translatedEnglish || '')).toLowerCase();
+          var hitKeywords = safetyWords.filter(function (kw) {
+            return kw && combinedLower.indexOf(String(kw).toLowerCase()) > -1;
+          });
+
+          var rowCls = 'msg-row ' + (m.direction || 'inbound') + (hitKeywords.length > 0 ? ' safety-flagged' : '');
+          var langTag = '<span class="tag tag-info">' + esc((LANGUAGE_NAMES[m.locale] || m.locale || 'en').toUpperCase()) + '</span>';
+          var toggleBtn = hasAlt
+            ? '<button type="button" class="msg-lang-toggle" data-toggle-msg-id="' + esc(m.id) + '">' +
+                '<i class="fas fa-language" aria-hidden="true"></i><span>' +
+                (state.langViewMode === 'BILINGUAL' ? 'Toggle View' : (isFlipped ? 'Hide Original' : 'Show Original')) +
+                '</span></button>'
+            : '';
+
+          var secondaryHtml = secondaryText
+            ? '<div class="msg-translated-box"' + (isRtl && state.langViewMode === 'BILINGUAL' && m.direction === 'outbound' ? ' dir="rtl"' : '') + '>' +
+                '<span class="msg-translated-label">' + esc(secondaryLabel) + '</span>' +
+                '<div>' + esc(secondaryText) + '</div>' +
+              '</div>'
+            : '';
+
+          var safetyHtml = hitKeywords.length > 0
+            ? '<div class="safety-alert-inline">' +
+                '<span><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> <strong>Safety Keyword Flagged:</strong> ' + esc(hitKeywords.join(', ')) + '</span>' +
+                '<button type="button" class="btn btn-xs danger" data-escalate-msg="' + esc(m.id) + '" style="color: #ffffff !important;">Escalate to Counselor</button>' +
+              '</div>'
+            : '';
+
+          return '<article class="' + rowCls + '">' +
+            '<div class="msg-bubble">' +
+              '<div class="msg-bubble-head">' +
+                '<span class="msg-sender">' + esc(m.senderName) + '</span>' +
+                '<div style="display:flex;align-items:center;gap:8px;">' + langTag + toggleBtn + '</div>' +
+              '</div>' +
+              '<div' + primaryDir + '>' + esc(primaryText) + '</div>' +
+              secondaryHtml +
+              safetyHtml +
+            '</div>' +
+            '<div class="msg-meta tabular">' +
+              '<span>' + esc(formatShortTime(m.timestamp)) + '</span>' +
+              '<span>·</span>' +
+              '<span>' + esc(m.channelMeta || 'FOIA Archived 7y') + '</span>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        stream.scrollTop = stream.scrollHeight;
+      }
+
+      function renderComposerState(g) {
+        var lockedView = document.getElementById('composerLockedView');
+        var activeView = document.getElementById('composerActiveView');
+        if (!g) return;
+
+        if (g.nonContactRestriction) {
+          lockedView.style.display = 'flex';
+          activeView.style.display = 'none';
+          return;
+        }
+        lockedView.style.display = 'none';
+        activeView.style.display = 'flex';
+
+        var input = document.getElementById('composerInput');
+        var draft = input ? input.value : '';
+        var langName = LANGUAGE_NAMES[g.preferredLanguageCode] || g.preferredLanguageCode;
+
+        document.getElementById('livePreviewLangLabel').textContent =
+          'Auto-Translated Preview (' + langName + ' · ' + g.preferredLanguageCode + '):';
+        document.getElementById('livePreviewBody').textContent = translatePreviewText(draft, g.preferredLanguageCode);
+
+        var coach = analyzeDraftToneAndSafety(draft);
+        document.getElementById('smsSegmentReadout').textContent =
+          coach.encoding + ' · ' + coach.segments + ' segment' + (coach.segments > 1 ? 's' : '');
+      }
+
+      function renderInspectorRail(g) {
+        if (!g) return;
+        var student = state.studentsById[g.studentId] || state.studentsByName[g.studentName] || {};
+
+        // Card 1: Household & Custody
+        var reachTag = document.getElementById('inspectorReachTag');
+        if (g.nonContactRestriction) {
+          reachTag.className = 'tag tag-danger';
+          reachTag.textContent = 'CUSTODY_BLOCKED';
+        } else if (g.reachabilityStatus === 'UNREACHED_BOUNCED') {
+          reachTag.className = 'tag tag-warn';
+          reachTag.textContent = 'UNREACHED_BOUNCED';
+        } else {
+          reachTag.className = 'tag tag-ok';
+          reachTag.textContent = 'REACHABLE';
+        }
+
+        document.getElementById('inspectorStudentSummary').innerHTML =
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
+            '<span><a class="student-profile-link" href="#/student-engagement-detail/' + encodeURIComponent(g.studentId) + '" data-student-id="' + esc(g.studentId) + '">' + esc(g.studentName) + '</a> · <span class="mono">' + esc(student.studentNumber || 'STU-2026') + '</span></span>' +
+            (student.ferpaDirectoryOptOut ? '<span class="tag tag-warn">FERPA Photo Opt-Out</span>' : '<span class="tag tag-neutral">' + esc(g.sectionCode) + '</span>') +
+          '</div>';
+
+        document.getElementById('inspectorCustodyGrid').innerHTML =
+          '<div class="custody-cell"><span class="custody-cell-label">Has Custody</span><span class="custody-cell-val ' + (g.hasCustody ? 'ok' : 'danger') + '">' + (g.hasCustody ? 'Yes (Verified)' : 'No') + '</span></div>' +
+          '<div class="custody-cell"><span class="custody-cell-label">Pickup Auth</span><span class="custody-cell-val ' + (g.pickupAuthorized ? 'ok' : 'danger') + '">' + (g.pickupAuthorized ? 'Authorized' : 'Denied') + '</span></div>' +
+          '<div class="custody-cell"><span class="custody-cell-label">Non-Contact Gate</span><span class="custody-cell-val ' + (g.nonContactRestriction ? 'danger' : 'ok') + '">' + (g.nonContactRestriction ? 'HARD BLOCKED' : 'Clear') + '</span></div>' +
+          '<div class="custody-cell"><span class="custody-cell-label">Portal Access</span><span class="custody-cell-val ' + (g.portalAccessEnabled ? 'ok' : 'warn') + '">' + (g.portalAccessEnabled ? 'Enabled' : 'Disabled') + '</span></div>';
+
+        // Card 2: Masked Phone Relay & <rapider-phone-input>
+        document.getElementById('inspectorLocaleTag').textContent = (LANGUAGE_NAMES[g.preferredLanguageCode] || 'en') + ' (' + g.preferredLanguageCode + ')';
+        document.getElementById('educatorRelayMask').textContent = g.relayMask || '+14155550901';
+        var phoneEl = document.getElementById('guardianRelayPhone');
+        setPhoneElValue(phoneEl, g.phoneE164 || '', Boolean(g.nonContactRestriction));
+        var savePhoneBtn = document.getElementById('btnSaveGuardianPhone');
+        if (savePhoneBtn) savePhoneBtn.disabled = Boolean(g.nonContactRestriction);
+        document.getElementById('guardianRelayMeta').textContent = g.nonContactRestriction
+          ? 'Endpoint masked & outbound SMS locked by court custody flag.'
+          : 'Consent: TWO_WAY_EDUCATOR_CHAT · Email: ' + (g.email || '—');
+
+        // Card 3: AI Tone Coach & Safety Keyword Scan
+        var draft = document.getElementById('composerInput') ? document.getElementById('composerInput').value : '';
+        var coach = analyzeDraftToneAndSafety(draft);
+        var coachTag = document.getElementById('coachStatusTag');
+        coachTag.className = 'tag ' + coach.statusClass;
+        coachTag.textContent = coach.statusLabel;
+
+        document.getElementById('coachGradeVal').textContent = 'Grade ' + coach.grade;
+        document.getElementById('coachToneVal').textContent = coach.toneLabel;
+        document.getElementById('coachAdviceText').textContent = coach.advice;
+
+        var rewriteBtn = document.getElementById('btnApplyCoachRewrite');
+        state.pendingRewriteText = coach.rewrite || '';
+        rewriteBtn.style.display = (!g.nonContactRestriction && coach.rewrite) ? 'inline-flex' : 'none';
+
+        var scanRow = document.getElementById('safetyScanRow');
+        var scanLabel = document.getElementById('safetyScanLabel');
+        var escalateBtn = document.getElementById('btnEscalateSafety');
+        if (coach.matchedKeywords.length > 0) {
+          scanRow.classList.add('flagged');
+          scanLabel.textContent = 'Flagged: ' + coach.matchedKeywords.join(', ');
+          escalateBtn.style.display = 'inline-flex';
+        } else {
+          scanRow.classList.remove('flagged');
+          scanLabel.textContent = 'Safety Keyword Scan: 0 Policy Matches';
+          escalateBtn.style.display = 'none';
+        }
+      }
+
+      function renderActiveThread() {
+        var g = getActiveGuardian();
+        renderChatHeaderAndBanner(g);
+        renderChatStream(g);
+        renderComposerState(g);
+        renderInspectorRail(g);
+      }
+
+      function selectGuardian(guardianId) {
+        state.activeGuardianId = guardianId;
+        renderThreadList();
+        renderActiveThread();
+      }
+
+      function populateNewMessageModal() {
+        var select = document.getElementById('newMsgGuardianSelect');
+        if (!select) return;
+        var eligible = state.guardians.filter(function (g) { return !g.nonContactRestriction; });
+        select.innerHTML = eligible.map(function (g) {
+          return '<option value="' + esc(g.id) + '">' + esc(g.guardianName) + ' (' + esc(g.studentName) + ' · ' + esc(g.preferredLanguageCode.toUpperCase()) + ')</option>';
+        }).join('');
+        var active = getActiveGuardian();
+        if (active && !active.nonContactRestriction) select.value = active.id;
+      }
+
+      function openSafetyModal(keywordText) {
+        var dialog = document.getElementById('safetyEscalateDialog');
+        var msgEl = document.getElementById('safetyDialogMessage');
+        var g = getActiveGuardian();
+        if (msgEl && g) {
+          msgEl.textContent = 'Flagged keyword (' + (keywordText || 'safety pattern') + ') in thread with ' + g.guardianName + ' (' + g.studentName + '). Routing creates a high-priority Home WorkItem for Campus Counselor Ms. Priya Nair and opens an #161 Success Case.';
+        }
+        if (dialog && typeof dialog.showModal === 'function') dialog.showModal();
+      }
+
+      function setupDialogLightDismiss() {
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          var outside = function (e, dialog) {
+            var r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          document.querySelectorAll('dialog[closedby="any"]').forEach(function (dialog) {
+            var pressedOutside = false;
+            dialog.addEventListener('pointerdown', function (e) { pressedOutside = outside(e, dialog); });
+            dialog.addEventListener('pointerup', function (e) { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+          });
+        }
+        document.querySelectorAll('dialog').forEach(function (d) {
+          d.addEventListener('close', function () { d.returnValue = ''; });
+        });
+      }
+
+      function bindEvents() {
+        // Mobile Sidebar
+        var btnMobile = document.getElementById('btnMobileMenu');
+        var sidebar = document.getElementById('sidebar');
+        var backdrop = document.getElementById('sidebarBackdrop');
+        if (btnMobile && sidebar && backdrop) {
+          btnMobile.addEventListener('click', function () {
+            sidebar.classList.add('open');
+            backdrop.classList.add('open');
+          });
+          backdrop.addEventListener('click', function () {
+            sidebar.classList.remove('open');
+            backdrop.classList.remove('open');
+          });
+        }
+
+        // Quiet hours mode preview toggle
+        document.getElementById('btnToggleQuietMode').addEventListener('click', function () {
+          state.quietHoursActive = !state.quietHoursActive;
+          renderTopStatusStrip();
+          showToast(state.quietHoursActive ? 'Quiet Hours enforcement enabled (17:30–07:30 silent hold).' : 'Switched to Office Hours immediate delivery mode.', 'info');
+        });
+
+        // Truancy jump button
+        document.getElementById('btnJumpTruancy').addEventListener('click', function () {
+          var derek = state.guardians.find(function (g) { return g.studentName === 'Jayden Brooks' || g.guardianName === 'Derek Brooks'; });
+          if (derek) selectGuardian(derek.id);
+        });
+
+        // Search & triage pills
+        document.getElementById('threadSearchInput').addEventListener('input', function (e) {
+          state.searchTerm = e.target.value || '';
+          renderThreadList();
+        });
+
+        document.querySelectorAll('.triage-pill').forEach(function (pill) {
+          pill.addEventListener('click', function () {
+            state.triageFilter = pill.getAttribute('data-triage') || 'ALL';
+            document.querySelectorAll('.triage-pill').forEach(function (b) {
+              b.classList.toggle('active', b === pill);
+            });
+            renderThreadList();
+          });
+        });
+
+        document.getElementById('activeFilterTagsBar').addEventListener('click', function (e) {
+          var clearAll = e.target.closest('#btnClearAllFilters');
+          if (clearAll) {
+            window.clearAllFilters();
+            return;
+          }
+          var rm = e.target.closest('[data-clear-filter]');
+          if (!rm) return;
+          var which = rm.getAttribute('data-clear-filter');
+          if (which === 'search') {
+            state.searchTerm = '';
+            document.getElementById('threadSearchInput').value = '';
+          } else if (which === 'triage') {
+            state.triageFilter = 'ALL';
+            document.querySelectorAll('.triage-pill').forEach(function (b) {
+              b.classList.toggle('active', b.getAttribute('data-triage') === 'ALL');
+            });
+          }
+          renderThreadList();
+        });
+
+        // Thread selection
+        document.getElementById('threadList').addEventListener('click', function (e) {
+          var card = e.target.closest('[data-guardian-id]');
+          if (!card) return;
+          selectGuardian(card.getAttribute('data-guardian-id'));
+        });
+
+        // Chat header: student link + language mode toggle
+        document.getElementById('chatHeader').addEventListener('click', function (e) {
+          var studentLink = e.target.closest('[data-student-id]');
+          if (studentLink) {
+            e.preventDefault();
+            navigateToStudent(studentLink.getAttribute('data-student-id'));
+            return;
+          }
+          var modeBtn = e.target.closest('[data-lang-mode]');
+          if (modeBtn) {
+            state.langViewMode = modeBtn.getAttribute('data-lang-mode') || 'BILINGUAL';
+            renderActiveThread();
+          }
+        });
+
+        // Inspector student link
+        document.getElementById('inspectorCustodyCard').addEventListener('click', function (e) {
+          var studentLink = e.target.closest('[data-student-id]');
+          if (studentLink) {
+            e.preventDefault();
+            navigateToStudent(studentLink.getAttribute('data-student-id'));
+          }
+        });
+
+        // Context banner actions (#161 excuse relay & unreached liaison assignment)
+        document.getElementById('chatContextBanner').addEventListener('click', async function (e) {
+          var relayBtn = e.target.closest('#btnRelayExcuse');
+          if (relayBtn) {
+            var orig = relayBtn.innerHTML;
+            relayBtn.disabled = true;
+            relayBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Relaying...</span>';
+            try {
+              var att = state.attendanceRecords.find(function (a) { return a.studentName === 'Jayden Brooks' || String(a.status).indexOf('ABSENT') > -1; });
+              if (att) {
+                att.status = 'EXCUSED_ABSENT';
+                att.excuseReasonCode = 'MEDICAL_VERIFIED';
+                if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function' && att.id && att.id.indexOf('att-') !== 0) {
+                  await window.rapiderApi.updateById('EduAttendanceRecord', att.id, {
+                    status: 'EXCUSED_ABSENT',
+                    excuseReasonCode: 'MEDICAL_VERIFIED'
+                  });
+                  if (typeof window.rapiderApi.clearCache === 'function') window.rapiderApi.clearCache('EduAttendanceRecord');
+                }
+              }
+              var g = getActiveGuardian();
+              if (g && state.threadsByGuardianId[g.id]) {
+                state.threadsByGuardianId[g.id].push({
+                  id: 'sys-relay-' + Date.now(),
+                  direction: 'system',
+                  senderName: '#161 SIS Attendance Sync',
+                  body: 'Parent medical excuse verified by Mr. Marcus Vance and relayed to #161 SIS. Jayden Brooks Period 1 updated to EXCUSED_ABSENT.',
+                  locale: 'en',
+                  timestamp: new Date().toISOString(),
+                  channelMeta: 'SIS Command Verified · FOIA Archived',
+                  status: 'DELIVERED'
+                });
+              }
+              renderTopStatusStrip();
+              renderActiveThread();
+              showToast('Relayed medical excuse to #161 SIS (EXCUSED_ABSENT).', 'ok');
+            } catch (err) {
+              showToast('Could not update #161 attendance: ' + (err && err.message ? err.message : 'Network error'), 'error');
+            } finally {
+              relayBtn.disabled = false;
+              relayBtn.innerHTML = orig;
+            }
+            return;
+          }
+
+          var liaisonBtn = e.target.closest('#btnAssignLiaison');
+          if (liaisonBtn) {
+            var activeG = getActiveGuardian();
+            if (activeG) {
+              state.liaisonAssignedIds[activeG.id] = true;
+              renderActiveThread();
+              showToast('Assigned Bilingual Liaison Mr. David Morales to ' + activeG.guardianName + ' (CASE-161-411).', 'ok');
+            }
+          }
+        });
+
+        // Chat stream inline language flip & safety escalate button
+        document.getElementById('chatStream').addEventListener('click', function (e) {
+          var flipBtn = e.target.closest('[data-toggle-msg-id]');
+          if (flipBtn) {
+            var mid = flipBtn.getAttribute('data-toggle-msg-id');
+            state.expandedOriginalIds[mid] = !state.expandedOriginalIds[mid];
+            if (state.langViewMode === 'BILINGUAL') {
+              state.langViewMode = 'ENGLISH';
+            }
+            renderActiveThread();
+            return;
+          }
+          var escBtn = e.target.closest('[data-escalate-msg]');
+          if (escBtn) {
+            openSafetyModal('safetyKeywordPattern');
+          }
+        });
+
+        // Quick templates in composer
+        document.querySelectorAll('.quick-chip').forEach(function (chip) {
+          chip.addEventListener('click', function () {
+            var tpl = chip.getAttribute('data-template');
+            var g = getActiveGuardian();
+            var sName = g ? g.studentName.split(' ')[0] : 'your child';
+            var map = {
+              homework: 'Hello! ' + sName + ' does not need to bring the science experiment kit home tonight. We will keep it safely in Room 204 for tomorrow.',
+              museum: 'Friendly reminder: please sign Friday\'s Natural History Museum permission slip before Thursday at 5:00 PM.',
+              conference: 'Looking forward to our 15-minute parent-teacher conference on Thursday at 4:00 PM with live interpreter support confirmed.',
+              attendance: 'Thank you for letting us know about this morning\'s appointment. I have relayed your note to the attendance office.',
+              safety_test: 'Please check in with us today — another student mentioned feeling unsafe due to repeated bullying near the lockers.'
+            };
+            var input = document.getElementById('composerInput');
+            input.value = map[tpl] || '';
+            renderComposerState(g);
+            renderInspectorRail(g);
+            input.focus();
+          });
+        });
+
+        // Live composer updates
+        document.getElementById('composerInput').addEventListener('input', function () {
+          var g = getActiveGuardian();
+          renderComposerState(g);
+          renderInspectorRail(g);
+        });
+
+        // Tone Check button
+        document.getElementById('btnRunToneCoach').addEventListener('click', function () {
+          var g = getActiveGuardian();
+          var draft = document.getElementById('composerInput').value;
+          var coach = analyzeDraftToneAndSafety(draft);
+          renderInspectorRail(g);
+          showToast('AI Tone Coach: Grade ' + coach.grade + ' readability · ' + coach.toneLabel + '.', 'info');
+        });
+
+        // Apply coach rewrite (human-in-the-loop: fills textarea, never auto-sends)
+        document.getElementById('btnApplyCoachRewrite').addEventListener('click', function () {
+          if (!state.pendingRewriteText) return;
+          var input = document.getElementById('composerInput');
+          input.value = state.pendingRewriteText;
+          var g = getActiveGuardian();
+          renderComposerState(g);
+          renderInspectorRail(g);
+          showToast('Applied clearer Grade 6–8 translation-friendly wording. Review and click Send when ready.', 'info');
+        });
+
+        // Send Translated Message
+        document.getElementById('btnSendMessage').addEventListener('click', async function () {
+          var g = getActiveGuardian();
+          if (!g || g.nonContactRestriction) return;
+
+          var input = document.getElementById('composerInput');
+          var text = (input.value || '').trim();
+          if (!text) {
+            showToast('Enter a message before sending.', 'error');
+            input.focus();
+            return;
+          }
+
+          var btn = document.getElementById('btnSendMessage');
+          var origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Sending...</span>';
+
+          try {
+            var mode = document.getElementById('deliveryModeSelect').value;
+            var coach = analyzeDraftToneAndSafety(text);
+            var translated = translatePreviewText(text, g.preferredLanguageCode);
+            var status = mode === 'QUEUED_QUIET_HOURS' ? 'QUEUED_QUIET_HOURS' : 'DELIVERED';
+            var channelMeta = 'Masked Relay ' + g.relayMask + ' · ' + coach.encoding + ' (' + coach.segments + ' seg) · ' +
+              (status === 'QUEUED_QUIET_HOURS' ? 'Queued Quiet Hours (07:30)' : 'Delivered');
+
+            var newMsg = {
+              id: 'msg-' + Date.now(),
+              direction: 'outbound',
+              senderName: (g.educatorName || 'Educator') + ' (' + (g.sectionCode || 'EDU') + ')',
+              body: text,
+              translatedTarget: g.preferredLanguageCode === 'en' ? '' : translated,
+              locale: g.preferredLanguageCode || 'en',
+              timestamp: new Date().toISOString(),
+              channelMeta: channelMeta,
+              status: status
+            };
+
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              await window.rapiderApi.create('MktSmsMessage', {
+                name: 'Two-Way Reply (' + g.guardianName + ')',
+                purpose: 'TWO_WAY_EDUCATOR_CHAT',
+                body: g.preferredLanguageCode === 'en' ? text : translated,
+                locale: g.preferredLanguageCode || 'en',
+                consentPurpose: 'TWO_WAY_EDUCATOR_CHAT',
+                senderId: g.relayMask || '+14155550901',
+                shortLinkPolicy: 'NO_LINKS',
+                scheduledAt: new Date().toISOString(),
+                timezone: 'America/Los_Angeles',
+                encoding: coach.encoding === 'UCS-2' ? 'UCS_2' : 'GSM_7',
+                estimatedSegments: coach.segments,
+                status: status
+              });
+              if (typeof window.rapiderApi.clearCache === 'function') window.rapiderApi.clearCache('MktSmsMessage');
+              if (typeof window.rapiderApi.broadcast === 'function') window.rapiderApi.broadcast('RECORD_CREATED', { entity: 'MktSmsMessage' });
+            }
+
+            if (!state.threadsByGuardianId[g.id]) state.threadsByGuardianId[g.id] = [];
+            state.threadsByGuardianId[g.id].push(newMsg);
+            input.value = '';
+
+            renderTopStatusStrip();
+            renderThreadList();
+            renderActiveThread();
+            showToast(status === 'QUEUED_QUIET_HOURS'
+              ? 'Queued translated reply for 07:30 Quiet Hours delivery.'
+              : 'Translated message delivered via masked relay to ' + g.guardianName + '.', 'ok');
+          } catch (err) {
+            showToast('Failed to send message: ' + (err && err.message ? err.message : 'Unexpected error'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        // Save guardian SMS endpoint (<rapider-phone-input>)
+        document.getElementById('btnSaveGuardianPhone').addEventListener('click', async function () {
+          var g = getActiveGuardian();
+          if (!g || g.nonContactRestriction) return;
+
+          var phoneEl = document.getElementById('guardianRelayPhone');
+          var nextPhone = getPhoneElValue(phoneEl);
+          if (!nextPhone) {
+            showToast('Please enter a valid international phone number.', 'error');
+            return;
+          }
+
+          var btn = document.getElementById('btnSaveGuardianPhone');
+          var origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving...</span>';
+
+          try {
+            g.phoneE164 = nextPhone;
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function' && g.id && g.id.indexOf('grd-') !== 0) {
+              await window.rapiderApi.updateById('EduGuardianLink', g.id, { phoneE164: nextPhone });
+              if (typeof window.rapiderApi.clearCache === 'function') window.rapiderApi.clearCache('EduGuardianLink');
+            }
+            renderInspectorRail(g);
+            showToast('Updated masked SMS endpoint for ' + g.guardianName + ' to ' + nextPhone + '.', 'ok');
+          } catch (err) {
+            showToast('Could not update phone endpoint: ' + (err && err.message ? err.message : 'Error'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        // Safety escalation modal & action
+        document.getElementById('btnEscalateSafety').addEventListener('click', function () {
+          var draft = document.getElementById('composerInput').value;
+          var coach = analyzeDraftToneAndSafety(draft);
+          openSafetyModal(coach.matchedKeywords.join(', '));
+        });
+
+        document.getElementById('btnCloseSafetyDialog').addEventListener('click', function () {
+          document.getElementById('safetyEscalateDialog').close();
+        });
+        document.getElementById('btnCancelSafety').addEventListener('click', function () {
+          document.getElementById('safetyEscalateDialog').close();
+        });
+
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          var btn = document.getElementById('rapiderConfirmOkBtn');
+          var origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Escalating...</span>';
+          try {
+            var g = getActiveGuardian();
+            var note = document.getElementById('safetyNoteInput').value.trim() || 'Safety keyword flagged in two-way family messaging.';
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              await window.rapiderApi.create('EduSuccessCase', {
+                studentId: g ? g.studentId : '',
+                alertSource: 'SAFETY_KEYWORD_163',
+                stage: 'OPEN_COUNSELOR_REVIEW',
+                severity: 'HIGH',
+                summary: note,
+                status: 'OPEN'
+              });
+              if (typeof window.rapiderApi.clearCache === 'function') window.rapiderApi.clearCache('EduSuccessCase');
+            }
+            if (g && state.threadsByGuardianId[g.id]) {
+              state.threadsByGuardianId[g.id].push({
+                id: 'sys-safety-' + Date.now(),
+                direction: 'system',
+                senderName: 'Safety Governance · Home WorkItem Routed',
+                body: 'Escalated to Campus Counselor Ms. Priya Nair and #161 Success Case queue. Transcript locked for 7-year FOIA archive.',
+                locale: 'en',
+                timestamp: new Date().toISOString(),
+                channelMeta: 'Home WorkItem Created · High Priority',
+                status: 'ESCALATED'
+              });
+            }
+            document.getElementById('safetyNoteInput').value = '';
+            document.getElementById('safetyEscalateDialog').close();
+            renderActiveThread();
+            showToast('Safety flag routed to Counselor Ms. Priya Nair & #161 Success Case.', 'ok');
+          } catch (err) {
+            showToast('Escalation error: ' + (err && err.message ? err.message : 'Failed'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        // New Family Message dialog
+        document.getElementById('btnNewMessage').addEventListener('click', function () {
+          populateNewMessageModal();
+          document.getElementById('newMessageDialog').showModal();
+        });
+        document.getElementById('btnCloseNewMsgDialog').addEventListener('click', function () {
+          document.getElementById('newMessageDialog').close();
+        });
+        document.getElementById('btnCancelNewMsg').addEventListener('click', function () {
+          document.getElementById('newMessageDialog').close();
+        });
+
+        document.getElementById('newMessageForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var gid = document.getElementById('newMsgGuardianSelect').value;
+          var draft = document.getElementById('newMsgDraftInput').value.trim();
+          if (!gid) return;
+          document.getElementById('newMessageDialog').close();
+          selectGuardian(gid);
+          var composer = document.getElementById('composerInput');
+          if (composer && draft) {
+            composer.value = draft;
+            var g = getActiveGuardian();
+            renderComposerState(g);
+            renderInspectorRail(g);
+          }
+          document.getElementById('newMsgDraftInput').value = '';
+          showToast('Loaded draft into masked conversation. Review AI Tone Coach and click Send.', 'info');
+        });
+
+        // Ask Rapider contextual AI query
+        document.getElementById('btnAskRapider').addEventListener('click', function () {
+          var g = getActiveGuardian();
+          var prompt = 'Draft a warm, Grade 6-readable response to ' + (g ? g.guardianName : 'Linh Nguyen') + '\'s thread, check Quiet Hours policy POL-EDU-01, and verify Carlos Rivera remains hard-blocked.';
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'classroom-management-and-parent-communication',
+              route: 'family-messages',
+              recordId: g ? g.id : null,
+              recordSummary: g ? (g.guardianName + ' (' + g.studentName + ')') : '',
+              prompt: prompt
+            });
+          }
+          if (g && !g.nonContactRestriction) {
+            var input = document.getElementById('composerInput');
+            if (input && !input.value.trim()) {
+              input.value = 'Hello ' + g.guardianName.split(' ')[0] + '! Maya does not need to bring the science kit home tonight — we will keep it ready in Room 204 for tomorrow\'s lab.';
+              renderComposerState(g);
+              renderInspectorRail(g);
+            }
+          }
+          showToast('Ask Rapider drafted a Grade 6-readable reply grounded in POL-EDU-01 and thread history.', 'info');
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', async function () {
+        setupDialogLightDismiss();
+        bindEvents();
+        await hydrateDomainData();
+        renderTopStatusStrip();
+        renderThreadList();
+        renderActiveThread();
+        setTimeout(ensurePhoneComponentFallback, 160);
+      });
+    })();
+  </script>
+</body>
+</html>

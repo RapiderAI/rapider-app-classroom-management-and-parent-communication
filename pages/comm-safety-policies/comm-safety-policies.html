@@ -1,0 +1,3387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiet Hours &amp; Safety Audit — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5641cc;
+      --accent-soft: #f0ecfb;
+      --accent-border: #dcd5fa;
+      --hero-bg: #252840;
+      --hero-border: #333756;
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d8deea;
+      --ok: #16805c;
+      --ok-soft: #e7f6f0;
+      --ok-border: #b8e6d5;
+      --warn: #b4690e;
+      --warn-soft: #fff4e5;
+      --warn-border: #f3d7ad;
+      --danger: #c2364a;
+      --danger-soft: #fdecee;
+      --danger-border: #f2cfd5;
+      --info: #2d6ca8;
+      --info-soft: #ebf3fb;
+      --info-border: #c9def5;
+      --radius-card: 14px;
+      --radius-sm: 9px;
+      --radius-tag: 5px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    :where(a:any-link, button, select, input, textarea):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+    }
+
+    .suite-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--accent-border);
+    }
+
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+    }
+
+    .suite-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #67728a;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--subtle);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: #f3f0ff;
+      color: #53389e;
+      font-weight: 600;
+    }
+
+    .nav-item svg, .nav-item i {
+      width: 15px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .sidebar-foot strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Workspace */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 24px 32px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background: var(--subtle);
+      border-color: #c7d0e0;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover {
+      background: #a92b3d;
+      border-color: #a92b3d;
+    }
+
+    .btn.soft-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .btn.soft-accent:hover { background: #e6defa; }
+
+    .btn.soft-warn {
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+      color: var(--warn);
+    }
+
+    .btn.soft-warn:hover { background: #fbe8cb; }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag-ok { background: var(--ok-soft); color: var(--ok); }
+    .tag-warn { background: var(--warn-soft); color: var(--warn); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-neutral { background: #eef1f7; color: #556177; }
+
+    /* Top 3-Card Governance Posture Banner */
+    .governance-top {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+    }
+
+    .hero-card {
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-tag);
+      background: rgba(22, 128, 92, 0.24);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      color: #a7f3d0;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .hero-main-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-kpi-val {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.7px;
+      line-height: 1.15;
+      color: #ffffff;
+    }
+
+    .hero-meta {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .timeline-24h {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .timeline-bar-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      display: flex;
+      position: relative;
+    }
+
+    .timeline-seg-quiet-am {
+      background: #8b78f4;
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .timeline-seg-active {
+      background: #34d399;
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .timeline-seg-quiet-pm {
+      background: #8b78f4;
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .timeline-labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.7);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-breakdown-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .metric-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .metric-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .metric-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .metric-val {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .metric-detail {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+    .metric-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .metric-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .metric-link:hover { text-decoration: underline; }
+
+    /* Campus Policy Selector Strip */
+    .section-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .policy-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .policy-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+    }
+
+    .policy-card:hover {
+      border-color: var(--border-strong);
+      background: var(--subtle);
+    }
+
+    .policy-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .policy-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .policy-code {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .policy-card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .policy-card-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Two-Column Control Center (.grid.two) */
+    .control-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+      margin-bottom: 20px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 20px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.25px;
+    }
+
+    .panel-desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .form-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input:not([type="checkbox"]):not([type="radio"]),
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    .field input:not([type="checkbox"]):not([type="radio"]):focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.14);
+    }
+
+    .window-calc-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Accessible Toggle Switch Rows */
+    .toggle-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+    }
+
+    .toggle-copy {
+      min-width: 0;
+    }
+
+    .toggle-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .toggle-hint {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    input[type="checkbox"][switch].policy-switch {
+      accent-color: var(--accent);
+      margin: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      width: 44px;
+      height: 24px;
+    }
+
+    html.no-native-switch input[type="checkbox"][switch].policy-switch {
+      appearance: none;
+      -webkit-appearance: none;
+      position: relative;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      border: 1px solid #94a3b8;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+
+    html.no-native-switch input[type="checkbox"][switch].policy-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.25);
+      transition: transform 0.18s ease;
+    }
+
+    html.no-native-switch input[type="checkbox"][switch].policy-switch:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    html.no-native-switch input[type="checkbox"][switch].policy-switch:checked::after {
+      transform: translateX(20px);
+    }
+
+    input[type="checkbox"][switch].policy-switch:focus-visible {
+      outline: 3px solid var(--accent-hover);
+      outline-offset: 3px;
+    }
+
+    /* Urgent Override Box */
+    .override-box {
+      padding: 14px;
+      border-radius: 11px;
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .override-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .override-box-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .override-box-title i { color: var(--warn); }
+
+    .override-card-item {
+      background: var(--card);
+      border: 1px solid var(--warn-border);
+      border-radius: 9px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .savebar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .savebar-status {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .savebar-status.dirty {
+      color: var(--warn);
+      font-weight: 600;
+    }
+
+    .savebar-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Right Column Stack */
+    .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .keyword-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .keyword-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .keyword-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--danger);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 11px;
+      line-height: 1;
+    }
+
+    .keyword-add-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .keyword-add-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      font-size: 13px;
+    }
+
+    .scanner-box {
+      padding: 13px;
+      border-radius: 11px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scanner-presets {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preset-pill {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .preset-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .scanner-box textarea {
+      width: 100%;
+      min-height: 68px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      resize: vertical;
+      font-size: 12.5px;
+    }
+
+    .scanner-result {
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .scanner-result.flagged {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+    }
+
+    .scanner-result.clear {
+      background: var(--ok-soft);
+      border-color: var(--ok-border);
+    }
+
+    mark.safety-hit {
+      background: #fecdd3;
+      color: #881337;
+      padding: 0 3px;
+      border-radius: 3px;
+      font-weight: 700;
+    }
+
+    /* Custody & FERPA Gate Cards */
+    .gate-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gate-item {
+      padding: 12px 13px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .gate-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .student-nav-link {
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .student-nav-link:hover { text-decoration: underline; }
+
+    /* Bottom FOIA Audit Archive Panel */
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 12px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      min-width: 260px;
+      flex: 1;
+      max-width: 400px;
+    }
+
+    .search-box i {
+      color: var(--muted);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      width: 100%;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .filter-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      border: 0;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: var(--card);
+      color: var(--accent);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.08);
+    }
+
+    .filter-select {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .bilingual-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--subtle);
+    }
+
+    /* Active Filter Tags Bar */
+    .active-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+    }
+
+    .active-filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 11px;
+    }
+
+    .clear-all-link {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .clear-all-link:hover { text-decoration: underline; }
+
+    /* Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+    }
+
+    table.audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 980px;
+      background: var(--card);
+    }
+
+    table.audit-table th {
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--subtle);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.audit-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 13px;
+    }
+
+    table.audit-table tbody tr:last-child td { border-bottom: 0; }
+    table.audit-table tbody tr:hover { background: #fafbfe; }
+
+    .transcript-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-width: 420px;
+    }
+
+    .transcript-original {
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .transcript-en {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 5px 8px;
+      border-left: 2px solid var(--accent-border);
+      background: var(--subtle);
+      border-radius: 0 6px 6px 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-card);
+      background: var(--subtle);
+    }
+
+    .empty-state h3 {
+      margin: 8px 0 4px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Native Dialogs (Centered under Tailwind preflight + Scroll Containment) */
+    dialog {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      background: var(--card);
+      color: var(--ink);
+      width: min(640px, calc(100vw - 32px));
+      max-height: calc(100vh - 48px);
+      overflow-y: auto;
+      box-shadow: 0 22px 48px rgba(23, 33, 55, 0.22);
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(23, 33, 55, 0.48);
+      backdrop-filter: blur(2px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dialog-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dialog-close:hover {
+      background: var(--subtle);
+      color: var(--ink);
+    }
+
+    .dialog-body {
+      padding: 18px 20px;
+    }
+
+    .dialog-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--subtle);
+    }
+
+    .proof-kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .proof-kv {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+    }
+
+    .proof-kv-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .proof-kv-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .ai-response-box {
+      padding: 13px 14px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    /* Toast */
+    .toast-region {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 380px;
+    }
+
+    .toast-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      border: 1px solid var(--hero-border);
+      font-size: 12.5px;
+      box-shadow: 0 10px 26px rgba(23, 33, 55, 0.25);
+    }
+
+    .toast-item.ok i { color: #34d399; }
+    .toast-item.warn i { color: #fbbf24; }
+    .toast-item.danger i { color: #fb7185; }
+    .toast-item.info i { color: #93c5fd; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1240px) {
+      .governance-top { grid-template-columns: 1fr; }
+      .policy-selector-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .control-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: minmax(0, 1fr) !important; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 248px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 18px 16px 40px; }
+      .policy-selector-grid,
+      .form-fields,
+      .proof-kv-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <style data-stage1-host-width-fix="true">
+    html, body { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
+    .shell, .layout, .ds-shell { width: 100% !important; max-width: 100% !important; }
+    .shell > main, .layout > main, .ds-shell > main, main.main, main.ds-main {
+      width: 100% !important; min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important;
+    }
+    .shell > main > .page, .layout > main > .page, .ds-shell > main > .page,
+    main > .page, main > .ds-page, .page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="sidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <span class="suite-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="suite-title">Classroom &amp; Family</div>
+          <div class="suite-sub">Oakridge EDU Suite</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Classroom">
+        <div class="nav-group-label">Classroom</div>
+        <a class="nav-item" href="#/classroom-pulse" data-route="classroom-pulse">
+          <i class="fas fa-bolt" aria-hidden="true"></i><span>Classroom &amp; PBIS Live</span>
+        </a>
+        <a class="nav-item" href="#/portfolio-moderation" data-route="portfolio-moderation">
+          <i class="fas fa-layer-group" aria-hidden="true"></i><span>Student Portfolios</span>
+        </a>
+        <a class="nav-item" href="#/behavior-ledger" data-route="behavior-ledger">
+          <i class="fas fa-clipboard-list" aria-hidden="true"></i><span>Behavior &amp; SEL History</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Family Engagement">
+        <div class="nav-group-label">Family Engagement</div>
+        <a class="nav-item" href="#/stories-broadcasts" data-route="stories-broadcasts">
+          <i class="fas fa-bullhorn" aria-hidden="true"></i><span>Class &amp; School Stories</span>
+        </a>
+        <a class="nav-item" href="#/family-messages" data-route="family-messages">
+          <i class="fas fa-comments" aria-hidden="true"></i><span>Two-Way Family Inbox</span>
+        </a>
+        <a class="nav-item" href="#/slips-conferences" data-route="slips-conferences">
+          <i class="fas fa-file-signature" aria-hidden="true"></i><span>Slips, Sign-Ups &amp; Conferences</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Governance">
+        <div class="nav-group-label">Governance</div>
+        <a class="nav-item" href="#/engagement-analytics" data-route="engagement-analytics">
+          <i class="fas fa-chart-line" aria-hidden="true"></i><span>Walk-the-Halls Analytics</span>
+        </a>
+        <a class="nav-item" href="#/rubrics-templates" data-route="rubrics-templates">
+          <i class="fas fa-award" aria-hidden="true"></i><span>PBIS Rubrics &amp; Templates</span>
+        </a>
+        <a class="nav-item active" href="#/comm-safety-policies" data-route="comm-safety-policies" aria-current="page">
+          <i class="fas fa-shield-alt" aria-hidden="true"></i><span>Quiet Hours &amp; Safety Audit</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>#161 SIS &amp; FERPA Live</strong>
+        Append-only 7-year FOIA archiving, non-contact custody blocks, and Quiet Hours hold queues stay active across campuses.
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;max-width:1580px;margin:0 auto;padding:24px 32px 48px;box-sizing:border-box">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" aria-label="Open navigation">
+              <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div>
+              <span class="eyebrow">EDU · COMMUNICATION GOVERNANCE &amp; COMPLIANCE</span>
+              <h1 class="page-title">Quiet Hours &amp; Safety Audit</h1>
+              <p class="subtitle">Govern campus Quiet Hours windows, supervised Grade 6–12 messaging, Principal urgent override gates, #161 custody and FERPA pre-flight checks, and append-only 7-year FOIA message exports.</p>
+            </div>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span>Ask Rapider</span>
+            </button>
+            <a class="btn" href="#/family-messages">
+              <i class="fas fa-comments" aria-hidden="true"></i><span>Family Inbox</span>
+            </a>
+            <button type="button" class="btn primary" id="btnNewPolicy" style="color: #ffffff !important;">
+              <i class="fas fa-plus" aria-hidden="true"></i><span>New Campus Policy</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Top 3-Card Governance Posture Strip -->
+        <section class="governance-top" aria-label="Campus communication safety and quiet hours posture">
+          <div class="hero-card">
+            <div class="hero-head">
+              <span class="hero-eyebrow">Campus Quiet Hours &amp; Retention Posture</span>
+              <span class="hero-pill" id="heroPolicyPill">
+                <i class="fas fa-shield-check" aria-hidden="true"></i><span id="heroPillText">4 Active Policies · 7-Yr Immutable Lock</span>
+              </span>
+            </div>
+            <div class="hero-main-row">
+              <div class="hero-kpi-val tabular" id="heroQuietWindow">17:30 – 07:30</div>
+              <div class="hero-meta" id="heroCampusMeta">POL-EDU-01 · Oakridge Elementary &amp; Middle Campus · Weekends Quiet</div>
+            </div>
+            <div class="timeline-24h">
+              <div class="timeline-bar-track" role="img" aria-label="24-hour quiet hours and daytime delivery window split">
+                <div class="timeline-seg-quiet-am" id="segQuietAm" style="width: 31.25%;"></div>
+                <div class="timeline-seg-active" id="segActiveDay" style="width: 41.67%;"></div>
+                <div class="timeline-seg-quiet-pm" id="segQuietPm" style="width: 27.08%;"></div>
+              </div>
+              <div class="timeline-labels tabular">
+                <span>00:00 Quiet</span>
+                <span id="timelineActiveSpan">Active Delivery: 07:30 – 17:30</span>
+                <span id="timelineHeldBadge">20:45 Inbound vi SMS Held -&gt; 07:30</span>
+              </div>
+            </div>
+            <div class="hero-breakdown-row tabular">
+              <span class="hero-chip" id="chipActiveCount">4 Active Campus Policies</span>
+              <span class="hero-chip" id="chipRetention">7 Years FOIA Retention</span>
+              <span class="hero-chip">100% Masked SMS Relays</span>
+            </div>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-head">
+              <span class="metric-title">Custody &amp; FERPA Hard-Block Gate</span>
+              <span class="tag tag-ok"><i class="fas fa-lock" aria-hidden="true"></i> 100% Enforced</span>
+            </div>
+            <div>
+              <div class="metric-val tabular" id="metricGateStatus">100% Active</div>
+              <div class="metric-detail" id="metricGateDetail">1 Non-Contact Custody Block (Carlos Rivera) · 1 FERPA Directory Opt-Out (Mateo Delgado) · 1 Photo Hold (PORT-2026-305).</div>
+            </div>
+            <div class="metric-foot">
+              <button type="button" class="btn btn-sm soft-accent" id="btnInspectGate">
+                <i class="fas fa-user-shield" aria-hidden="true"></i><span>Inspect Pre-Flight Gate</span>
+              </button>
+              <a class="metric-link" href="#/portfolio-moderation">
+                <span>FERPA Holds</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-head">
+              <span class="metric-title">Safety Scan &amp; Override Queue</span>
+              <span class="tag tag-warn"><i class="fas fa-bolt" aria-hidden="true"></i> Real-Time Scan</span>
+            </div>
+            <div>
+              <div class="metric-val tabular" id="metricSafetyQueue">1 Override · 1 Queued SMS</div>
+              <div class="metric-detail" id="metricSafetyDetail">STR-2026-105 (#WI-814) awaiting Principal bypass approval · 1 Vietnamese SMS queued until 07:30.</div>
+            </div>
+            <div class="metric-foot">
+              <button type="button" class="btn btn-sm soft-warn" id="btnFocusScanner">
+                <i class="fas fa-magnifying-glass" aria-hidden="true"></i><span>Test Keyword Rule</span>
+              </button>
+              <a class="metric-link" href="#/stories-broadcasts">
+                <span>Urgent Queue</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Campus Policy Selector Strip -->
+        <section class="policy-selector-section" aria-label="Campus communication policies">
+          <div class="section-head-row">
+            <div>
+              <h2 class="section-title"><i class="fas fa-building-shield" aria-hidden="true"></i><span>Campus Communication Policies (EduCommPolicy)</span></h2>
+              <div class="section-sub">Select a campus or district policy to tune Quiet Hours, supervised Grade 6–12 messaging, and safety keyword scan patterns.</div>
+            </div>
+            <span class="tag tag-info tabular" id="policySelectorCount">4 Policies Loaded</span>
+          </div>
+          <div class="policy-selector-grid" id="policySelectorGrid"></div>
+          <div class="empty-state hidden" id="policyEmptyState">
+            <i class="fas fa-shield-alt fa-2x" style="color: var(--muted);" aria-hidden="true"></i>
+            <h3>No communication policies configured for this campus</h3>
+            <p>Create a baseline Quiet Hours, custody pre-flight, and 7-year FOIA retention policy to govern educator-guardian messaging.</p>
+            <button type="button" class="btn primary" id="btnEmptyCreatePolicy" style="color: #ffffff !important;">
+              <i class="fas fa-plus" aria-hidden="true"></i><span>Create Campus Policy</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Two-Column Control Center -->
+        <section class="control-grid" aria-label="Policy controls and safety guardrails">
+          <!-- Left Column: Quiet Hours, Supervised Chat & Urgent Override Rules -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">Quiet Hours &amp; Supervised Messaging Controls</h2>
+                <p class="panel-desc">Deterministic delivery hold rules across <code class="mono">projectChannelMessage</code> threads and <code class="mono">MKT</code> SMS/email relays.</p>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span class="tag tag-info tabular" id="editingPolicyCodeTag">POL-EDU-01</span>
+                <span class="tag tag-neutral tabular" id="editingPolicyVersionTag">v1</span>
+              </div>
+            </div>
+
+            <form id="policyConfigForm">
+              <div class="form-fields">
+                <div class="field full">
+                  <label for="editPolicyName">Policy Name</label>
+                  <input type="text" id="editPolicyName" required placeholder="e.g. Oakridge Elementary & Middle Standard Quiet Hours & FERPA Shield">
+                </div>
+
+                <div class="field">
+                  <label for="editCampusName">Campus / Facility Scope (HrLocation)</label>
+                  <select id="editCampusName"></select>
+                </div>
+
+                <div class="field">
+                  <label for="editPolicyStatus">Policy Status</label>
+                  <select id="editPolicyStatus">
+                    <option value="ACTIVE">ACTIVE — Enforced Live</option>
+                    <option value="DRAFT">DRAFT — Staged Review</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="editQuietStart">Quiet Hours Start (Local Time)</label>
+                  <input type="time" id="editQuietStart" required>
+                </div>
+
+                <div class="field">
+                  <label for="editQuietEnd">Quiet Hours End (Local Time)</label>
+                  <input type="time" id="editQuietEnd" required>
+                </div>
+
+                <div class="field">
+                  <label for="editRetentionYears">FOIA Archive Retention Window</label>
+                  <select id="editRetentionYears">
+                    <option value="5">5 Years (Minimum District Standard)</option>
+                    <option value="7">7 Years (Recommended FOIA &amp; Child Safety)</option>
+                    <option value="10">10 Years (Extended Legal Hold)</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="editCustodyGate">Custody &amp; FERPA Pre-Flight Rule</label>
+                  <input type="text" id="editCustodyGate" readonly class="mono" style="background:var(--subtle);color:var(--muted);">
+                </div>
+              </div>
+
+              <div class="window-calc-pill tabular" id="quietWindowCalcBanner">
+                <span><i class="fas fa-moon" style="color:var(--accent);margin-right:6px;" aria-hidden="true"></i><strong id="quietDurationLabel">14h 00m</strong> nightly quiet window — off-hours guardian messages held silently until <strong id="quietReleaseLabel">07:30</strong>.</span>
+                <span class="tag tag-ok">Auto-Queue Active</span>
+              </div>
+
+              <div class="toggle-stack">
+                <div class="toggle-row">
+                  <div class="toggle-copy">
+                    <label class="toggle-label" for="toggleQuietWeekends">Quiet Weekends Enforcement</label>
+                    <span class="toggle-hint">Hold non-urgent Saturday/Sunday push notifications until Monday <span id="weekendReleaseTime">07:30</span> while preserving inbound translated transcripts.</span>
+                  </div>
+                  <input type="checkbox" switch role="switch" id="toggleQuietWeekends" class="policy-switch">
+                </div>
+
+                <div class="toggle-row">
+                  <div class="toggle-copy">
+                    <label class="toggle-label" for="toggleStudentChat">Supervised Grade 6–12 Direct Educator Chat</label>
+                    <span class="toggle-hint">Allow middle/high learners (Grades 6–12) to message assigned section teachers in audited channels. Elementary K–5 direct messaging stays locked off.</span>
+                  </div>
+                  <input type="checkbox" switch role="switch" id="toggleStudentChat" class="policy-switch">
+                </div>
+              </div>
+
+              <!-- Urgent Broadcast Override Governance Box -->
+              <div class="override-box" aria-label="Urgent Quiet Hours Override Governance">
+                <div class="override-box-head">
+                  <span class="override-box-title"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>Urgent Quiet-Hours Override Governance (CMP-015)</span></span>
+                  <span class="tag tag-warn">CAMPUS_ADMIN or WorkItem Required</span>
+                </div>
+                <div style="font-size:12.5px;color:var(--ink);line-height:1.45;">
+                  Standard classroom broadcasts queue during Quiet Hours. Dispatching an <code class="mono">URGENT_SAFETY</code> override requires <code class="mono">CAMPUS_ADMIN</code> authority (Principal Dr. Marcus Sterling) or an approved Home <code class="mono">WorkItem</code>.
+                </div>
+                <div id="urgentOverrideList"></div>
+              </div>
+
+              <div class="savebar">
+                <div class="savebar-status" id="savebarStatus">
+                  <i class="fas fa-check-circle" style="color:var(--ok);" aria-hidden="true"></i>
+                  <span>All changes synced with active policy</span>
+                </div>
+                <div class="savebar-actions">
+                  <button type="button" class="btn btn-sm" id="btnResetPolicy">
+                    <i class="fas fa-rotate-left" aria-hidden="true"></i><span>Reset</span>
+                  </button>
+                  <button type="submit" class="btn primary" id="btnSavePolicy" style="color: #ffffff !important;">
+                    <i class="fas fa-save" aria-hidden="true"></i><span>Save Policy Changes</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Column: Safety Keyword Rules & Custody/FERPA Pre-Flight Matrix -->
+          <div class="right-stack">
+            <!-- Safety Keyword Patterns & Live Scanner -->
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Safety Keyword Rules &amp; WorkItem Scanner</h2>
+                  <p class="panel-desc">Real-time pattern matching routes child-safety hits to Counselor Ms. Priya Nair via Home <code class="mono">WorkItem</code> &amp; <code class="mono">#161</code>.</p>
+                </div>
+                <span class="tag tag-danger"><i class="fas fa-radar" aria-hidden="true"></i> <span id="keywordCountBadge">5 Patterns</span></span>
+              </div>
+
+              <div class="keyword-chips" id="keywordChipList" aria-label="Configured safety keyword patterns"></div>
+
+              <div class="keyword-add-row">
+                <input type="text" id="inputNewKeyword" placeholder="Add safety keyword pattern (e.g. cyberbully, self-harm)..." aria-label="New safety keyword pattern">
+                <button type="button" class="btn btn-sm soft-accent" id="btnAddKeyword">
+                  <i class="fas fa-plus" aria-hidden="true"></i><span>Add Pattern</span>
+                </button>
+              </div>
+
+              <div class="scanner-box">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:12.5px;color:var(--ink);">Test <code class="mono">commSafetyArchiveAndKeywordScanWorkflow</code></strong>
+                  <div class="scanner-presets">
+                    <button type="button" class="preset-pill" data-scan-preset="bullying">Grade 7 Bullying Sample</button>
+                    <button type="button" class="preset-pill" data-scan-preset="quiethours">20:45 Quiet Hours SMS</button>
+                    <button type="button" class="preset-pill" data-scan-preset="clean">Clean Lab Update</button>
+                  </div>
+                </div>
+                <textarea id="scannerTestInput" aria-label="Message text to scan for safety keywords">Coach Vance, two peers kept making a threat and bullying remarks in the Grade 7 lab hallway after Robotics practice.</textarea>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                  <span style="font-size:11.5px;color:var(--muted);">Emits <code class="mono">edu.comm.safetyFlagged.v1</code> on match</span>
+                  <button type="button" class="btn btn-sm primary" id="btnRunSafetyScan" style="color: #ffffff !important;">
+                    <i class="fas fa-shield-halved" aria-hidden="true"></i><span>Run Safety Scan</span>
+                  </button>
+                </div>
+                <div class="scanner-result flagged" id="scannerResultCard"></div>
+              </div>
+            </div>
+
+            <!-- Custody & FERPA Pre-Flight Matrix -->
+            <div class="panel" id="custodyFerpaGatePanel">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Custody &amp; FERPA Pre-Flight Gate (CMP-021)</h2>
+                  <p class="panel-desc">Non-overridable <code class="mono">#161 SIS</code> guardrails enforced before any broadcast, thread, slip, or photo publishes.</p>
+                </div>
+                <span class="tag tag-ok"><i class="fas fa-check-double" aria-hidden="true"></i> Hard Gate On</span>
+              </div>
+              <div class="gate-list" id="custodyFerpaGateList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Panel: Append-Only FOIA Message Archive & Safety Audit Log -->
+        <section class="panel" aria-label="Append-only FOIA message archive and safety audit log">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Append-Only FOIA Message Archive &amp; Safety Audit Log</h2>
+              <p class="panel-desc">Immutable source + translated transcript ledger across masked SMS relays, campus broadcasts, and #161 safety escalations. Records cannot be edited or deleted.</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="tag tag-neutral"><i class="fas fa-lock" aria-hidden="true"></i> Read-Only · 7-Yr FOIA Lock</span>
+              <button type="button" class="btn btn-sm" id="btnExportFoiaCsv">
+                <i class="fas fa-file-csv" aria-hidden="true"></i><span>Export FOIA (.csv)</span>
+              </button>
+              <button type="button" class="btn btn-sm primary" id="btnExportFoiaJson" style="color: #ffffff !important;">
+                <i class="fas fa-file-export" aria-hidden="true"></i><span>Export FOIA Bundle (.json)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="search-box">
+              <i class="fas fa-search" aria-hidden="true"></i>
+              <input type="search" id="auditSearchInput" placeholder="Search by audit ref, guardian, student, language, or message text..." aria-label="Search FOIA message archive">
+            </div>
+
+            <div class="filter-controls">
+              <div class="pill-group" role="group" aria-label="Filter archive by compliance category">
+                <button type="button" class="filter-pill active" data-audit-cat="ALL">All Logs</button>
+                <button type="button" class="filter-pill" data-audit-cat="QUIET_QUEUED">Quiet Hours Queued</button>
+                <button type="button" class="filter-pill" data-audit-cat="SAFETY_URGENT">Safety &amp; Urgent</button>
+                <button type="button" class="filter-pill" data-audit-cat="TRANSLATED">Multilingual</button>
+              </div>
+
+              <select id="auditChannelFilter" class="filter-select" aria-label="Filter archive by channel">
+                <option value="ALL">All Channels</option>
+                <option value="SMS_RELAY">Masked SMS Relay</option>
+                <option value="URGENT_BROADCAST">Broadcast &amp; Override</option>
+                <option value="SUPERVISED_CHAT">Supervised Chat / Case</option>
+              </select>
+
+              <label class="bilingual-check">
+                <input type="checkbox" id="toggleDualTranscript" checked>
+                <span>Show Source + Translation</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="active-filter-bar hidden" id="activeFilterTagsBar" aria-live="polite">
+            <span class="active-filter-label">Active:</span>
+            <div id="activeFilterChips" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"></div>
+            <button type="button" class="clear-all-link" id="btnClearAllFilters">
+              <i class="fas fa-times-circle" aria-hidden="true"></i><span>Clear all</span>
+            </button>
+          </div>
+
+          <div class="table-wrap" id="auditTableWrap">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>Audit Ref &amp; Timestamp</th>
+                  <th>Channel &amp; Masked Relay</th>
+                  <th>Student &amp; Household</th>
+                  <th>Source &amp; Translated Transcript</th>
+                  <th>Policy &amp; Safety Gate</th>
+                  <th>FOIA Archive Lock</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state hidden" id="auditEmptyState">
+            <i class="fas fa-archive fa-2x" style="color: var(--muted);" aria-hidden="true"></i>
+            <h3>No archived communication records match your active filters</h3>
+            <p>Adjust your search query or clear category and channel filters to inspect the full 7-year append-only FOIA ledger.</p>
+            <button type="button" class="btn btn-sm soft-accent" id="btnResetAuditEmpty">
+              <i class="fas fa-times-circle" aria-hidden="true"></i><span>Clear all filters</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create Campus Policy Dialog -->
+  <dialog id="newPolicyDialog" closedby="any" aria-labelledby="newPolicyDialogTitle">
+    <form id="newPolicyForm">
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="newPolicyDialogTitle">Create Campus Communication Policy</h2>
+        <button type="button" class="dialog-close" data-close-dialog="newPolicyDialog" aria-label="Close dialog">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <div class="form-fields">
+          <div class="field">
+            <label for="newPolicyCode">Policy Code</label>
+            <input type="text" id="newPolicyCode" required value="POL-EDU-05" placeholder="POL-EDU-05">
+          </div>
+          <div class="field">
+            <label for="newPolicyCampus">Campus / Facility</label>
+            <select id="newPolicyCampus"></select>
+          </div>
+          <div class="field full">
+            <label for="newPolicyName">Policy Name</label>
+            <input type="text" id="newPolicyName" required placeholder="e.g. Summer Enrichment Quiet Hours & Custody Shield">
+          </div>
+          <div class="field">
+            <label for="newQuietStart">Quiet Hours Start</label>
+            <input type="time" id="newQuietStart" value="18:00" required>
+          </div>
+          <div class="field">
+            <label for="newQuietEnd">Quiet Hours End</label>
+            <input type="time" id="newQuietEnd" value="07:30" required>
+          </div>
+          <div class="field">
+            <label for="newRetentionYears">Archive Retention (Years)</label>
+            <select id="newRetentionYears">
+              <option value="7" selected>7 Years (FOIA Standard)</option>
+              <option value="5">5 Years</option>
+              <option value="10">10 Years</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="newKeywordsInput">Safety Keyword Patterns (comma-separated)</label>
+            <input type="text" id="newKeywordsInput" value="self-harm, bullying, threat, weapon, unsafe">
+          </div>
+        </div>
+        <div class="toggle-stack" style="margin-bottom:0;">
+          <div class="toggle-row">
+            <div class="toggle-copy">
+              <label class="toggle-label" for="newQuietWeekends">Enforce Quiet Weekends</label>
+              <span class="toggle-hint">Silence weekend notifications until Monday morning release.</span>
+            </div>
+            <input type="checkbox" switch role="switch" id="newQuietWeekends" class="policy-switch" checked>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-copy">
+              <label class="toggle-label" for="newAllowStudentChat">Supervised Grade 6–12 Educator Chat</label>
+              <span class="toggle-hint">Enable audited secondary teacher-student messaging with real-time keyword scans.</span>
+            </div>
+            <input type="checkbox" switch role="switch" id="newAllowStudentChat" class="policy-switch" checked>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" data-close-dialog="newPolicyDialog">Cancel</button>
+        <button type="submit" class="btn primary" id="btnCreatePolicySubmit" style="color: #ffffff !important;">
+          <i class="fas fa-plus" aria-hidden="true"></i><span>Create Policy</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Read-Only Audit Proof Dialog -->
+  <dialog id="auditProofDialog" closedby="any" aria-labelledby="auditProofDialogTitle">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="auditProofDialogTitle">Immutable FOIA Audit Record Proof</h2>
+      <button type="button" class="dialog-close" data-close-dialog="auditProofDialog" aria-label="Close dialog">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body" id="auditProofDialogBody"></div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" data-close-dialog="auditProofDialog">Close</button>
+    </div>
+  </dialog>
+
+  <!-- Ask Rapider Governance Audit Dialog -->
+  <dialog id="askRapiderDialog" closedby="any" aria-labelledby="askRapiderDialogTitle">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="askRapiderDialogTitle"><i class="fas fa-wand-magic-sparkles" style="color:var(--accent);margin-right:7px;" aria-hidden="true"></i>Ask Rapider — Governance &amp; Safety Audit</h2>
+      <button type="button" class="dialog-close" data-close-dialog="askRapiderDialog" aria-label="Close dialog">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div class="field" style="margin-bottom:12px;">
+        <label for="askRapiderPrompt">Governance Audit Prompt</label>
+        <textarea id="askRapiderPrompt" rows="3">Audit POL-EDU-01 Quiet Hours (17:30–07:30) and safetyKeywordPatterns, and verify append-only FOIA archive integrity across Grade 7 supervised channels.</textarea>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:12px;">
+        <button type="button" class="btn primary btn-sm" id="btnRunAiAudit" style="color: #ffffff !important;">
+          <i class="fas fa-sparkles" aria-hidden="true"></i><span>Run Grounded Policy Audit</span>
+        </button>
+      </div>
+      <div class="ai-response-box" id="askRapiderResponse"></div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" data-close-dialog="askRapiderDialog">Close</button>
+    </div>
+  </dialog>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      if (!('switch' in HTMLInputElement.prototype)) {
+        document.documentElement.classList.add('no-native-switch');
+      }
+
+      const PREVIEW_SEED = {
+        HrLocation: [
+          { id: 'loc-oak', code: 'LOC-OAK', name: 'Oakridge Elementary & Middle Campus', timeZone: 'America/Los_Angeles', locationType: 'CAMPUS', status: 'ACTIVE', isDeleted: false },
+          { id: 'loc-ath', code: 'LOC-ATH', name: 'Oakridge Athletics & Enrichment Programs', timeZone: 'America/Los_Angeles', locationType: 'FACILITY', status: 'ACTIVE', isDeleted: false },
+          { id: 'loc-stem', code: 'LOC-STEM', name: 'Westside STEM Annex', timeZone: 'America/Los_Angeles', locationType: 'CAMPUS', status: 'ACTIVE', isDeleted: false },
+          { id: 'loc-dist', code: 'LOC-DIST', name: 'Oakridge Unified District Central Office', timeZone: 'America/Los_Angeles', locationType: 'HEADQUARTERS', status: 'ACTIVE', isDeleted: false }
+        ],
+        EduCommPolicy: [
+          {
+            id: 'pol-edu-01',
+            policyCode: 'POL-EDU-01',
+            policyName: 'Oakridge Elementary & Middle Standard Quiet Hours & FERPA Shield',
+            campusLocationId: 'loc-oak',
+            campusName: 'Oakridge Elementary & Middle Campus',
+            quietHoursStartLocal: '17:30',
+            quietHoursEndLocal: '07:30',
+            quietWeekendsEnabled: true,
+            allowStudentDirectChatGrades6To12: true,
+            safetyKeywordPatterns: ['self-harm', 'bullying', 'threat', 'weapon', 'unsafe'],
+            archiveRetentionYears: 7,
+            custodyPreFlightGate: 'HARD_BLOCK_NON_CONTACT_AND_FERPA_OPTOUT',
+            status: 'ACTIVE',
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'pol-edu-02',
+            policyCode: 'POL-EDU-02',
+            policyName: 'After-School Enrichment & Athletics Extended Window Policy',
+            campusLocationId: 'loc-ath',
+            campusName: 'Oakridge Athletics & Enrichment Programs',
+            quietHoursStartLocal: '19:30',
+            quietHoursEndLocal: '07:00',
+            quietWeekendsEnabled: false,
+            allowStudentDirectChatGrades6To12: true,
+            safetyKeywordPatterns: ['injury', 'concussion', 'missing-ride', 'bullying'],
+            archiveRetentionYears: 7,
+            custodyPreFlightGate: 'HARD_BLOCK_NON_CONTACT_AND_FERPA_OPTOUT',
+            status: 'ACTIVE',
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'pol-edu-03',
+            policyCode: 'POL-EDU-03',
+            policyName: 'Oakridge Unified District Master FOIA & Emergency Override Policy',
+            campusLocationId: 'loc-dist',
+            campusName: 'Oakridge Unified District Central Office',
+            quietHoursStartLocal: '18:00',
+            quietHoursEndLocal: '07:30',
+            quietWeekendsEnabled: true,
+            allowStudentDirectChatGrades6To12: false,
+            safetyKeywordPatterns: ['self-harm', 'weapon', 'lockdown', 'custody-breach', 'harassment'],
+            archiveRetentionYears: 7,
+            custodyPreFlightGate: 'HARD_BLOCK_NON_CONTACT_AND_FERPA_OPTOUT',
+            status: 'ACTIVE',
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'pol-edu-04',
+            policyCode: 'POL-EDU-04',
+            policyName: 'Westside STEM Annex Secondary Supervised Chat Policy',
+            campusLocationId: 'loc-stem',
+            campusName: 'Westside STEM Annex',
+            quietHoursStartLocal: '18:30',
+            quietHoursEndLocal: '07:30',
+            quietWeekendsEnabled: true,
+            allowStudentDirectChatGrades6To12: true,
+            safetyKeywordPatterns: ['bullying', 'threat', 'lab-hazard', 'unsafe'],
+            archiveRetentionYears: 7,
+            custodyPreFlightGate: 'HARD_BLOCK_NON_CONTACT_AND_FERPA_OPTOUT',
+            status: 'ACTIVE',
+            version: 1,
+            isDeleted: false
+          }
+        ],
+        EduStudentProfile: [
+          { id: 'stu-sofia-rivera', studentNumber: 'STU-2026-401', fullName: 'Sofia Rivera', gradeLevelOrYear: 'Grade 4', ferpaDirectoryOptOut: false, custodyAlertFlag: true, isDeleted: false },
+          { id: 'stu-liam-chen', studentNumber: 'STU-2026-402', fullName: 'Liam Chen', gradeLevelOrYear: 'Grade 4', ferpaDirectoryOptOut: false, custodyAlertFlag: false, isDeleted: false },
+          { id: 'stu-amira-almansoor', studentNumber: 'STU-2026-701', fullName: 'Amira Al-Mansoor', gradeLevelOrYear: 'Grade 7', ferpaDirectoryOptOut: false, custodyAlertFlag: false, isDeleted: false },
+          { id: 'stu-noah-kowalski', studentNumber: 'STU-2026-403', fullName: 'Noah Kowalski', gradeLevelOrYear: 'Grade 4', ferpaDirectoryOptOut: false, custodyAlertFlag: false, isDeleted: false },
+          { id: 'stu-jayden-brooks', studentNumber: 'STU-2026-702', fullName: 'Jayden Brooks', gradeLevelOrYear: 'Grade 7', ferpaDirectoryOptOut: false, custodyAlertFlag: false, isDeleted: false },
+          { id: 'stu-maya-linata', studentNumber: 'STU-2026-404', fullName: 'Maya Lin-ata', gradeLevelOrYear: 'Grade 4', ferpaDirectoryOptOut: false, custodyAlertFlag: false, isDeleted: false },
+          { id: 'stu-mateo-delgado', studentNumber: 'STU-2026-703', fullName: 'Mateo Delgado', gradeLevelOrYear: 'Grade 7', ferpaDirectoryOptOut: true, custodyAlertFlag: false, isDeleted: false }
+        ],
+        EduGuardianLink: [
+          { id: 'grd-maria-rivera', studentId: 'stu-sofia-rivera', studentName: 'Sofia Rivera', guardianName: 'Maria Elena Rivera', phoneE164: '+14155550141', email: 'maria.rivera@example.org', hasCustody: true, pickupAuthorized: true, nonContactRestriction: false, portalAccessEnabled: true, preferredLanguageCode: 'es', reachabilityStatus: 'REACHABLE', status: 'ACTIVE', isDeleted: false },
+          { id: 'grd-carlos-rivera', studentId: 'stu-sofia-rivera', studentName: 'Sofia Rivera', guardianName: 'Carlos Rivera', phoneE164: '+14155550199', email: 'carlos.rivera@example.org', hasCustody: false, pickupAuthorized: false, nonContactRestriction: true, portalAccessEnabled: false, preferredLanguageCode: 'es', reachabilityStatus: 'CUSTODY_BLOCKED', status: 'RESTRICTED', isDeleted: false },
+          { id: 'grd-nadia-almansoor', studentId: 'stu-amira-almansoor', studentName: 'Amira Al-Mansoor', guardianName: 'Nadia Al-Mansoor', phoneE164: '+14155550143', email: 'nadia.almansoor@example.org', hasCustody: true, pickupAuthorized: true, nonContactRestriction: false, portalAccessEnabled: true, preferredLanguageCode: 'ar', reachabilityStatus: 'REACHABLE', status: 'ACTIVE', isDeleted: false },
+          { id: 'grd-derek-brooks', studentId: 'stu-jayden-brooks', studentName: 'Jayden Brooks', guardianName: 'Derek Brooks', phoneE164: '+14155550145', email: 'derek.brooks@example.org', hasCustody: true, pickupAuthorized: true, nonContactRestriction: false, portalAccessEnabled: true, preferredLanguageCode: 'en', reachabilityStatus: 'REACHABLE', status: 'ACTIVE', isDeleted: false },
+          { id: 'grd-linh-nguyen', studentId: 'stu-maya-linata', studentName: 'Maya Lin-ata', guardianName: 'Linh Nguyen', phoneE164: '+14155550146', email: 'linh.nguyen@example.org', hasCustody: true, pickupAuthorized: true, nonContactRestriction: false, portalAccessEnabled: true, preferredLanguageCode: 'vi', reachabilityStatus: 'REACHABLE', status: 'ACTIVE', isDeleted: false },
+          { id: 'grd-rosa-delgado', studentId: 'stu-mateo-delgado', studentName: 'Mateo Delgado', guardianName: 'Rosa Delgado', phoneE164: '+14155550147', email: 'rosa.delgado.old@bounced.invalid', hasCustody: true, pickupAuthorized: true, nonContactRestriction: false, portalAccessEnabled: false, preferredLanguageCode: 'es', reachabilityStatus: 'UNREACHED_BOUNCED', status: 'NEEDS_CONTACT_UPDATE', isDeleted: false }
+        ],
+        EduPortfolioArtifact: [
+          { id: 'port-305', artifactCode: 'PORT-2026-305', studentId: 'stu-jayden-brooks', studentName: 'Jayden Brooks', title: 'Group Bridge Truss Stress-Test Photo & Lab Journal', moderationStage: 'SUBMITTED_FOR_REVIEW', ferpaCleared: false, ferpaWarningNote: 'FERPA PHOTO HOLD: Tagged peer Mateo Delgado has Directory Opt-Out active', isDeleted: false }
+        ],
+        EduSuccessCase: [
+          { id: 'case-409', caseCode: 'CASE-161-409', studentId: 'stu-jayden-brooks', studentName: 'Jayden Brooks', alertSource: 'BEHAVIOR_REFERRAL_163', stage: 'OPEN_COUNSELOR_REVIEW', severity: 'HIGH', summary: 'Lab safety redirection escalation from Grade 7 STEM Robotics; restorative check-in scheduled with Ms. Priya Nair.', postedAt: '2026-05-12T14:15:00Z', status: 'OPEN', isDeleted: false },
+          { id: 'case-410', caseCode: 'CASE-161-410', studentId: 'stu-noah-kowalski', studentName: 'Noah Kowalski', alertSource: 'SEL_REFLECT_TREND', stage: 'COUNSELOR_MONITORING', severity: 'MEDIUM', summary: 'Morning SEL Reflect check-ins flagged anxiety before oral reading presentations; quiet prep support active.', postedAt: '2026-05-12T08:45:00Z', status: 'ACTIVE', isDeleted: false },
+          { id: 'case-411', caseCode: 'CASE-161-411', studentId: 'stu-mateo-delgado', studentName: 'Mateo Delgado', alertSource: 'UNREACHED_HOUSEHOLD_163', stage: 'REGISTRAR_OUTREACH', severity: 'MEDIUM', summary: 'Primary guardian email bounced and portal inactive for 30+ days; Bilingual Liaison follow-up open.', postedAt: '2026-05-10T10:30:00Z', status: 'OPEN', isDeleted: false },
+          { id: 'case-402', caseCode: 'CASE-161-402', studentId: 'stu-sofia-rivera', studentName: 'Sofia Rivera', alertSource: 'CUSTODY_ORDER_VERIFICATION', stage: 'VERIFIED_LOCKED', severity: 'LOW', summary: 'Court-ordered non-contact restriction active on non-custodial contact; outbound #163 messaging hard-blocked.', postedAt: '2026-01-15T09:00:00Z', status: 'CLOSED', isDeleted: false }
+        ],
+        EduClassroomBroadcast: [
+          { id: 'str-104', broadcastCode: 'STR-2026-104', title: 'Heat Advisory: Afternoon Outdoor PE Moved to Air-Conditioned Gym', bodyMarkdown: 'Due to the regional excessive heat watch (98°F), all afternoon recess and physical education sections will take place inside the main gymnasium with hydration stations.', scopeType: 'CAMPUS', targetName: 'Oakridge Elementary & Middle Campus', urgencyLevel: 'URGENT_SAFETY', channels: ['IN_APP', 'EMAIL', 'SMS'], translatedLanguages: '14 Home Languages Active', authorName: 'Principal Dr. Marcus Sterling', publishedAt: '2026-05-12T11:45:00Z', recipientHouseholdCount: 412, readHouseholdCount: 408, custodyExcludedCount: 6, status: 'PUBLISHED', isDeleted: false },
+          { id: 'str-105', broadcastCode: 'STR-2026-105', title: 'Bus Route 14 Afternoon Delay (25 min) — Quiet Hours Override Request', bodyMarkdown: 'District Transportation reports Route 14 northbound bus is delayed 25 minutes due to Main Street utility work. Students are supervised in the library.', scopeType: 'CAMPUS', targetName: 'Oakridge Elementary & Middle Campus', urgencyLevel: 'URGENT_SAFETY', channels: ['IN_APP', 'SMS'], translatedLanguages: 'Spanish (es), Vietnamese (vi), English (en)', authorName: 'Ms. Elena Rostova (WorkItem #WI-814 Pending)', scheduledFor: '2026-05-12T17:45:00Z', recipientHouseholdCount: 64, readHouseholdCount: 0, custodyExcludedCount: 1, status: 'PENDING_URGENT_APPROVAL', isDeleted: false }
+        ],
+        MktSmsMessage: [
+          { id: 'sms-vi-01', name: 'SMS-VI Homework Thread Inbound (Linh Nguyen)', purpose: 'TWO_WAY_MASKED_INBOUND', body: 'Cô ơi, tối nay Maya có cần mang bộ thí nghiệm về nhà không ạ?', translatedEn: 'Teacher, does Maya need to bring the science experiment kit home tonight?', locale: 'vi', senderId: '+14155550146', relayNumber: '+14155550901', scheduledAt: '2026-05-12T20:45:00Z', status: 'QUEUED_QUIET_HOURS', studentName: 'Maya Lin-ata', guardianName: 'Linh Nguyen', isDeleted: false },
+          { id: 'sms-en-truancy', name: 'SMS-EN Unexcused Absence P1 Outreach (Derek Brooks)', purpose: 'ATTENDANCE_TRUANCY_SYNC_161', body: '[Oakridge Attendance] Jayden Brooks was marked unexcused absent for Period 1 on May 12. Reply to submit a parent excuse note for #161 SIS verification.', translatedEn: '', locale: 'en', senderId: '+14155550900', relayNumber: '+14155550900', scheduledAt: '2026-05-12T09:15:00Z', status: 'DELIVERED', studentName: 'Jayden Brooks', guardianName: 'Derek Brooks', isDeleted: false },
+          { id: 'sms-es-01', name: 'SMS-ES Watershed Showcase (Maria Rivera)', purpose: 'CLASS_STORY_TRANSLATED', body: '[Oakridge G4] ¡Nuestros científicos de 4º grado construyeron filtros de agua hoy! Recuerden zapatos cómodos para el museo el viernes.', translatedEn: '[Oakridge G4] Our 4th grade scientists built water filters today! Remember comfortable shoes for the museum on Friday.', locale: 'es', senderId: '+14155550901', relayNumber: '+14155550901', scheduledAt: '2026-05-12T15:10:00Z', status: 'DELIVERED', studentName: 'Sofia Rivera', guardianName: 'Maria Elena Rivera', isDeleted: false },
+          { id: 'sms-ar-01', name: 'SMS-AR Robotics Invitational (Nadia Al-Mansoor)', purpose: 'GRADE_BROADCAST_TRANSLATED', body: '[Oakridge G7] ندعو العائلات لحضور عرض الروبوتات المستقل يوم الأربعاء الساعة 4:00 مساءً في الصالة الرياضية.', translatedEn: '[Oakridge G7] Families are invited to the Autonomous Robotics Showcase Wednesday at 4:00 PM in the gymnasium.', locale: 'ar', senderId: '+14155550902', relayNumber: '+14155550902', scheduledAt: '2026-05-11T16:00:00Z', status: 'DELIVERED', studentName: 'Amira Al-Mansoor', guardianName: 'Nadia Al-Mansoor', isDeleted: false },
+          { id: 'sms-en-heat', name: 'SMS-EN Campus Heat Advisory Urgent Broadcast', purpose: 'URGENT_SAFETY_OVERRIDE', body: '[Oakridge URGENT] Heat watch (98°F): All afternoon PE & recess moved indoors to the main AC gymnasium with hydration stations.', translatedEn: '', locale: 'en', senderId: '+14155550900', relayNumber: '+14155550900', scheduledAt: '2026-05-12T11:45:00Z', status: 'DELIVERED', studentName: 'Campus-Wide (412 Households)', guardianName: '6 Custody-Excluded Contacts Omitted', isDeleted: false }
+        ]
+      };
+
+      const state = {
+        policies: [],
+        locations: [],
+        students: [],
+        guardians: [],
+        portfolios: [],
+        successCases: [],
+        broadcasts: [],
+        smsMessages: [],
+        selectedPolicyId: null,
+        draftPolicy: null,
+        dirty: false,
+        auditSearch: '',
+        auditCategory: 'ALL',
+        auditChannel: 'ALL',
+        showDualTranscript: true,
+        auditRecords: [],
+        usingHostApi: false
+      };
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function showToast(type, message) {
+        const region = document.getElementById('toastRegion');
+        if (!region) return;
+        const iconMap = {
+          ok: 'fa-check-circle',
+          warn: 'fa-triangle-exclamation',
+          danger: 'fa-circle-xmark',
+          info: 'fa-circle-info'
+        };
+        const item = document.createElement('div');
+        item.className = 'toast-item ' + (type || 'info');
+        item.innerHTML = '<i class="fas ' + (iconMap[type] || iconMap.info) + '" aria-hidden="true"></i><span>' + esc(message) + '</span>';
+        region.appendChild(item);
+        setTimeout(() => {
+          item.remove();
+        }, 3800);
+      }
+      window.showToast = showToast;
+
+      function safeArray(arr) {
+        return Array.isArray(arr) ? arr.filter(r => r && r.isDeleted !== true) : [];
+      }
+
+      async function fetchModelSWR(modelName, fallbackKey) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const res = await window.rapiderApi.findSWR(modelName, {});
+            const clean = safeArray(res);
+            if (clean.length > 0 || modelName === 'EduCommPolicy') {
+              return { rows: clean, fromApi: true };
+            }
+          } catch (err) {
+            // Fall through to preview seed when host API is unavailable in standalone preview
+          }
+        }
+        return { rows: safeArray(PREVIEW_SEED[fallbackKey || modelName]), fromApi: false };
+      }
+
+      function parseHm(hhmm) {
+        const m = String(hhmm || '17:30').match(/^(\d{1,2}):(\d{2})$/);
+        if (!m) return 17 * 60 + 30;
+        return Math.min(23, Math.max(0, Number(m[1]))) * 60 + Math.min(59, Math.max(0, Number(m[2])));
+      }
+
+      function calcQuietDuration(startHm, endHm) {
+        const s = parseHm(startHm);
+        const e = parseHm(endHm);
+        const mins = e <= s ? (1440 - s + e) : (e - s);
+        const hrs = Math.floor(mins / 60);
+        const rem = mins % 60;
+        return {
+          totalMinutes: mins,
+          label: hrs + 'h ' + String(rem).padStart(2, '0') + 'm',
+          startMins: s,
+          endMins: e
+        };
+      }
+
+      function formatUtcTime(iso) {
+        if (!iso) return '2026-05-12 00:00';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso);
+        return d.toISOString().replace('T', ' ').slice(0, 16) + 'Z';
+      }
+
+      function findStudentIdByName(name) {
+        if (!name) return '';
+        const target = String(name).trim().toLowerCase();
+        const hit = state.students.find(s => String(s.fullName || '').toLowerCase() === target);
+        return hit ? hit.id : '';
+      }
+
+      function navigateToStudent(studentId) {
+        if (!studentId) return;
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(['student-engagement-detail', studentId]);
+        } else {
+          window.location.hash = '#/student-engagement-detail/' + encodeURIComponent(studentId);
+        }
+      }
+
+      function getSelectedPolicy() {
+        return state.policies.find(p => p.id === state.selectedPolicyId) || state.policies[0] || null;
+      }
+
+      function setDraftFromPolicy(policy) {
+        if (!policy) {
+          state.draftPolicy = null;
+          return;
+        }
+        state.draftPolicy = {
+          ...policy,
+          safetyKeywordPatterns: Array.isArray(policy.safetyKeywordPatterns) ? [...policy.safetyKeywordPatterns] : []
+        };
+        state.dirty = false;
+      }
+
+      function updateSavebarState(dirty) {
+        state.dirty = Boolean(dirty);
+        const statusEl = document.getElementById('savebarStatus');
+        if (!statusEl) return;
+        if (state.dirty) {
+          statusEl.className = 'savebar-status dirty';
+          statusEl.innerHTML = '<i class="fas fa-circle-dot" aria-hidden="true"></i><span>Unsaved changes staged — click Save Policy Changes to enforce</span>';
+        } else {
+          statusEl.className = 'savebar-status';
+          statusEl.innerHTML = '<i class="fas fa-check-circle" style="color:var(--ok);" aria-hidden="true"></i><span>All changes synced with active policy</span>';
+        }
+      }
+
+      function renderHeroAndMetrics() {
+        const pol = state.draftPolicy || getSelectedPolicy();
+        const activeCount = state.policies.filter(p => p.status !== 'ARCHIVED').length;
+        const retention = pol ? (pol.archiveRetentionYears || 7) : 7;
+
+        const heroPillText = document.getElementById('heroPillText');
+        const chipActive = document.getElementById('chipActiveCount');
+        const chipRet = document.getElementById('chipRetention');
+        if (heroPillText) heroPillText.textContent = activeCount + ' Active Policies · ' + retention + '-Yr Immutable Lock';
+        if (chipActive) chipActive.textContent = activeCount + ' Active Campus Policies';
+        if (chipRet) chipRet.textContent = retention + ' Years FOIA Retention';
+
+        if (pol) {
+          const start = pol.quietHoursStartLocal || '17:30';
+          const end = pol.quietHoursEndLocal || '07:30';
+          const weekendTxt = pol.quietWeekendsEnabled ? 'Weekends Quiet' : 'Weekend Coaching Alerts On';
+          const winEl = document.getElementById('heroQuietWindow');
+          const metaEl = document.getElementById('heroCampusMeta');
+          if (winEl) winEl.textContent = start + ' – ' + end;
+          if (metaEl) metaEl.textContent = (pol.policyCode || 'POL-EDU') + ' · ' + (pol.campusName || 'Campus Policy') + ' · ' + weekendTxt;
+
+          const dur = calcQuietDuration(start, end);
+          const amPct = Math.max(5, Math.min(48, (dur.endMins / 1440) * 100));
+          const pmPct = Math.max(5, Math.min(48, ((1440 - dur.startMins) / 1440) * 100));
+          const actPct = Math.max(10, 100 - amPct - pmPct);
+          const segAm = document.getElementById('segQuietAm');
+          const segAct = document.getElementById('segActiveDay');
+          const segPm = document.getElementById('segQuietPm');
+          if (segAm) segAm.style.width = amPct.toFixed(2) + '%';
+          if (segAct) segAct.style.width = actPct.toFixed(2) + '%';
+          if (segPm) segPm.style.width = pmPct.toFixed(2) + '%';
+
+          const actSpan = document.getElementById('timelineActiveSpan');
+          const heldBadge = document.getElementById('timelineHeldBadge');
+          if (actSpan) actSpan.textContent = 'Active Delivery: ' + end + ' – ' + start;
+          if (heldBadge) heldBadge.textContent = '20:45 Inbound vi SMS Held -> ' + end;
+        }
+
+        const restrictedGuardians = state.guardians.filter(g => g.nonContactRestriction === true);
+        const ferpaOptOutStudents = state.students.filter(s => s.ferpaDirectoryOptOut === true);
+        const ferpaPhotoHolds = state.portfolios.filter(p => p.ferpaCleared === false);
+        const gateDetailEl = document.getElementById('metricGateDetail');
+        if (gateDetailEl) {
+          const gNames = restrictedGuardians.map(g => g.guardianName).join(', ') || '0 Blocked';
+          const sNames = ferpaOptOutStudents.map(s => s.fullName).join(', ') || '0 Opt-Outs';
+          const pCodes = ferpaPhotoHolds.map(p => p.artifactCode).join(', ') || 'None';
+          gateDetailEl.textContent =
+            restrictedGuardians.length + ' Non-Contact Custody Block (' + gNames + ') · ' +
+            ferpaOptOutStudents.length + ' FERPA Directory Opt-Out (' + sNames + ') · ' +
+            ferpaPhotoHolds.length + ' Photo Hold (' + pCodes + ').';
+        }
+
+        const pendingOverrides = state.broadcasts.filter(b => b.status === 'PENDING_URGENT_APPROVAL');
+        const queuedSms = state.smsMessages.filter(m => m.status === 'QUEUED_QUIET_HOURS');
+        const safetyQueueEl = document.getElementById('metricSafetyQueue');
+        const safetyDetailEl = document.getElementById('metricSafetyDetail');
+        if (safetyQueueEl) {
+          safetyQueueEl.textContent = pendingOverrides.length + ' Override · ' + queuedSms.length + ' Queued SMS';
+        }
+        if (safetyDetailEl) {
+          const ovCode = pendingOverrides[0] ? pendingOverrides[0].broadcastCode : 'None';
+          const qLocale = queuedSms[0] ? queuedSms[0].locale : 'vi';
+          safetyDetailEl.textContent = ovCode + ' (#WI-814) awaiting Principal bypass approval · ' + queuedSms.length + ' (' + qLocale + ') SMS queued until 07:30.';
+        }
+      }
+
+      function renderPolicySelector() {
+        const grid = document.getElementById('policySelectorGrid');
+        const empty = document.getElementById('policyEmptyState');
+        const countBadge = document.getElementById('policySelectorCount');
+        if (!grid || !empty) return;
+
+        if (countBadge) {
+          countBadge.textContent = state.policies.length + (state.policies.length === 1 ? ' Policy Loaded' : ' Policies Loaded');
+        }
+
+        if (state.policies.length === 0) {
+          grid.innerHTML = '';
+          grid.classList.add('hidden');
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        grid.classList.remove('hidden');
+        empty.classList.add('hidden');
+
+        grid.innerHTML = state.policies.map(pol => {
+          const isSelected = pol.id === state.selectedPolicyId;
+          const kwCount = Array.isArray(pol.safetyKeywordPatterns) ? pol.safetyKeywordPatterns.length : 0;
+          const chatTag = pol.allowStudentDirectChatGrades6To12
+            ? '<span class="tag tag-info">G6–12 Supervised</span>'
+            : '<span class="tag tag-neutral">Staff-Guardian Only</span>';
+          return (
+            '<button type="button" class="policy-card' + (isSelected ? ' active' : '') + '" data-select-policy="' + esc(pol.id) + '" aria-pressed="' + (isSelected ? 'true' : 'false') + '">' +
+              '<div class="policy-card-top">' +
+                '<span class="policy-code mono">' + esc(pol.policyCode || 'POL-EDU') + '</span>' +
+                '<span class="tag ' + (pol.status === 'ACTIVE' ? 'tag-ok' : 'tag-warn') + '">' + esc(pol.status || 'ACTIVE') + '</span>' +
+              '</div>' +
+              '<div class="policy-card-title">' + esc(pol.campusName || pol.policyName) + '</div>' +
+              '<div class="policy-card-meta tabular">' +
+                '<span><i class="fas fa-moon" style="color:var(--accent);margin-right:4px;" aria-hidden="true"></i>' + esc(pol.quietHoursStartLocal) + '–' + esc(pol.quietHoursEndLocal) + '</span>' +
+                '<span>' + kwCount + ' keywords</span>' +
+              '</div>' +
+              '<div class="policy-card-meta">' +
+                chatTag +
+                '<span class="tabular">' + esc(pol.archiveRetentionYears || 7) + 'y FOIA</span>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+      }
+
+      function populateCampusSelects() {
+        const editSel = document.getElementById('editCampusName');
+        const newSel = document.getElementById('newPolicyCampus');
+        const options = state.locations.map(loc =>
+          '<option value="' + esc(loc.name) + '" data-loc-id="' + esc(loc.id) + '">' + esc(loc.name) + ' (' + esc(loc.code || 'LOC') + ')</option>'
+        ).join('');
+        if (editSel) editSel.innerHTML = options;
+        if (newSel) newSel.innerHTML = options;
+      }
+
+      function renderPolicyEditor() {
+        const pol = state.draftPolicy;
+        if (!pol) return;
+
+        document.getElementById('editingPolicyCodeTag').textContent = pol.policyCode || 'POL-EDU';
+        document.getElementById('editingPolicyVersionTag').textContent = 'v' + (pol.version || 1);
+        document.getElementById('editPolicyName').value = pol.policyName || '';
+
+        const campusSel = document.getElementById('editCampusName');
+        if (campusSel) {
+          const hasMatch = Array.from(campusSel.options).some(o => o.value === pol.campusName);
+          if (!hasMatch && pol.campusName) {
+            const extra = document.createElement('option');
+            extra.value = pol.campusName;
+            extra.textContent = pol.campusName;
+            campusSel.appendChild(extra);
+          }
+          campusSel.value = pol.campusName || '';
+        }
+
+        document.getElementById('editPolicyStatus').value = pol.status || 'ACTIVE';
+        document.getElementById('editQuietStart').value = pol.quietHoursStartLocal || '17:30';
+        document.getElementById('editQuietEnd').value = pol.quietHoursEndLocal || '07:30';
+        document.getElementById('editRetentionYears').value = String(pol.archiveRetentionYears || 7);
+        document.getElementById('editCustodyGate').value = pol.custodyPreFlightGate || 'HARD_BLOCK_NON_CONTACT_AND_FERPA_OPTOUT';
+        document.getElementById('toggleQuietWeekends').checked = Boolean(pol.quietWeekendsEnabled);
+        document.getElementById('toggleStudentChat').checked = Boolean(pol.allowStudentDirectChatGrades6To12);
+
+        updateQuietDurationReadout();
+        renderUrgentOverrides();
+        renderKeywordChips();
+        runSafetyScanner();
+      }
+
+      function updateQuietDurationReadout() {
+        const start = document.getElementById('editQuietStart').value || '17:30';
+        const end = document.getElementById('editQuietEnd').value || '07:30';
+        const dur = calcQuietDuration(start, end);
+        document.getElementById('quietDurationLabel').textContent = dur.label;
+        document.getElementById('quietReleaseLabel').textContent = end;
+        document.getElementById('weekendReleaseTime').textContent = end;
+      }
+
+      function renderUrgentOverrides() {
+        const container = document.getElementById('urgentOverrideList');
+        if (!container) return;
+        const urgentRows = state.broadcasts.filter(b => b.urgencyLevel === 'URGENT_SAFETY');
+        if (urgentRows.length === 0) {
+          container.innerHTML = '<div style="font-size:12px;color:var(--muted);">No urgent Quiet-Hours overrides pending or dispatched.</div>';
+          return;
+        }
+        container.innerHTML = urgentRows.map(b => {
+          const isPending = b.status === 'PENDING_URGENT_APPROVAL';
+          return (
+            '<div class="override-card-item">' +
+              '<div style="min-width:0;flex:1;">' +
+                '<div style="font-size:12.5px;font-weight:700;color:var(--ink);">' +
+                  '<span class="mono" style="color:var(--accent);margin-right:6px;">' + esc(b.broadcastCode) + '</span>' + esc(b.title) +
+                '</div>' +
+                '<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">' +
+                  esc(b.authorName) + ' · ' + esc(b.recipientHouseholdCount) + ' households (' + esc(b.custodyExcludedCount || 0) + ' custody excluded)' +
+                '</div>' +
+              '</div>' +
+              '<div style="display:flex;align-items:center;gap:6px;">' +
+                '<span class="tag ' + (isPending ? 'tag-warn' : 'tag-ok') + '">' + esc(b.status) + '</span>' +
+                '<a class="btn btn-sm" href="#/stories-broadcasts">Review</a>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function renderKeywordChips() {
+        const list = document.getElementById('keywordChipList');
+        const badge = document.getElementById('keywordCountBadge');
+        const pol = state.draftPolicy;
+        if (!list || !pol) return;
+        const patterns = Array.isArray(pol.safetyKeywordPatterns) ? pol.safetyKeywordPatterns : [];
+        if (badge) badge.textContent = patterns.length + (patterns.length === 1 ? ' Pattern' : ' Patterns');
+
+        if (patterns.length === 0) {
+          list.innerHTML = '<span style="font-size:12px;color:var(--muted);">No safety keywords configured yet. Add patterns below to activate real-time WorkItem scanning.</span>';
+          return;
+        }
+
+        list.innerHTML = patterns.map((kw, idx) =>
+          '<span class="keyword-chip">' +
+            '<i class="fas fa-tag" aria-hidden="true"></i>' +
+            '<span>' + esc(kw) + '</span>' +
+            '<button type="button" data-remove-kw="' + idx + '" aria-label="Remove keyword ' + esc(kw) + '" title="Remove pattern"><i class="fas fa-times" aria-hidden="true"></i></button>' +
+          '</span>'
+        ).join('');
+      }
+
+      function highlightMatches(text, patterns) {
+        let escaped = esc(text);
+        if (!patterns || patterns.length === 0) return escaped;
+        const valid = patterns.map(p => String(p || '').trim()).filter(Boolean);
+        if (valid.length === 0) return escaped;
+        const regexStr = valid.map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+        const re = new RegExp('(' + regexStr + ')', 'gi');
+        return escaped.replace(re, '<mark class="safety-hit">$1</mark>');
+      }
+
+      function runSafetyScanner() {
+        const inputEl = document.getElementById('scannerTestInput');
+        const resultEl = document.getElementById('scannerResultCard');
+        const pol = state.draftPolicy || getSelectedPolicy();
+        if (!inputEl || !resultEl || !pol) return;
+
+        const text = inputEl.value || '';
+        const patterns = Array.isArray(pol.safetyKeywordPatterns) ? pol.safetyKeywordPatterns : [];
+        const matched = patterns.filter(p => p && text.toLowerCase().includes(p.toLowerCase()));
+
+        if (matched.length > 0) {
+          resultEl.className = 'scanner-result flagged';
+          resultEl.innerHTML =
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">' +
+              '<strong style="color:var(--danger);"><i class="fas fa-siren-on" aria-hidden="true"></i> Safety Flag Triggered (' + matched.length + ' match' + (matched.length > 1 ? 'es' : '') + ')</strong>' +
+              '<span class="tag tag-danger">Home WorkItem -> Ms. Priya Nair</span>' +
+            '</div>' +
+            '<div style="margin-bottom:6px;">' + highlightMatches(text, matched) + '</div>' +
+            '<div style="font-size:11.5px;color:var(--ink);">Deterministic Route: Creates high-priority Counselor Home <code class="mono">WorkItem</code>, emits <code class="mono">edu.comm.safetyFlagged.v1</code>, and links <code class="mono">#161 EduSuccessCase</code>.</div>';
+        } else {
+          resultEl.className = 'scanner-result clear';
+          resultEl.innerHTML =
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px;">' +
+              '<strong style="color:var(--ok);"><i class="fas fa-check-circle" aria-hidden="true"></i> No Safety Keywords Matched</strong>' +
+              '<span class="tag tag-ok">Standard Append-Only Archive</span>' +
+            '</div>' +
+            '<div style="font-size:12px;color:var(--ink);">Message routes through Quiet Hours (' + esc(pol.quietHoursStartLocal) + '–' + esc(pol.quietHoursEndLocal) + ') and archives immutably for ' + esc(pol.archiveRetentionYears || 7) + ' years.</div>';
+        }
+      }
+
+      function renderCustodyAndFerpaGate() {
+        const container = document.getElementById('custodyFerpaGateList');
+        if (!container) return;
+
+        const restricted = state.guardians.filter(g => g.nonContactRestriction === true);
+        const ferpaStudents = state.students.filter(s => s.ferpaDirectoryOptOut === true);
+        const unreached = state.guardians.filter(g => g.reachabilityStatus === 'UNREACHED_BOUNCED');
+        const holds = state.portfolios.filter(p => p.ferpaCleared === false);
+
+        const items = [];
+
+        restricted.forEach(g => {
+          const stuId = g.studentId || findStudentIdByName(g.studentName);
+          items.push(
+            '<div class="gate-item">' +
+              '<div class="gate-item-top">' +
+                '<div><span class="tag tag-danger"><i class="fas fa-ban" aria-hidden="true"></i> CUSTODY HARD BLOCK</span> <strong style="margin-left:4px;">' + esc(g.guardianName) + '</strong></div>' +
+                '<span class="mono" style="font-size:11px;color:var(--muted);">CASE-161-402</span>' +
+              '</div>' +
+              '<div style="font-size:12.5px;color:var(--ink);">' +
+                'Student: <button type="button" class="student-nav-link" style="border:0;background:transparent;padding:0;" data-nav-student="' + esc(stuId) + '">' + esc(g.studentName) + '</button> · <code class="mono">nonContactRestriction: true</code>, <code class="mono">portalAccessEnabled: false</code>. Zero stories, slips, or relays delivered.' +
+              '</div>' +
+            '</div>'
+          );
+        });
+
+        ferpaStudents.forEach(s => {
+          const holdArt = holds[0];
+          items.push(
+            '<div class="gate-item">' +
+              '<div class="gate-item-top">' +
+                '<div><span class="tag tag-warn"><i class="fas fa-eye-slash" aria-hidden="true"></i> FERPA PHOTO OPT-OUT</span> <button type="button" class="student-nav-link" style="border:0;background:transparent;padding:0;margin-left:4px;" data-nav-student="' + esc(s.id) + '">' + esc(s.fullName) + '</button></div>' +
+                '<span class="mono" style="font-size:11px;color:var(--muted);">' + esc(s.studentNumber || 'STU-2026-703') + '</span>' +
+              '</div>' +
+              '<div style="font-size:12.5px;color:var(--ink);">' +
+                'Suppresses directory export &amp; blocks multi-student portfolio publishing' + (holdArt ? ' (currently holding <strong class="mono">' + esc(holdArt.artifactCode) + '</strong> until cropped)' : '') + '.' +
+              '</div>' +
+            '</div>'
+          );
+        });
+
+        unreached.forEach(g => {
+          const stuId = g.studentId || findStudentIdByName(g.studentName);
+          items.push(
+            '<div class="gate-item">' +
+              '<div class="gate-item-top">' +
+                '<div><span class="tag tag-info"><i class="fas fa-envelope-open-text" aria-hidden="true"></i> UNREACHED HOUSEHOLD</span> <strong style="margin-left:4px;">' + esc(g.guardianName) + '</strong></div>' +
+                '<span class="mono" style="font-size:11px;color:var(--muted);">CASE-161-411</span>' +
+              '</div>' +
+              '<div style="font-size:12.5px;color:var(--ink);">' +
+                'Student: <button type="button" class="student-nav-link" style="border:0;background:transparent;padding:0;" data-nav-student="' + esc(stuId) + '">' + esc(g.studentName) + '</button> · Email bounced (<span class="mono">' + esc(g.email) + '</span>); Bilingual Liaison follow-up open in <a href="#/engagement-analytics" style="color:var(--accent);font-weight:600;">Walk-the-Halls</a>.' +
+              '</div>' +
+            '</div>'
+          );
+        });
+
+        container.innerHTML = items.join('') || '<div class="gate-item">All custody and FERPA gates verified with zero pending alerts.</div>';
+      }
+
+      function buildAuditLedger() {
+        const records = [];
+        const activePol = getSelectedPolicy() || state.policies[0];
+        const retentionYears = activePol ? (activePol.archiveRetentionYears || 7) : 7;
+        const patterns = activePol && Array.isArray(activePol.safetyKeywordPatterns) ? activePol.safetyKeywordPatterns : ['self-harm', 'bullying', 'threat', 'weapon', 'unsafe'];
+
+        // 1. MktSmsMessage records
+        state.smsMessages.forEach((sms, idx) => {
+          const isQuiet = sms.status === 'QUEUED_QUIET_HOURS';
+          const isUrgent = sms.purpose === 'URGENT_SAFETY_OVERRIDE';
+          const studentId = findStudentIdByName(sms.studentName);
+          records.push({
+            auditCode: 'AUD-SMS-' + String(201 + idx),
+            timestamp: formatUtcTime(sms.scheduledAt),
+            channelType: isUrgent ? 'URGENT_BROADCAST' : 'SMS_RELAY',
+            channelLabel: isUrgent ? 'Urgent SMS Broadcast' : 'Masked SMS Relay',
+            relayNumber: sms.senderId || '+14155550901',
+            studentId,
+            studentName: sms.studentName || 'Section / Campus Roster',
+            householdName: sms.guardianName || sms.name,
+            locale: sms.locale || 'en',
+            sourceText: sms.body || '',
+            translatedText: sms.translatedEn || (sms.locale && sms.locale !== 'en' ? '[Auto-translated to English for educator & FOIA compliance inspection]' : ''),
+            category: isQuiet ? 'QUIET_QUEUED' : (isUrgent ? 'SAFETY_URGENT' : (sms.locale && sms.locale !== 'en' ? 'TRANSLATED' : 'STANDARD')),
+            gateBadge: isQuiet ? 'Held Until 07:30 (POL-EDU-01)' : (isUrgent ? 'Principal Override Approved' : 'Custody Screened · Clean'),
+            gateTone: isQuiet ? 'warn' : (isUrgent ? 'info' : 'ok'),
+            retentionYears,
+            matchedKeywords: patterns.filter(p => (sms.body || '').toLowerCase().includes(p.toLowerCase())),
+            custodyExcludedNote: isUrgent ? '6 non-contact guardians excluded' : 'Custodial link verified'
+          });
+        });
+
+        // 2. Pending / Urgent EduClassroomBroadcast records
+        state.broadcasts.forEach((br, idx) => {
+          const isPending = br.status === 'PENDING_URGENT_APPROVAL';
+          records.push({
+            auditCode: br.broadcastCode || ('AUD-BRD-' + (301 + idx)),
+            timestamp: formatUtcTime(br.publishedAt || br.scheduledFor),
+            channelType: 'URGENT_BROADCAST',
+            channelLabel: 'Omnichannel Story / Alert',
+            relayNumber: 'IN_APP + EMAIL + SMS',
+            studentId: '',
+            studentName: br.targetName || 'Campus Broadcast',
+            householdName: br.authorName || 'Educator',
+            locale: 'multi',
+            sourceText: br.title + ' — ' + (br.bodyMarkdown || ''),
+            translatedText: 'Translations: ' + (br.translatedLanguages || 'Auto-Translated'),
+            category: 'SAFETY_URGENT',
+            gateBadge: isPending ? 'WorkItem #WI-814 Pending Override' : 'Principal Override Dispatched',
+            gateTone: isPending ? 'warn' : 'ok',
+            retentionYears,
+            matchedKeywords: [],
+            custodyExcludedNote: (br.custodyExcludedCount || 0) + ' non-contact guardian(s) excluded automatically'
+          });
+        });
+
+        // 3. Supervised Grade 6-12 Keyword Scan + #161 Success Cases
+        records.push({
+          auditCode: 'AUD-SAFE-702',
+          timestamp: '2026-05-12 16:18Z',
+          channelType: 'SUPERVISED_CHAT',
+          channelLabel: 'Supervised G7 Student Chat',
+          relayNumber: 'CH-G7-STEM-112',
+          studentId: findStudentIdByName('Jayden Brooks'),
+          studentName: 'Jayden Brooks',
+          householdName: 'Derek Brooks · Coach Marcus Vance',
+          locale: 'en',
+          sourceText: 'Two peers kept making a threat and bullying remarks in the lab hallway after Robotics practice.',
+          translatedText: 'Safety Scanner Hit: [threat, bullying] -> Routed WorkItem to Ms. Priya Nair & linked CASE-161-409',
+          category: 'SAFETY_URGENT',
+          gateBadge: 'Keyword Flagged · WorkItem Created',
+          gateTone: 'danger',
+          retentionYears,
+          matchedKeywords: ['threat', 'bullying'],
+          custodyExcludedNote: 'Counselor + Principal notified in real time'
+        });
+
+        state.successCases.filter(c => c.caseCode === 'CASE-161-402').forEach(c => {
+          records.push({
+            auditCode: c.caseCode,
+            timestamp: formatUtcTime(c.postedAt),
+            channelType: 'SUPERVISED_CHAT',
+            channelLabel: '#161 Custody Audit Lock',
+            relayNumber: 'SIS-GATE-161',
+            studentId: c.studentId || findStudentIdByName(c.studentName),
+            studentName: c.studentName || 'Sofia Rivera',
+            householdName: 'Carlos Rivera (Blocked) · Maria Elena Rivera (Custodial)',
+            locale: 'es',
+            sourceText: c.summary || 'Court-ordered non-contact restriction verified.',
+            translatedText: 'Outbound #163 & MKT relays deterministically blocked for Carlos Rivera.',
+            category: 'SAFETY_URGENT',
+            gateBadge: 'Hard Custody Block Verified',
+            gateTone: 'danger',
+            retentionYears,
+            matchedKeywords: [],
+            custodyExcludedNote: 'nonContactRestriction = true enforced'
+          });
+        });
+
+        state.auditRecords = records;
+      }
+
+      function getFilteredAuditRecords() {
+        const term = state.auditSearch.trim().toLowerCase();
+        return state.auditRecords.filter(rec => {
+          if (state.auditCategory === 'QUIET_QUEUED' && rec.category !== 'QUIET_QUEUED') return false;
+          if (state.auditCategory === 'SAFETY_URGENT' && rec.category !== 'SAFETY_URGENT') return false;
+          if (state.auditCategory === 'TRANSLATED' && rec.locale === 'en') return false;
+          if (state.auditChannel !== 'ALL' && rec.channelType !== state.auditChannel) return false;
+          if (term) {
+            const hay = [
+              rec.auditCode,
+              rec.channelLabel,
+              rec.relayNumber,
+              rec.studentName,
+              rec.householdName,
+              rec.locale,
+              rec.sourceText,
+              rec.translatedText,
+              rec.gateBadge
+            ].join(' ').toLowerCase();
+            if (!hay.includes(term)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderActiveFilterBar() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        const chipsEl = document.getElementById('activeFilterChips');
+        if (!bar || !chipsEl) return;
+
+        const chips = [];
+        if (state.auditSearch.trim()) {
+          chips.push(
+            '<span class="filter-chip">Search: "' + esc(state.auditSearch.trim()) + '"' +
+              '<button type="button" data-clear-filter="search" aria-label="Clear search"><i class="fas fa-times" aria-hidden="true"></i></button>' +
+            '</span>'
+          );
+        }
+        if (state.auditCategory !== 'ALL') {
+          const catNames = { QUIET_QUEUED: 'Quiet Hours Queued', SAFETY_URGENT: 'Safety & Urgent', TRANSLATED: 'Multilingual' };
+          chips.push(
+            '<span class="filter-chip">Category: "' + esc(catNames[state.auditCategory] || state.auditCategory) + '"' +
+              '<button type="button" data-clear-filter="category" aria-label="Clear category filter"><i class="fas fa-times" aria-hidden="true"></i></button>' +
+            '</span>'
+          );
+        }
+        if (state.auditChannel !== 'ALL') {
+          chips.push(
+            '<span class="filter-chip">Channel: "' + esc(state.auditChannel) + '"' +
+              '<button type="button" data-clear-filter="channel" aria-label="Clear channel filter"><i class="fas fa-times" aria-hidden="true"></i></button>' +
+            '</span>'
+          );
+        }
+
+        if (chips.length === 0) {
+          bar.classList.add('hidden');
+          chipsEl.innerHTML = '';
+        } else {
+          bar.classList.remove('hidden');
+          chipsEl.innerHTML = chips.join('');
+        }
+      }
+
+      function renderAuditTable() {
+        renderActiveFilterBar();
+        const tbody = document.getElementById('auditTableBody');
+        const wrap = document.getElementById('auditTableWrap');
+        const empty = document.getElementById('auditEmptyState');
+        if (!tbody || !wrap || !empty) return;
+
+        const rows = getFilteredAuditRecords();
+        if (rows.length === 0) {
+          tbody.innerHTML = '';
+          wrap.classList.add('hidden');
+          empty.classList.remove('hidden');
+          return;
+        }
+
+        wrap.classList.remove('hidden');
+        empty.classList.add('hidden');
+
+        const activePol = state.draftPolicy || getSelectedPolicy();
+        const patterns = activePol && Array.isArray(activePol.safetyKeywordPatterns) ? activePol.safetyKeywordPatterns : [];
+
+        tbody.innerHTML = rows.map(rec => {
+          const toneClass = rec.gateTone === 'danger' ? 'tag-danger' : (rec.gateTone === 'warn' ? 'tag-warn' : (rec.gateTone === 'info' ? 'tag-info' : 'tag-ok'));
+          const studentHtml = rec.studentId
+            ? '<button type="button" class="student-nav-link" style="border:0;background:transparent;padding:0;text-align:left;" data-nav-student="' + esc(rec.studentId) + '">' + esc(rec.studentName) + '</button>'
+            : '<strong>' + esc(rec.studentName) + '</strong>';
+
+          const translatedBlock = (state.showDualTranscript && rec.translatedText)
+            ? '<div class="transcript-en">' + esc(rec.translatedText) + '</div>'
+            : '';
+
+          return (
+            '<tr>' +
+              '<td>' +
+                '<div class="mono" style="font-weight:700;color:var(--ink);">' + esc(rec.auditCode) + '</div>' +
+                '<div class="tabular" style="font-size:11.5px;color:var(--muted);margin-top:2px;">' + esc(rec.timestamp) + '</div>' +
+              '</td>' +
+              '<td>' +
+                '<div style="font-weight:600;color:var(--ink);">' + esc(rec.channelLabel) + '</div>' +
+                '<div class="mono" style="font-size:11.5px;color:var(--muted);margin-top:2px;">' + esc(rec.relayNumber) + ' · ' + esc(rec.locale.toUpperCase()) + '</div>' +
+              '</td>' +
+              '<td>' +
+                '<div>' + studentHtml + '</div>' +
+                '<div style="font-size:12px;color:var(--muted);margin-top:2px;">' + esc(rec.householdName) + '</div>' +
+              '</td>' +
+              '<td>' +
+                '<div class="transcript-block">' +
+                  '<div class="transcript-original">' + highlightMatches(rec.sourceText, patterns) + '</div>' +
+                  translatedBlock +
+                '</div>' +
+              '</td>' +
+              '<td>' +
+                '<span class="tag ' + toneClass + '">' + esc(rec.gateBadge) + '</span>' +
+                '<div style="font-size:11.5px;color:var(--muted);margin-top:4px;">' + esc(rec.custodyExcludedNote) + '</div>' +
+              '</td>' +
+              '<td>' +
+                '<div style="display:flex;flex-direction:column;gap:5px;align-items:flex-start;">' +
+                  '<span class="tag tag-neutral tabular"><i class="fas fa-lock" aria-hidden="true"></i> ' + esc(rec.retentionYears) + '-Yr Immutable</span>' +
+                  '<button type="button" class="btn btn-sm" data-audit-proof="' + esc(rec.auditCode) + '">' +
+                    '<i class="fas fa-certificate" aria-hidden="true"></i><span>Audit Proof</span>' +
+                  '</button>' +
+                '</div>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      function clearAllAuditFilters() {
+        state.auditSearch = '';
+        state.auditCategory = 'ALL';
+        state.auditChannel = 'ALL';
+        const searchEl = document.getElementById('auditSearchInput');
+        const chanEl = document.getElementById('auditChannelFilter');
+        if (searchEl) searchEl.value = '';
+        if (chanEl) chanEl.value = 'ALL';
+        document.querySelectorAll('.filter-pill[data-audit-cat]').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.auditCat === 'ALL');
+        });
+        renderAuditTable();
+      }
+      window.clearAllFilters = clearAllAuditFilters;
+
+      function downloadBlob(filename, mimeType, content) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function exportFoiaCsv() {
+        const rows = getFilteredAuditRecords();
+        const headers = ['AuditRef', 'TimestampUTC', 'Channel', 'MaskedRelay', 'Locale', 'Student', 'Household', 'PolicyGate', 'RetentionYears', 'SourceText', 'TranslatedOrAuditNote'];
+        const csvLines = [headers.join(',')];
+        rows.forEach(r => {
+          const vals = [
+            r.auditCode, r.timestamp, r.channelLabel, r.relayNumber, r.locale,
+            r.studentName, r.householdName, r.gateBadge, r.retentionYears,
+            r.sourceText, r.translatedText
+          ].map(v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"');
+          csvLines.push(vals.join(','));
+        });
+        downloadBlob('oakridge-foia-comm-archive-2026.csv', 'text/csv;charset=utf-8;', csvLines.join('\n'));
+        showToast('ok', 'Exported ' + rows.length + ' immutable FOIA audit rows (.csv).');
+      }
+
+      function exportFoiaJson() {
+        const rows = getFilteredAuditRecords();
+        const activePol = state.draftPolicy || getSelectedPolicy();
+        const bundle = {
+          exportGeneratedAt: new Date().toISOString(),
+          complianceStandard: 'FOIA_APPEND_ONLY_7_YEAR_EDU_ARCHIVE',
+          activePolicy: activePol ? {
+            policyCode: activePol.policyCode,
+            policyName: activePol.policyName,
+            campusName: activePol.campusName,
+            quietHoursStartLocal: activePol.quietHoursStartLocal,
+            quietHoursEndLocal: activePol.quietHoursEndLocal,
+            archiveRetentionYears: activePol.archiveRetentionYears,
+            custodyPreFlightGate: activePol.custodyPreFlightGate
+          } : null,
+          recordCount: rows.length,
+          records: rows
+        };
+        downloadBlob('oakridge-foia-compliance-bundle-2026.json', 'application/json;charset=utf-8;', JSON.stringify(bundle, null, 2));
+        showToast('ok', 'Exported FOIA compliance bundle (' + rows.length + ' verified transcripts).');
+      }
+
+      function openAuditProofModal(auditCode) {
+        const rec = state.auditRecords.find(r => r.auditCode === auditCode);
+        const dialog = document.getElementById('auditProofDialog');
+        const body = document.getElementById('auditProofDialogBody');
+        if (!rec || !dialog || !body) return;
+
+        const retEndYear = 2026 + Number(rec.retentionYears || 7);
+        body.innerHTML =
+          '<div class="proof-kv-grid">' +
+            '<div class="proof-kv"><div class="proof-kv-label">Audit Reference</div><div class="proof-kv-val mono">' + esc(rec.auditCode) + '</div></div>' +
+            '<div class="proof-kv"><div class="proof-kv-label">Timestamp (UTC)</div><div class="proof-kv-val tabular">' + esc(rec.timestamp) + '</div></div>' +
+            '<div class="proof-kv"><div class="proof-kv-label">Channel &amp; Relay</div><div class="proof-kv-val">' + esc(rec.channelLabel) + ' (' + esc(rec.relayNumber) + ')</div></div>' +
+            '<div class="proof-kv"><div class="proof-kv-label">Retention Lock</div><div class="proof-kv-val">' + esc(rec.retentionYears) + ' Years (Through ' + retEndYear + ' · Append-Only)</div></div>' +
+            '<div class="proof-kv"><div class="proof-kv-label">Student / Scope</div><div class="proof-kv-val">' + esc(rec.studentName) + '</div></div>' +
+            '<div class="proof-kv"><div class="proof-kv-label">Custody Gate Result</div><div class="proof-kv-val">' + esc(rec.custodyExcludedNote) + '</div></div>' +
+          '</div>' +
+          '<div style="margin-bottom:10px;">' +
+            '<div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Immutable Source Payload (' + esc(rec.locale.toUpperCase()) + ')</div>' +
+            '<div style="padding:10px 12px;border-radius:9px;background:var(--subtle);border:1px solid var(--border);font-size:13px;">' + esc(rec.sourceText) + '</div>' +
+          '</div>' +
+          (rec.translatedText ? (
+            '<div>' +
+              '<div style="font-size:11.5px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Preserved Translation / Compliance Note</div>' +
+              '<div style="padding:10px 12px;border-radius:9px;background:var(--accent-soft);border:1px solid var(--accent-border);font-size:13px;">' + esc(rec.translatedText) + '</div>' +
+            '</div>'
+          ) : '');
+
+        dialog.showModal();
+      }
+
+      function generateGroundedAiAudit() {
+        const promptEl = document.getElementById('askRapiderPrompt');
+        const outEl = document.getElementById('askRapiderResponse');
+        const pol = state.draftPolicy || getSelectedPolicy();
+        if (!outEl) return;
+
+        const promptText = promptEl ? promptEl.value.trim() : '';
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            appSlug: 'classroom-management-and-parent-communication',
+            route: 'comm-safety-policies',
+            recordId: pol ? pol.id : null,
+            prompt: promptText
+          });
+        }
+
+        const restricted = state.guardians.filter(g => g.nonContactRestriction === true).map(g => g.guardianName).join(', ') || 'None';
+        const ferpa = state.students.filter(s => s.ferpaDirectoryOptOut === true).map(s => s.fullName).join(', ') || 'None';
+        const queued = state.smsMessages.filter(m => m.status === 'QUEUED_QUIET_HOURS').length;
+        const pendingOv = state.broadcasts.filter(b => b.status === 'PENDING_URGENT_APPROVAL').map(b => b.broadcastCode).join(', ') || 'None';
+
+        outEl.textContent =
+          'Grounded Governance Audit (' + (pol ? pol.policyCode : 'POL-EDU-01') + ')\n' +
+          '• Quiet Hours Window: ' + (pol ? (pol.quietHoursStartLocal + '–' + pol.quietHoursEndLocal) : '17:30–07:30') +
+          ' (Weekends Quiet: ' + (pol && pol.quietWeekendsEnabled ? 'Enabled' : 'Disabled') + '). ' + queued + ' inbound SMS currently held until morning release.\n' +
+          '• Safety Keyword Patterns (' + (pol && pol.safetyKeywordPatterns ? pol.safetyKeywordPatterns.length : 0) + '): [' + (pol && pol.safetyKeywordPatterns ? pol.safetyKeywordPatterns.join(', ') : '') + ']. Supervised Grade 6–12 chat is ' + (pol && pol.allowStudentDirectChatGrades6To12 ? 'ENABLED with real-time Home WorkItem escalation' : 'RESTRICTED to staff-guardian threads') + '.\n' +
+          '• Urgent Overrides: ' + pendingOv + ' awaiting CAMPUS_ADMIN / WorkItem #WI-814 clearance before bypassing Quiet Hours.\n' +
+          '• #161 Custody & FERPA Gate: Hard-blocking ' + restricted + ' (nonContactRestriction: true) and holding group media tagging ' + ferpa + ' (ferpaDirectoryOptOut: true).\n' +
+          '• FOIA Archive Integrity: ' + state.auditRecords.length + ' append-only entries locked for ' + (pol ? pol.archiveRetentionYears : 7) + ' years with zero edit/delete actions permitted.';
+      }
+
+      async function saveCurrentPolicy(event) {
+        event.preventDefault();
+        if (!state.draftPolicy) return;
+
+        const saveBtn = document.getElementById('btnSavePolicy');
+        const origHtml = saveBtn.innerHTML;
+        saveBtn.disabled = true;
+        saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving...</span>';
+
+        try {
+          const nextVersion = Number(state.draftPolicy.version || 1) + 1;
+          const policyNameVal = document.getElementById('editPolicyName').value.trim();
+          const campusNameVal = document.getElementById('editCampusName').value;
+          const statusVal = document.getElementById('editPolicyStatus').value;
+          const quietStartVal = document.getElementById('editQuietStart').value;
+          const quietEndVal = document.getElementById('editQuietEnd').value;
+          const retentionVal = Number(document.getElementById('editRetentionYears').value || 7);
+          const weekendsVal = document.getElementById('toggleQuietWeekends').checked;
+          const studentChatVal = document.getElementById('toggleStudentChat').checked;
+          const keywordsVal = [...(state.draftPolicy.safetyKeywordPatterns || [])];
+          const custodyGateVal = document.getElementById('editCustodyGate').value || 'HARD_BLOCK_NON_CONTACT_AND_FERPA_OPTOUT';
+
+          const payload = {
+            policyCode: state.draftPolicy.policyCode || 'POL-EDU-01',
+            policyName: policyNameVal || state.draftPolicy.policyName,
+            campusName: campusNameVal,
+            quietHoursStartLocal: quietStartVal,
+            quietHoursEndLocal: quietEndVal,
+            quietWeekendsEnabled: weekendsVal,
+            allowStudentDirectChatGrades6To12: studentChatVal,
+            safetyKeywordPatterns: keywordsVal,
+            archiveRetentionYears: retentionVal,
+            custodyPreFlightGate: custodyGateVal,
+            status: statusVal,
+            version: nextVersion
+          };
+
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function' && state.usingHostApi) {
+            await window.rapiderApi.updateById('EduCommPolicy', state.draftPolicy.id, payload);
+            if (typeof window.rapiderApi.clearCache === 'function') {
+              window.rapiderApi.clearCache('EduCommPolicy');
+            }
+            if (typeof window.rapiderApi.broadcast === 'function') {
+              window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'EduCommPolicy', id: state.draftPolicy.id });
+            }
+          }
+
+          state.policies = state.policies.map(p => (p.id === state.draftPolicy.id ? { ...p, ...payload } : p));
+          setDraftFromPolicy(state.policies.find(p => p.id === state.draftPolicy.id));
+          updateSavebarState(false);
+          renderHeroAndMetrics();
+          renderPolicySelector();
+          renderPolicyEditor();
+          buildAuditLedger();
+          renderAuditTable();
+          showToast('ok', 'Saved ' + payload.policyCode + ' (v' + nextVersion + ') across Quiet Hours and safety relays.');
+        } catch (err) {
+          showToast('danger', 'Failed to save policy changes: ' + (err && err.message ? err.message : 'Unexpected error'));
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.innerHTML = origHtml;
+        }
+      }
+
+      async function createNewPolicy(event) {
+        event.preventDefault();
+        const submitBtn = document.getElementById('btnCreatePolicySubmit');
+        const origHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Creating...</span>';
+
+        try {
+          const code = document.getElementById('newPolicyCode').value.trim() || ('POL-EDU-0' + (state.policies.length + 1));
+          const campusName = document.getElementById('newPolicyCampus').value || 'Oakridge Elementary & Middle Campus';
+          const name = document.getElementById('newPolicyName').value.trim() || (campusName + ' Policy');
+          const start = document.getElementById('newQuietStart').value || '18:00';
+          const end = document.getElementById('newQuietEnd').value || '07:30';
+          const retention = Number(document.getElementById('newRetentionYears').value || 7);
+          const keywords = document.getElementById('newKeywordsInput').value
+            .split(',')
+            .map(s => s.trim().toLowerCase())
+            .filter(Boolean);
+          const quietWeekends = document.getElementById('newQuietWeekends').checked;
+          const allowChat = document.getElementById('newAllowStudentChat').checked;
+
+          const payload = {
+            policyCode: code,
+            policyName: name,
+            campusName: campusName,
+            quietHoursStartLocal: start,
+            quietHoursEndLocal: end,
+            quietWeekendsEnabled: quietWeekends,
+            allowStudentDirectChatGrades6To12: allowChat,
+            safetyKeywordPatterns: keywords,
+            archiveRetentionYears: retention,
+            custodyPreFlightGate: 'HARD_BLOCK_NON_CONTACT_AND_FERPA_OPTOUT',
+            status: 'ACTIVE',
+            version: 1
+          };
+
+          let createdRecord = { id: 'pol-preview-' + Date.now(), ...payload, isDeleted: false };
+          if (window.rapiderApi && typeof window.rapiderApi.create === 'function' && state.usingHostApi) {
+            const res = await window.rapiderApi.create('EduCommPolicy', payload);
+            if (res && res.id) createdRecord = res;
+            if (typeof window.rapiderApi.clearCache === 'function') {
+              window.rapiderApi.clearCache('EduCommPolicy');
+            }
+          }
+
+          state.policies.push(createdRecord);
+          state.selectedPolicyId = createdRecord.id;
+          setDraftFromPolicy(createdRecord);
+          updateSavebarState(false);
+          renderHeroAndMetrics();
+          renderPolicySelector();
+          renderPolicyEditor();
+          buildAuditLedger();
+          renderAuditTable();
+          document.getElementById('newPolicyDialog').close();
+          document.getElementById('newPolicyForm').reset();
+          showToast('ok', 'Created ' + createdRecord.policyCode + ' for ' + createdRecord.campusName + '.');
+        } catch (err) {
+          showToast('danger', 'Could not create policy: ' + (err && err.message ? err.message : 'Unexpected error'));
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = origHtml;
+        }
+      }
+
+      function bindLightDismissFallback(dialog) {
+        if (!dialog || 'closedBy' in HTMLDialogElement.prototype) return;
+        dialog.addEventListener('click', (event) => {
+          if (event.target !== dialog) return;
+          const rect = dialog.getBoundingClientRect();
+          const inside = (
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width
+          );
+          if (!inside) dialog.close();
+        });
+      }
+
+      function bindEvents() {
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
+        const btnMenu = document.getElementById('btnMobileMenu');
+        if (btnMenu && sidebar && backdrop) {
+          btnMenu.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            backdrop.classList.toggle('open');
+          });
+          backdrop.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            backdrop.classList.remove('open');
+          });
+        }
+
+        // Top actions & quick buttons
+        document.getElementById('btnNewPolicy').addEventListener('click', () => {
+          document.getElementById('newPolicyDialog').showModal();
+        });
+        document.getElementById('btnEmptyCreatePolicy').addEventListener('click', () => {
+          document.getElementById('newPolicyDialog').showModal();
+        });
+        document.getElementById('btnAskRapider').addEventListener('click', () => {
+          generateGroundedAiAudit();
+          document.getElementById('askRapiderDialog').showModal();
+        });
+        document.getElementById('btnRunAiAudit').addEventListener('click', generateGroundedAiAudit);
+
+        document.getElementById('btnInspectGate').addEventListener('click', () => {
+          const el = document.getElementById('custodyFerpaGatePanel');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        document.getElementById('btnFocusScanner').addEventListener('click', () => {
+          const el = document.getElementById('scannerTestInput');
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.focus();
+          }
+        });
+
+        // Policy selection delegation
+        document.getElementById('policySelectorGrid').addEventListener('click', (e) => {
+          const card = e.target.closest('[data-select-policy]');
+          if (!card) return;
+          state.selectedPolicyId = card.dataset.selectPolicy;
+          setDraftFromPolicy(getSelectedPolicy());
+          updateSavebarState(false);
+          renderHeroAndMetrics();
+          renderPolicySelector();
+          renderPolicyEditor();
+          buildAuditLedger();
+          renderAuditTable();
+        });
+
+        // Editor dirty tracking
+        const form = document.getElementById('policyConfigForm');
+        form.addEventListener('input', () => {
+          if (!state.draftPolicy) return;
+          state.draftPolicy.policyName = document.getElementById('editPolicyName').value;
+          state.draftPolicy.campusName = document.getElementById('editCampusName').value;
+          state.draftPolicy.status = document.getElementById('editPolicyStatus').value;
+          state.draftPolicy.quietHoursStartLocal = document.getElementById('editQuietStart').value;
+          state.draftPolicy.quietHoursEndLocal = document.getElementById('editQuietEnd').value;
+          state.draftPolicy.archiveRetentionYears = Number(document.getElementById('editRetentionYears').value || 7);
+          state.draftPolicy.quietWeekendsEnabled = document.getElementById('toggleQuietWeekends').checked;
+          state.draftPolicy.allowStudentDirectChatGrades6To12 = document.getElementById('toggleStudentChat').checked;
+          updateQuietDurationReadout();
+          renderHeroAndMetrics();
+          updateSavebarState(true);
+        });
+        form.addEventListener('change', () => {
+          updateSavebarState(true);
+        });
+        form.addEventListener('submit', saveCurrentPolicy);
+
+        document.getElementById('btnResetPolicy').addEventListener('click', () => {
+          setDraftFromPolicy(getSelectedPolicy());
+          updateSavebarState(false);
+          renderHeroAndMetrics();
+          renderPolicyEditor();
+          showToast('info', 'Reverted unsaved edits to the active policy.');
+        });
+
+        // Keyword chip editor
+        function addKeyword() {
+          const inp = document.getElementById('inputNewKeyword');
+          const raw = (inp.value || '').trim().toLowerCase();
+          if (!raw || !state.draftPolicy) return;
+          if (!Array.isArray(state.draftPolicy.safetyKeywordPatterns)) {
+            state.draftPolicy.safetyKeywordPatterns = [];
+          }
+          if (state.draftPolicy.safetyKeywordPatterns.includes(raw)) {
+            showToast('warn', 'Pattern "' + raw + '" is already active.');
+            return;
+          }
+          state.draftPolicy.safetyKeywordPatterns.push(raw);
+          inp.value = '';
+          renderKeywordChips();
+          runSafetyScanner();
+          renderAuditTable();
+          updateSavebarState(true);
+        }
+
+        document.getElementById('btnAddKeyword').addEventListener('click', addKeyword);
+        document.getElementById('inputNewKeyword').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addKeyword();
+          }
+        });
+
+        document.getElementById('keywordChipList').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-remove-kw]');
+          if (!btn || !state.draftPolicy) return;
+          const idx = Number(btn.dataset.removeKw);
+          state.draftPolicy.safetyKeywordPatterns.splice(idx, 1);
+          renderKeywordChips();
+          runSafetyScanner();
+          renderAuditTable();
+          updateSavebarState(true);
+        });
+
+        // Safety scanner presets
+        document.querySelectorAll('[data-scan-preset]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const preset = btn.dataset.scanPreset;
+            const ta = document.getElementById('scannerTestInput');
+            if (preset === 'bullying') {
+              ta.value = 'Coach Vance, two peers kept making a threat and bullying remarks in the Grade 7 lab hallway after Robotics practice.';
+            } else if (preset === 'quiethours') {
+              ta.value = 'Cô ơi, tối nay Maya có cần mang bộ thí nghiệm về nhà không ạ? (Sent 20:45 local — queued until 07:30)';
+            } else {
+              ta.value = 'Thank you Ms. Rostova for sharing Sofia’s watershed filtration lab chart today!';
+            }
+            runSafetyScanner();
+          });
+        });
+        document.getElementById('btnRunSafetyScan').addEventListener('click', runSafetyScanner);
+
+        // Student navigation delegation
+        document.addEventListener('click', (e) => {
+          const stuBtn = e.target.closest('[data-nav-student]');
+          if (stuBtn) {
+            navigateToStudent(stuBtn.dataset.navStudent);
+            return;
+          }
+          const proofBtn = e.target.closest('[data-audit-proof]');
+          if (proofBtn) {
+            openAuditProofModal(proofBtn.dataset.auditProof);
+            return;
+          }
+          const closeBtn = e.target.closest('[data-close-dialog]');
+          if (closeBtn) {
+            const dlg = document.getElementById(closeBtn.dataset.closeDialog);
+            if (dlg) dlg.close();
+          }
+        });
+
+        // Audit filters & active tags
+        document.getElementById('auditSearchInput').addEventListener('input', (e) => {
+          state.auditSearch = e.target.value || '';
+          renderAuditTable();
+        });
+        document.querySelectorAll('.filter-pill[data-audit-cat]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.auditCategory = btn.dataset.auditCat;
+            document.querySelectorAll('.filter-pill[data-audit-cat]').forEach(b => {
+              b.classList.toggle('active', b === btn);
+            });
+            renderAuditTable();
+          });
+        });
+        document.getElementById('auditChannelFilter').addEventListener('change', (e) => {
+          state.auditChannel = e.target.value || 'ALL';
+          renderAuditTable();
+        });
+        document.getElementById('toggleDualTranscript').addEventListener('change', (e) => {
+          state.showDualTranscript = Boolean(e.target.checked);
+          renderAuditTable();
+        });
+
+        document.getElementById('activeFilterChips').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-clear-filter]');
+          if (!btn) return;
+          const key = btn.dataset.clearFilter;
+          if (key === 'search') {
+            state.auditSearch = '';
+            document.getElementById('auditSearchInput').value = '';
+          } else if (key === 'category') {
+            state.auditCategory = 'ALL';
+            document.querySelectorAll('.filter-pill[data-audit-cat]').forEach(b => b.classList.toggle('active', b.dataset.auditCat === 'ALL'));
+          } else if (key === 'channel') {
+            state.auditChannel = 'ALL';
+            document.getElementById('auditChannelFilter').value = 'ALL';
+          }
+          renderAuditTable();
+        });
+
+        document.getElementById('btnClearAllFilters').addEventListener('click', clearAllAuditFilters);
+        document.getElementById('btnResetAuditEmpty').addEventListener('click', clearAllAuditFilters);
+
+        // FOIA exports
+        document.getElementById('btnExportFoiaCsv').addEventListener('click', exportFoiaCsv);
+        document.getElementById('btnExportFoiaJson').addEventListener('click', exportFoiaJson);
+
+        // New policy form
+        document.getElementById('newPolicyForm').addEventListener('submit', createNewPolicy);
+
+        // Dialog light-dismiss fallback + Escape safety
+        ['newPolicyDialog', 'auditProofDialog', 'askRapiderDialog'].forEach(id => {
+          const dlg = document.getElementById(id);
+          bindLightDismissFallback(dlg);
+          if (dlg) {
+            dlg.addEventListener('keydown', (e) => {
+              if (e.key === 'Escape' && dlg.open) {
+                dlg.close();
+              }
+            });
+          }
+        });
+      }
+
+      async function hydrateAll() {
+        const [polRes, locRes, stuRes, grdRes, portRes, caseRes, brdRes, smsRes] = await Promise.all([
+          fetchModelSWR('EduCommPolicy'),
+          fetchModelSWR('HrLocation'),
+          fetchModelSWR('EduStudentProfile'),
+          fetchModelSWR('EduGuardianLink'),
+          fetchModelSWR('EduPortfolioArtifact'),
+          fetchModelSWR('EduSuccessCase'),
+          fetchModelSWR('EduClassroomBroadcast'),
+          fetchModelSWR('MktSmsMessage')
+        ]);
+
+        state.usingHostApi = polRes.fromApi;
+        state.policies = polRes.rows;
+        state.locations = locRes.rows;
+        state.students = stuRes.rows;
+        state.guardians = grdRes.rows;
+        state.portfolios = portRes.rows;
+        state.successCases = caseRes.rows;
+        state.broadcasts = brdRes.rows;
+        state.smsMessages = smsRes.rows;
+
+        if (state.policies.length > 0) {
+          state.selectedPolicyId = state.policies[0].id;
+          setDraftFromPolicy(state.policies[0]);
+        }
+
+        populateCampusSelects();
+        renderHeroAndMetrics();
+        renderPolicySelector();
+        renderPolicyEditor();
+        renderCustodyAndFerpaGate();
+        buildAuditLedger();
+        renderAuditTable();
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        bindEvents();
+        hydrateAll().catch(err => {
+          showToast('warn', 'Loaded preview governance workspace (' + (err && err.message ? err.message : 'offline') + ').');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

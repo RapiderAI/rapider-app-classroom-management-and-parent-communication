@@ -1,0 +1,3074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classroom &amp; PBIS Live — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5641cc;
+      --accent-soft: #f0ecfb;
+      --accent-border: #dcd5fa;
+      --hero-bg: #252840;
+      --hero-border: #333756;
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d8deea;
+      --ok: #16805c;
+      --ok-soft: #e7f6f0;
+      --warn: #b4690e;
+      --warn-soft: #fff4e5;
+      --danger: #c2364a;
+      --danger-soft: #fdecee;
+      --info: #2d6ca8;
+      --info-soft: #ebf3fb;
+      --radius-card: 14px;
+      --radius-sm: 9px;
+      --radius-tag: 5px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+    }
+
+    .suite-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--accent-border);
+    }
+
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+    }
+
+    .suite-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #67728a;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--subtle);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: #f3f0ff;
+      color: #53389e;
+      font-weight: 600;
+    }
+
+    .nav-item svg, .nav-item i {
+      width: 15px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .sidebar-foot strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Workspace */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 24px 32px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: #c7d0e0; }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.soft-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .btn.soft-accent:hover {
+      background: #e6defa;
+    }
+
+    .btn.active-toggle {
+      background: var(--hero-bg);
+      border-color: var(--hero-bg);
+      color: #ffffff !important;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag-ok { background: var(--ok-soft); color: var(--ok); }
+    .tag-warn { background: var(--warn-soft); color: var(--warn); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-neutral { background: #eef1f7; color: #556177; }
+
+    /* Top Pulse Strip */
+    .pulse-top {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+    }
+
+    .hero-card {
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .section-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .section-select-wrap label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hero-select {
+      width: 100%;
+      max-width: 300px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hero-select option {
+      background: #252840;
+      color: #ffffff;
+    }
+
+    .age-switch {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .age-switch button {
+      border: 0;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.74);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .age-switch button.active {
+      background: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .hero-metrics-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 600;
+    }
+
+    .hero-kpi-val {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      line-height: 1.1;
+      margin-top: 3px;
+      color: #ffffff;
+    }
+
+    .hero-kpi-sub {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.74);
+      margin-top: 4px;
+    }
+
+    .hero-ratio-chip {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-end;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 12px;
+    }
+
+    .hero-ratio-chip span {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 600;
+    }
+
+    .hero-ratio-chip strong {
+      font-size: 18px;
+      color: #6ee7b7;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .metric-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .metric-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .metric-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .metric-val {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .metric-detail {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .metric-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .metric-link:hover { text-decoration: underline; }
+
+    /* Projection Notice Banner */
+    .projection-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+    }
+
+    .projection-banner.visible { display: flex; }
+
+    /* Main 2-Column Studio Grid */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) 348px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .studio-main {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .rail-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 18px;
+    }
+
+    /* Quick-Award Bar & Filter Toolbar */
+    .studio-toolbar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .group-award-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .strip-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: var(--subtle);
+      min-width: 220px;
+      flex: 1;
+      max-width: 300px;
+    }
+
+    .search-box svg { color: var(--muted); flex-shrink: 0; }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .pill-tabs {
+      display: inline-flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--muted);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* Student PBIS Tile Grid */
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
+      gap: 14px;
+    }
+
+    .student-tile {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+      position: relative;
+    }
+
+    .student-tile:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-1px);
+    }
+
+    .student-tile.is-absent {
+      background: #fafbfd;
+      border-style: dashed;
+      opacity: 0.84;
+    }
+
+    .tile-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tile-identity {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .student-crest {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .student-crest.mode-elem {
+      border-radius: 14px;
+      border-width: 2px;
+    }
+
+    .student-crest.mode-sec {
+      border-radius: 9px;
+      background: var(--subtle) !important;
+      color: var(--ink) !important;
+      border-color: var(--border-strong);
+    }
+
+    .student-meta { min-width: 0; }
+
+    .student-name-link {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .student-name-link:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .student-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .points-badge {
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.2;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .points-pos { background: var(--ok-soft); color: var(--ok); border-color: #c8ebdc; }
+    .points-zero { background: var(--subtle); color: var(--muted); border-color: var(--border); }
+    .points-neg { background: var(--danger-soft); color: var(--danger); border-color: #f7ccd3; }
+
+    .tile-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-height: 24px;
+    }
+
+    .tile-note-line {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--subtle);
+      border-radius: 8px;
+      padding: 7px 9px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tile-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tile-actions .btn-award {
+      flex: 1;
+      justify-content: center;
+    }
+
+    /* Recent PBIS & SEL Stream */
+    .stream-card .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stream-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stream-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+    }
+
+    .stream-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .stream-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .stream-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .stream-title a { color: var(--accent); }
+    .stream-title a:hover { text-decoration: underline; }
+
+    .stream-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .stream-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Right Rail Toolkit */
+    .toolkit-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 10px;
+      margin: 12px 0 14px;
+    }
+
+    .toolkit-tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 6px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+
+    .toolkit-tab.active {
+      background: var(--card);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .toolkit-panel { display: none; }
+    .toolkit-panel.active { display: block; }
+
+    .randomizer-stage {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .randomizer-stage.spinning {
+      border: 1px solid var(--accent);
+    }
+
+    .rand-eyebrow {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.7);
+      font-weight: 600;
+    }
+
+    .rand-name {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 6px 0 4px;
+      letter-spacing: -0.3px;
+    }
+
+    .rand-meta {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .timer-display {
+      text-align: center;
+      padding: 14px 12px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .timer-digits {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      color: var(--ink);
+      line-height: 1.05;
+    }
+
+    .timer-bar {
+      height: 6px;
+      border-radius: 99px;
+      background: var(--border);
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .timer-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 100%;
+      transition: width 0.35s linear;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .group-result-card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-top: 8px;
+    }
+
+    .group-result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .sel-bar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sel-bar-row:last-child { border-bottom: 0; }
+
+    .quick-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      transition: border-color 0.15s ease;
+    }
+
+    .quick-link-row:hover { border-color: var(--accent-border); color: var(--accent); }
+
+    /* Empty State */
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    .empty-state h3 { margin: 8px 0 6px; font-size: 16px; color: var(--ink); }
+    .empty-state p { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+
+    /* Modals (Custom Backdrop + Card, Zero Native Dialogs) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.48);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 20px 48px rgba(23, 33, 55, 0.18);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 { margin: 0; font-size: 17px; color: var(--ink); }
+    .modal-head p { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+
+    .rubric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin: 10px 0 14px;
+    }
+
+    .rubric-tile {
+      text-align: left;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .rubric-tile:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .rubric-tile.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .rubric-tile.coaching:hover, .rubric-tile.coaching.selected {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      box-shadow: inset 0 0 0 1px var(--danger);
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+
+    .mood-btn {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .mood-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .form-row { margin-bottom: 12px; }
+    .form-row label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .field-control {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+    }
+
+    .ai-response-box {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    /* Toast */
+    .toast-host {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 380px;
+    }
+
+    .toast-item {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border: 1px solid var(--hero-border);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(23, 33, 55, 0.22);
+    }
+
+    .toast-item.error { background: var(--danger); border-color: var(--danger); }
+
+    .toast-undo {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff !important;
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1160px) {
+      .pulse-top { grid-template-columns: 1fr; }
+      .studio-grid { grid-template-columns: 1fr; }
+      .rail-stack { position: static; }
+    }
+
+    @media (max-width: 768px) {
+      .shell { grid-template-columns: 1fr !important; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 248px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 18px 16px 36px; }
+      .rubric-grid { grid-template-columns: 1fr; }
+      .mood-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+  <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="sidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <span class="suite-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="suite-title">Classroom &amp; Family</div>
+          <div class="suite-sub">Oakridge EDU Suite</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Classroom">
+        <div class="nav-group-label">Classroom</div>
+        <a class="nav-item active" href="#/classroom-pulse" data-route="classroom-pulse">
+          <i class="fas fa-bolt" aria-hidden="true"></i><span>Classroom &amp; PBIS Live</span>
+        </a>
+        <a class="nav-item" href="#/portfolio-moderation" data-route="portfolio-moderation">
+          <i class="fas fa-layer-group" aria-hidden="true"></i><span>Student Portfolios</span>
+        </a>
+        <a class="nav-item" href="#/behavior-ledger" data-route="behavior-ledger">
+          <i class="fas fa-clipboard-list" aria-hidden="true"></i><span>Behavior &amp; SEL History</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Family Engagement">
+        <div class="nav-group-label">Family Engagement</div>
+        <a class="nav-item" href="#/stories-broadcasts" data-route="stories-broadcasts">
+          <i class="fas fa-bullhorn" aria-hidden="true"></i><span>Class &amp; School Stories</span>
+        </a>
+        <a class="nav-item" href="#/family-messages" data-route="family-messages">
+          <i class="fas fa-comments" aria-hidden="true"></i><span>Two-Way Family Inbox</span>
+        </a>
+        <a class="nav-item" href="#/slips-conferences" data-route="slips-conferences">
+          <i class="fas fa-file-signature" aria-hidden="true"></i><span>Slips, Sign-Ups &amp; Conferences</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Governance">
+        <div class="nav-group-label">Governance</div>
+        <a class="nav-item" href="#/engagement-analytics" data-route="engagement-analytics">
+          <i class="fas fa-chart-line" aria-hidden="true"></i><span>Walk-the-Halls Analytics</span>
+        </a>
+        <a class="nav-item" href="#/rubrics-templates" data-route="rubrics-templates">
+          <i class="fas fa-award" aria-hidden="true"></i><span>PBIS Rubrics &amp; Templates</span>
+        </a>
+        <a class="nav-item" href="#/comm-safety-policies" data-route="comm-safety-policies">
+          <i class="fas fa-shield-alt" aria-hidden="true"></i><span>Quiet Hours &amp; Safety Audit</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>#161 SIS &amp; FERPA Live</strong>
+        Custodial blocks &amp; attendance exclusions enforced automatically across all sections.
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;max-width:1580px;margin:0 auto;padding:24px 32px 48px;box-sizing:border-box">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" aria-label="Open navigation">
+              <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div>
+              <span class="eyebrow">EDU · CLASSROOM CULTURE &amp; LIVE SESSION</span>
+              <h1 class="page-title">Classroom &amp; PBIS Live</h1>
+              <p class="subtitle" id="sectionSubtitle">Grade 4 Homeroom — Rm 204 · Ms. Elena Rostova · Mon–Fri 08:15–15:00</p>
+            </div>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn" id="btnProjectionMode" aria-pressed="false">
+              <i class="fas fa-tv" aria-hidden="true"></i><span>Projection Mode</span>
+            </button>
+            <button type="button" class="btn primary" id="btnAwardWholeClass" style="color: #ffffff !important;">
+              <i class="fas fa-star" aria-hidden="true"></i><span>+ Award Whole Class</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="projection-banner" id="projectionBanner" role="status">
+          <div>
+            <strong><i class="fas fa-eye-slash" aria-hidden="true"></i> Classroom Projection Mode Active</strong> — Private SEL notes, custody shields, and unreached-household alerts are hidden from the roster wall.
+          </div>
+          <button type="button" class="btn btn-sm" id="btnExitProjection">Exit Projection Mode</button>
+        </div>
+
+        <!-- Top 3-Card Live Pulse Strip -->
+        <section class="pulse-top" aria-label="Classroom live telemetry">
+          <div class="hero-card">
+            <div class="hero-top-row">
+              <div class="section-select-wrap">
+                <label for="sectionSelector">Section</label>
+                <select id="sectionSelector" class="hero-select" aria-label="Select course section"></select>
+              </div>
+              <div class="age-switch" role="group" aria-label="Rubric age display mode">
+                <button type="button" id="btnModeElementary" data-age-mode="ELEMENTARY_ICONS" class="active">Elementary Icons</button>
+                <button type="button" id="btnModeSecondary" data-age-mode="SECONDARY_BADGES">Secondary Badges</button>
+              </div>
+            </div>
+            <div class="hero-metrics-row">
+              <div>
+                <div class="hero-kpi-label">Section PBIS Points Today</div>
+                <div class="hero-kpi-val tabular" id="heroPbisPoints">+7.00 pts</div>
+                <div class="hero-kpi-sub" id="heroRosterMeta">4 seeded learners · 24 enrolled · Auto-translated home feeds</div>
+              </div>
+              <div class="hero-ratio-chip">
+                <span>Campus Positive Ratio</span>
+                <strong class="tabular" id="heroCampusRatio">5.0 : 1</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-head">
+              <span class="metric-title">#161 SIS Attendance Sync</span>
+              <span class="tag tag-info" id="attendanceBadge">Live Sync</span>
+            </div>
+            <div>
+              <div class="metric-val tabular" id="attendanceMetricVal">3 Present · 1 Tardy</div>
+              <div class="metric-detail" id="attendanceMetricDetail">Maya Lin-ata marked Tardy (12m, Transit Delay).</div>
+            </div>
+            <a class="metric-link" id="attendanceOutreachLink" href="#/family-messages">
+              <span>Inspect Family Outreach &amp; Replies</span>
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-head">
+              <span class="metric-title">Morning SEL Reflect Pulse</span>
+              <span class="tag tag-neutral"><i class="fas fa-lock" aria-hidden="true"></i> Private</span>
+            </div>
+            <div>
+              <div class="metric-val tabular" id="selMetricVal">2 Check-Ins</div>
+              <div class="metric-detail" id="selMetricDetail">1 Energized · 1 Anxious (Noah Kowalski quiet prep active)</div>
+            </div>
+            <div>
+              <button type="button" class="btn btn-sm soft-accent" id="btnOpenSelModal">
+                <i class="fas fa-heart-pulse" aria-hidden="true"></i><span>Log SEL Check-In</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Two-Column Roster Tile Studio + Projection Toolkit Rail -->
+        <div class="studio-grid">
+          <div class="studio-main">
+            <!-- Quick Table-Group Award & Search Strip -->
+            <div class="studio-toolbar">
+              <div class="toolbar-row">
+                <div class="group-award-strip" id="groupAwardStrip">
+                  <span class="strip-label">1-Tap Group Praise:</span>
+                </div>
+                <div class="search-box">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <input type="search" id="rosterSearchInput" placeholder="Filter students or IDs (e.g. Rivera, STU-2026)..." aria-label="Search students in active section">
+                </div>
+              </div>
+              <div class="toolbar-row">
+                <div class="pill-tabs" id="rosterFilterPills" role="group" aria-label="Roster filter">
+                  <button type="button" class="pill-btn active" data-roster-filter="ALL">All Learners</button>
+                  <button type="button" class="pill-btn" data-roster-filter="PRESENT">Present / Tardy</button>
+                  <button type="button" class="pill-btn" data-roster-filter="SEL_SUPPORT">SEL / Support</button>
+                  <button type="button" class="pill-btn" data-roster-filter="FLAGS">Custody &amp; FERPA</button>
+                </div>
+                <span class="subtitle" style="margin:0;font-size:12px;" id="rosterCountNote">Showing 4 of 4 learners</span>
+              </div>
+            </div>
+
+            <!-- 1-Tap Student Tile Grid -->
+            <section class="student-grid" id="studentTileGrid" aria-label="Interactive student PBIS tiles"></section>
+
+            <!-- Recent Section PBIS & SEL Stream -->
+            <section class="card stream-card" aria-label="Recent classroom behavior and SEL events">
+              <div class="panel-head">
+                <div>
+                  <h2 class="panel-title">Recent Section PBIS &amp; SEL Stream</h2>
+                  <p class="subtitle" style="margin:2px 0 0;font-size:12px;" id="streamMeta">Real-time awards auto-translate for verified custodial households; SEL notes remain counselor-private.</p>
+                </div>
+                <a class="metric-link" href="#/behavior-ledger">
+                  <span>Full Behavior Ledger</span>
+                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+              <div class="stream-list" id="recentEventsFeed"></div>
+            </section>
+          </div>
+
+          <!-- Right Sticky Rail: Facilitation Toolkit + Private SEL Pulse -->
+          <aside class="rail-stack" aria-label="Classroom facilitation toolkit and SEL pulse">
+            <div class="card">
+              <div class="metric-head">
+                <h2 class="panel-title">Live Facilitation Toolkit</h2>
+                <span class="tag">Projection Ready</span>
+              </div>
+
+              <div class="toolkit-tabs" role="tablist" aria-label="Classroom tools">
+                <button type="button" class="toolkit-tab active" data-toolkit-tab="randomizer" role="tab" aria-selected="true">Randomizer</button>
+                <button type="button" class="toolkit-tab" data-toolkit-tab="timer" role="tab" aria-selected="false">Timer</button>
+                <button type="button" class="toolkit-tab" data-toolkit-tab="groups" role="tab" aria-selected="false">Group Maker</button>
+              </div>
+
+              <!-- Tool 1: Equitable Random Picker -->
+              <div class="toolkit-panel active" id="panel-randomizer" role="tabpanel">
+                <div class="randomizer-stage" id="randomizerStage">
+                  <div class="rand-eyebrow" id="randRoundLabel">Equitable Round · 0 / 4 Called</div>
+                  <div class="rand-name" id="randPickedName">Ready to Pick</div>
+                  <div class="rand-meta" id="randPickedMeta">Automatically excludes absent learners from #161 SIS</div>
+                </div>
+                <div id="randAbsentNotice" style="margin-bottom:10px;"></div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn primary" id="btnPickRandom" style="flex:1;color:#ffffff !important;">
+                    <i class="fas fa-shuffle" aria-hidden="true"></i><span>Pick Student</span>
+                  </button>
+                  <button type="button" class="btn" id="btnResetRandomizer" title="Reset equitable round">
+                    <i class="fas fa-rotate-left" aria-hidden="true"></i><span>Reset</span>
+                  </button>
+                </div>
+                <div id="randQuickPraiseWrap" style="margin-top:10px;display:none;">
+                  <button type="button" class="btn btn-sm soft-accent" id="btnPraisePicked" style="width:100%;">
+                    <i class="fas fa-plus" aria-hidden="true"></i><span id="praisePickedLabel">Award +1 Participation</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tool 2: Countdown Timer -->
+              <div class="toolkit-panel" id="panel-timer" role="tabpanel">
+                <div class="timer-display">
+                  <div class="eyebrow" style="margin-bottom:2px;" id="timerCueLabel">Lab Inquiry Focus</div>
+                  <div class="timer-digits tabular" id="timerDisplay">05:00</div>
+                  <div class="timer-bar"><div class="timer-bar-fill" id="timerProgressBar"></div></div>
+                </div>
+                <div class="preset-row">
+                  <button type="button" class="btn btn-sm" data-timer-mins="2">2m</button>
+                  <button type="button" class="btn btn-sm" data-timer-mins="5">5m</button>
+                  <button type="button" class="btn btn-sm" data-timer-mins="10">10m</button>
+                  <button type="button" class="btn btn-sm" data-timer-mins="15">15m</button>
+                </div>
+                <div class="form-row" style="margin-bottom:10px;">
+                  <input type="text" id="timerCueInput" class="field-control" value="Lab Inquiry Focus" aria-label="Timer activity label">
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button type="button" class="btn primary" id="btnToggleTimer" style="flex:1;color:#ffffff !important;">
+                    <i class="fas fa-play" aria-hidden="true"></i><span>Start Timer</span>
+                  </button>
+                  <button type="button" class="btn" id="btnResetTimer">Reset</button>
+                </div>
+              </div>
+
+              <!-- Tool 3: Balanced Table Group Maker -->
+              <div class="toolkit-panel" id="panel-groups" role="tabpanel">
+                <div class="form-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                  <label class="field-label" for="groupCountSelect" style="margin:0;">Target Groups</label>
+                  <select id="groupCountSelect" class="field-control" style="width:auto;min-width:120px;">
+                    <option value="2">2 Groups</option>
+                    <option value="3">3 Groups</option>
+                    <option value="4">4 Groups</option>
+                  </select>
+                </div>
+                <label class="check-row" style="margin-bottom:10px;">
+                  <input type="checkbox" id="chkExcludeAbsent" checked>
+                  <span>Exclude unexcused absent learners</span>
+                </label>
+                <button type="button" class="btn primary" id="btnMakeGroups" style="width:100%;color:#ffffff !important;">
+                  <i class="fas fa-users" aria-hidden="true"></i><span>Generate Balanced Groups</span>
+                </button>
+                <div id="generatedGroupsList" style="margin-top:8px;"></div>
+              </div>
+            </div>
+
+            <!-- Card 2: Private SEL Reflect Summary -->
+            <div class="card" id="selRailCard">
+              <div class="metric-head" style="margin-bottom:10px;">
+                <h2 class="panel-title">SEL Reflect Summary</h2>
+                <span class="tag tag-neutral"><i class="fas fa-user-shield" aria-hidden="true"></i> Staff Only</span>
+              </div>
+              <div id="selRailBody"></div>
+              <div style="margin-top:12px;">
+                <button type="button" class="btn btn-sm soft-accent" id="btnLogSelRail" style="width:100%;">
+                  <i class="fas fa-plus" aria-hidden="true"></i><span>Record Private SEL Check-In</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Card 3: Connected Workflows -->
+            <div class="card">
+              <h2 class="panel-title" style="margin-bottom:10px;">Next Classroom Workflows</h2>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <a class="quick-link-row" href="#/portfolio-moderation" data-route="portfolio-moderation">
+                  <span><i class="fas fa-images" style="color:var(--accent);margin-right:6px;" aria-hidden="true"></i>Moderate Student Portfolios</span>
+                  <span class="tag">2 Ready</span>
+                </a>
+                <a class="quick-link-row" href="#/broadcast-slip-drawer" data-route="broadcast-slip-drawer">
+                  <span><i class="fas fa-newspaper" style="color:var(--accent);margin-right:6px;" aria-hidden="true"></i>AI Sidekick Class Story</span>
+                  <i class="fas fa-chevron-right" style="color:var(--muted);font-size:11px;" aria-hidden="true"></i>
+                </a>
+                <a class="quick-link-row" href="#/rubrics-templates" data-route="rubrics-templates">
+                  <span><i class="fas fa-sliders" style="color:var(--accent);margin-right:6px;" aria-hidden="true"></i>Configure PBIS Rubrics</span>
+                  <i class="fas fa-chevron-right" style="color:var(--muted);font-size:11px;" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal 1: 1-Tap PBIS Rubric Picker -->
+  <div class="modal-backdrop" id="pbisModal" role="dialog" aria-modal="true" aria-labelledby="pbisModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="pbisModalTitle">Award PBIS Feedback</h2>
+          <p id="pbisModalTargetMeta">Select a behavior rubric for the chosen learner or group.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnClosePbisModal" aria-label="Close PBIS modal">×</button>
+      </div>
+      <div id="pbisSafetyNotice" style="margin-bottom:10px;"></div>
+      <div class="strip-label" style="margin-bottom:4px;">Positive Praise</div>
+      <div class="rubric-grid" id="pbisPositiveGrid"></div>
+      <div class="strip-label" style="margin-bottom:4px;">Coaching &amp; Redirection</div>
+      <div class="rubric-grid" id="pbisCoachingGrid"></div>
+      <div class="form-row">
+        <label class="field-label" for="pbisNoteInput">Classroom Context Note (Optional)</label>
+        <input type="text" id="pbisNoteInput" class="field-control" placeholder="e.g. Helped Table Group B organize lab filtration chart">
+      </div>
+      <label class="check-row">
+        <input type="checkbox" id="chkShareGuardian" checked>
+        <span id="shareGuardianLabel">Auto-translate &amp; share with verified custodial guardian</span>
+      </label>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btnCancelPbis">Cancel</button>
+        <button type="button" class="btn primary" id="btnConfirmPbis" style="color:#ffffff !important;">
+          <i class="fas fa-check" aria-hidden="true"></i><span>Award Feedback</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Private SEL Check-In -->
+  <div class="modal-backdrop" id="selModal" role="dialog" aria-modal="true" aria-labelledby="selModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="selModalTitle">Private SEL Reflect Check-In</h2>
+          <p>Captured privately for teacher and counselor support (hidden from guardian feed by default).</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnCloseSelModal" aria-label="Close SEL modal">×</button>
+      </div>
+      <form id="selCheckInForm">
+        <div class="form-row">
+          <label class="field-label" for="selStudentSelect">Student</label>
+          <select id="selStudentSelect" class="field-control"></select>
+        </div>
+        <div class="form-row">
+          <span class="field-label">Mood &amp; Readiness</span>
+          <div class="mood-grid" id="selMoodGrid">
+            <button type="button" class="mood-btn selected" data-mood="ENERGIZED"><i class="fas fa-sun" aria-hidden="true"></i><span>Energized</span></button>
+            <button type="button" class="mood-btn" data-mood="CALM"><i class="fas fa-leaf" aria-hidden="true"></i><span>Calm</span></button>
+            <button type="button" class="mood-btn" data-mood="TIRED"><i class="fas fa-moon" aria-hidden="true"></i><span>Tired</span></button>
+            <button type="button" class="mood-btn" data-mood="FRUSTRATED"><i class="fas fa-bolt" aria-hidden="true"></i><span>Frustrated</span></button>
+            <button type="button" class="mood-btn" data-mood="ANXIOUS"><i class="fas fa-cloud" aria-hidden="true"></i><span>Anxious</span></button>
+          </div>
+        </div>
+        <div class="form-row">
+          <label class="field-label" for="selNoteInput">Educator / Counselor Observation</label>
+          <textarea id="selNoteInput" class="field-control" rows="3" placeholder="e.g. Requested quiet prep corner before group reading presentation."></textarea>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="chkSelShareGuardian">
+          <span>Explicitly share summary with custodial guardian (default private)</span>
+        </label>
+        <div class="modal-foot">
+          <button type="button" class="btn" id="btnCancelSel">Cancel</button>
+          <button type="submit" class="btn primary" id="btnSubmitSel" style="color:#ffffff !important;">
+            <i class="fas fa-shield-heart" aria-hidden="true"></i><span>Save Private Check-In</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Ask Rapider Grounded AI -->
+  <div class="modal-backdrop" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="aiModalTitle">Ask Rapider · Classroom Culture Assistant</h2>
+          <p id="aiModalContextSub">Grounded strictly in live section PBIS, SEL, and #161 attendance telemetry.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnCloseAiModal" aria-label="Close AI modal">×</button>
+      </div>
+      <div class="ai-response-box" id="aiSummaryOutput"></div>
+      <form id="aiFollowupForm">
+        <div class="form-row">
+          <label class="field-label" for="aiPromptInput">Ask a grounded follow-up</label>
+          <input type="text" id="aiPromptInput" class="field-control" value="Summarize today's PBIS momentum and private SEL Reflect trends for this section without exposing private student notes.">
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn" id="btnCancelAi">Close</button>
+          <button type="submit" class="btn primary" id="btnRunAi" style="color:#ffffff !important;">
+            <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span>Generate Grounded Brief</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* Authentic domain preview seed aligned with sample-data.json (clean preview IDs; zero 00000000 literals) */
+      const DOMAIN_PREVIEW_SEED = {
+        EduCourseSection: [
+          {
+            id: 'sec-g4-hr-204',
+            sectionCode: 'G4-HR-204',
+            title: 'Grade 4 Homeroom — Rm 204',
+            enrolledCount: 24,
+            seatCapacity: 26,
+            meetingScheduleSummary: 'Mon–Fri 08:15–15:00 · Room 204',
+            leadTeacherName: 'Ms. Elena Rostova',
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'sec-g7-stem-112',
+            sectionCode: 'G7-STEM-112',
+            title: 'Grade 7 STEM Robotics — Rm 112',
+            enrolledCount: 28,
+            seatCapacity: 30,
+            meetingScheduleSummary: 'Mon/Wed/Fri 13:00–14:30 · Room 112',
+            leadTeacherName: 'Mr. Marcus Vance',
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'sec-g4-sci-206',
+            sectionCode: 'G4-SCI-206',
+            title: 'Grade 4 Earth Science Lab — Rm 206',
+            enrolledCount: 24,
+            seatCapacity: 26,
+            meetingScheduleSummary: 'Tue/Thu 10:00–11:15 · Room 206',
+            leadTeacherName: 'Ms. Elena Rostova',
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'sec-g7-ela-118',
+            sectionCode: 'G7-ELA-118',
+            title: 'Grade 7 Humanities & Civic Debate — Rm 118',
+            enrolledCount: 0,
+            seatCapacity: 28,
+            meetingScheduleSummary: 'Tue/Thu 09:00–10:30 · Room 118',
+            leadTeacherName: 'Ms. Hannah Park',
+            status: 'ACTIVE',
+            isDeleted: false
+          }
+        ],
+        EduStudentProfile: [
+          {
+            id: 'stu-sofia-rivera',
+            studentNumber: 'STU-2026-401',
+            fullName: 'Sofia Rivera',
+            gradeLevelOrYear: 'Grade 4',
+            ferpaDirectoryOptOut: false,
+            custodyAlertFlag: true,
+            specialProgramCodes: ['DUAL_LANGUAGE_ES'],
+            primarySectionName: 'Grade 4 Homeroom — Rm 204',
+            tableGroup: 'Table Group B',
+            isDeleted: false
+          },
+          {
+            id: 'stu-liam-chen',
+            studentNumber: 'STU-2026-402',
+            fullName: 'Liam Chen',
+            gradeLevelOrYear: 'Grade 4',
+            ferpaDirectoryOptOut: false,
+            custodyAlertFlag: false,
+            specialProgramCodes: ['STEM_ENRICHMENT'],
+            primarySectionName: 'Grade 4 Homeroom — Rm 204',
+            tableGroup: 'Table Group A',
+            isDeleted: false
+          },
+          {
+            id: 'stu-noah-kowalski',
+            studentNumber: 'STU-2026-403',
+            fullName: 'Noah Kowalski',
+            gradeLevelOrYear: 'Grade 4',
+            ferpaDirectoryOptOut: false,
+            custodyAlertFlag: false,
+            specialProgramCodes: ['SEL_TIER2_SUPPORT'],
+            primarySectionName: 'Grade 4 Homeroom — Rm 204',
+            tableGroup: 'Table Group B',
+            isDeleted: false
+          },
+          {
+            id: 'stu-maya-linata',
+            studentNumber: 'STU-2026-404',
+            fullName: 'Maya Lin-ata',
+            gradeLevelOrYear: 'Grade 4',
+            ferpaDirectoryOptOut: false,
+            custodyAlertFlag: false,
+            specialProgramCodes: ['ELL_VI'],
+            primarySectionName: 'Grade 4 Homeroom — Rm 204',
+            tableGroup: 'Table Group A',
+            isDeleted: false
+          },
+          {
+            id: 'stu-amira-almansoor',
+            studentNumber: 'STU-2026-701',
+            fullName: 'Amira Al-Mansoor',
+            gradeLevelOrYear: 'Grade 7',
+            ferpaDirectoryOptOut: false,
+            custodyAlertFlag: false,
+            specialProgramCodes: ['ROBOTICS_HONORS'],
+            primarySectionName: 'Grade 7 STEM Robotics — Rm 112',
+            tableGroup: 'Pit Team Alpha',
+            isDeleted: false
+          },
+          {
+            id: 'stu-jayden-brooks',
+            studentNumber: 'STU-2026-702',
+            fullName: 'Jayden Brooks',
+            gradeLevelOrYear: 'Grade 7',
+            ferpaDirectoryOptOut: false,
+            custodyAlertFlag: false,
+            specialProgramCodes: ['MTSS_ADVISORY'],
+            primarySectionName: 'Grade 7 STEM Robotics — Rm 112',
+            tableGroup: 'Pit Team Beta',
+            isDeleted: false
+          },
+          {
+            id: 'stu-mateo-delgado',
+            studentNumber: 'STU-2026-703',
+            fullName: 'Mateo Delgado',
+            gradeLevelOrYear: 'Grade 7',
+            ferpaDirectoryOptOut: true,
+            custodyAlertFlag: false,
+            specialProgramCodes: ['ELL_ES', 'FERPA_PHOTO_RESTRICTED'],
+            primarySectionName: 'Grade 7 STEM Robotics — Rm 112',
+            tableGroup: 'Pit Team Alpha',
+            isDeleted: false
+          }
+        ],
+        EduSectionEnrollment: [
+          { id: 'enr-1', studentId: 'stu-sofia-rivera', sectionId: 'sec-g4-hr-204', status: 'ENROLLED', currentNumericAverage: 96.4, isDeleted: false },
+          { id: 'enr-2', studentId: 'stu-liam-chen', sectionId: 'sec-g4-hr-204', status: 'ENROLLED', currentNumericAverage: 94.8, isDeleted: false },
+          { id: 'enr-3', studentId: 'stu-noah-kowalski', sectionId: 'sec-g4-hr-204', status: 'ENROLLED', currentNumericAverage: 88.2, isDeleted: false },
+          { id: 'enr-4', studentId: 'stu-maya-linata', sectionId: 'sec-g4-hr-204', status: 'ENROLLED', currentNumericAverage: 91.5, isDeleted: false },
+          { id: 'enr-5', studentId: 'stu-sofia-rivera', sectionId: 'sec-g4-sci-206', status: 'ENROLLED', currentNumericAverage: 97.1, isDeleted: false },
+          { id: 'enr-6', studentId: 'stu-amira-almansoor', sectionId: 'sec-g7-stem-112', status: 'ENROLLED', currentNumericAverage: 98.2, isDeleted: false },
+          { id: 'enr-7', studentId: 'stu-jayden-brooks', sectionId: 'sec-g7-stem-112', status: 'ENROLLED', currentNumericAverage: 83.6, isDeleted: false },
+          { id: 'enr-8', studentId: 'stu-mateo-delgado', sectionId: 'sec-g7-stem-112', status: 'ENROLLED', currentNumericAverage: 89.4, isDeleted: false }
+        ],
+        EduAttendanceRecord: [
+          { id: 'att-1', studentId: 'stu-sofia-rivera', sectionId: 'sec-g4-hr-204', attendanceDate: '2026-05-12', periodOrMode: 'Homeroom AM', status: 'PRESENT', minutesMissed: 0, excuseReasonCode: '', isDeleted: false },
+          { id: 'att-2', studentId: 'stu-liam-chen', sectionId: 'sec-g4-hr-204', attendanceDate: '2026-05-12', periodOrMode: 'Homeroom AM', status: 'PRESENT', minutesMissed: 0, excuseReasonCode: '', isDeleted: false },
+          { id: 'att-3', studentId: 'stu-noah-kowalski', sectionId: 'sec-g4-hr-204', attendanceDate: '2026-05-12', periodOrMode: 'Homeroom AM', status: 'PRESENT', minutesMissed: 0, excuseReasonCode: '', isDeleted: false },
+          { id: 'att-4', studentId: 'stu-maya-linata', sectionId: 'sec-g4-hr-204', attendanceDate: '2026-05-12', periodOrMode: 'Homeroom AM', status: 'TARDY', minutesMissed: 12, excuseReasonCode: 'TRANSIT_DELAY', isDeleted: false },
+          { id: 'att-5', studentId: 'stu-amira-almansoor', sectionId: 'sec-g7-stem-112', attendanceDate: '2026-05-12', periodOrMode: 'Period 1', status: 'PRESENT', minutesMissed: 0, excuseReasonCode: '', isDeleted: false },
+          { id: 'att-6', studentId: 'stu-jayden-brooks', sectionId: 'sec-g7-stem-112', attendanceDate: '2026-05-12', periodOrMode: 'Period 1', status: 'UNEXCUSED_ABSENT', minutesMissed: 55, excuseReasonCode: 'AWAITING_GUARDIAN_REPLY', isDeleted: false }
+        ],
+        EduGuardianLink: [
+          { id: 'gua-1', studentId: 'stu-sofia-rivera', guardianName: 'Maria Elena Rivera', relationshipType: 'MOTHER', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'es', reachabilityStatus: 'REACHABLE', isDeleted: false },
+          { id: 'gua-2', studentId: 'stu-sofia-rivera', guardianName: 'Carlos Rivera', relationshipType: 'FATHER', hasCustody: false, nonContactRestriction: true, preferredLanguageCode: 'es', reachabilityStatus: 'CUSTODY_BLOCKED', isDeleted: false },
+          { id: 'gua-3', studentId: 'stu-liam-chen', guardianName: 'Wei Chen', relationshipType: 'FATHER', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'zh', reachabilityStatus: 'REACHABLE', isDeleted: false },
+          { id: 'gua-4', studentId: 'stu-amira-almansoor', guardianName: 'Nadia Al-Mansoor', relationshipType: 'MOTHER', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'ar', reachabilityStatus: 'REACHABLE', isDeleted: false },
+          { id: 'gua-5', studentId: 'stu-noah-kowalski', guardianName: 'Hannah Kowalski', relationshipType: 'MOTHER', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'en', reachabilityStatus: 'REACHABLE', isDeleted: false },
+          { id: 'gua-6', studentId: 'stu-jayden-brooks', guardianName: 'Derek Brooks', relationshipType: 'FATHER', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'en', reachabilityStatus: 'REACHABLE', isDeleted: false },
+          { id: 'gua-7', studentId: 'stu-maya-linata', guardianName: 'Linh Nguyen', relationshipType: 'MOTHER', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'vi', reachabilityStatus: 'REACHABLE', isDeleted: false },
+          { id: 'gua-8', studentId: 'stu-mateo-delgado', guardianName: 'Rosa Delgado', relationshipType: 'MOTHER', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'es', reachabilityStatus: 'UNREACHED_BOUNCED', isDeleted: false }
+        ],
+        EduBehaviorRubric: [
+          { id: 'rub-pbis-01', rubricCode: 'PBIS-01', name: 'Collaborative Teamwork', ageMode: 'ELEMENTARY_ICONS', category: 'POSITIVE_PRAISE', defaultPoints: 2, iconKey: 'fas fa-hands-helping', lrnSkillName: 'SEL: Relationship Skills & Lab Collaboration', shareWithGuardiansDefault: true, status: 'ACTIVE', isDeleted: false },
+          { id: 'rub-pbis-02', rubricCode: 'PBIS-02', name: 'Scientific Curiosity & Inquiry', ageMode: 'ELEMENTARY_ICONS', category: 'POSITIVE_PRAISE', defaultPoints: 2, iconKey: 'fas fa-microscope', lrnSkillName: 'NGSS: Scientific Inquiry & Evidence', shareWithGuardiansDefault: true, status: 'ACTIVE', isDeleted: false },
+          { id: 'rub-pbis-03', rubricCode: 'PBIS-03', name: 'Perseverance Through Challenge', ageMode: 'SECONDARY_BADGES', category: 'POSITIVE_PRAISE', defaultPoints: 3, iconKey: 'fas fa-mountain', lrnSkillName: 'SEL: Self-Management & Growth Mindset', shareWithGuardiansDefault: true, status: 'ACTIVE', isDeleted: false },
+          { id: 'rub-pbis-04', rubricCode: 'PBIS-04', name: 'Digital Citizenship & Lab Safety', ageMode: 'SECONDARY_BADGES', category: 'POSITIVE_PRAISE', defaultPoints: 1, iconKey: 'fas fa-shield-alt', lrnSkillName: 'ISTE: Safe & Responsible Technology Use', shareWithGuardiansDefault: true, status: 'ACTIVE', isDeleted: false },
+          { id: 'rub-coach-01', rubricCode: 'COACH-01', name: 'Off-Task Device / Redirection Needed', ageMode: 'SECONDARY_BADGES', category: 'COACHING_NEEDS_WORK', defaultPoints: -1, iconKey: 'fas fa-laptop-medical', lrnSkillName: 'SEL: Impulse Control & Classroom Focus', shareWithGuardiansDefault: false, status: 'ACTIVE', isDeleted: false }
+        ],
+        EduBehaviorEvent: [
+          { id: 'bev-881', eventCode: 'BEV-2026-881', studentId: 'stu-sofia-rivera', studentName: 'Sofia Rivera', gradeLevel: 'Grade 4', sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204', rubricId: 'rub-pbis-02', rubricName: 'Scientific Curiosity & Inquiry', eventType: 'PBIS_POINT', pointsAwarded: 2, selMoodCode: 'ENERGIZED', note: 'Led Table Group B during the watershed filtration experiment and helped peers record pH observations.', visibleToGuardian: true, guardianLanguage: 'Spanish (es) — Auto-Translated', occurredAt: '2026-05-12T10:15:00Z', recordedByTeacher: 'Ms. Elena Rostova', escalatedSuccessCaseId: '', status: 'SHARED_WITH_FAMILY', version: 1, isDeleted: false },
+          { id: 'bev-882', eventCode: 'BEV-2026-882', studentId: 'stu-liam-chen', studentName: 'Liam Chen', gradeLevel: 'Grade 4', sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204', rubricId: 'rub-pbis-03', rubricName: 'Perseverance Through Challenge', eventType: 'PBIS_POINT', pointsAwarded: 3, selMoodCode: 'CALM', note: 'Completed multi-step fraction word problems independently and explained common denominators at the board.', visibleToGuardian: true, guardianLanguage: 'Mandarin (zh) — Auto-Translated', occurredAt: '2026-05-12T11:05:00Z', recordedByTeacher: 'Ms. Elena Rostova', escalatedSuccessCaseId: '', status: 'SHARED_WITH_FAMILY', version: 1, isDeleted: false },
+          { id: 'bev-886', eventCode: 'BEV-2026-886', studentId: 'stu-maya-linata', studentName: 'Maya Lin-ata', gradeLevel: 'Grade 4', sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204', rubricId: 'rub-pbis-01', rubricName: 'Collaborative Teamwork', eventType: 'PBIS_POINT', pointsAwarded: 2, selMoodCode: 'CALM', note: 'Shared bilingual vocabulary cards with Table Group A during California history primary-source reading.', visibleToGuardian: true, guardianLanguage: 'Vietnamese (vi) — Auto-Translated', occurredAt: '2026-05-12T09:40:00Z', recordedByTeacher: 'Ms. Hannah Park', escalatedSuccessCaseId: '', status: 'SHARED_WITH_FAMILY', version: 1, isDeleted: false },
+          { id: 'bev-884', eventCode: 'BEV-2026-884', studentId: 'stu-noah-kowalski', studentName: 'Noah Kowalski', gradeLevel: 'Grade 4', sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204', rubricId: 'rub-pbis-01', rubricName: 'Morning SEL Reflect Check-In', eventType: 'SEL_CHECKIN', pointsAwarded: 0, selMoodCode: 'ANXIOUS', note: 'Student checked in feeling anxious about upcoming reading presentation; teacher scheduled quiet prep time.', visibleToGuardian: false, guardianLanguage: 'English (en)', occurredAt: '2026-05-12T08:35:00Z', recordedByTeacher: 'Ms. Elena Rostova', escalatedSuccessCaseId: 'case-410', status: 'COUNSELOR_PRIVATE', version: 1, isDeleted: false },
+          { id: 'bev-888', eventCode: 'BEV-2026-888', studentId: 'stu-sofia-rivera', studentName: 'Sofia Rivera', gradeLevel: 'Grade 4', sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204', rubricId: 'rub-pbis-01', rubricName: 'Morning SEL Reflect Check-In', eventType: 'SEL_CHECKIN', pointsAwarded: 0, selMoodCode: 'ENERGIZED', note: 'Excited for science filtration build and Friday museum trip.', visibleToGuardian: false, guardianLanguage: 'Spanish (es)', occurredAt: '2026-05-12T08:30:00Z', recordedByTeacher: 'Ms. Elena Rostova', escalatedSuccessCaseId: '', status: 'COUNSELOR_PRIVATE', version: 1, isDeleted: false },
+          { id: 'bev-883', eventCode: 'BEV-2026-883', studentId: 'stu-amira-almansoor', studentName: 'Amira Al-Mansoor', gradeLevel: 'Grade 7', sectionId: 'sec-g7-stem-112', sectionName: 'Grade 7 STEM Robotics — Rm 112', rubricId: 'rub-pbis-01', rubricName: 'Collaborative Teamwork', eventType: 'PBIS_POINT', pointsAwarded: 2, selMoodCode: 'ENERGIZED', note: 'Debugged autonomous line-follower sensor loop with her partner and documented wiring changes.', visibleToGuardian: true, guardianLanguage: 'Arabic (ar) — Auto-Translated', occurredAt: '2026-05-12T13:20:00Z', recordedByTeacher: 'Mr. Marcus Vance', escalatedSuccessCaseId: '', status: 'SHARED_WITH_FAMILY', version: 1, isDeleted: false },
+          { id: 'bev-887', eventCode: 'BEV-2026-887', studentId: 'stu-mateo-delgado', studentName: 'Mateo Delgado', gradeLevel: 'Grade 7', sectionId: 'sec-g7-stem-112', sectionName: 'Grade 7 STEM Robotics — Rm 112', rubricId: 'rub-pbis-04', rubricName: 'Digital Citizenship & Lab Safety', eventType: 'PBIS_POINT', pointsAwarded: 1, selMoodCode: 'ENERGIZED', note: 'Completed full safety-goggle and battery storage inspection for the robotics pit team.', visibleToGuardian: true, guardianLanguage: 'Spanish (es) — Unreached Household', occurredAt: '2026-05-12T13:55:00Z', recordedByTeacher: 'Mr. Marcus Vance', escalatedSuccessCaseId: '', status: 'SHARED_WITH_FAMILY', version: 1, isDeleted: false },
+          { id: 'bev-885', eventCode: 'BEV-2026-885', studentId: 'stu-jayden-brooks', studentName: 'Jayden Brooks', gradeLevel: 'Grade 7', sectionId: 'sec-g7-stem-112', sectionName: 'Grade 7 STEM Robotics — Rm 112', rubricId: 'rub-coach-01', rubricName: 'Off-Task Device / Redirection Needed', eventType: 'INCIDENT_REFERRAL', pointsAwarded: -1, selMoodCode: 'FRUSTRATED', note: 'Repeated lab safety redirection needed during soldering station prep; referred to Grade 7 Advisor for restorative check-in.', visibleToGuardian: true, guardianLanguage: 'English (en)', occurredAt: '2026-05-12T14:10:00Z', recordedByTeacher: 'Mr. Marcus Vance', escalatedSuccessCaseId: 'case-409', status: 'ESCALATED_TO_SIS_CASE', version: 1, isDeleted: false }
+        ],
+        EduSuccessCase: [
+          { id: 'case-409', caseCode: 'CASE-161-409', studentId: 'stu-jayden-brooks', stage: 'OPEN_COUNSELOR_REVIEW', severity: 'HIGH', isDeleted: false },
+          { id: 'case-410', caseCode: 'CASE-161-410', studentId: 'stu-noah-kowalski', stage: 'COUNSELOR_MONITORING', severity: 'MEDIUM', isDeleted: false }
+        ]
+      };
+
+      const state = {
+        sections: [],
+        students: [],
+        enrollments: [],
+        attendance: [],
+        guardians: [],
+        rubrics: [],
+        events: [],
+        cases: [],
+        totalEventCount: 0,
+        activeSectionId: '',
+        ageMode: 'ELEMENTARY_ICONS',
+        projectionMode: false,
+        searchQuery: '',
+        rosterFilter: 'ALL',
+        sessionCreatedIds: new Set(),
+        calledRandomIds: new Set(),
+        lastRandomStudentId: null,
+        timerTotalSeconds: 300,
+        timerRemainingSeconds: 300,
+        timerInterval: null,
+        pbisModalContext: null,
+        selectedRubricId: null,
+        selectedSelMood: 'ENERGIZED'
+      };
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatSignedPts(n) {
+        const num = Number(n || 0);
+        const sign = num > 0 ? '+' : '';
+        return `${sign}${num.toFixed(2)}`;
+      }
+
+      function initialsOf(name) {
+        return String(name || 'ST')
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map(p => p[0].toUpperCase())
+          .join('');
+      }
+
+      function clearSwrEntityCache(entityName) {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+            window.rapiderApi.clearCache(entityName);
+          }
+          for (let i = sessionStorage.length - 1; i >= 0; i--) {
+            const k = sessionStorage.key(i);
+            if (k && (k.includes(`swr_find_${entityName}`) || k.includes(`swr_count_${entityName}`))) {
+              sessionStorage.removeItem(k);
+            }
+          }
+        } catch (_) {}
+      }
+
+      function showToast(message, options = {}) {
+        const host = document.getElementById('toastHost');
+        if (!host) return;
+        const el = document.createElement('div');
+        el.className = `toast-item${options.isError ? ' error' : ''}`;
+        const msgSpan = document.createElement('span');
+        msgSpan.textContent = message;
+        el.appendChild(msgSpan);
+
+        if (typeof options.onUndo === 'function') {
+          const undoBtn = document.createElement('button');
+          undoBtn.type = 'button';
+          undoBtn.className = 'toast-undo';
+          undoBtn.textContent = 'Undo';
+          undoBtn.addEventListener('click', async () => {
+            undoBtn.disabled = true;
+            await options.onUndo();
+            el.remove();
+          });
+          el.appendChild(undoBtn);
+        }
+
+        host.appendChild(el);
+        setTimeout(() => { if (el.parentNode) el.remove(); }, options.duration || 4800);
+      }
+
+      function navigateToRoute(segments, hashFallback) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(segments);
+          return;
+        }
+        window.location.hash = hashFallback || `#/${segments.map(encodeURIComponent).join('/')}`;
+      }
+
+      async function safeFindSWR(entityName, filter) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const res = await window.rapiderApi.findSWR(entityName, filter);
+            if (Array.isArray(res) && res.length > 0) {
+              return res.filter(r => r && r.isDeleted !== true);
+            }
+          } catch (_) {}
+        }
+        return (DOMAIN_PREVIEW_SEED[entityName] || []).filter(r => r && r.isDeleted !== true);
+      }
+
+      async function safeCountSWR(entityName, fallbackCount) {
+        if (window.rapiderApi && typeof window.rapiderApi.countSWR === 'function') {
+          try {
+            const res = await window.rapiderApi.countSWR(entityName, {});
+            if (typeof res === 'number') return res;
+            if (res && typeof res.count === 'number') return res.count;
+          } catch (_) {}
+        }
+        return fallbackCount;
+      }
+
+      async function hydrateClassroomData() {
+        const [sections, students, enrollments, attendance, guardians, rubrics, events, cases] = await Promise.all([
+          safeFindSWR('EduCourseSection', { order: ['sectionCode ASC'] }),
+          safeFindSWR('EduStudentProfile', { order: ['studentNumber ASC'] }),
+          safeFindSWR('EduSectionEnrollment', {}),
+          safeFindSWR('EduAttendanceRecord', {}),
+          safeFindSWR('EduGuardianLink', {}),
+          safeFindSWR('EduBehaviorRubric', { order: ['rubricCode ASC'] }),
+          safeFindSWR('EduBehaviorEvent', { order: ['occurredAt DESC'] }),
+          safeFindSWR('EduSuccessCase', {})
+        ]);
+
+        state.sections = sections;
+        state.students = students;
+        state.enrollments = enrollments;
+        state.attendance = attendance;
+        state.guardians = guardians;
+        state.rubrics = rubrics.filter(r => String(r.status || 'ACTIVE').toUpperCase() === 'ACTIVE');
+        state.events = events;
+        state.cases = cases;
+        state.totalEventCount = await safeCountSWR('EduBehaviorEvent', events.length);
+
+        if (!state.activeSectionId && state.sections.length > 0) {
+          state.activeSectionId = state.sections[0].id;
+        }
+        renderAll();
+      }
+
+      function getActiveSection() {
+        return state.sections.find(s => s.id === state.activeSectionId) || state.sections[0] || null;
+      }
+
+      function getSectionStudents(sectionId) {
+        const enrolledIds = new Set(
+          state.enrollments
+            .filter(e => e.sectionId === sectionId && String(e.status || 'ENROLLED').toUpperCase() === 'ENROLLED')
+            .map(e => e.studentId)
+        );
+        return state.students.filter(st => enrolledIds.has(st.id));
+      }
+
+      function getAttendanceForStudent(studentId, sectionId) {
+        return (
+          state.attendance.find(a => a.studentId === studentId && a.sectionId === sectionId) ||
+          state.attendance.find(a => a.studentId === studentId) ||
+          { status: 'PRESENT', minutesMissed: 0, excuseReasonCode: '' }
+        );
+      }
+
+      function getGuardiansForStudent(studentId) {
+        return state.guardians.filter(g => g.studentId === studentId);
+      }
+
+      function getStudentTableGroup(student) {
+        if (student.tableGroup) return student.tableGroup;
+        if (String(student.gradeLevelOrYear || '').includes('7')) {
+          return student.studentNumber && student.studentNumber.endsWith('02') ? 'Pit Team Beta' : 'Pit Team Alpha';
+        }
+        return ['STU-2026-401', 'STU-2026-403'].includes(student.studentNumber) ? 'Table Group B' : 'Table Group A';
+      }
+
+      function getStudentSectionPoints(studentId, sectionId) {
+        return state.events
+          .filter(ev => ev.studentId === studentId && (!sectionId || ev.sectionId === sectionId || !ev.sectionId) && ev.eventType !== 'SEL_CHECKIN')
+          .reduce((acc, ev) => acc + Number(ev.pointsAwarded || 0), 0);
+      }
+
+      function getLatestSelForStudent(studentId) {
+        return state.events
+          .filter(ev => ev.studentId === studentId && ev.eventType === 'SEL_CHECKIN')
+          .sort((a, b) => new Date(b.occurredAt || 0) - new Date(a.occurredAt || 0))[0] || null;
+      }
+
+      function getStudentCase(studentId) {
+        return state.cases.find(c => c.studentId === studentId) || null;
+      }
+
+      function renderSectionSelectorAndHero() {
+        const sel = document.getElementById('sectionSelector');
+        const active = getActiveSection();
+        if (sel) {
+          sel.innerHTML = state.sections.map(s =>
+            `<option value="${esc(s.id)}"${active && s.id === active.id ? ' selected' : ''}>${esc(s.sectionCode ? `${s.sectionCode} · ${s.title}` : s.title)}</option>`
+          ).join('');
+        }
+
+        const sub = document.getElementById('sectionSubtitle');
+        if (sub && active) {
+          sub.textContent = `${active.title} · ${active.leadTeacherName || 'Assigned Educator'} · ${active.meetingScheduleSummary || 'Live Classroom Roster'}`;
+        }
+
+        const secStudents = active ? getSectionStudents(active.id) : [];
+        const secEvents = active
+          ? state.events.filter(ev => ev.sectionId === active.id || (!ev.sectionId && secStudents.some(s => s.id === ev.studentId)))
+          : [];
+
+        const sectionPosPts = secEvents
+          .filter(ev => ev.eventType === 'PBIS_POINT' && Number(ev.pointsAwarded || 0) > 0)
+          .reduce((acc, ev) => acc + Number(ev.pointsAwarded || 0), 0);
+
+        const posCount = state.events.filter(ev => ev.eventType === 'PBIS_POINT' && Number(ev.pointsAwarded || 0) > 0).length;
+        const negCount = state.events.filter(ev => ev.eventType === 'INCIDENT_REFERRAL' || Number(ev.pointsAwarded || 0) < 0).length;
+        const ratio = negCount > 0 ? (posCount / negCount).toFixed(1) : `${posCount}.0`;
+
+        document.getElementById('heroPbisPoints').textContent = `${formatSignedPts(sectionPosPts)} pts`;
+        document.getElementById('heroRosterMeta').textContent =
+          `${secStudents.length} active roster cards · ${active ? active.enrolledCount : 0} enrolled · ${state.totalEventCount} campus events`;
+        document.getElementById('heroCampusRatio').textContent = `${ratio} : 1`;
+
+        // Age mode toggle state
+        document.getElementById('btnModeElementary').classList.toggle('active', state.ageMode === 'ELEMENTARY_ICONS');
+        document.getElementById('btnModeSecondary').classList.toggle('active', state.ageMode === 'SECONDARY_BADGES');
+
+        // Attendance summary card
+        const presentList = [];
+        const tardyList = [];
+        const absentList = [];
+        secStudents.forEach(st => {
+          const att = getAttendanceForStudent(st.id, active?.id);
+          if (att.status === 'UNEXCUSED_ABSENT') absentList.push({ st, att });
+          else if (att.status === 'TARDY') tardyList.push({ st, att });
+          else presentList.push({ st, att });
+        });
+
+        const attValEl = document.getElementById('attendanceMetricVal');
+        const attDetEl = document.getElementById('attendanceMetricDetail');
+        const attBadge = document.getElementById('attendanceBadge');
+        if (secStudents.length === 0) {
+          attValEl.textContent = '0 Learners';
+          attDetEl.textContent = 'No attendance records synced for this section yet.';
+          attBadge.className = 'tag tag-neutral';
+          attBadge.textContent = 'Empty Roster';
+        } else if (absentList.length > 0) {
+          attValEl.textContent = `${presentList.length} Present · ${absentList.length} Absent`;
+          attDetEl.textContent = `${absentList.map(x => x.st.fullName).join(', ')} unexcused (${absentList[0].att.periodOrMode || 'P1'}) — #161 SMS sent.`;
+          attBadge.className = 'tag tag-warn';
+          attBadge.textContent = 'Truancy Sync';
+        } else if (tardyList.length > 0) {
+          attValEl.textContent = `${presentList.length} Present · ${tardyList.length} Tardy`;
+          attDetEl.textContent = `${tardyList[0].st.fullName} tardy (${tardyList[0].att.minutesMissed || 0}m · ${(tardyList[0].att.excuseReasonCode || 'Recorded').replace(/_/g, ' ')})`;
+          attBadge.className = 'tag tag-info';
+          attBadge.textContent = 'Live Sync';
+        } else {
+          attValEl.textContent = `${presentList.length} Present · 0 Absent`;
+          attDetEl.textContent = '100% of section learners present and eligible for random picker.';
+          attBadge.className = 'tag tag-ok';
+          attBadge.textContent = 'Full Attendance';
+        }
+
+        // SEL Pulse Card
+        const secSel = secEvents.filter(ev => ev.eventType === 'SEL_CHECKIN');
+        const energizedCount = secSel.filter(ev => ev.selMoodCode === 'ENERGIZED').length;
+        const anxiousEntries = secSel.filter(ev => ev.selMoodCode === 'ANXIOUS' || ev.selMoodCode === 'FRUSTRATED');
+        document.getElementById('selMetricVal').textContent = `${secSel.length} Check-In${secSel.length === 1 ? '' : 's'}`;
+        if (state.projectionMode) {
+          document.getElementById('selMetricDetail').textContent = 'Private SEL details masked while Classroom Projection Mode is active.';
+        } else if (secSel.length === 0) {
+          document.getElementById('selMetricDetail').textContent = 'No private SEL Reflect check-ins logged for this section yet.';
+        } else {
+          const flaggedNames = anxiousEntries.map(x => `${x.studentName} (${x.selMoodCode.toLowerCase()})`).join(', ');
+          document.getElementById('selMetricDetail').textContent = anxiousEntries.length > 0
+            ? `${energizedCount} energized · Support focus: ${flaggedNames}`
+            : `${energizedCount} energized · ${secSel.length - energizedCount} calm/steady`;
+        }
+      }
+
+      function renderGroupAwardStrip() {
+        const strip = document.getElementById('groupAwardStrip');
+        const active = getActiveSection();
+        const secStudents = active ? getSectionStudents(active.id) : [];
+        const groups = Array.from(new Set(secStudents.map(getStudentTableGroup)));
+        let html = `<span class="strip-label">1-Tap Group Praise:</span>`;
+        if (groups.length === 0) {
+          html += `<span class="tag tag-neutral">No table groups</span>`;
+        } else {
+          groups.forEach(grp => {
+            const count = secStudents.filter(st => getStudentTableGroup(st) === grp).length;
+            html += `<button type="button" class="btn btn-sm soft-accent" data-award-group="${esc(grp)}">
+              <i class="fas fa-users" aria-hidden="true"></i><span>Award ${esc(grp)} (${count})</span>
+            </button>`;
+          });
+        }
+        strip.innerHTML = html;
+      }
+
+      function getFilteredStudents() {
+        const active = getActiveSection();
+        if (!active) return [];
+        const secStudents = getSectionStudents(active.id);
+        const term = state.searchQuery.trim().toLowerCase();
+
+        return secStudents.filter(st => {
+          const att = getAttendanceForStudent(st.id, active.id);
+          const sel = getLatestSelForStudent(st.id);
+          const guardians = getGuardiansForStudent(st.id);
+          const hasFlags = Boolean(st.custodyAlertFlag || st.ferpaDirectoryOptOut || guardians.some(g => g.nonContactRestriction || g.reachabilityStatus === 'UNREACHED_BOUNCED'));
+          const hasSelSupport = Boolean(sel && (sel.selMoodCode === 'ANXIOUS' || sel.selMoodCode === 'FRUSTRATED')) || (st.specialProgramCodes || []).some(c => c.includes('SEL') || c.includes('MTSS'));
+
+          if (state.rosterFilter === 'PRESENT' && att.status === 'UNEXCUSED_ABSENT') return false;
+          if (state.rosterFilter === 'SEL_SUPPORT' && !hasSelSupport) return false;
+          if (state.rosterFilter === 'FLAGS' && !hasFlags) return false;
+
+          if (term) {
+            const hay = `${st.fullName} ${st.studentNumber} ${getStudentTableGroup(st)} ${(st.specialProgramCodes || []).join(' ')}`.toLowerCase();
+            if (!hay.includes(term)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderStudentTiles() {
+        const grid = document.getElementById('studentTileGrid');
+        const active = getActiveSection();
+        const totalInSection = active ? getSectionStudents(active.id).length : 0;
+        const list = getFilteredStudents();
+
+        document.getElementById('rosterCountNote').textContent = `Showing ${list.length} of ${totalInSection} learners`;
+
+        if (totalInSection === 0) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <span class="tag tag-neutral">Empty Section Roster</span>
+              <h3>No students enrolled in this course section yet</h3>
+              <p>Sync #161 SIS enrollments or add a portfolio/conference block to begin live PBIS tracking for this section.</p>
+              <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                <a class="btn primary" href="#/portfolio-conference-drawer" data-route="portfolio-conference-drawer" style="color:#ffffff !important;">Open Classroom Drawer</a>
+                <button type="button" class="btn" id="btnSwitchDefaultSection">Switch to Grade 4 Homeroom</button>
+              </div>
+            </div>`;
+          return;
+        }
+
+        if (list.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state">
+              <span class="tag tag-neutral">Filtered View</span>
+              <h3>No students match your active filter</h3>
+              <p>Clear your search query or switch back to All Learners to restore the section tile grid.</p>
+              <button type="button" class="btn" id="btnClearRosterSearch">Reset Roster Filter</button>
+            </div>`;
+          return;
+        }
+
+        const crestTones = [
+          { bg: '#f0ecfb', fg: '#6854df', bd: '#dcd5fa' },
+          { bg: '#e7f6f0', fg: '#16805c', bd: '#c4e8da' },
+          { bg: '#ebf3fb', fg: '#2d6ca8', bd: '#cadff3' },
+          { bg: '#fff4e5', fg: '#b4690e', bd: '#f5dcb8' }
+        ];
+
+        grid.innerHTML = list.map((st, idx) => {
+          const att = getAttendanceForStudent(st.id, active.id);
+          const isAbsent = att.status === 'UNEXCUSED_ABSENT';
+          const pts = getStudentSectionPoints(st.id, active.id);
+          const ptsClass = pts > 0 ? 'points-pos' : (pts < 0 ? 'points-neg' : 'points-zero');
+          const grp = getStudentTableGroup(st);
+          const guardians = getGuardiansForStudent(st.id);
+          const hasCustodyBlock = Boolean(st.custodyAlertFlag || guardians.some(g => g.nonContactRestriction));
+          const hasUnreached = guardians.some(g => g.reachabilityStatus === 'UNREACHED_BOUNCED');
+          const sel = getLatestSelForStudent(st.id);
+          const stuCase = getStudentCase(st.id);
+          const tone = crestTones[idx % crestTones.length];
+          const isElem = state.ageMode === 'ELEMENTARY_ICONS';
+
+          const tags = [];
+          if (isAbsent) {
+            tags.push(`<span class="tag tag-danger">Absent · ${esc(att.periodOrMode || 'P1')}</span>`);
+          } else if (att.status === 'TARDY') {
+            tags.push(`<span class="tag tag-warn">Tardy · ${Number(att.minutesMissed || 0)}m</span>`);
+          } else {
+            tags.push(`<span class="tag tag-ok">Present</span>`);
+          }
+
+          if (!state.projectionMode) {
+            if (hasCustodyBlock) tags.push(`<span class="tag tag-warn" title="Custody nonContactRestriction enforced">Custody Shield</span>`);
+            if (st.ferpaDirectoryOptOut) tags.push(`<span class="tag tag-danger" title="FERPA Directory Opt-Out active">FERPA Opt-Out</span>`);
+            if (hasUnreached && tags.length < 3) tags.push(`<span class="tag tag-warn">Unreached Family</span>`);
+            if (sel && (sel.selMoodCode === 'ANXIOUS' || sel.selMoodCode === 'FRUSTRATED') && tags.length < 3) {
+              tags.push(`<span class="tag tag-info">SEL: ${esc(sel.selMoodCode)}</span>`);
+            }
+          }
+
+          const crestHtml = isElem
+            ? `<div class="student-crest mode-elem" style="background:${tone.bg};color:${tone.fg};border-color:${tone.bd};" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4"></circle>
+                  <path d="M5 20c1.4-3.6 4.2-5 7-5s5.6 1.4 7 5"></path>
+                </svg>
+              </div>`
+            : `<div class="student-crest mode-sec tabular" aria-hidden="true">${esc(initialsOf(st.fullName))}</div>`;
+
+          const noteLine = isAbsent
+            ? 'Excluded from Randomizer · #161 attendance outreach active'
+            : (!state.projectionMode && stuCase)
+              ? `Support Link: ${stuCase.caseCode} (${stuCase.stage.replace(/_/g, ' ').toLowerCase()})`
+              : `${grp} · Tap to award PBIS rubric`;
+
+          return `
+            <article class="student-tile${isAbsent ? ' is-absent' : ''}" data-student-id="${esc(st.id)}">
+              <div class="tile-top">
+                <div class="tile-identity">
+                  ${crestHtml}
+                  <div class="student-meta">
+                    <a class="student-name-link" href="#/student-engagement-detail/${encodeURIComponent(st.id)}" data-nav-student="${esc(st.id)}">${esc(st.fullName)}</a>
+                    <div class="student-sub">
+                      <span class="tabular">${esc(st.studentNumber)}</span>
+                      <span>·</span>
+                      <span>${esc(grp)}</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="points-badge tabular ${ptsClass}">${formatSignedPts(pts)}</span>
+              </div>
+              <div class="tile-tags">${tags.slice(0, 3).join('')}</div>
+              <div class="tile-note-line">${esc(noteLine)}</div>
+              <div class="tile-actions">
+                <button type="button" class="btn btn-sm primary btn-award" data-award-student="${esc(st.id)}" style="color:#ffffff !important;">
+                  <i class="fas fa-award" aria-hidden="true"></i><span>1-Tap PBIS</span>
+                </button>
+                <button type="button" class="btn btn-sm soft-accent" data-quick-plus="${esc(st.id)}" title="Quick +1 Teamwork Praise">+1</button>
+                <button type="button" class="btn btn-sm" data-sel-student="${esc(st.id)}" title="Log private SEL Check-In" aria-label="Log SEL Check-In for ${esc(st.fullName)}">
+                  <i class="fas fa-heart-pulse" aria-hidden="true"></i>
+                </button>
+              </div>
+            </article>`;
+        }).join('');
+      }
+
+      function renderRecentEventsStream() {
+        const feed = document.getElementById('recentEventsFeed');
+        const active = getActiveSection();
+        const secStudents = active ? getSectionStudents(active.id) : [];
+        const studentIds = new Set(secStudents.map(s => s.id));
+
+        const items = state.events
+          .filter(ev => {
+            if (state.projectionMode && ev.eventType === 'SEL_CHECKIN') return false;
+            return active ? (ev.sectionId === active.id || studentIds.has(ev.studentId)) : true;
+          })
+          .sort((a, b) => new Date(b.occurredAt || 0) - new Date(a.occurredAt || 0))
+          .slice(0, 6);
+
+        if (items.length === 0) {
+          feed.innerHTML = `<div class="tile-note-line" style="text-align:center;padding:16px;">No PBIS or SEL events logged in this section yet.</div>`;
+          return;
+        }
+
+        feed.innerHTML = items.map(ev => {
+          const isSel = ev.eventType === 'SEL_CHECKIN';
+          const isNeg = Number(ev.pointsAwarded || 0) < 0 || ev.eventType === 'INCIDENT_REFERRAL';
+          const iconBg = isSel ? 'var(--info-soft)' : (isNeg ? 'var(--danger-soft)' : 'var(--ok-soft)');
+          const iconFg = isSel ? 'var(--info)' : (isNeg ? 'var(--danger)' : 'var(--ok)');
+          const iconClass = isSel ? 'fa-heart-pulse' : (isNeg ? 'fa-triangle-exclamation' : 'fa-star');
+          const privacyTag = isSel
+            ? `<span class="tag tag-neutral"><i class="fas fa-lock" aria-hidden="true"></i> Counselor Private</span>`
+            : `<span class="tag tag-info">${esc(ev.guardianLanguage || (ev.visibleToGuardian ? 'Shared with Family' : 'Staff Only'))}</span>`;
+          const ptsBadge = isSel
+            ? `<span class="tag tag-info">${esc(ev.selMoodCode || 'CHECK-IN')}</span>`
+            : `<span class="points-badge tabular ${Number(ev.pointsAwarded || 0) >= 0 ? 'points-pos' : 'points-neg'}">${formatSignedPts(ev.pointsAwarded)}</span>`;
+
+          const undoBtn = state.sessionCreatedIds.has(ev.id)
+            ? `<button type="button" class="btn btn-sm" data-undo-event="${esc(ev.id)}" title="Undo this event">Undo</button>`
+            : '';
+
+          return `
+            <div class="stream-row">
+              <div class="stream-left">
+                <span class="stream-icon" style="background:${iconBg};color:${iconFg};" aria-hidden="true">
+                  <i class="fas ${iconClass}"></i>
+                </span>
+                <div style="min-width:0;">
+                  <div class="stream-title">
+                    <span class="tabular" style="color:var(--muted);font-size:11.5px;margin-right:6px;">${esc(ev.eventCode || 'BEV-LIVE')}</span>
+                    <a href="#/student-engagement-detail/${encodeURIComponent(ev.studentId)}" data-nav-student="${esc(ev.studentId)}">${esc(ev.studentName)}</a>
+                    <span> · ${esc(ev.rubricName)}</span>
+                  </div>
+                  <div class="stream-desc">${esc(ev.note || 'Recorded in live classroom pulse.')}</div>
+                </div>
+              </div>
+              <div class="stream-right">
+                ${privacyTag}
+                ${ptsBadge}
+                ${undoBtn}
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function renderToolkitAndSelRail() {
+        const active = getActiveSection();
+        const secStudents = active ? getSectionStudents(active.id) : [];
+        const absentStudents = secStudents.filter(st => getAttendanceForStudent(st.id, active?.id).status === 'UNEXCUSED_ABSENT');
+        const eligibleStudents = secStudents.filter(st => getAttendanceForStudent(st.id, active?.id).status !== 'UNEXCUSED_ABSENT');
+
+        // Randomizer round state
+        const calledCount = Array.from(state.calledRandomIds).filter(id => eligibleStudents.some(s => s.id === id)).length;
+        document.getElementById('randRoundLabel').textContent = `Equitable Round · ${calledCount} / ${eligibleStudents.length} Called`;
+
+        const absentNotice = document.getElementById('randAbsentNotice');
+        if (absentStudents.length > 0) {
+          absentNotice.innerHTML = `<span class="tag tag-danger" style="width:100%;justify-content:flex-start;">
+            <i class="fas fa-user-slash" aria-hidden="true"></i> Excluded (Absent #161): ${esc(absentStudents.map(s => s.fullName).join(', '))}
+          </span>`;
+        } else {
+          absentNotice.innerHTML = `<span class="tag tag-ok" style="width:100%;justify-content:flex-start;">
+            <i class="fas fa-check-circle" aria-hidden="true"></i> All ${eligibleStudents.length} section learners eligible
+          </span>`;
+        }
+
+        // SEL Rail summary
+        const selCardBody = document.getElementById('selRailBody');
+        const secSel = state.events.filter(ev =>
+          ev.eventType === 'SEL_CHECKIN' && (active ? (ev.sectionId === active.id || secStudents.some(s => s.id === ev.studentId)) : true)
+        );
+
+        if (state.projectionMode) {
+          selCardBody.innerHTML = `<div class="tile-note-line" style="white-space:normal;">Private SEL Reflect details are hidden while Classroom Projection Mode is enabled.</div>`;
+        } else if (secSel.length === 0) {
+          selCardBody.innerHTML = `<div class="tile-note-line" style="white-space:normal;">No SEL check-ins recorded in this section today.</div>`;
+        } else {
+          selCardBody.innerHTML = secSel.map(ev => {
+            const moodTagClass = (ev.selMoodCode === 'ANXIOUS' || ev.selMoodCode === 'FRUSTRATED') ? 'tag-warn' : 'tag-ok';
+            return `
+              <div class="sel-bar-row">
+                <div style="min-width:0;">
+                  <a href="#/student-engagement-detail/${encodeURIComponent(ev.studentId)}" data-nav-student="${esc(ev.studentId)}" style="font-weight:600;color:var(--ink);">${esc(ev.studentName)}</a>
+                  <div style="font-size:11.5px;color:var(--muted);">${esc(ev.note || '')}</div>
+                </div>
+                <span class="tag ${moodTagClass}">${esc(ev.selMoodCode)}</span>
+              </div>`;
+          }).join('');
+        }
+      }
+
+      function renderAll() {
+        renderSectionSelectorAndHero();
+        renderGroupAwardStrip();
+        renderStudentTiles();
+        renderRecentEventsStream();
+        renderToolkitAndSelRail();
+      }
+
+      /* PBIS Modal Lifecycle */
+      function openPbisModal(context) {
+        state.pbisModalContext = context;
+        const titleEl = document.getElementById('pbisModalTitle');
+        const metaEl = document.getElementById('pbisModalTargetMeta');
+        const safetyEl = document.getElementById('pbisSafetyNotice');
+        const shareChk = document.getElementById('chkShareGuardian');
+        const shareLabel = document.getElementById('shareGuardianLabel');
+
+        const students = context.students || [];
+        if (context.mode === 'STUDENT' && students[0]) {
+          const st = students[0];
+          const guardians = getGuardiansForStudent(st.id);
+          const reachable = guardians.find(g => !g.nonContactRestriction && g.reachabilityStatus === 'REACHABLE');
+          const blocked = guardians.find(g => g.nonContactRestriction);
+          const unreached = guardians.find(g => g.reachabilityStatus === 'UNREACHED_BOUNCED');
+
+          titleEl.textContent = `Award PBIS Feedback · ${st.fullName}`;
+          metaEl.textContent = `${st.studentNumber} · ${getStudentTableGroup(st)}`;
+
+          if (blocked && reachable) {
+            safetyEl.innerHTML = `<span class="tag tag-warn"><i class="fas fa-shield-alt" aria-hidden="true"></i> Custody Guard: ${esc(blocked.guardianName)} excluded; routes only to ${esc(reachable.guardianName)} (${esc(reachable.preferredLanguageCode)})</span>`;
+          } else if (unreached) {
+            safetyEl.innerHTML = `<span class="tag tag-warn"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Household contact bounced (${esc(unreached.guardianName)}) — logged for #161 liaison</span>`;
+          } else {
+            safetyEl.innerHTML = '';
+          }
+          shareLabel.textContent = reachable
+            ? `Auto-translate (${reachable.preferredLanguageCode}) & share with ${reachable.guardianName}`
+            : 'Share with verified custodial guardian';
+        } else {
+          titleEl.textContent = `Award PBIS Feedback · ${context.label}`;
+          metaEl.textContent = `${students.length} learner${students.length === 1 ? '' : 's'} selected`;
+          safetyEl.innerHTML = `<span class="tag tag-info"><i class="fas fa-language" aria-hidden="true"></i> Auto-translates per custodial household language; non-contact blocks enforced</span>`;
+          shareLabel.textContent = 'Auto-translate & share with verified custodial guardians';
+        }
+
+        const posRubrics = state.rubrics.filter(r => r.category !== 'COACHING_NEEDS_WORK');
+        const coachRubrics = state.rubrics.filter(r => r.category === 'COACHING_NEEDS_WORK');
+        if (!state.selectedRubricId && posRubrics[0]) state.selectedRubricId = posRubrics[0].id;
+
+        const renderRubricList = (arr, isCoaching) => arr.map(r => `
+          <button type="button" class="rubric-tile${isCoaching ? ' coaching' : ''}${state.selectedRubricId === r.id ? ' selected' : ''}" data-pick-rubric="${esc(r.id)}">
+            <div style="min-width:0;">
+              <div style="font-size:13px;font-weight:700;color:var(--ink);">${esc(r.name)}</div>
+              <div style="font-size:11px;color:var(--muted);">${esc(r.rubricCode)} · ${esc(r.lrnSkillName || 'PBIS Culture')}</div>
+            </div>
+            <span class="points-badge tabular ${Number(r.defaultPoints) >= 0 ? 'points-pos' : 'points-neg'}">${formatSignedPts(r.defaultPoints)}</span>
+          </button>`).join('');
+
+        document.getElementById('pbisPositiveGrid').innerHTML = renderRubricList(posRubrics, false);
+        document.getElementById('pbisCoachingGrid').innerHTML = renderRubricList(coachRubrics, true);
+        const selRubric = state.rubrics.find(r => r.id === state.selectedRubricId);
+        shareChk.checked = selRubric ? Boolean(selRubric.shareWithGuardiansDefault) : true;
+        document.getElementById('pbisNoteInput').value = '';
+        document.getElementById('pbisModal').classList.add('open');
+      }
+
+      function closePbisModal() {
+        document.getElementById('pbisModal').classList.remove('open');
+      }
+
+      async function persistPbisEvents(students, rubric, noteText, visibleToGuardian) {
+        const active = getActiveSection();
+        const createdIds = [];
+        const createdRecords = [];
+
+        for (const st of students) {
+          const guardians = getGuardiansForStudent(st.id);
+          const reachable = guardians.find(g => !g.nonContactRestriction);
+          const langText = reachable ? `${reachable.preferredLanguageCode.toUpperCase()} — Auto-Translated` : 'English (en)';
+          const nextNum = 889 + state.events.length + createdRecords.length;
+          const payload = {
+            eventCode: `BEV-2026-${nextNum}`,
+            studentId: st.id,
+            studentName: st.fullName,
+            gradeLevel: st.gradeLevelOrYear || 'Grade 4',
+            sectionId: active ? active.id : '',
+            sectionName: active ? active.title : '',
+            rubricId: rubric.id,
+            rubricName: rubric.name,
+            eventType: Number(rubric.defaultPoints) < 0 ? 'INCIDENT_REFERRAL' : 'PBIS_POINT',
+            pointsAwarded: Number(rubric.defaultPoints || 1),
+            selMoodCode: 'ENERGIZED',
+            note: noteText || `${rubric.name} awarded in live classroom pulse.`,
+            visibleToGuardian: Boolean(visibleToGuardian),
+            guardianLanguage: visibleToGuardian ? langText : 'Staff Only',
+            occurredAt: new Date().toISOString(),
+            recordedByTeacher: active?.leadTeacherName || 'Ms. Elena Rostova',
+            escalatedSuccessCaseId: '',
+            status: visibleToGuardian ? 'SHARED_WITH_FAMILY' : 'STAFF_ONLY',
+            version: 1,
+            isDeleted: false
+          };
+
+          let savedId = `bev-live-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+          if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+            try {
+              const res = await window.rapiderApi.create('EduBehaviorEvent', payload);
+              if (res && res.id) savedId = res.id;
+            } catch (_) {}
+          }
+          const optimisticRecord = { ...payload, id: savedId };
+          createdIds.push(savedId);
+          createdRecords.push(optimisticRecord);
+          state.sessionCreatedIds.add(savedId);
+        }
+
+        state.events = [...createdRecords, ...state.events];
+        state.totalEventCount += createdRecords.length;
+        clearSwrEntityCache('EduBehaviorEvent');
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RECORD_CREATED', { entity: 'EduBehaviorEvent', ids: createdIds });
+        }
+        renderAll();
+
+        const targetLabel = students.length === 1 ? students[0].fullName : `${students.length} learners`;
+        showToast(`Awarded ${formatSignedPts(rubric.defaultPoints)} (${rubric.name}) to ${targetLabel}.`, {
+          onUndo: async () => {
+            await undoCreatedEvents(createdIds);
+          }
+        });
+      }
+
+      async function undoCreatedEvents(ids) {
+        const idSet = new Set(ids);
+        state.events = state.events.filter(ev => !idSet.has(ev.id));
+        state.totalEventCount = Math.max(0, state.totalEventCount - ids.length);
+        ids.forEach(id => state.sessionCreatedIds.delete(id));
+        clearSwrEntityCache('EduBehaviorEvent');
+
+        if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+          for (const id of ids) {
+            try { await window.rapiderApi.deleteById('EduBehaviorEvent', id); } catch (_) {}
+          }
+        }
+        renderAll();
+        showToast('PBIS award undone.');
+      }
+
+      /* SEL Modal Lifecycle */
+      function openSelModal(preselectedStudentId) {
+        const active = getActiveSection();
+        const secStudents = active ? getSectionStudents(active.id) : state.students;
+        const selEl = document.getElementById('selStudentSelect');
+        selEl.innerHTML = secStudents.map(st =>
+          `<option value="${esc(st.id)}"${st.id === preselectedStudentId ? ' selected' : ''}>${esc(st.fullName)} (${esc(st.studentNumber)})</option>`
+        ).join('');
+        document.getElementById('selNoteInput').value = '';
+        document.getElementById('chkSelShareGuardian').checked = false;
+        document.getElementById('selModal').classList.add('open');
+      }
+
+      function closeSelModal() {
+        document.getElementById('selModal').classList.remove('open');
+      }
+
+      /* Ask Rapider Grounded AI */
+      function buildGroundedAiSummary(customPrompt) {
+        const active = getActiveSection();
+        const secStudents = active ? getSectionStudents(active.id) : [];
+        const secEvents = active
+          ? state.events.filter(ev => ev.sectionId === active.id || secStudents.some(s => s.id === ev.studentId))
+          : [];
+        const pbisEvents = secEvents.filter(ev => ev.eventType === 'PBIS_POINT');
+        const selEvents = secEvents.filter(ev => ev.eventType === 'SEL_CHECKIN');
+        const absent = secStudents.filter(st => getAttendanceForStudent(st.id, active?.id).status === 'UNEXCUSED_ABSENT');
+
+        const totalPos = pbisEvents.reduce((acc, ev) => acc + Number(ev.pointsAwarded || 0), 0);
+        const recentCodes = pbisEvents.slice(0, 3).map(ev => `${ev.eventCode} (${ev.studentName}: ${formatSignedPts(ev.pointsAwarded)})`).join(', ') || 'None logged yet';
+        const selTrend = selEvents.length > 0
+          ? `${selEvents.length} private check-ins (${selEvents.filter(s => s.selMoodCode === 'ANXIOUS').length} flagged for quiet prep; notes masked per counselor privacy)`
+          : 'No SEL check-ins logged today';
+
+        return `
+          <strong>Grounded Classroom Brief — ${esc(active ? active.title : 'Oakridge Section')}</strong><br>
+          • <strong>PBIS Momentum:</strong> ${formatSignedPts(totalPos)} pts across ${pbisEvents.length} positive events (${esc(recentCodes)}).<br>
+          • <strong>SEL Reflect Climate:</strong> ${esc(selTrend)}.<br>
+          • <strong>#161 Attendance &amp; Randomizer Guard:</strong> ${absent.length > 0 ? `${esc(absent.map(s => s.fullName).join(', '))} excluded as UNEXCUSED_ABSENT.` : 'All enrolled learners eligible for equitable call-outs.'}<br>
+          <span style="color:var(--muted);font-size:11.5px;">Query context: "${esc(customPrompt || 'Daily live pulse brief')}" · Zero private SEL notes shared externally.</span>
+        `;
+      }
+
+      /* Event Bindings */
+      document.getElementById('btnMobileMenu').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('open');
+        document.getElementById('sidebarBackdrop').classList.toggle('open');
+      });
+      document.getElementById('sidebarBackdrop').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('sidebarBackdrop').classList.remove('open');
+      });
+
+      document.getElementById('sidebar').addEventListener('click', (e) => {
+        const link = e.target.closest('a[data-route]');
+        if (!link) return;
+        const route = link.getAttribute('data-route');
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          e.preventDefault();
+          window.rapiderApi.navigate([route]);
+        }
+      });
+
+      document.getElementById('sectionSelector').addEventListener('change', (e) => {
+        state.activeSectionId = e.target.value;
+        const sec = getActiveSection();
+        if (sec && String(sec.sectionCode || '').startsWith('G7')) {
+          state.ageMode = 'SECONDARY_BADGES';
+        } else {
+          state.ageMode = 'ELEMENTARY_ICONS';
+        }
+        state.calledRandomIds.clear();
+        state.lastRandomStudentId = null;
+        document.getElementById('randPickedName').textContent = 'Ready to Pick';
+        document.getElementById('randPickedMeta').textContent = 'Automatically excludes absent learners from #161 SIS';
+        document.getElementById('randQuickPraiseWrap').style.display = 'none';
+        document.getElementById('generatedGroupsList').innerHTML = '';
+        renderAll();
+      });
+
+      document.getElementById('btnModeElementary').addEventListener('click', () => {
+        state.ageMode = 'ELEMENTARY_ICONS';
+        renderAll();
+      });
+      document.getElementById('btnModeSecondary').addEventListener('click', () => {
+        state.ageMode = 'SECONDARY_BADGES';
+        renderAll();
+      });
+
+      function toggleProjection(force) {
+        state.projectionMode = typeof force === 'boolean' ? force : !state.projectionMode;
+        const btn = document.getElementById('btnProjectionMode');
+        btn.classList.toggle('active-toggle', state.projectionMode);
+        btn.setAttribute('aria-pressed', String(state.projectionMode));
+        document.getElementById('projectionBanner').classList.toggle('visible', state.projectionMode);
+        renderAll();
+      }
+
+      document.getElementById('btnProjectionMode').addEventListener('click', () => toggleProjection());
+      document.getElementById('btnExitProjection').addEventListener('click', () => toggleProjection(false));
+
+      document.getElementById('btnAwardWholeClass').addEventListener('click', () => {
+        const active = getActiveSection();
+        const eligible = getSectionStudents(active?.id).filter(st => getAttendanceForStudent(st.id, active?.id).status !== 'UNEXCUSED_ABSENT');
+        if (eligible.length === 0) {
+          showToast('No present learners in this section to award.', { isError: true });
+          return;
+        }
+        openPbisModal({ mode: 'WHOLE_CLASS', label: `${active.title} (${eligible.length} Present)`, students: eligible });
+      });
+
+      document.getElementById('groupAwardStrip').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-award-group]');
+        if (!btn) return;
+        const grp = btn.getAttribute('data-award-group');
+        const active = getActiveSection();
+        const members = getSectionStudents(active?.id).filter(st => getStudentTableGroup(st) === grp);
+        openPbisModal({ mode: 'GROUP', label: grp, students: members });
+      });
+
+      document.getElementById('rosterSearchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value || '';
+        renderStudentTiles();
+      });
+
+      document.getElementById('rosterFilterPills').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-roster-filter]');
+        if (!btn) return;
+        state.rosterFilter = btn.getAttribute('data-roster-filter');
+        document.querySelectorAll('#rosterFilterPills .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderStudentTiles();
+      });
+
+      document.getElementById('studentTileGrid').addEventListener('click', async (e) => {
+        const navLink = e.target.closest('a[data-nav-student]');
+        if (navLink) {
+          const id = navLink.getAttribute('data-nav-student');
+          if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+            e.preventDefault();
+            window.rapiderApi.navigate(['student-engagement-detail', id]);
+          }
+          return;
+        }
+
+        const awardBtn = e.target.closest('button[data-award-student]');
+        if (awardBtn) {
+          const st = state.students.find(s => s.id === awardBtn.getAttribute('data-award-student'));
+          if (st) openPbisModal({ mode: 'STUDENT', label: st.fullName, students: [st] });
+          return;
+        }
+
+        const plusBtn = e.target.closest('button[data-quick-plus]');
+        if (plusBtn) {
+          const st = state.students.find(s => s.id === plusBtn.getAttribute('data-quick-plus'));
+          const rubric = state.rubrics.find(r => r.rubricCode === 'PBIS-01') || state.rubrics[0];
+          if (st && rubric) {
+            plusBtn.disabled = true;
+            try {
+              await persistPbisEvents([st], { ...rubric, defaultPoints: 1 }, `Quick +1 ${rubric.name} tap`, true);
+            } finally {
+              plusBtn.disabled = false;
+            }
+          }
+          return;
+        }
+
+        const selBtn = e.target.closest('button[data-sel-student]');
+        if (selBtn) {
+          openSelModal(selBtn.getAttribute('data-sel-student'));
+          return;
+        }
+
+        if (e.target.closest('#btnSwitchDefaultSection') && state.sections[0]) {
+          state.activeSectionId = state.sections[0].id;
+          state.ageMode = 'ELEMENTARY_ICONS';
+          renderAll();
+        }
+        if (e.target.closest('#btnClearRosterSearch')) {
+          state.searchQuery = '';
+          state.rosterFilter = 'ALL';
+          document.getElementById('rosterSearchInput').value = '';
+          document.querySelectorAll('#rosterFilterPills .pill-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-roster-filter') === 'ALL'));
+          renderStudentTiles();
+        }
+      });
+
+      document.getElementById('recentEventsFeed').addEventListener('click', async (e) => {
+        const navLink = e.target.closest('a[data-nav-student]');
+        if (navLink && window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          e.preventDefault();
+          window.rapiderApi.navigate(['student-engagement-detail', navLink.getAttribute('data-nav-student')]);
+          return;
+        }
+        const undoBtn = e.target.closest('button[data-undo-event]');
+        if (undoBtn) {
+          undoBtn.disabled = true;
+          await undoCreatedEvents([undoBtn.getAttribute('data-undo-event')]);
+        }
+      });
+
+      /* PBIS Modal Events */
+      document.getElementById('pbisModal').addEventListener('click', (e) => {
+        const tile = e.target.closest('button[data-pick-rubric]');
+        if (!tile) return;
+        state.selectedRubricId = tile.getAttribute('data-pick-rubric');
+        document.querySelectorAll('#pbisModal button[data-pick-rubric]').forEach(b => b.classList.toggle('selected', b === tile));
+        const rub = state.rubrics.find(r => r.id === state.selectedRubricId);
+        if (rub) document.getElementById('chkShareGuardian').checked = Boolean(rub.shareWithGuardiansDefault);
+      });
+
+      document.getElementById('btnClosePbisModal').addEventListener('click', closePbisModal);
+      document.getElementById('btnCancelPbis').addEventListener('click', closePbisModal);
+      document.getElementById('btnConfirmPbis').addEventListener('click', async () => {
+        const btn = document.getElementById('btnConfirmPbis');
+        const origHtml = btn.innerHTML;
+        const rubric = state.rubrics.find(r => r.id === state.selectedRubricId) || state.rubrics[0];
+        if (!state.pbisModalContext || !rubric) return;
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving...</span>';
+        try {
+          const note = document.getElementById('pbisNoteInput').value.trim();
+          const share = document.getElementById('chkShareGuardian').checked;
+          await persistPbisEvents(state.pbisModalContext.students, rubric, note, share);
+          closePbisModal();
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      });
+
+      /* SEL Modal Events */
+      document.getElementById('btnOpenSelModal').addEventListener('click', () => openSelModal());
+      document.getElementById('btnLogSelRail').addEventListener('click', () => openSelModal());
+      document.getElementById('btnCloseSelModal').addEventListener('click', closeSelModal);
+      document.getElementById('btnCancelSel').addEventListener('click', closeSelModal);
+
+      document.getElementById('selMoodGrid').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-mood]');
+        if (!btn) return;
+        state.selectedSelMood = btn.getAttribute('data-mood');
+        document.querySelectorAll('#selMoodGrid .mood-btn').forEach(b => b.classList.toggle('selected', b === btn));
+      });
+
+      document.getElementById('selCheckInForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btnSubmitSel');
+        const origHtml = btn.innerHTML;
+        const studentId = document.getElementById('selStudentSelect').value;
+        const st = state.students.find(s => s.id === studentId);
+        const active = getActiveSection();
+        if (!st) return;
+
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving...</span>';
+        try {
+          const share = document.getElementById('chkSelShareGuardian').checked;
+          const note = document.getElementById('selNoteInput').value.trim() || `Student checked in as ${state.selectedSelMood.toLowerCase()}.`;
+          const payload = {
+            eventCode: `BEV-2026-${889 + state.events.length}`,
+            studentId: st.id,
+            studentName: st.fullName,
+            gradeLevel: st.gradeLevelOrYear || 'Grade 4',
+            sectionId: active ? active.id : '',
+            sectionName: active ? active.title : '',
+            rubricId: state.rubrics[0]?.id || '',
+            rubricName: 'Morning SEL Reflect Check-In',
+            eventType: 'SEL_CHECKIN',
+            pointsAwarded: 0,
+            selMoodCode: state.selectedSelMood,
+            note,
+            visibleToGuardian: share,
+            guardianLanguage: share ? 'Auto-Translated' : 'English (en)',
+            occurredAt: new Date().toISOString(),
+            recordedByTeacher: active?.leadTeacherName || 'Ms. Elena Rostova',
+            escalatedSuccessCaseId: '',
+            status: share ? 'SHARED_WITH_FAMILY' : 'COUNSELOR_PRIVATE',
+            version: 1,
+            isDeleted: false
+          };
+          let savedId = `sel-live-${Date.now()}`;
+          if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+            try {
+              const res = await window.rapiderApi.create('EduBehaviorEvent', payload);
+              if (res && res.id) savedId = res.id;
+            } catch (_) {}
+          }
+          state.events = [{ ...payload, id: savedId }, ...state.events];
+          state.totalEventCount += 1;
+          clearSwrEntityCache('EduBehaviorEvent');
+          renderAll();
+          closeSelModal();
+          showToast(`Private SEL Reflect check-in recorded for ${st.fullName}.`);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      });
+
+      /* Toolkit Tab Switching & Actions */
+      document.querySelectorAll('.toolkit-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-toolkit-tab');
+          document.querySelectorAll('.toolkit-tab').forEach(t => {
+            const active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          document.querySelectorAll('.toolkit-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${target}`));
+        });
+      });
+
+      /* Randomizer */
+      document.getElementById('btnPickRandom').addEventListener('click', () => {
+        const active = getActiveSection();
+        const eligible = getSectionStudents(active?.id).filter(st => getAttendanceForStudent(st.id, active?.id).status !== 'UNEXCUSED_ABSENT');
+        if (eligible.length === 0) {
+          showToast('No present students available in this section.', { isError: true });
+          return;
+        }
+        let pool = eligible.filter(st => !state.calledRandomIds.has(st.id));
+        if (pool.length === 0) {
+          state.calledRandomIds.clear();
+          pool = eligible;
+        }
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        state.calledRandomIds.add(pick.id);
+        state.lastRandomStudentId = pick.id;
+
+        document.getElementById('randPickedName').textContent = pick.fullName;
+        document.getElementById('randPickedMeta').textContent = `${pick.studentNumber} · ${getStudentTableGroup(pick)} · Present`;
+        document.getElementById('randQuickPraiseWrap').style.display = 'block';
+        document.getElementById('praisePickedLabel').textContent = `Award +1 to ${pick.fullName}`;
+        renderToolkitAndSelRail();
+      });
+
+      document.getElementById('btnResetRandomizer').addEventListener('click', () => {
+        state.calledRandomIds.clear();
+        state.lastRandomStudentId = null;
+        document.getElementById('randPickedName').textContent = 'Ready to Pick';
+        document.getElementById('randPickedMeta').textContent = 'Round reset — all present learners eligible';
+        document.getElementById('randQuickPraiseWrap').style.display = 'none';
+        renderToolkitAndSelRail();
+      });
+
+      document.getElementById('btnPraisePicked').addEventListener('click', async () => {
+        const st = state.students.find(s => s.id === state.lastRandomStudentId);
+        const rubric = state.rubrics.find(r => r.rubricCode === 'PBIS-01') || state.rubrics[0];
+        if (st && rubric) {
+          await persistPbisEvents([st], { ...rubric, defaultPoints: 1 }, 'Equitable Randomizer participation praise', true);
+        }
+      });
+
+      /* Timer */
+      function updateTimerDom() {
+        const m = String(Math.floor(state.timerRemainingSeconds / 60)).padStart(2, '0');
+        const s = String(state.timerRemainingSeconds % 60).padStart(2, '0');
+        document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+        const pct = state.timerTotalSeconds > 0 ? Math.max(0, (state.timerRemainingSeconds / state.timerTotalSeconds) * 100) : 0;
+        document.getElementById('timerProgressBar').style.width = `${pct}%`;
+      }
+
+      function stopTimer() {
+        if (state.timerInterval) {
+          clearInterval(state.timerInterval);
+          state.timerInterval = null;
+        }
+        document.getElementById('btnToggleTimer').innerHTML = '<i class="fas fa-play" aria-hidden="true"></i><span>Start Timer</span>';
+      }
+
+      document.querySelectorAll('[data-timer-mins]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopTimer();
+          const mins = Number(btn.getAttribute('data-timer-mins') || 5);
+          state.timerTotalSeconds = mins * 60;
+          state.timerRemainingSeconds = mins * 60;
+          updateTimerDom();
+        });
+      });
+
+      document.getElementById('timerCueInput').addEventListener('input', (e) => {
+        document.getElementById('timerCueLabel').textContent = e.target.value.trim() || 'Classroom Activity';
+      });
+
+      document.getElementById('btnToggleTimer').addEventListener('click', () => {
+        if (state.timerInterval) {
+          stopTimer();
+          return;
+        }
+        if (state.timerRemainingSeconds <= 0) state.timerRemainingSeconds = state.timerTotalSeconds;
+        document.getElementById('btnToggleTimer').innerHTML = '<i class="fas fa-pause" aria-hidden="true"></i><span>Pause Timer</span>';
+        state.timerInterval = setInterval(() => {
+          state.timerRemainingSeconds = Math.max(0, state.timerRemainingSeconds - 1);
+          updateTimerDom();
+          if (state.timerRemainingSeconds === 0) {
+            stopTimer();
+            showToast(`Timer complete: ${document.getElementById('timerCueLabel').textContent}`);
+          }
+        }, 1000);
+      });
+
+      document.getElementById('btnResetTimer').addEventListener('click', () => {
+        stopTimer();
+        state.timerRemainingSeconds = state.timerTotalSeconds;
+        updateTimerDom();
+      });
+
+      /* Group Maker */
+      let generatedGroupsCache = [];
+      document.getElementById('btnMakeGroups').addEventListener('click', () => {
+        const active = getActiveSection();
+        const excludeAbsent = document.getElementById('chkExcludeAbsent').checked;
+        let pool = getSectionStudents(active?.id);
+        if (excludeAbsent) {
+          pool = pool.filter(st => getAttendanceForStudent(st.id, active?.id).status !== 'UNEXCUSED_ABSENT');
+        }
+        const numGroups = Math.min(Math.max(2, Number(document.getElementById('groupCountSelect').value || 2)), Math.max(2, pool.length || 2));
+        const shuffled = [...pool].sort(() => Math.random() - 0.5);
+        generatedGroupsCache = Array.from({ length: numGroups }, () => []);
+        shuffled.forEach((st, i) => generatedGroupsCache[i % numGroups].push(st));
+
+        const container = document.getElementById('generatedGroupsList');
+        if (pool.length === 0) {
+          container.innerHTML = `<div class="tile-note-line">No eligible students to group in this section.</div>`;
+          return;
+        }
+        container.innerHTML = generatedGroupsCache.map((members, idx) => `
+          <div class="group-result-card">
+            <div class="group-result-head">
+              <strong style="font-size:12.5px;">Group ${idx + 1} (${members.length})</strong>
+              <button type="button" class="btn btn-sm soft-accent" data-award-gen-group="${idx}">+1 Group</button>
+            </div>
+            <div style="font-size:12px;color:var(--muted);">${members.map(m => esc(m.fullName)).join(', ') || 'Open'}</div>
+          </div>`).join('');
+      });
+
+      document.getElementById('generatedGroupsList').addEventListener('click', async (e) => {
+        const btn = e.target.closest('button[data-award-gen-group]');
+        if (!btn) return;
+        const idx = Number(btn.getAttribute('data-award-gen-group'));
+        const members = generatedGroupsCache[idx] || [];
+        const rubric = state.rubrics.find(r => r.rubricCode === 'PBIS-01') || state.rubrics[0];
+        if (members.length > 0 && rubric) {
+          await persistPbisEvents(members, { ...rubric, defaultPoints: 1 }, `Balanced Group ${idx + 1} teamwork praise`, true);
+        }
+      });
+
+      /* Ask Rapider Modal */
+      function openAiModal() {
+        const promptVal = document.getElementById('aiPromptInput').value;
+        document.getElementById('aiSummaryOutput').innerHTML = buildGroundedAiSummary(promptVal);
+        document.getElementById('aiModal').classList.add('open');
+      }
+
+      document.getElementById('btnAskRapider').addEventListener('click', openAiModal);
+      document.getElementById('btnCloseAiModal').addEventListener('click', () => document.getElementById('aiModal').classList.remove('open'));
+      document.getElementById('btnCancelAi').addEventListener('click', () => document.getElementById('aiModal').classList.remove('open'));
+      document.getElementById('aiFollowupForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const promptVal = document.getElementById('aiPromptInput').value.trim();
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            route: 'classroom-pulse',
+            sectionId: state.activeSectionId,
+            prompt: promptVal
+          });
+        }
+        document.getElementById('aiSummaryOutput').innerHTML = buildGroundedAiSummary(promptVal);
+      });
+
+      /* Close modals on backdrop click or Escape */
+      ['pbisModal', 'selModal', 'aiModal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', (e) => {
+          if (e.target.id === id) document.getElementById(id).classList.remove('open');
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closePbisModal();
+          closeSelModal();
+          document.getElementById('aiModal').classList.remove('open');
+        }
+      });
+
+      updateTimerDom();
+      hydrateClassroomData();
+    })();
+  </script>
+</body>
+</html>

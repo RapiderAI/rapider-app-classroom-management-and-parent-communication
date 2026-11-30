@@ -1,0 +1,3680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PBIS Rubrics &amp; Templates — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5641cc;
+      --accent-soft: #f0ecfb;
+      --accent-border: #dcd5fa;
+      --hero-bg: #252840;
+      --hero-border: #333756;
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d8deea;
+      --ok: #16805c;
+      --ok-soft: #e7f6f0;
+      --ok-border: #b8e6d5;
+      --warn: #b4690e;
+      --warn-soft: #fff4e5;
+      --warn-border: #f3d7ad;
+      --danger: #c2364a;
+      --danger-soft: #fdecee;
+      --danger-border: #f2cfd5;
+      --info: #2d6ca8;
+      --info-soft: #ebf3fb;
+      --info-border: #c9def5;
+      --radius-card: 14px;
+      --radius-sm: 9px;
+      --radius-tag: 5px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    :where(a:any-link, button, select, input, textarea):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+    }
+
+    .suite-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--accent-border);
+    }
+
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+    }
+
+    .suite-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #67728a;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--subtle);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: #f3f0ff;
+      color: #53389e;
+      font-weight: 600;
+    }
+
+    .nav-item svg, .nav-item i {
+      width: 15px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .sidebar-foot strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Workspace */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 24px 32px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background: var(--subtle);
+      border-color: #c7d0e0;
+    }
+
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover {
+      background: #a92b3d;
+      border-color: #a92b3d;
+    }
+
+    .btn.soft-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .btn.soft-accent:hover { background: #e6defa; }
+
+    .btn.soft-warn {
+      background: var(--warn-soft);
+      border-color: var(--warn-border);
+      color: var(--warn);
+    }
+
+    .btn.soft-warn:hover { background: #fbe8cb; }
+
+    .btn.soft-ok {
+      background: var(--ok-soft);
+      border-color: var(--ok-border);
+      color: var(--ok);
+    }
+
+    .btn.soft-ok:hover { background: #d4efe5; }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn-icon-danger {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--card);
+    }
+
+    .btn-icon-danger:hover {
+      background: var(--danger-soft);
+      border-color: #e4aeb7;
+    }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag-ok { background: var(--ok-soft); color: var(--ok); }
+    .tag-warn { background: var(--warn-soft); color: var(--warn); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-neutral { background: #eef1f7; color: #556177; }
+
+    /* Top 3-Card Studio Summary Banner */
+    .studio-top {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+    }
+
+    .hero-card {
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-tag);
+      background: rgba(22, 128, 92, 0.24);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      color: #a7f3d0;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .hero-main-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-kpi-val {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .hero-grade-meta {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .ratio-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .ratio-bar-pos { background: #34d399; height: 100%; transition: width 0.25s ease; }
+    .ratio-bar-coach { background: #fb7185; height: 100%; transition: width 0.25s ease; }
+
+    .hero-breakdown-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: var(--radius-tag);
+      background: rgba(255, 255, 255, 0.1);
+      color: #e6e9f5;
+      font-weight: 500;
+    }
+
+    .metric-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .metric-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .metric-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .metric-val {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .metric-detail {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+    .metric-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      flex-wrap: wrap;
+    }
+
+    .metric-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .metric-link:hover { text-decoration: underline; }
+
+    /* Two-Tab Studio Header & Age Mode Switch */
+    .studio-tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+    }
+
+    .tab-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--subtle);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .studio-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .studio-tab:hover { color: var(--ink); }
+
+    .studio-tab.active {
+      background: var(--card);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 7px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .age-switch-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .age-switch-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .seg-btn:hover { color: var(--ink); }
+
+    .seg-btn.active {
+      background: var(--card);
+      color: var(--accent);
+      border-color: var(--accent-border);
+    }
+
+    /* Filter Toolbar & Active Filter Chips */
+    .filter-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 0 12px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+      min-width: 260px;
+      flex: 1 1 280px;
+      max-width: 400px;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      background: var(--card);
+    }
+
+    .search-box i {
+      color: var(--muted);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      width: 100%;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .filter-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .filter-pill {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-pill:hover { color: var(--ink); }
+
+    .filter-pill.active {
+      background: var(--card);
+      color: var(--accent);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.06);
+    }
+
+    select.ctrl-select {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    #activeFilterTagsBar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    #activeFilterTagsBar.visible {
+      display: flex;
+    }
+
+    .active-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    #btnClearAllFilters {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 3px 6px;
+    }
+
+    #btnClearAllFilters:hover { text-decoration: underline; }
+
+    /* Tab 1 Layout: Grouped Rubric Matrix + Sticky Guidance Rail */
+    .rubric-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.75fr) 340px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .rubric-group-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .group-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .group-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .group-dot.pos { background: var(--ok); }
+    .group-dot.coach { background: var(--warn); }
+
+    .group-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.25px;
+      color: var(--ink);
+    }
+
+    .group-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .rubric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    /* Individual Rubric Card */
+    .rubric-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .rubric-card:hover {
+      border-color: var(--accent-border);
+    }
+
+    .rubric-card.is-archived {
+      background: var(--subtle);
+      opacity: 0.84;
+    }
+
+    .rubric-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .rubric-identity {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    /* Age Mode Visual Representations (CMP-001) */
+    .rubric-medallion {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .rubric-medallion.elem-pos {
+      background: linear-gradient(135deg, #e7f6f0, #d4efe5);
+      color: var(--ok);
+      border-color: var(--ok-border);
+    }
+
+    .rubric-medallion.elem-coach {
+      background: linear-gradient(135deg, #fff4e5, #fde6c4);
+      color: var(--warn);
+      border-color: var(--warn-border);
+    }
+
+    .rubric-medallion.sec-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: var(--subtle);
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      font-size: 14px;
+    }
+
+    .rubric-medallion.sec-badge.coach {
+      color: var(--danger);
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+    }
+
+    .rubric-code-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 3px;
+    }
+
+    .rubric-code {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .rubric-name {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .points-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      border: 1px solid transparent;
+    }
+
+    .points-pill.pos {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: var(--ok-border);
+    }
+
+    .points-pill.coach {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .points-pill.sec-clean {
+      background: var(--subtle);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .skill-link-box {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .skill-code-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .skill-code-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .skill-locales {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .rubric-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .usage-meter-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .usage-meter-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .usage-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 4px;
+      background: #edf0f7;
+      overflow: hidden;
+    }
+
+    .usage-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .usage-bar-fill.coach { background: var(--warn); }
+
+    .rubric-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .guard-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .guard-badge i { color: var(--warn); }
+
+    .card-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Sticky Right Guidance Rail */
+    .studio-rail {
+      position: sticky;
+      top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .rail-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+    }
+
+    .rail-title {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rail-sub {
+      margin: 0 0 12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .tile-preview-box {
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+    }
+
+    .tile-student-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .tile-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .tile-grid-mini {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .mini-award-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.14s ease;
+    }
+
+    .mini-award-chip:hover { border-color: var(--accent); }
+
+    .skill-matrix-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .skill-matrix-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+
+    .skill-matrix-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    .skill-matrix-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .skill-matrix-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      display: block;
+    }
+
+    .skill-matrix-code {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .invariant-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .invariant-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .invariant-list i {
+      color: var(--accent);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Tab 2: Template Library */
+    .digest-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px 18px;
+      border-radius: var(--radius-card);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      margin-bottom: 16px;
+    }
+
+    .digest-banner-info {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 420px;
+    }
+
+    .digest-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .template-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .template-card:hover { border-color: var(--accent-border); }
+
+    .template-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .template-icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .template-title {
+      margin: 4px 0 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .template-body-preview {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .template-specs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .template-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 40px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .empty-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .empty-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .empty-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 440px;
+    }
+
+    /* Native <dialog> Modals (Modern Web Guidance compliant) */
+    dialog {
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 0;
+      background: var(--card);
+      color: var(--ink);
+      width: min(580px, calc(100vw - 32px));
+      max-height: calc(100vh - 40px);
+      box-shadow: 0 20px 50px rgba(23, 33, 55, 0.22);
+      margin: auto;
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(23, 33, 55, 0.48);
+      backdrop-filter: blur(2px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dlg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dlg-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dlg-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dlg-close:hover {
+      color: var(--ink);
+      background: var(--border);
+    }
+
+    .dlg-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .dlg-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--subtle);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .field textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+
+    .lang-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .lang-btn {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .paper-sheet {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    /* Toast Stack */
+    #toastStack {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 380px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      border: 1px solid var(--hero-border);
+      font-size: 12.5px;
+      box-shadow: 0 10px 26px rgba(23, 33, 55, 0.25);
+    }
+
+    .toast-item.ok i { color: #34d399; }
+    .toast-item.warn i { color: #fbbf24; }
+    .toast-item.danger i { color: #fb7185; }
+    .toast-item.info i { color: #93c5fd; }
+
+    .hidden { display: none !important; }
+
+    /* Responsive */
+    @media (max-width: 1180px) {
+      .studio-top { grid-template-columns: 1fr; }
+      .rubric-workspace { grid-template-columns: 1fr; }
+      .studio-rail { position: static; }
+    }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: minmax(0, 1fr) !important; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 248px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 18px 16px 40px; }
+      .rubric-grid, .template-grid, .form-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+  <style data-stage1-host-width-fix="true">
+    html, body { width: 100% !important; max-width: 100% !important; margin: 0 !important; }
+    .shell, .layout, .ds-shell { width: 100% !important; max-width: 100% !important; }
+    .shell > main, .layout > main, .ds-shell > main, main.main, main.ds-main {
+      width: 100% !important; min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important;
+    }
+    .shell > main > .page, .layout > main > .page, .ds-shell > main > .page,
+    main > .page, main > .ds-page, .page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+  <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="sidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <span class="suite-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="suite-title">Classroom &amp; Family</div>
+          <div class="suite-sub">Oakridge EDU Suite</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Classroom">
+        <div class="nav-group-label">Classroom</div>
+        <a class="nav-item" href="#/classroom-pulse" data-route="classroom-pulse">
+          <i class="fas fa-bolt" aria-hidden="true"></i><span>Classroom &amp; PBIS Live</span>
+        </a>
+        <a class="nav-item" href="#/portfolio-moderation" data-route="portfolio-moderation">
+          <i class="fas fa-layer-group" aria-hidden="true"></i><span>Student Portfolios</span>
+        </a>
+        <a class="nav-item" href="#/behavior-ledger" data-route="behavior-ledger">
+          <i class="fas fa-clipboard-list" aria-hidden="true"></i><span>Behavior &amp; SEL History</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Family Engagement">
+        <div class="nav-group-label">Family Engagement</div>
+        <a class="nav-item" href="#/stories-broadcasts" data-route="stories-broadcasts">
+          <i class="fas fa-bullhorn" aria-hidden="true"></i><span>Class &amp; School Stories</span>
+        </a>
+        <a class="nav-item" href="#/family-messages" data-route="family-messages">
+          <i class="fas fa-comments" aria-hidden="true"></i><span>Two-Way Family Inbox</span>
+        </a>
+        <a class="nav-item" href="#/slips-conferences" data-route="slips-conferences">
+          <i class="fas fa-file-signature" aria-hidden="true"></i><span>Slips, Sign-Ups &amp; Conferences</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Governance">
+        <div class="nav-group-label">Governance</div>
+        <a class="nav-item" href="#/engagement-analytics" data-route="engagement-analytics">
+          <i class="fas fa-chart-line" aria-hidden="true"></i><span>Walk-the-Halls Analytics</span>
+        </a>
+        <a class="nav-item active" href="#/rubrics-templates" data-route="rubrics-templates" aria-current="page">
+          <i class="fas fa-award" aria-hidden="true"></i><span>PBIS Rubrics &amp; Templates</span>
+        </a>
+        <a class="nav-item" href="#/comm-safety-policies" data-route="comm-safety-policies">
+          <i class="fas fa-shield-alt" aria-hidden="true"></i><span>Quiet Hours &amp; Safety Audit</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>#161 SIS &amp; FERPA Live</strong>
+        Private SEL check-ins &amp; custodial contact blocks are enforced automatically across all sections.
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;max-width:1580px;margin:0 auto;padding:24px 32px 48px;box-sizing:border-box">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" aria-label="Open navigation">
+              <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div>
+              <span class="eyebrow">EDU · PBIS RUBRIC MATRIX &amp; TEMPLATE LIBRARY</span>
+              <h1 class="page-title">PBIS Rubrics &amp; Templates</h1>
+              <p class="subtitle">Configure schoolwide PBIS praise and coaching weights across Elementary icon and Secondary badge modes, link LRN competencies, and clone multilingual Story, Permission Slip, and Friday Digest templates.</p>
+            </div>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span>Ask Rapider</span>
+            </button>
+            <a class="btn" href="#/broadcast-slip-drawer">
+              <i class="fas fa-paper-plane" aria-hidden="true"></i><span>Story / Slip Composer</span>
+            </a>
+            <button type="button" class="btn primary" id="btnNewRubric" style="color: #ffffff !important;">
+              <i class="fas fa-plus" aria-hidden="true"></i><span>New PBIS Rubric</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Top 3-Card Studio Summary Banner -->
+        <section class="studio-top" aria-label="PBIS rubrics and template library telemetry">
+          <div class="hero-card">
+            <div class="hero-head">
+              <span class="hero-eyebrow">Schoolwide PBIS Rubric Matrix</span>
+              <span class="hero-pill">
+                <i class="fas fa-lock" aria-hidden="true"></i><span>Archive-Only Term Guard Active</span>
+              </span>
+            </div>
+            <div class="hero-main-row">
+              <div class="hero-kpi-val tabular" id="heroRubricCount">5 Active · 1 Archived</div>
+              <div class="hero-grade-meta tabular" id="heroTermTaps">577 cumulative term rubric taps</div>
+            </div>
+            <div class="ratio-bar" role="img" aria-label="Positive praise versus coaching rubric term usage split">
+              <div class="ratio-bar-pos" id="heroBarPos" style="width: 95.8%;"></div>
+              <div class="ratio-bar-coach" id="heroBarCoach" style="width: 4.2%;"></div>
+            </div>
+            <div class="hero-breakdown-row tabular">
+              <span class="hero-chip" id="heroPosChip">4 Positive Praise (553 taps)</span>
+              <span class="hero-chip" id="heroCoachChip">1 Coaching (24 taps)</span>
+              <span class="hero-chip" id="heroSkillChip">100% LRN Skill Linked</span>
+            </div>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-head">
+              <span class="metric-title">Age-Adapted Display Modes</span>
+              <span class="tag tag-info"><i class="fas fa-shapes" aria-hidden="true"></i> CMP-001</span>
+            </div>
+            <div>
+              <div class="metric-val tabular" id="metricAgeModes">3 Elem · 3 Sec</div>
+              <div class="metric-detail" id="metricAgeDetail">Toggle live Elementary icon medallions (K–5) vs. Secondary competency badges (6–12).</div>
+            </div>
+            <div class="metric-foot">
+              <button type="button" class="btn btn-sm soft-accent" id="btnQuickToggleMode">
+                <i class="fas fa-repeat" aria-hidden="true"></i><span id="quickToggleModeText">Preview Secondary Mode</span>
+              </button>
+              <a class="metric-link" href="#/classroom-pulse">
+                <span>Classroom Live</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-head">
+              <span class="metric-title">Multilingual Family Templates</span>
+              <span class="tag tag-ok"><i class="fas fa-language" aria-hidden="true"></i> 100+ Languages</span>
+            </div>
+            <div>
+              <div class="metric-val tabular" id="metricTemplateCount">4 Verified Templates</div>
+              <div class="metric-detail">Includes $25.00 FIN Field Trip Slip, FERPA Media Release, Friday Digest &amp; AI Sidekick Story.</div>
+            </div>
+            <div class="metric-foot">
+              <button type="button" class="btn btn-sm soft-ok" id="btnJumpTemplates">
+                <i class="fas fa-copy" aria-hidden="true"></i><span>Browse Templates</span>
+              </button>
+              <a class="metric-link" href="#/stories-broadcasts">
+                <span>Stories &amp; Alerts</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Studio Tab Bar + Age Mode Switcher -->
+        <section class="studio-tabs-bar" aria-label="Studio workspace views and display mode">
+          <div class="tab-group" role="tablist" aria-label="Rubrics and Templates sections">
+            <button type="button" class="studio-tab active" role="tab" id="tabRubrics" data-tab="rubrics" aria-selected="true" aria-controls="panelRubrics">
+              <i class="fas fa-award" aria-hidden="true"></i>
+              <span>PBIS Behavior Rubrics</span>
+              <span class="tab-count tabular" id="tabRubricBadge">6</span>
+            </button>
+            <button type="button" class="studio-tab" role="tab" id="tabTemplates" data-tab="templates" aria-selected="false" aria-controls="panelTemplates">
+              <i class="fas fa-layer-group" aria-hidden="true"></i>
+              <span>Story, Slip &amp; Digest Templates</span>
+              <span class="tab-count tabular" id="tabTemplateBadge">4</span>
+            </button>
+          </div>
+
+          <div class="age-switch-wrap" id="agePreviewControlWrap">
+            <span class="age-switch-label">Live Preview Mode:</span>
+            <div class="segmented" role="group" aria-label="Age-adapted visual preview mode">
+              <button type="button" class="seg-btn active" data-age-preview="NATIVE">
+                <i class="fas fa-sliders" aria-hidden="true"></i><span>Native per Rubric</span>
+              </button>
+              <button type="button" class="seg-btn" data-age-preview="ELEMENTARY_ICONS">
+                <i class="fas fa-star" aria-hidden="true"></i><span>Elementary Icons (K–5)</span>
+              </button>
+              <button type="button" class="seg-btn" data-age-preview="SECONDARY_BADGES">
+                <i class="fas fa-medal" aria-hidden="true"></i><span>Secondary Badges (6–12)</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TAB 1: PBIS BEHAVIOR RUBRICS -->
+        <section id="panelRubrics" role="tabpanel" aria-labelledby="tabRubrics">
+          <div class="filter-panel">
+            <div class="toolbar-row">
+              <div class="search-box">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="search" id="rubricSearch" placeholder="Search PBIS code, rubric name, LRN skill, or campus..." aria-label="Search PBIS rubrics">
+              </div>
+              <div class="filter-controls">
+                <div class="pill-row" role="group" aria-label="Filter by rubric category">
+                  <button type="button" class="filter-pill active" data-cat-filter="ALL">All Categories</button>
+                  <button type="button" class="filter-pill" data-cat-filter="POSITIVE_PRAISE">Positive Praise</button>
+                  <button type="button" class="filter-pill" data-cat-filter="COACHING_NEEDS_WORK">Coaching</button>
+                </div>
+                <select class="ctrl-select" id="filterAgeMode" aria-label="Filter by age mode">
+                  <option value="ALL">All Age Modes</option>
+                  <option value="ELEMENTARY_ICONS">Elementary Icons</option>
+                  <option value="SECONDARY_BADGES">Secondary Badges</option>
+                </select>
+                <select class="ctrl-select" id="filterStatus" aria-label="Filter by status">
+                  <option value="ALL">All Statuses</option>
+                  <option value="ACTIVE">Active Only</option>
+                  <option value="ARCHIVED">Archived Only</option>
+                </select>
+                <select class="ctrl-select" id="filterCampus" aria-label="Filter by campus">
+                  <option value="ALL">All Campuses</option>
+                </select>
+              </div>
+            </div>
+            <div id="activeFilterTagsBar" aria-live="polite">
+              <span class="active-label">Active:</span>
+              <div id="activeChipsContainer" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"></div>
+              <button type="button" id="btnClearAllFilters">
+                <i class="fas fa-times-circle" aria-hidden="true"></i><span>Clear all</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="rubric-workspace">
+            <div id="rubricMatrixColumn"></div>
+
+            <aside class="studio-rail" aria-label="PBIS studio guidance and skill alignment">
+              <div class="rail-card">
+                <h2 class="rail-title">
+                  <span>Live Classroom Tile Preview</span>
+                  <span class="tag" id="previewModeTag">Elementary K–5</span>
+                </h2>
+                <p class="rail-sub" id="previewModeSubtitle">Simulates how active PBIS rubrics render on 1-tap student tiles inside Classroom &amp; PBIS Live.</p>
+                <div class="tile-preview-box">
+                  <div class="tile-student-row">
+                    <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+                      <span class="tile-avatar" id="previewStudentAvatar">SR</span>
+                      <div>
+                        <div style="font-size:13px;font-weight:700;color:var(--ink);" id="previewStudentName">Sofia Rivera</div>
+                        <div style="font-size:11.5px;color:var(--muted);" id="previewStudentSection">Grade 4 Homeroom — Rm 204</div>
+                      </div>
+                    </div>
+                    <span class="tag tag-ok tabular" id="previewTileTotal">+4.00 pts</span>
+                  </div>
+                  <div class="tile-grid-mini" id="previewTileGrid"></div>
+                </div>
+              </div>
+
+              <div class="rail-card">
+                <h2 class="rail-title">
+                  <span>LRN Skill Competency Matrix</span>
+                  <span class="tag tag-neutral tabular" id="skillMatrixCount">6 Skills</span>
+                </h2>
+                <p class="rail-sub">Click a canonical <code class="mono">LrnSkillDefinition</code> standard to filter aligned rubrics.</p>
+                <div class="skill-matrix-list" id="skillMatrixList"></div>
+              </div>
+
+              <div class="rail-card">
+                <h2 class="rail-title">
+                  <span>PBIS Governance Invariants</span>
+                </h2>
+                <ul class="invariant-list">
+                  <li>
+                    <i class="fas fa-shield-halved" aria-hidden="true"></i>
+                    <span><strong>Archive-Only Term Guard:</strong> Rubrics with <code class="mono">usageCountThisTerm &gt; 0</code> cannot be deleted mid-term so historical points stay auditable.</span>
+                  </li>
+                  <li>
+                    <i class="fas fa-calculator" aria-hidden="true"></i>
+                    <span><strong>Decimal128 Point Weights:</strong> Exact precision supports <code class="mono">+1.00</code> to <code class="mono">+3.00</code> praise and <code class="mono">-1.00</code> coaching redirections.</span>
+                  </li>
+                  <li>
+                    <i class="fas fa-eye-slash" aria-hidden="true"></i>
+                    <span><strong>Private Coaching Default:</strong> <code class="mono">COACHING_NEEDS_WORK</code> defaults to <code class="mono">shareWithGuardiansDefault: false</code> until reviewed.</span>
+                  </li>
+                </ul>
+                <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;">
+                  <a class="metric-link" href="#/behavior-ledger"><span>Audit Behavior Ledger</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                  <a class="metric-link" href="#/comm-safety-policies"><span>Safety Policies</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- TAB 2: REUSABLE STORY, SLIP & DIGEST TEMPLATES -->
+        <section id="panelTemplates" class="hidden" role="tabpanel" aria-labelledby="tabTemplates">
+          <div class="digest-banner" id="weeklyDigestBanner">
+            <div class="digest-banner-info">
+              <div class="digest-icon" aria-hidden="true"><i class="fas fa-calendar-check"></i></div>
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:14px;color:var(--ink);">Automated Friday Weekly Guardian Digest (STR-2026-106)</strong>
+                  <span class="tag tag-info">SCHEDULED · Fri 15:30</span>
+                  <span class="tag tag-ok">CMP-027</span>
+                </div>
+                <p style="margin:4px 0 0;font-size:12.5px;color:var(--muted);" id="digestBannerDetail">
+                  Compiles personalized PBIS milestones, newly published portfolio artifacts, and 4 pending museum permission slips across 24 households (1 custody non-contact excluded).
+                </p>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="btnPreviewWeeklyDigest">
+                <i class="fas fa-globe" aria-hidden="true"></i><span>Preview Digest</span>
+              </button>
+              <button type="button" class="btn btn-sm primary" id="btnCloneWeeklyDigest" style="color: #ffffff !important;">
+                <i class="fas fa-copy" aria-hidden="true"></i><span>Clone to Composer</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="filter-panel">
+            <div class="toolbar-row">
+              <div class="search-box">
+                <i class="fas fa-search" aria-hidden="true"></i>
+                <input type="search" id="templateSearch" placeholder="Search template title, code, workflow, or compliance rule..." aria-label="Search templates">
+              </div>
+              <div class="filter-controls">
+                <div class="pill-row" role="group" aria-label="Filter templates by type">
+                  <button type="button" class="filter-pill active" data-tpl-filter="ALL">All Templates</button>
+                  <button type="button" class="filter-pill" data-tpl-filter="PERMISSION_SLIP">Permission Slips &amp; FIN</button>
+                  <button type="button" class="filter-pill" data-tpl-filter="WEEKLY_DIGEST">Weekly Digest</button>
+                  <button type="button" class="filter-pill" data-tpl-filter="CLASS_STORY">Class Story &amp; AI Sidekick</button>
+                </div>
+                <button type="button" class="btn btn-sm primary" id="btnNewTemplate" style="color: #ffffff !important;">
+                  <i class="fas fa-plus" aria-hidden="true"></i><span>New Template</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="template-grid" id="templateGrid"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create / Edit PBIS Rubric Modal -->
+  <dialog id="rubricModal" closedby="any" aria-labelledby="rubricModalTitle">
+    <div class="dlg-head">
+      <h1 class="dlg-title" id="rubricModalTitle">New PBIS Behavior Rubric</h1>
+      <button type="button" class="dlg-close" data-close-dialog="rubricModal" aria-label="Close modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="rubricForm">
+      <div class="dlg-body">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="rubricCodeInput">Rubric Code</label>
+            <input type="text" id="rubricCodeInput" required placeholder="e.g. PBIS-05" autofocus>
+          </div>
+          <div class="field">
+            <label for="rubricPointsInput">Default Point Weight (Decimal128)</label>
+            <input type="number" id="rubricPointsInput" step="0.5" min="-5" max="10" required value="2">
+          </div>
+        </div>
+        <div class="field">
+          <label for="rubricNameInput">Behavior / Character Skill Title</label>
+          <input type="text" id="rubricNameInput" required placeholder="e.g. Peer Lab Safety &amp; Equipment Care">
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="rubricCategorySelect">Category</label>
+            <select id="rubricCategorySelect">
+              <option value="POSITIVE_PRAISE">POSITIVE_PRAISE (Award Points)</option>
+              <option value="COACHING_NEEDS_WORK">COACHING_NEEDS_WORK (Redirection)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rubricAgeModeSelect">Default Display Mode</label>
+            <select id="rubricAgeModeSelect">
+              <option value="ELEMENTARY_ICONS">ELEMENTARY_ICONS (K–5 Icons)</option>
+              <option value="SECONDARY_BADGES">SECONDARY_BADGES (6–12 Badges)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="rubricIconSelect">Visual Icon</label>
+            <select id="rubricIconSelect">
+              <option value="fas fa-hands-helping">Teamwork Hands</option>
+              <option value="fas fa-microscope">Science Microscope</option>
+              <option value="fas fa-mountain">Perseverance Peak</option>
+              <option value="fas fa-shield-alt">Digital Citizenship Shield</option>
+              <option value="fas fa-star">Achievement Star</option>
+              <option value="fas fa-book-open">Literacy Book</option>
+              <option value="fas fa-laptop-medical">Device Redirection</option>
+              <option value="fas fa-seedling">Growth Mindset</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rubricCampusSelect">Campus Location</label>
+            <select id="rubricCampusSelect"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="rubricSkillSelect">Linked LRN Skill Competency (Optional)</label>
+          <select id="rubricSkillSelect"></select>
+        </div>
+        <label class="switch-row">
+          <div>
+            <strong style="display:block;color:var(--ink);">Share with Custodial Guardians by Default</strong>
+            <span style="font-size:11.5px;color:var(--muted);">Automatically include in translated family notifications &amp; Friday Weekly Digest.</span>
+          </div>
+          <input type="checkbox" id="rubricShareToggle" checked style="width:18px;height:18px;accent-color:var(--accent);">
+        </label>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn" data-close-dialog="rubricModal">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSaveRubric" style="color: #ffffff !important;">Save PBIS Rubric</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Create Custom Template Modal -->
+  <dialog id="templateModal" closedby="any" aria-labelledby="templateModalTitle">
+    <div class="dlg-head">
+      <h1 class="dlg-title" id="templateModalTitle">New Reusable Communication Template</h1>
+      <button type="button" class="dlg-close" data-close-dialog="templateModal" aria-label="Close modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="templateForm">
+      <div class="dlg-body">
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="tplCodeInput">Template Code</label>
+            <input type="text" id="tplCodeInput" required placeholder="e.g. TPL-STORY-02" autofocus>
+          </div>
+          <div class="field">
+            <label for="tplKindSelect">Template Category</label>
+            <select id="tplKindSelect">
+              <option value="CLASS_STORY">Class Story &amp; AI Sidekick</option>
+              <option value="PERMISSION_SLIP">Permission Slip &amp; FIN Fee</option>
+              <option value="WEEKLY_DIGEST">Weekly Guardian Digest</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="tplTitleInput">Template Title</label>
+          <input type="text" id="tplTitleInput" required placeholder="e.g. Grade 7 Robotics Showcase &amp; Chaperone Sign-Up">
+        </div>
+        <div class="form-grid-2">
+          <div class="field">
+            <label for="tplScopeSelect">Default Audience Scope</label>
+            <select id="tplScopeSelect">
+              <option value="SECTION">SECTION (Homeroom / Course)</option>
+              <option value="GRADE_LEVEL">GRADE_LEVEL (Cohort)</option>
+              <option value="CAMPUS">CAMPUS (All Families)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tplFeeInput">Default FIN Fee (USD Decimal128)</label>
+            <input type="number" id="tplFeeInput" step="0.01" min="0" value="0.00">
+          </div>
+        </div>
+        <div class="field">
+          <label for="tplBodyInput">Default English Copy (Auto-Translated on Dispatch)</label>
+          <textarea id="tplBodyInput" required placeholder="Write clear Grade 6–8 readable copy with zero individual student PII..."></textarea>
+        </div>
+      </div>
+      <div class="dlg-foot">
+        <button type="button" class="btn" data-close-dialog="templateModal">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSaveTemplate" style="color: #ffffff !important;">Save Template</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Multilingual Template Preview Modal -->
+  <dialog id="templatePreviewModal" closedby="any" aria-labelledby="tplPreviewTitle">
+    <div class="dlg-head">
+      <div>
+        <span class="eyebrow" id="tplPreviewCode" style="margin-bottom:2px;">TPL-SLIP-01</span>
+        <h1 class="dlg-title" id="tplPreviewTitle">Multilingual Template Preview</h1>
+      </div>
+      <button type="button" class="dlg-close" data-close-dialog="templatePreviewModal" aria-label="Close modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dlg-body">
+      <div class="lang-tabs" id="tplPreviewLangTabs" role="group" aria-label="Select translation preview language"></div>
+      <div class="paper-sheet" id="tplPreviewPaper"></div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;" id="tplPreviewBadges"></div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" data-close-dialog="templatePreviewModal">Close</button>
+      <button type="button" class="btn primary" id="btnPreviewUseTemplate" style="color: #ffffff !important;">
+        <i class="fas fa-copy" aria-hidden="true"></i><span>Use Template in Drawer</span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Archive / Delete Confirmation Modal -->
+  <dialog id="confirmModal" closedby="any" aria-labelledby="confirmModalTitle">
+    <div class="dlg-head">
+      <h1 class="dlg-title" id="confirmModalTitle">Confirm Action</h1>
+      <button type="button" class="dlg-close" data-close-dialog="confirmModal" aria-label="Close modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dlg-body">
+      <p id="confirmModalMessage" style="margin:0;font-size:13.5px;color:var(--ink);line-height:1.55;"></p>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="rapiderConfirmCancelBtn" data-close-dialog="confirmModal" autofocus>Cancel</button>
+      <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+    </div>
+  </dialog>
+
+  <!-- Grounded Ask Rapider Modal -->
+  <dialog id="askRapiderModal" closedby="any" aria-labelledby="askRapiderTitle">
+    <div class="dlg-head">
+      <h1 class="dlg-title" id="askRapiderTitle">
+        <i class="fas fa-wand-magic-sparkles" style="color:var(--accent);margin-right:6px;" aria-hidden="true"></i>Ask Rapider — PBIS &amp; Curriculum Advisor
+      </h1>
+      <button type="button" class="dlg-close" data-close-dialog="askRapiderModal" aria-label="Close modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dlg-body">
+      <div class="field">
+        <label for="askPromptInput">Prompt (Grounded in live EduBehaviorRubric &amp; LrnSkillDefinition records)</label>
+        <textarea id="askPromptInput">Compare Elementary vs. Secondary PBIS rubric weights, explain why PBIS-01 cannot be deleted mid-term, and suggest a new LrnSkillDefinition-linked rubric.</textarea>
+      </div>
+      <div class="paper-sheet" id="askResponseBox"></div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" data-close-dialog="askRapiderModal">Close</button>
+      <button type="button" class="btn primary" id="btnRunAskRapider" style="color: #ffffff !important;">
+        <i class="fas fa-sparkles" aria-hidden="true"></i><span>Run Grounded Analysis</span>
+      </button>
+    </div>
+  </dialog>
+
+  <div id="toastStack" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Preview-safe deterministic fallback data aligned with sample-data.json (zero raw 00000000-* literals)
+      const FALLBACK_LOCATIONS = [
+        { id: 'loc-oak', code: 'LOC-OAK', name: 'Oakridge Elementary & Middle Campus', status: 'ACTIVE', isDeleted: false },
+        { id: 'loc-ath', code: 'LOC-ATH', name: 'Oakridge Athletics & Enrichment Programs', status: 'ACTIVE', isDeleted: false },
+        { id: 'loc-stem', code: 'LOC-STEM', name: 'Westside STEM Annex', status: 'ACTIVE', isDeleted: false },
+        { id: 'loc-dist', code: 'LOC-DIST', name: 'Oakridge Unified District Central Office', status: 'ACTIVE', isDeleted: false }
+      ];
+
+      const FALLBACK_SKILLS = [
+        {
+          id: 'skill-ngss-ess',
+          code: 'NGSS-4-ESS2-1',
+          label: 'NGSS 4-ESS2-1 Earth Systems & Scientific Inquiry',
+          category: 'SCIENCE',
+          localeLabels: { es: 'Indagación Científica', zh: '科学探究', vi: 'Tìm hiểu khoa học' },
+          status: 'ACTIVE',
+          isDeleted: false
+        },
+        {
+          id: 'skill-ccss-math',
+          code: 'CCSS-MATH-4-NF-A1',
+          label: 'CCSS.MATH.4.NF.A.1 Equivalent Fractions',
+          category: 'MATHEMATICS',
+          localeLabels: { es: 'Fracciones Equivalentes', zh: '等值分数' },
+          status: 'ACTIVE',
+          isDeleted: false
+        },
+        {
+          id: 'skill-csta-ap',
+          code: 'CSTA-2-AP-12',
+          label: 'CSTA 2-AP-12 Control Structures & Engineering Design',
+          category: 'COMPUTER_SCIENCE',
+          localeLabels: { ar: 'هندسة التحكم والروبوتات', es: 'Diseño de Ingeniería' },
+          status: 'ACTIVE',
+          isDeleted: false
+        },
+        {
+          id: 'skill-ccss-ela',
+          code: 'CCSS-ELA-W4-1',
+          label: 'CCSS.ELA-LITERACY.W.4.1 Opinion Writing & Oral Fluency',
+          category: 'LITERACY',
+          localeLabels: { es: 'Escritura Persuasiva' },
+          status: 'ACTIVE',
+          isDeleted: false
+        },
+        {
+          id: 'skill-ngss-ets',
+          code: 'NGSS-MS-ETS1-4',
+          label: 'NGSS MS-ETS1-4 Iterative Testing & Structural Analysis',
+          category: 'ENGINEERING',
+          localeLabels: { es: 'Pruebas Iterativas' },
+          status: 'ACTIVE',
+          isDeleted: false
+        },
+        {
+          id: 'skill-sel-rel',
+          code: 'SEL-REL-01',
+          label: 'SEL: Relationship Skills & Lab Collaboration',
+          category: 'SEL_PBIS',
+          localeLabels: { es: 'Trabajo en Equipo', vi: 'Hợp tác nhóm' },
+          status: 'ACTIVE',
+          isDeleted: false
+        }
+      ];
+
+      const FALLBACK_RUBRICS = [
+        {
+          id: 'rubric-pbis-01',
+          rubricCode: 'PBIS-01',
+          name: 'Collaborative Teamwork',
+          ageMode: 'ELEMENTARY_ICONS',
+          category: 'POSITIVE_PRAISE',
+          defaultPoints: 2,
+          iconKey: 'fas fa-hands-helping',
+          lrnSkillId: 'skill-sel-rel',
+          lrnSkillName: 'SEL: Relationship Skills & Lab Collaboration',
+          shareWithGuardiansDefault: true,
+          campusLocationId: 'loc-oak',
+          campusName: 'Oakridge Elementary & Middle Campus',
+          usageCountThisTerm: 184,
+          status: 'ACTIVE',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'rubric-pbis-02',
+          rubricCode: 'PBIS-02',
+          name: 'Scientific Curiosity & Inquiry',
+          ageMode: 'ELEMENTARY_ICONS',
+          category: 'POSITIVE_PRAISE',
+          defaultPoints: 2,
+          iconKey: 'fas fa-microscope',
+          lrnSkillId: 'skill-ngss-ess',
+          lrnSkillName: 'NGSS: Scientific Inquiry & Evidence',
+          shareWithGuardiansDefault: true,
+          campusLocationId: 'loc-oak',
+          campusName: 'Oakridge Elementary & Middle Campus',
+          usageCountThisTerm: 142,
+          status: 'ACTIVE',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'rubric-pbis-03',
+          rubricCode: 'PBIS-03',
+          name: 'Perseverance Through Challenge',
+          ageMode: 'SECONDARY_BADGES',
+          category: 'POSITIVE_PRAISE',
+          defaultPoints: 3,
+          iconKey: 'fas fa-mountain',
+          lrnSkillId: 'skill-ccss-math',
+          lrnSkillName: 'SEL: Self-Management & Growth Mindset',
+          shareWithGuardiansDefault: true,
+          campusLocationId: 'loc-oak',
+          campusName: 'Oakridge Elementary & Middle Campus',
+          usageCountThisTerm: 119,
+          status: 'ACTIVE',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'rubric-pbis-04',
+          rubricCode: 'PBIS-04',
+          name: 'Digital Citizenship & Lab Safety',
+          ageMode: 'SECONDARY_BADGES',
+          category: 'POSITIVE_PRAISE',
+          defaultPoints: 1,
+          iconKey: 'fas fa-shield-alt',
+          lrnSkillId: 'skill-csta-ap',
+          lrnSkillName: 'ISTE: Safe & Responsible Technology Use',
+          shareWithGuardiansDefault: true,
+          campusLocationId: 'loc-oak',
+          campusName: 'Oakridge Elementary & Middle Campus',
+          usageCountThisTerm: 96,
+          status: 'ACTIVE',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'rubric-coach-01',
+          rubricCode: 'COACH-01',
+          name: 'Off-Task Device / Redirection Needed',
+          ageMode: 'SECONDARY_BADGES',
+          category: 'COACHING_NEEDS_WORK',
+          defaultPoints: -1,
+          iconKey: 'fas fa-laptop-medical',
+          lrnSkillId: 'skill-sel-rel',
+          lrnSkillName: 'SEL: Impulse Control & Classroom Focus',
+          shareWithGuardiansDefault: false,
+          campusLocationId: 'loc-oak',
+          campusName: 'Oakridge Elementary & Middle Campus',
+          usageCountThisTerm: 24,
+          status: 'ACTIVE',
+          version: 1,
+          isDeleted: false
+        },
+        {
+          id: 'rubric-pbis-00',
+          rubricCode: 'PBIS-00',
+          name: 'Hallway Transition Courtesy (Fall Legacy)',
+          ageMode: 'ELEMENTARY_ICONS',
+          category: 'POSITIVE_PRAISE',
+          defaultPoints: 1,
+          iconKey: 'fas fa-walking',
+          lrnSkillId: 'skill-sel-rel',
+          lrnSkillName: 'SEL: Relationship Skills & Lab Collaboration',
+          shareWithGuardiansDefault: true,
+          campusLocationId: 'loc-oak',
+          campusName: 'Oakridge Elementary & Middle Campus',
+          usageCountThisTerm: 12,
+          status: 'ARCHIVED',
+          version: 2,
+          isDeleted: false
+        }
+      ];
+
+      const BASE_TEMPLATES = [
+        {
+          id: 'tpl-slip-01',
+          code: 'TPL-SLIP-01',
+          kind: 'PERMISSION_SLIP',
+          mode: 'PERMISSION_SLIP',
+          slipType: 'FIELD_TRIP',
+          scopeType: 'SECTION',
+          title: 'Field Trip Permission Slip + $25.00 FIN Fee & Chaperones',
+          summary: 'Creates an e-signature consent slip with Decimal128 FinInvoice billing, discreet Principal fee-waiver routing, and live chaperone slot quotas.',
+          icon: 'fas fa-bus',
+          requiresFee: true,
+          feeAmount: 25.00,
+          allowFeeWaiverRequest: true,
+          volunteerSlots: ['Bus Chaperone Group A (1)', 'Planetarium Group Chaperone (1)', 'Courtyard Lunch Lead (1)'],
+          tags: ['SLIP-2026-041 Aligned', '$25.00 USD Decimal128', 'Fee Waiver #WI-802', 'Custody Verified'],
+          translations: {
+            en: 'Full-day chartered bus excursion to the Natural History Museum Earth Hall and Planetarium dome show. Includes bus transport and admission ($25.00 USD; fee waivers available confidentially). Please sign and confirm emergency phone before due date.',
+            es: 'Excursión escolar de día completo al Museo de Historia Natural y Planetario. Incluye transporte en autobús y entrada ($25.00 USD; exención de tarifa disponible de forma confidencial). Firme y confirme el teléfono de emergencia antes de la fecha límite.',
+            zh: '自然历史博物馆与天文馆全天校外研学活动。包含往返校车及门票（费用 $25.00 美元；可保密申请费用减免）。请在截止日期前完成电子签名并确认紧急联系电话。',
+            vi: 'Chuyến tham quan học tập cả ngày tại Bảo tàng Lịch sử Tự nhiên và Cung thiên văn. Bao gồm xe đưa đón và vé vào cổng ($25.00 USD; có hỗ trợ miễn giảm phí bảo mật). Vui lòng ký xác nhận và kiểm tra số điện thoại khẩn cấp trước hạn chót.',
+            ar: 'رحلة مدرسية ليوم كامل إلى متحف التاريخ الطبيعي والقبة السماوية. تشمل المواصلات وتذكرة الدخول (25.00 دولارًا أمريكيًا؛ يتوفر إعفاء من الرسوم بسرية تامة). يرجى التوقيع وتأكيد رقم الطوارئ قبل الموعد النهائي.'
+          }
+        },
+        {
+          id: 'tpl-slip-02',
+          code: 'TPL-SLIP-02',
+          kind: 'PERMISSION_SLIP',
+          mode: 'PERMISSION_SLIP',
+          slipType: 'MEDIA_CONSENT',
+          scopeType: 'SECTION',
+          title: 'Showcase Media & Livestream Consent (FERPA Pre-Flight)',
+          summary: 'Zero-fee media consent template enforcing #161 ferpaDirectoryOptOut checks and volunteer judge shift sign-ups.',
+          icon: 'fas fa-video',
+          requiresFee: false,
+          feeAmount: 0.00,
+          allowFeeWaiverRequest: false,
+          volunteerSlots: ['Pit Safety Judge Shift 1 (2)', 'Hydration & Snack Station (2)'],
+          tags: ['SLIP-2026-042 Aligned', '$0.00 USD', 'FERPA Opt-Out Guard', 'Volunteer Slots'],
+          translations: {
+            en: 'Consent for student project showcase interviews and local education channel livestream during the Spring Invitational. Students with active #161 FERPA Directory Opt-Out flags are automatically excluded from camera zones.',
+            es: 'Consentimiento para entrevistas del proyecto estudiantil y transmisión educativa en vivo durante el torneo de primavera. Los estudiantes con exclusión FERPA activa se omiten automáticamente de las áreas de cámara.',
+            zh: '春季机器人展示会学生项目采访与教育频道直播授权书。已启用 #161 FERPA 目录隐私保护的学生将自动从拍摄区域排除。',
+            vi: 'Phiếu đồng ý phỏng vấn dự án học sinh và phát sóng trực tiếp trên kênh giáo dục trong giải đấu mùa xuân. Học sinh có cờ bảo mật FERPA #161 sẽ tự động được miễn trừ khỏi khu vực ghi hình.',
+            ar: 'موافقة على مقابلات عرض مشاريع الطلاب والبث المباشر التعليمي خلال البطولة الربيعية. يتم استبعاد الطلاب الذين لديهم تقييد دليل FERPA تلقائيًا من مناطق التصوير.'
+          }
+        },
+        {
+          id: 'tpl-digest-01',
+          code: 'TPL-DIGEST-01',
+          kind: 'WEEKLY_DIGEST',
+          mode: 'STORY',
+          scopeType: 'SECTION',
+          title: 'Automated Friday Weekly Guardian Digest (CMP-027)',
+          summary: 'Combines weekly PBIS praise points, newly published portfolio items, and pending permission slip actions into one translated Friday digest.',
+          icon: 'fas fa-calendar-week',
+          requiresFee: false,
+          feeAmount: 0.00,
+          allowFeeWaiverRequest: false,
+          volunteerSlots: [],
+          tags: ['STR-2026-106 Aligned', 'weeklyGuardianDigestWorkflow', 'Zero Private SEL Leak', 'Custody Screened'],
+          translations: {
+            en: 'Weekly Guardian Digest: Celebrating class-wide teamwork and scientific inquiry milestones! Review newly published student portfolio items, celebrate positive PBIS habits, and complete any pending permission slips before Monday.',
+            es: 'Resumen Semanal para Familias: ¡Celebramos los logros de trabajo en equipo e indagación científica de la clase! Revise los portafolios recién publicados, celebre los puntos PBIS positivos y complete los permisos pendientes.',
+            zh: '每周家长摘要：共同庆祝班级本周的团队合作与科学探究成果！请查看最新发布的学生作品集、点赞 PBIS 正向表现，并在周一前完成待签署的活动许可表。',
+            vi: 'Tổng hợp Cuối tuần dành cho Phụ huynh: Chúc mừng tinh thần hợp tác và tìm hiểu khoa học của cả lớp! Mời phụ huynh xem hồ sơ học tập mới xuất bản và hoàn tất các phiếu xin phép đang chờ trước thứ Hai.',
+            ar: 'الملخص الأسبوعي لأولياء الأمور: نحتفي بإنجازات العمل الجماعي والاستقصاء العلمي هذا الأسبوع! يرجى مراجعة ملفات الأعمال المنشورة حديثًا وإتمام أي نماذج موافقة معلقة قبل يوم الاثنين.'
+          }
+        },
+        {
+          id: 'tpl-story-01',
+          code: 'TPL-STORY-01',
+          kind: 'CLASS_STORY',
+          mode: 'STORY',
+          scopeType: 'SECTION',
+          title: 'AI Sidekick Weekly Class Story & Lab Highlights (CMP-025)',
+          summary: 'Grounded AI Sidekick template citing LrnCourse learning objectives and aggregate PBIS highlights with strictly zero individual student PII.',
+          icon: 'fas fa-wand-magic-sparkles',
+          requiresFee: false,
+          feeAmount: 0.00,
+          allowFeeWaiverRequest: false,
+          volunteerSlots: [],
+          tags: ['STR-2026-101 Aligned', 'LrnCourse Grounded', 'Zero Student PII', 'Auto-Translated'],
+          translations: {
+            en: 'This week in Earth Systems & Watershed Science (LRN-G4-SCI), learners engineered multi-layer filtration columns and measured turbidity reductions! Remember comfortable walking shoes for Friday’s museum excursion.',
+            es: 'Esta semana en Ciencias de la Tierra (LRN-G4-SCI), los estudiantes diseñaron filtros multicapa y midieron la reducción de turbidez. Recuerden usar calzado cómodo para la excursión del viernes al museo.',
+            zh: '本周地球系统与流域科学课（LRN-G4-SCI）中，同学们设计了多层水过滤装置并测量了浊度下降！请提醒孩子周五博物馆研学穿着舒适的步行鞋。',
+            vi: 'Tuần này trong môn Khoa học Hệ thống Trái đất (LRN-G4-SCI), các em đã chế tạo cột lọc nước nhiều tầng và đo độ đục giảm rõ rệt! Xin nhắc các em mang giày đi bộ thoải mái cho chuyến đi bảo tàng thứ Sáu.',
+            ar: 'هذا الأسبوع في علوم أنظمة الأرض (LRN-G4-SCI)، صمم الطلاب أعمدة ترشيح متعددة الطبقات وقاسوا انخفاض العكارة! يرجى تذكر ارتداء أحذية مريحة لرحلة المتحف يوم الجمعة.'
+          }
+        }
+      ];
+
+      const STORAGE_CUSTOM_TPL_KEY = 'rapider_edu_custom_templates_v1';
+      const STORAGE_CLONE_TPL_KEY = 'rapider_broadcast_slip_template';
+
+      const state = {
+        rubrics: [],
+        skills: [],
+        locations: [],
+        templates: [],
+        scheduledDigest: null,
+        activeTab: 'rubrics',
+        agePreviewMode: 'NATIVE',
+        filters: {
+          search: '',
+          category: 'ALL',
+          ageMode: 'ALL',
+          status: 'ALL',
+          campusId: 'ALL',
+          skillId: 'ALL'
+        },
+        templateFilters: {
+          search: '',
+          kind: 'ALL'
+        },
+        editingRubricId: null,
+        previewTemplateId: null,
+        previewLang: 'en',
+        confirmAction: null
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatPoints(pts) {
+        const num = Number(pts || 0);
+        const fixed = Math.abs(num).toFixed(2);
+        return num >= 0 ? `+${fixed}` : `-${fixed}`;
+      }
+
+      function showToast(message, type) {
+        const tone = type || 'info';
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          const mapped = tone === 'ok' ? 'success' : tone === 'danger' ? 'error' : tone === 'warn' ? 'warning' : 'info';
+          try {
+            window.rapiderApi.showNotification({ type: mapped, message: message });
+          } catch (_) {}
+        }
+        const stack = el('toastStack');
+        if (!stack) return;
+        const iconMap = {
+          ok: 'fas fa-check-circle',
+          warn: 'fas fa-triangle-exclamation',
+          danger: 'fas fa-circle-xmark',
+          info: 'fas fa-circle-info'
+        };
+        const item = document.createElement('div');
+        item.className = `toast-item ${tone}`;
+        item.innerHTML = `<i class="${iconMap[tone] || iconMap.info}" aria-hidden="true"></i><span>${esc(message)}</span>`;
+        stack.appendChild(item);
+        setTimeout(() => {
+          item.remove();
+        }, 3800);
+      }
+
+      function clearSwrEntityCache(entityName) {
+        if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+          try { window.rapiderApi.clearCache(entityName); } catch (_) {}
+        }
+        try {
+          const keys = Object.keys(sessionStorage);
+          for (const k of keys) {
+            if ((k.startsWith('swr_find_') || k.startsWith('swr_count_')) && k.includes(entityName)) {
+              sessionStorage.removeItem(k);
+            }
+          }
+        } catch (_) {}
+      }
+
+      async function safeFindSWR(entityName, fallback) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const res = await window.rapiderApi.findSWR(entityName, {});
+            if (Array.isArray(res) && res.length > 0) {
+              return res.filter((r) => r && r.isDeleted !== true);
+            }
+          } catch (_) {}
+        }
+        return JSON.parse(JSON.stringify(fallback));
+      }
+
+      function loadCustomTemplates() {
+        try {
+          const raw = localStorage.getItem(STORAGE_CUSTOM_TPL_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (_) {}
+        return [];
+      }
+
+      function saveCustomTemplates(list) {
+        try {
+          const customOnly = list.filter((t) => t && t.isCustom === true);
+          localStorage.setItem(STORAGE_CUSTOM_TPL_KEY, JSON.stringify(customOnly));
+        } catch (_) {}
+      }
+
+      function resolveSkill(rubric) {
+        if (rubric.lrnSkillId) {
+          const found = state.skills.find((s) => s.id === rubric.lrnSkillId);
+          if (found) return found;
+        }
+        if (rubric.lrnSkillName) {
+          const lower = rubric.lrnSkillName.toLowerCase();
+          const byName = state.skills.find((s) =>
+            lower.includes(String(s.code || '').toLowerCase()) ||
+            String(s.label || '').toLowerCase().includes(lower.slice(0, 14))
+          );
+          if (byName) return byName;
+        }
+        return null;
+      }
+
+      function resolveCampusName(rubric) {
+        if (rubric.campusLocationId) {
+          const loc = state.locations.find((l) => l.id === rubric.campusLocationId);
+          if (loc) return loc.name;
+        }
+        return rubric.campusName || 'Oakridge Elementary & Middle Campus';
+      }
+
+      function getEffectiveMode(rubric) {
+        if (state.agePreviewMode === 'ELEMENTARY_ICONS' || state.agePreviewMode === 'SECONDARY_BADGES') {
+          return state.agePreviewMode;
+        }
+        return rubric.ageMode === 'SECONDARY_BADGES' ? 'SECONDARY_BADGES' : 'ELEMENTARY_ICONS';
+      }
+
+      function getFilteredRubrics() {
+        const q = state.filters.search.trim().toLowerCase();
+        return state.rubrics.filter((r) => {
+          if (!r || r.isDeleted === true) return false;
+          if (state.filters.category !== 'ALL' && r.category !== state.filters.category) return false;
+          if (state.filters.ageMode !== 'ALL' && r.ageMode !== state.filters.ageMode) return false;
+          if (state.filters.status !== 'ALL' && r.status !== state.filters.status) return false;
+          if (state.filters.campusId !== 'ALL') {
+            const locName = resolveCampusName(r);
+            const targetLoc = state.locations.find((l) => l.id === state.filters.campusId);
+            if (r.campusLocationId !== state.filters.campusId && (!targetLoc || locName !== targetLoc.name)) {
+              return false;
+            }
+          }
+          if (state.filters.skillId !== 'ALL') {
+            const resolved = resolveSkill(r);
+            if (r.lrnSkillId !== state.filters.skillId && (!resolved || resolved.id !== state.filters.skillId)) {
+              return false;
+            }
+          }
+          if (q) {
+            const skill = resolveSkill(r);
+            const hay = [
+              r.rubricCode,
+              r.name,
+              r.lrnSkillName,
+              skill ? skill.code : '',
+              skill ? skill.label : '',
+              resolveCampusName(r)
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function getFilteredTemplates() {
+        const q = state.templateFilters.search.trim().toLowerCase();
+        return state.templates.filter((t) => {
+          if (state.templateFilters.kind !== 'ALL' && t.kind !== state.templateFilters.kind) return false;
+          if (q) {
+            const hay = [t.code, t.title, t.summary, (t.tags || []).join(' '), (t.translations && t.translations.en) || '']
+              .join(' ')
+              .toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderSummaryBanner() {
+        const active = state.rubrics.filter((r) => r.status === 'ACTIVE');
+        const archived = state.rubrics.filter((r) => r.status === 'ARCHIVED');
+        const posActive = active.filter((r) => r.category === 'POSITIVE_PRAISE');
+        const coachActive = active.filter((r) => r.category === 'COACHING_NEEDS_WORK');
+        const posTaps = state.rubrics
+          .filter((r) => r.category === 'POSITIVE_PRAISE')
+          .reduce((acc, r) => acc + Number(r.usageCountThisTerm || 0), 0);
+        const coachTaps = state.rubrics
+          .filter((r) => r.category === 'COACHING_NEEDS_WORK')
+          .reduce((acc, r) => acc + Number(r.usageCountThisTerm || 0), 0);
+        const totalTaps = posTaps + coachTaps;
+        const posPct = totalTaps > 0 ? (posTaps / totalTaps) * 100 : 80;
+        const linkedCount = state.rubrics.filter((r) => Boolean(r.lrnSkillId || r.lrnSkillName)).length;
+        const linkedPct = state.rubrics.length > 0 ? Math.round((linkedCount / state.rubrics.length) * 100) : 100;
+
+        el('heroRubricCount').textContent = `${active.length} Active · ${archived.length} Archived`;
+        el('heroTermTaps').textContent = `${totalTaps} cumulative term rubric taps`;
+        el('heroBarPos').style.width = `${posPct.toFixed(1)}%`;
+        el('heroBarCoach').style.width = `${(100 - posPct).toFixed(1)}%`;
+        el('heroPosChip').textContent = `${posActive.length} Positive Praise (${posTaps} taps)`;
+        el('heroCoachChip').textContent = `${coachActive.length} Coaching (${coachTaps} taps)`;
+        el('heroSkillChip').textContent = `${linkedPct}% LRN Skill Linked`;
+
+        const elemCount = state.rubrics.filter((r) => r.ageMode === 'ELEMENTARY_ICONS').length;
+        const secCount = state.rubrics.filter((r) => r.ageMode === 'SECONDARY_BADGES').length;
+        el('metricAgeModes').textContent = `${elemCount} Elem · ${secCount} Sec`;
+
+        el('metricTemplateCount').textContent = `${state.templates.length} Verified Templates`;
+        el('tabRubricBadge').textContent = String(state.rubrics.length);
+        el('tabTemplateBadge').textContent = String(state.templates.length);
+
+        const quickBtnText = el('quickToggleModeText');
+        if (quickBtnText) {
+          quickBtnText.textContent = state.agePreviewMode === 'SECONDARY_BADGES'
+            ? 'Preview Elementary Mode'
+            : 'Preview Secondary Mode';
+        }
+      }
+
+      function renderActiveFilterTags() {
+        const bar = el('activeFilterTagsBar');
+        const container = el('activeChipsContainer');
+        const chips = [];
+
+        if (state.filters.search.trim()) {
+          chips.push({ key: 'search', label: `Search: "${state.filters.search.trim()}"` });
+        }
+        if (state.filters.category !== 'ALL') {
+          chips.push({ key: 'category', label: `Category: "${state.filters.category === 'POSITIVE_PRAISE' ? 'Positive Praise' : 'Coaching'}"` });
+        }
+        if (state.filters.ageMode !== 'ALL') {
+          chips.push({ key: 'ageMode', label: `Age Mode: "${state.filters.ageMode === 'ELEMENTARY_ICONS' ? 'Elementary Icons' : 'Secondary Badges'}"` });
+        }
+        if (state.filters.status !== 'ALL') {
+          chips.push({ key: 'status', label: `Status: "${state.filters.status}"` });
+        }
+        if (state.filters.campusId !== 'ALL') {
+          const loc = state.locations.find((l) => l.id === state.filters.campusId);
+          chips.push({ key: 'campusId', label: `Campus: "${loc ? loc.code : state.filters.campusId}"` });
+        }
+        if (state.filters.skillId !== 'ALL') {
+          const sk = state.skills.find((s) => s.id === state.filters.skillId);
+          chips.push({ key: 'skillId', label: `Skill: "${sk ? sk.code : state.filters.skillId}"` });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          container.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        container.innerHTML = chips.map((c) => `
+          <span class="filter-chip">
+            <span>${esc(c.label)}</span>
+            <button type="button" data-remove-filter="${esc(c.key)}" aria-label="Remove ${esc(c.label)}">&times;</button>
+          </span>
+        `).join('');
+      }
+
+      function renderRubricCard(r, maxUsage) {
+        const mode = getEffectiveMode(r);
+        const isCoach = r.category === 'COACHING_NEEDS_WORK';
+        const isArchived = r.status === 'ARCHIVED';
+        const skill = resolveSkill(r);
+        const usage = Number(r.usageCountThisTerm || 0);
+        const usagePct = maxUsage > 0 ? Math.max(4, Math.round((usage / maxUsage) * 100)) : 0;
+        const campus = resolveCampusName(r);
+        const medallionClass = mode === 'SECONDARY_BADGES'
+          ? `rubric-medallion sec-badge${isCoach ? ' coach' : ''}`
+          : `rubric-medallion ${isCoach ? 'elem-coach' : 'elem-pos'}`;
+        const pointsClass = mode === 'SECONDARY_BADGES'
+          ? 'points-pill sec-clean tabular'
+          : `points-pill ${isCoach ? 'coach' : 'pos'} tabular`;
+
+        const localeBadges = skill && skill.localeLabels
+          ? Object.entries(skill.localeLabels).slice(0, 3).map(([lang, txt]) => `${lang}: ${txt}`).join(' · ')
+          : '';
+
+        const guardActionHtml = usage > 0
+          ? `
+            <span class="guard-badge" title="Cannot delete while referenced by term behavior logs">
+              <i class="fas fa-lock" aria-hidden="true"></i>
+              <span>Archive Only (${usage} term logs)</span>
+            </span>
+            <div class="card-actions">
+              <button type="button" class="btn btn-sm" data-edit-rubric="${esc(r.id)}">
+                <i class="fas fa-edit" aria-hidden="true"></i><span>Edit</span>
+              </button>
+              <button type="button" class="btn btn-sm ${isArchived ? 'soft-ok' : 'soft-warn'}" data-toggle-archive="${esc(r.id)}">
+                <i class="fas ${isArchived ? 'fa-box-open' : 'fa-box-archive'}" aria-hidden="true"></i>
+                <span>${isArchived ? 'Restore' : 'Archive'}</span>
+              </button>
+            </div>
+          `
+          : `
+            <span class="guard-badge">
+              <i class="fas fa-circle-check" style="color:var(--ok);" aria-hidden="true"></i>
+              <span>Unused this term (Deletable)</span>
+            </span>
+            <div class="card-actions">
+              <button type="button" class="btn btn-sm" data-edit-rubric="${esc(r.id)}">
+                <i class="fas fa-edit" aria-hidden="true"></i><span>Edit</span>
+              </button>
+              <button type="button" class="btn btn-icon-danger" data-delete-rubric="${esc(r.id)}" title="Delete" aria-label="Delete">
+                <i class="fas fa-trash-alt" aria-hidden="true"></i>
+              </button>
+            </div>
+          `;
+
+        return `
+          <article class="rubric-card${isArchived ? ' is-archived' : ''}" data-rubric-code="${esc(r.rubricCode)}">
+            <div>
+              <div class="rubric-card-top">
+                <div class="rubric-identity">
+                  <span class="${medallionClass}" aria-hidden="true">
+                    <i class="${esc(r.iconKey || 'fas fa-star')}"></i>
+                  </span>
+                  <div style="min-width:0;">
+                    <div class="rubric-code-row">
+                      <span class="rubric-code mono">${esc(r.rubricCode)}</span>
+                      <span class="tag ${isArchived ? 'tag-neutral' : 'tag-ok'}">${esc(r.status || 'ACTIVE')}</span>
+                      <span class="tag ${mode === 'ELEMENTARY_ICONS' ? 'tag-info' : 'tag-neutral'}">
+                        ${mode === 'ELEMENTARY_ICONS' ? 'Elementary Icon' : 'Secondary Badge'}
+                      </span>
+                    </div>
+                    <h3 class="rubric-name">${esc(r.name)}</h3>
+                  </div>
+                </div>
+                <span class="${pointsClass}">${esc(formatPoints(r.defaultPoints))} pts</span>
+              </div>
+            </div>
+
+            <div class="skill-link-box">
+              <div class="skill-code-line">
+                <span class="skill-code-tag mono">${esc(skill ? skill.code : 'LRN-UNLINKED')}</span>
+                <span style="font-size:11px;color:var(--muted);">${esc(r.ageMode === 'ELEMENTARY_ICONS' ? 'Native: K–5' : 'Native: 6–12')}</span>
+              </div>
+              <div style="font-weight:600;color:var(--ink);">${esc(r.lrnSkillName || (skill ? skill.label : 'General Classroom Habit'))}</div>
+              ${localeBadges ? `<div class="skill-locales"><i class="fas fa-language" aria-hidden="true"></i> ${esc(localeBadges)}</div>` : ''}
+            </div>
+
+            <div class="rubric-meta-row">
+              <span class="tag ${r.shareWithGuardiansDefault ? 'tag-info' : 'tag-warn'}">
+                <i class="fas ${r.shareWithGuardiansDefault ? 'fa-house-user' : 'fa-eye-slash'}" aria-hidden="true"></i>
+                <span>${r.shareWithGuardiansDefault ? 'Shared w/ Guardians' : 'Teacher / Counselor Private'}</span>
+              </span>
+              <span class="tag tag-neutral">
+                <i class="fas fa-school" aria-hidden="true"></i>
+                <span>${esc(campus)}</span>
+              </span>
+            </div>
+
+            <div class="usage-meter-wrap">
+              <div class="usage-meter-head tabular">
+                <span>Term Awards Logged</span>
+                <strong>${usage} taps</strong>
+              </div>
+              <div class="usage-bar-track">
+                <div class="usage-bar-fill${isCoach ? ' coach' : ''}" style="width: ${usagePct}%;"></div>
+              </div>
+            </div>
+
+            <div class="rubric-card-foot">
+              ${guardActionHtml}
+            </div>
+          </article>
+        `;
+      }
+
+      function renderRubricMatrix() {
+        const column = el('rubricMatrixColumn');
+        const filtered = getFilteredRubrics();
+
+        if (filtered.length === 0) {
+          column.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon"><i class="fas fa-award" aria-hidden="true"></i></div>
+              <h2 class="empty-title">No PBIS rubrics match the selected category or age mode</h2>
+              <p class="empty-sub">Adjust your search, skill matrix selection, or status filter, or create a new PBIS rubric aligned to an LRN competency.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+                <button type="button" class="btn" id="btnEmptyResetRubrics">Reset Filters</button>
+                <button type="button" class="btn primary" id="btnEmptyNewRubric" style="color: #ffffff !important;">+ New PBIS Rubric</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const maxUsage = Math.max(1, ...state.rubrics.map((r) => Number(r.usageCountThisTerm || 0)));
+        const posList = filtered.filter((r) => r.category === 'POSITIVE_PRAISE');
+        const coachList = filtered.filter((r) => r.category === 'COACHING_NEEDS_WORK');
+
+        let html = '';
+        if (posList.length > 0) {
+          const taps = posList.reduce((acc, r) => acc + Number(r.usageCountThisTerm || 0), 0);
+          html += `
+            <section class="rubric-group-block" aria-label="Positive Praise PBIS Rubrics">
+              <div class="group-head">
+                <div class="group-title-wrap">
+                  <span class="group-dot pos" aria-hidden="true"></span>
+                  <div>
+                    <h2 class="group-title">Positive Praise Rubrics (${posList.length})</h2>
+                    <div class="group-sub">Reinforce classroom culture and share translated praise milestones with custodial families.</div>
+                  </div>
+                </div>
+                <span class="tag tag-ok tabular">${taps} term praise taps</span>
+              </div>
+              <div class="rubric-grid">
+                ${posList.map((r) => renderRubricCard(r, maxUsage)).join('')}
+              </div>
+            </section>
+          `;
+        }
+
+        if (coachList.length > 0) {
+          const taps = coachList.reduce((acc, r) => acc + Number(r.usageCountThisTerm || 0), 0);
+          html += `
+            <section class="rubric-group-block" aria-label="Coaching and Redirection PBIS Rubrics">
+              <div class="group-head">
+                <div class="group-title-wrap">
+                  <span class="group-dot coach" aria-hidden="true"></span>
+                  <div>
+                    <h2 class="group-title">Coaching &amp; Redirection Rubrics (${coachList.length})</h2>
+                    <div class="group-sub">Private educator redirection weights with optional #161 Success Case escalation in Behavior Ledger.</div>
+                  </div>
+                </div>
+                <span class="tag tag-warn tabular">${taps} term coaching logs</span>
+              </div>
+              <div class="rubric-grid">
+                ${coachList.map((r) => renderRubricCard(r, maxUsage)).join('')}
+              </div>
+            </section>
+          `;
+        }
+
+        column.innerHTML = html;
+      }
+
+      function renderRightRail() {
+        // 1. Live Classroom Tile Preview
+        const isSec = state.agePreviewMode === 'SECONDARY_BADGES';
+        el('previewModeTag').textContent = isSec ? 'Secondary 6–12' : 'Elementary K–5';
+        el('previewModeSubtitle').textContent = isSec
+          ? 'Secondary mode replaces playful icon medallions with compact competency badges and numeric weights.'
+          : 'Elementary mode highlights warm colored icons and positive character stickers in Classroom & PBIS Live.';
+        el('previewStudentAvatar').textContent = isSec ? 'AA' : 'SR';
+        el('previewStudentName').textContent = isSec ? 'Amira Al-Mansoor' : 'Sofia Rivera';
+        el('previewStudentSection').textContent = isSec ? 'Grade 7 STEM Robotics — Rm 112' : 'Grade 4 Homeroom — Rm 204';
+        el('previewTileTotal').textContent = isSec ? '+6.00 pts' : '+4.00 pts';
+
+        const activeRubrics = state.rubrics.filter((r) => r.status === 'ACTIVE').slice(0, 4);
+        el('previewTileGrid').innerHTML = activeRubrics.map((r) => {
+          const isCoach = r.category === 'COACHING_NEEDS_WORK';
+          const iconColor = isSec ? 'var(--accent)' : isCoach ? 'var(--warn)' : 'var(--ok)';
+          return `
+            <button type="button" class="mini-award-chip" data-preview-tap="${esc(r.id)}">
+              <i class="${esc(r.iconKey || 'fas fa-star')}" style="color:${iconColor};" aria-hidden="true"></i>
+              <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(r.name)}</span>
+              <span class="tabular" style="margin-left:auto;color:${isCoach ? 'var(--danger)' : 'var(--ok)'};">${esc(formatPoints(r.defaultPoints))}</span>
+            </button>
+          `;
+        }).join('');
+
+        // 2. LRN Skill Matrix
+        el('skillMatrixCount').textContent = `${state.skills.length} Skills`;
+        el('skillMatrixList').innerHTML = state.skills.map((sk) => {
+          const count = state.rubrics.filter((r) => {
+            const resolved = resolveSkill(r);
+            return r.lrnSkillId === sk.id || (resolved && resolved.id === sk.id);
+          }).length;
+          const isActive = state.filters.skillId === sk.id;
+          return `
+            <button type="button" class="skill-matrix-btn${isActive ? ' active' : ''}" data-skill-filter="${esc(sk.id)}">
+              <div style="min-width:0;">
+                <span class="skill-matrix-name">${esc(sk.label)}</span>
+                <span class="skill-matrix-code mono">${esc(sk.code)} · ${esc(sk.category)}</span>
+              </div>
+              <span class="tag ${count > 0 ? 'tag-ok' : 'tag-neutral'} tabular">${count}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderTemplates() {
+        const grid = el('templateGrid');
+        const list = getFilteredTemplates();
+
+        if (state.scheduledDigest) {
+          el('digestBannerDetail').textContent = `${state.scheduledDigest.title} — ${state.scheduledDigest.bodyMarkdown} (${state.scheduledDigest.recipientHouseholdCount || 24} households · ${state.scheduledDigest.custodyExcludedCount || 1} custody-excluded).`;
+        }
+
+        if (list.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state" style="grid-column:1 / -1;">
+              <div class="empty-icon"><i class="fas fa-file-lines" aria-hidden="true"></i></div>
+              <h2 class="empty-title">No communication templates match your search</h2>
+              <p class="empty-sub">Clear your search filter or create a custom Story, Permission Slip, or Weekly Digest template.</p>
+              <button type="button" class="btn" id="btnResetTemplateFilters">Reset Template Search</button>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = list.map((t) => {
+          const kindBadge = t.kind === 'PERMISSION_SLIP'
+            ? '<span class="tag tag-info">Permission Slip + FIN</span>'
+            : t.kind === 'WEEKLY_DIGEST'
+              ? '<span class="tag tag-ok">Weekly Digest</span>'
+              : '<span class="tag">Class Story &amp; AI Sidekick</span>';
+          const feeBadge = t.requiresFee
+            ? `<span class="tag tag-warn tabular">$${Number(t.feeAmount || 0).toFixed(2)} USD Fee</span>`
+            : '<span class="tag tag-neutral">$0.00 No Fee</span>';
+          const volunteerLine = (t.volunteerSlots && t.volunteerSlots.length > 0)
+            ? `<div style="margin-top:8px;font-size:11.5px;color:var(--muted);"><i class="fas fa-users" aria-hidden="true"></i> Volunteer quotas: ${esc(t.volunteerSlots.join(', '))}</div>`
+            : '';
+
+          return `
+            <article class="template-card" data-template-code="${esc(t.code)}">
+              <div>
+                <div class="template-head">
+                  <div style="display:flex;align-items:flex-start;gap:12px;min-width:0;">
+                    <span class="template-icon-box" aria-hidden="true"><i class="${esc(t.icon || 'fas fa-file-alt')}"></i></span>
+                    <div>
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                        <span class="mono" style="font-size:11px;font-weight:700;color:var(--muted);">${esc(t.code)}</span>
+                        ${kindBadge}
+                        ${feeBadge}
+                      </div>
+                      <h3 class="template-title">${esc(t.title)}</h3>
+                    </div>
+                  </div>
+                </div>
+                <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45;">${esc(t.summary)}</p>
+              </div>
+
+              <div class="template-body-preview">
+                <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin-bottom:4px;">Default Multilingual Source Copy</div>
+                <div>${esc((t.translations && t.translations.en) || '')}</div>
+                ${volunteerLine}
+              </div>
+
+              <div class="template-specs">
+                ${(t.tags || []).map((tg) => `<span class="tag tag-neutral">${esc(tg)}</span>`).join('')}
+              </div>
+
+              <div class="template-foot">
+                <button type="button" class="btn btn-sm" data-preview-template="${esc(t.id)}">
+                  <i class="fas fa-language" aria-hidden="true"></i><span>Preview Multilingual</span>
+                </button>
+                <div style="display:inline-flex;align-items:center;gap:6px;">
+                  ${t.isCustom ? `<button type="button" class="btn btn-icon-danger" data-delete-template="${esc(t.id)}" title="Delete" aria-label="Delete"><i class="fas fa-trash-alt" aria-hidden="true"></i></button>` : ''}
+                  <button type="button" class="btn btn-sm primary" data-use-template="${esc(t.id)}" style="color: #ffffff !important;">
+                    <i class="fas fa-copy" aria-hidden="true"></i><span>Use Template</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function populateFilterDropdowns() {
+        const campusFilter = el('filterCampus');
+        const rubricCampusSelect = el('rubricCampusSelect');
+        const rubricSkillSelect = el('rubricSkillSelect');
+
+        campusFilter.innerHTML = '<option value="ALL">All Campuses</option>' +
+          state.locations.map((l) => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('');
+        campusFilter.value = state.filters.campusId;
+
+        rubricCampusSelect.innerHTML = state.locations.map((l) => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('');
+
+        rubricSkillSelect.innerHTML = '<option value="">None (General Classroom Culture)</option>' +
+          state.skills.map((s) => `<option value="${esc(s.id)}">${esc(s.code)} — ${esc(s.label)}</option>`).join('');
+      }
+
+      function renderAll() {
+        renderSummaryBanner();
+        renderActiveFilterTags();
+        renderRubricMatrix();
+        renderRightRail();
+        renderTemplates();
+      }
+
+      function switchTab(tabKey) {
+        state.activeTab = tabKey === 'templates' ? 'templates' : 'rubrics';
+        const isRubrics = state.activeTab === 'rubrics';
+
+        el('tabRubrics').classList.toggle('active', isRubrics);
+        el('tabRubrics').setAttribute('aria-selected', isRubrics ? 'true' : 'false');
+        el('tabTemplates').classList.toggle('active', !isRubrics);
+        el('tabTemplates').setAttribute('aria-selected', !isRubrics ? 'true' : 'false');
+
+        el('panelRubrics').classList.toggle('hidden', !isRubrics);
+        el('panelTemplates').classList.toggle('hidden', isRubrics);
+        el('agePreviewControlWrap').classList.toggle('hidden', !isRubrics);
+      }
+
+      function setAgePreviewMode(mode) {
+        state.agePreviewMode = mode;
+        document.querySelectorAll('[data-age-preview]').forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-age-preview') === mode);
+        });
+        renderSummaryBanner();
+        renderRubricMatrix();
+        renderRightRail();
+      }
+
+      function resetAllRubricFilters() {
+        state.filters = { search: '', category: 'ALL', ageMode: 'ALL', status: 'ALL', campusId: 'ALL', skillId: 'ALL' };
+        el('rubricSearch').value = '';
+        el('filterAgeMode').value = 'ALL';
+        el('filterStatus').value = 'ALL';
+        el('filterCampus').value = 'ALL';
+        document.querySelectorAll('[data-cat-filter]').forEach((b) => {
+          b.classList.toggle('active', b.getAttribute('data-cat-filter') === 'ALL');
+        });
+        renderAll();
+      }
+
+      function openRubricModal(rubricId) {
+        state.editingRubricId = rubricId || null;
+        const form = el('rubricForm');
+        form.reset();
+
+        if (rubricId) {
+          const item = state.rubrics.find((r) => r.id === rubricId);
+          if (!item) return;
+          el('rubricModalTitle').textContent = `Edit PBIS Rubric (${item.rubricCode})`;
+          el('rubricCodeInput').value = item.rubricCode || '';
+          el('rubricNameInput').value = item.name || '';
+          el('rubricPointsInput').value = Number(item.defaultPoints || 0);
+          el('rubricCategorySelect').value = item.category || 'POSITIVE_PRAISE';
+          el('rubricAgeModeSelect').value = item.ageMode || 'ELEMENTARY_ICONS';
+          el('rubricIconSelect').value = item.iconKey || 'fas fa-star';
+          el('rubricCampusSelect').value = item.campusLocationId || (state.locations[0] ? state.locations[0].id : '');
+          const resolvedSkill = resolveSkill(item);
+          el('rubricSkillSelect').value = item.lrnSkillId || (resolvedSkill ? resolvedSkill.id : '');
+          el('rubricShareToggle').checked = item.shareWithGuardiansDefault !== false;
+        } else {
+          el('rubricModalTitle').textContent = 'New PBIS Behavior Rubric';
+          const nextIdx = state.rubrics.length + 1;
+          el('rubricCodeInput').value = `PBIS-0${nextIdx}`;
+          el('rubricPointsInput').value = '2';
+          el('rubricCategorySelect').value = 'POSITIVE_PRAISE';
+          el('rubricAgeModeSelect').value = state.agePreviewMode === 'SECONDARY_BADGES' ? 'SECONDARY_BADGES' : 'ELEMENTARY_ICONS';
+          el('rubricShareToggle').checked = true;
+          if (state.locations[0]) el('rubricCampusSelect').value = state.locations[0].id;
+        }
+
+        el('rubricModal').showModal();
+      }
+
+      function openConfirmDialog({ title, message, okText, isDanger, onConfirm }) {
+        el('confirmModalTitle').textContent = title || 'Confirm Action';
+        el('confirmModalMessage').textContent = message || '';
+        const okBtn = el('rapiderConfirmOkBtn');
+        okBtn.textContent = okText || 'Confirm';
+        okBtn.className = isDanger ? 'btn danger' : 'btn primary';
+        okBtn.style.setProperty('color', '#ffffff', 'important');
+        state.confirmAction = onConfirm;
+        el('confirmModal').showModal();
+      }
+
+      function cloneTemplateToComposer(templateId) {
+        const tpl = state.templates.find((t) => t.id === templateId);
+        if (!tpl) return;
+        const payload = {
+          templateCode: tpl.code,
+          mode: tpl.mode,
+          slipType: tpl.slipType || 'FIELD_TRIP',
+          scopeType: tpl.scopeType || 'SECTION',
+          title: tpl.title,
+          bodyMarkdown: (tpl.translations && tpl.translations.en) || tpl.summary,
+          requiresFee: Boolean(tpl.requiresFee),
+          feeAmount: tpl.requiresFee ? Number(tpl.feeAmount || 0).toFixed(2) : '0.00',
+          allowFeeWaiverRequest: Boolean(tpl.allowFeeWaiverRequest),
+          volunteerSlots: tpl.volunteerSlots || []
+        };
+        try {
+          sessionStorage.setItem(STORAGE_CLONE_TPL_KEY, JSON.stringify(payload));
+        } catch (_) {}
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          try { window.rapiderApi.broadcast('RUBRIC_TEMPLATE_CLONED', payload); } catch (_) {}
+        }
+        showToast(`Template "${tpl.code}" cloned — opening Story / Slip Composer...`, 'ok');
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(['broadcast-slip-drawer']);
+        } else {
+          window.location.hash = '#/broadcast-slip-drawer';
+        }
+      }
+
+      function renderTemplatePreviewBody() {
+        const tpl = state.templates.find((t) => t.id === state.previewTemplateId);
+        if (!tpl) return;
+        const langs = [
+          { code: 'en', label: 'English (en)' },
+          { code: 'es', label: 'Spanish (es)' },
+          { code: 'zh', label: 'Mandarin (zh)' },
+          { code: 'vi', label: 'Vietnamese (vi)' },
+          { code: 'ar', label: 'Arabic (ar)' }
+        ];
+        el('tplPreviewCode').textContent = tpl.code;
+        el('tplPreviewTitle').textContent = tpl.title;
+        el('tplPreviewLangTabs').innerHTML = langs.map((l) => `
+          <button type="button" class="lang-btn${state.previewLang === l.code ? ' active' : ''}" data-preview-lang="${l.code}">${esc(l.label)}</button>
+        `).join('');
+
+        const text = (tpl.translations && tpl.translations[state.previewLang]) || (tpl.translations && tpl.translations.en) || tpl.summary;
+        const paper = el('tplPreviewPaper');
+        paper.setAttribute('dir', state.previewLang === 'ar' ? 'rtl' : 'ltr');
+        paper.innerHTML = `
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:6px;">
+            Rendered ${esc(state.previewLang.toUpperCase())} Household Payload
+          </div>
+          <p style="margin:0;">${esc(text)}</p>
+        `;
+        el('tplPreviewBadges').innerHTML = (tpl.tags || []).map((tg) => `<span class="tag tag-neutral">${esc(tg)}</span>`).join('');
+      }
+
+      function openTemplatePreview(templateId, defaultLang) {
+        state.previewTemplateId = templateId;
+        state.previewLang = defaultLang || 'en';
+        renderTemplatePreviewBody();
+        el('templatePreviewModal').showModal();
+      }
+
+      function runAskRapiderAnalysis() {
+        const prompt = el('askPromptInput').value.trim();
+        const active = state.rubrics.filter((r) => r.status === 'ACTIVE');
+        const elem = active.filter((r) => r.ageMode === 'ELEMENTARY_ICONS');
+        const sec = active.filter((r) => r.ageMode === 'SECONDARY_BADGES');
+        const pbis01 = state.rubrics.find((r) => r.rubricCode === 'PBIS-01');
+        const taps01 = pbis01 ? pbis01.usageCountThisTerm : 184;
+
+        const answerHtml = `
+          <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--accent);margin-bottom:8px;">
+            Grounded Telemetry Summary (${active.length} Active Rubrics · ${state.skills.length} LRN Skills)
+          </div>
+          <p style="margin:0 0 8px;"><strong>1. Elementary vs. Secondary Modes (CMP-001):</strong> Elementary mode configures <strong>${elem.length}</strong> icon-led rubrics (averaging +2.00 pts) for quick visual reinforcement, while Secondary mode configures <strong>${sec.length}</strong> compact competency badges ranging from <code class="mono">+1.00</code> to <code class="mono">+3.00</code> (plus <code class="mono">-1.00</code> coaching).</p>
+          <p style="margin:0 0 8px;"><strong>2. Mid-Term Archive-Only Protection:</strong> <code class="mono">PBIS-01</code> (Collaborative Teamwork) has <strong>${taps01} logged awards</strong> this term, so hard deletion is blocked to preserve historical <code class="mono">EduBehaviorEvent</code> audit integrity and campus 5.0:1 PBIS calculations.</p>
+          <p style="margin:0;"><strong>3. Suggested New Rubric:</strong> Link <code class="mono">NGSS-MS-ETS1-4</code> (Iterative Testing &amp; Structural Analysis) to a <code class="mono">+2.00</code> Secondary badge <em>"Iterative Design Evidence"</em> with <code class="mono">shareWithGuardiansDefault: true</code>.</p>
+        `;
+        el('askResponseBox').innerHTML = answerHtml;
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          try {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'classroom-management-and-parent-communication',
+              route: 'rubrics-templates',
+              prompt: prompt,
+              rubricCount: state.rubrics.length
+            });
+          } catch (_) {}
+        }
+      }
+
+      function setupDialogFallbacks() {
+        // Light-dismiss fallback for browsers lacking native dialog[closedby="any"]
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          const isOutside = (e, dlg) => {
+            const r = dlg.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          document.querySelectorAll('dialog[closedby="any"]').forEach((dlg) => {
+            let pressedOutside = false;
+            dlg.addEventListener('pointerdown', (e) => {
+              pressedOutside = isOutside(e, dlg);
+            });
+            dlg.addEventListener('pointerup', (e) => {
+              if (pressedOutside && isOutside(e, dlg)) {
+                dlg.close();
+              }
+            });
+          });
+        }
+
+        // Reset stale returnValue on close
+        document.querySelectorAll('dialog').forEach((dlg) => {
+          dlg.addEventListener('close', () => {
+            dlg.returnValue = '';
+          });
+        });
+
+        document.addEventListener('click', (e) => {
+          const closeTarget = e.target.closest('[data-close-dialog]');
+          if (closeTarget) {
+            const dlg = el(closeTarget.getAttribute('data-close-dialog'));
+            if (dlg && dlg.open) dlg.close();
+          }
+        });
+      }
+
+      function bindEvents() {
+        // Mobile drawer
+        el('btnMobileMenu').addEventListener('click', () => {
+          el('sidebar').classList.add('open');
+          el('sidebarBackdrop').classList.add('open');
+        });
+        el('sidebarBackdrop').addEventListener('click', () => {
+          el('sidebar').classList.remove('open');
+          el('sidebarBackdrop').classList.remove('open');
+        });
+
+        // Tabs
+        el('tabRubrics').addEventListener('click', () => switchTab('rubrics'));
+        el('tabTemplates').addEventListener('click', () => switchTab('templates'));
+        el('btnJumpTemplates').addEventListener('click', () => switchTab('templates'));
+
+        // Age-adapted display mode toggles
+        document.querySelectorAll('[data-age-preview]').forEach((btn) => {
+          btn.addEventListener('click', () => setAgePreviewMode(btn.getAttribute('data-age-preview')));
+        });
+        el('btnQuickToggleMode').addEventListener('click', () => {
+          switchTab('rubrics');
+          setAgePreviewMode(state.agePreviewMode === 'SECONDARY_BADGES' ? 'ELEMENTARY_ICONS' : 'SECONDARY_BADGES');
+        });
+
+        // Filters on Tab 1
+        el('rubricSearch').addEventListener('input', (e) => {
+          state.filters.search = e.target.value;
+          renderActiveFilterTags();
+          renderRubricMatrix();
+        });
+        document.querySelectorAll('[data-cat-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.filters.category = btn.getAttribute('data-cat-filter');
+            document.querySelectorAll('[data-cat-filter]').forEach((b) => {
+              b.classList.toggle('active', b === btn);
+            });
+            renderActiveFilterTags();
+            renderRubricMatrix();
+          });
+        });
+        el('filterAgeMode').addEventListener('change', (e) => {
+          state.filters.ageMode = e.target.value;
+          renderActiveFilterTags();
+          renderRubricMatrix();
+        });
+        el('filterStatus').addEventListener('change', (e) => {
+          state.filters.status = e.target.value;
+          renderActiveFilterTags();
+          renderRubricMatrix();
+        });
+        el('filterCampus').addEventListener('change', (e) => {
+          state.filters.campusId = e.target.value;
+          renderActiveFilterTags();
+          renderRubricMatrix();
+        });
+        el('btnClearAllFilters').addEventListener('click', resetAllRubricFilters);
+
+        // Template Filters
+        el('templateSearch').addEventListener('input', (e) => {
+          state.templateFilters.search = e.target.value;
+          renderTemplates();
+        });
+        document.querySelectorAll('[data-tpl-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.templateFilters.kind = btn.getAttribute('data-tpl-filter');
+            document.querySelectorAll('[data-tpl-filter]').forEach((b) => {
+              b.classList.toggle('active', b === btn);
+            });
+            renderTemplates();
+          });
+        });
+
+        // Header & Digest CTAs
+        el('btnNewRubric').addEventListener('click', () => openRubricModal(null));
+        el('btnNewTemplate').addEventListener('click', () => {
+          el('templateForm').reset();
+          el('tplCodeInput').value = `TPL-CUSTOM-0${state.templates.length + 1}`;
+          el('templateModal').showModal();
+        });
+        el('btnPreviewWeeklyDigest').addEventListener('click', () => openTemplatePreview('tpl-digest-01', 'en'));
+        el('btnCloneWeeklyDigest').addEventListener('click', () => cloneTemplateToComposer('tpl-digest-01'));
+        el('btnPreviewUseTemplate').addEventListener('click', () => {
+          el('templatePreviewModal').close();
+          if (state.previewTemplateId) cloneTemplateToComposer(state.previewTemplateId);
+        });
+
+        el('btnAskRapider').addEventListener('click', () => {
+          runAskRapiderAnalysis();
+          el('askRapiderModal').showModal();
+        });
+        el('btnRunAskRapider').addEventListener('click', () => {
+          runAskRapiderAnalysis();
+          showToast('Grounded PBIS & LRN analysis refreshed.', 'ok');
+        });
+
+        // Delegated click handlers across dynamic containers
+        document.addEventListener('click', (e) => {
+          const remFilter = e.target.closest('[data-remove-filter]');
+          if (remFilter) {
+            const key = remFilter.getAttribute('data-remove-filter');
+            if (key === 'search') { state.filters.search = ''; el('rubricSearch').value = ''; }
+            if (key === 'category') {
+              state.filters.category = 'ALL';
+              document.querySelectorAll('[data-cat-filter]').forEach((b) => {
+                b.classList.toggle('active', b.getAttribute('data-cat-filter') === 'ALL');
+              });
+            }
+            if (key === 'ageMode') { state.filters.ageMode = 'ALL'; el('filterAgeMode').value = 'ALL'; }
+            if (key === 'status') { state.filters.status = 'ALL'; el('filterStatus').value = 'ALL'; }
+            if (key === 'campusId') { state.filters.campusId = 'ALL'; el('filterCampus').value = 'ALL'; }
+            if (key === 'skillId') { state.filters.skillId = 'ALL'; }
+            renderAll();
+            return;
+          }
+
+          if (e.target.closest('#btnEmptyResetRubrics')) {
+            resetAllRubricFilters();
+            return;
+          }
+          if (e.target.closest('#btnEmptyNewRubric')) {
+            openRubricModal(null);
+            return;
+          }
+          if (e.target.closest('#btnResetTemplateFilters')) {
+            state.templateFilters = { search: '', kind: 'ALL' };
+            el('templateSearch').value = '';
+            document.querySelectorAll('[data-tpl-filter]').forEach((b) => {
+              b.classList.toggle('active', b.getAttribute('data-tpl-filter') === 'ALL');
+            });
+            renderTemplates();
+            return;
+          }
+
+          const skillBtn = e.target.closest('[data-skill-filter]');
+          if (skillBtn) {
+            const sid = skillBtn.getAttribute('data-skill-filter');
+            state.filters.skillId = state.filters.skillId === sid ? 'ALL' : sid;
+            renderAll();
+            return;
+          }
+
+          const previewTap = e.target.closest('[data-preview-tap]');
+          if (previewTap) {
+            const r = state.rubrics.find((x) => x.id === previewTap.getAttribute('data-preview-tap'));
+            if (r) {
+              showToast(`Live tile preview: ${r.name} (${formatPoints(r.defaultPoints)} pts) — open Classroom & PBIS Live to award.`, 'info');
+            }
+            return;
+          }
+
+          const editBtn = e.target.closest('[data-edit-rubric]');
+          if (editBtn) {
+            openRubricModal(editBtn.getAttribute('data-edit-rubric'));
+            return;
+          }
+
+          const archiveBtn = e.target.closest('[data-toggle-archive]');
+          if (archiveBtn) {
+            const rid = archiveBtn.getAttribute('data-toggle-archive');
+            const item = state.rubrics.find((x) => x.id === rid);
+            if (!item) return;
+            const nextStatus = item.status === 'ARCHIVED' ? 'ACTIVE' : 'ARCHIVED';
+            openConfirmDialog({
+              title: nextStatus === 'ARCHIVED' ? `Archive ${item.rubricCode}?` : `Restore ${item.rubricCode}?`,
+              message: nextStatus === 'ARCHIVED'
+                ? `"${item.name}" has ${item.usageCountThisTerm} logged behavior events this term. Archiving hides it from 1-tap classroom award tiles while keeping all historical PBIS records intact.`
+                : `Restore "${item.name}" to ACTIVE status so educators can award it in Classroom & PBIS Live.`,
+              okText: nextStatus === 'ARCHIVED' ? 'Archive Rubric' : 'Restore Rubric',
+              isDanger: nextStatus === 'ARCHIVED',
+              onConfirm: async () => {
+                const prevStatus = item.status;
+                item.status = nextStatus;
+                item.version = Number(item.version || 1) + 1;
+                renderAll();
+                try {
+                  if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                    await window.rapiderApi.updateById('EduBehaviorRubric', item.id, { status: nextStatus, version: item.version });
+                    clearSwrEntityCache('EduBehaviorRubric');
+                  }
+                  showToast(`${item.rubricCode} marked ${nextStatus}.`, 'ok');
+                } catch (err) {
+                  item.status = prevStatus;
+                  renderAll();
+                  showToast(`Failed to update ${item.rubricCode}: ${err.message || err}`, 'danger');
+                }
+              }
+            });
+            return;
+          }
+
+          const delBtn = e.target.closest('[data-delete-rubric]');
+          if (delBtn) {
+            const rid = delBtn.getAttribute('data-delete-rubric');
+            const item = state.rubrics.find((x) => x.id === rid);
+            if (!item) return;
+            openConfirmDialog({
+              title: `Delete ${item.rubricCode}?`,
+              message: `Are you sure you want to delete "${item.name}"? This rubric has 0 logged events this term and can be safely removed.`,
+              okText: 'Delete Rubric',
+              isDanger: true,
+              onConfirm: async () => {
+                const snapshot = [...state.rubrics];
+                state.rubrics = state.rubrics.filter((x) => x.id !== rid);
+                renderAll();
+                try {
+                  if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+                    await window.rapiderApi.deleteById('EduBehaviorRubric', rid);
+                    clearSwrEntityCache('EduBehaviorRubric');
+                  }
+                  showToast(`Deleted "${item.name}".`, 'ok');
+                } catch (err) {
+                  state.rubrics = snapshot;
+                  renderAll();
+                  showToast(`Delete failed: ${err.message || err}`, 'danger');
+                }
+              }
+            });
+            return;
+          }
+
+          const prevTplBtn = e.target.closest('[data-preview-template]');
+          if (prevTplBtn) {
+            openTemplatePreview(prevTplBtn.getAttribute('data-preview-template'), 'en');
+            return;
+          }
+
+          const langBtn = e.target.closest('[data-preview-lang]');
+          if (langBtn) {
+            state.previewLang = langBtn.getAttribute('data-preview-lang');
+            renderTemplatePreviewBody();
+            return;
+          }
+
+          const useTplBtn = e.target.closest('[data-use-template]');
+          if (useTplBtn) {
+            cloneTemplateToComposer(useTplBtn.getAttribute('data-use-template'));
+            return;
+          }
+
+          const delTplBtn = e.target.closest('[data-delete-template]');
+          if (delTplBtn) {
+            const tid = delTplBtn.getAttribute('data-delete-template');
+            const tpl = state.templates.find((t) => t.id === tid);
+            if (!tpl) return;
+            openConfirmDialog({
+              title: `Delete Template ${tpl.code}?`,
+              message: `Remove custom template "${tpl.title}" from the template library?`,
+              okText: 'Delete Template',
+              isDanger: true,
+              onConfirm: async () => {
+                state.templates = state.templates.filter((t) => t.id !== tid);
+                saveCustomTemplates(state.templates);
+                renderAll();
+                showToast(`Removed custom template ${tpl.code}.`, 'ok');
+              }
+            });
+          }
+        });
+
+        // Confirm modal action
+        el('rapiderConfirmOkBtn').addEventListener('click', async () => {
+          const fn = state.confirmAction;
+          state.confirmAction = null;
+          el('confirmModal').close();
+          if (typeof fn === 'function') await fn();
+        });
+
+        // Rubric Form Submit (try / catch / finally button reset)
+        el('rubricForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const btn = el('btnSaveRubric');
+          const origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving...</span>';
+
+          try {
+            const locId = el('rubricCampusSelect').value;
+            const locObj = state.locations.find((l) => l.id === locId);
+            const skillId = el('rubricSkillSelect').value;
+            const skillObj = state.skills.find((s) => s.id === skillId);
+
+            const payload = {
+              rubricCode: el('rubricCodeInput').value.trim().toUpperCase(),
+              name: el('rubricNameInput').value.trim(),
+              defaultPoints: Number(el('rubricPointsInput').value || 0),
+              category: el('rubricCategorySelect').value,
+              ageMode: el('rubricAgeModeSelect').value,
+              iconKey: el('rubricIconSelect').value,
+              campusLocationId: locId,
+              campusName: locObj ? locObj.name : 'Oakridge Elementary & Middle Campus',
+              lrnSkillId: skillId || '',
+              lrnSkillName: skillObj ? skillObj.label : 'General Classroom Habit',
+              shareWithGuardiansDefault: el('rubricShareToggle').checked,
+              status: 'ACTIVE',
+              isDeleted: false
+            };
+
+            if (state.editingRubricId) {
+              const idx = state.rubrics.findIndex((r) => r.id === state.editingRubricId);
+              if (idx !== -1) {
+                const updated = {
+                  ...state.rubrics[idx],
+                  ...payload,
+                  version: Number(state.rubrics[idx].version || 1) + 1
+                };
+                state.rubrics[idx] = updated;
+                if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                  await window.rapiderApi.updateById('EduBehaviorRubric', updated.id, payload);
+                  clearSwrEntityCache('EduBehaviorRubric');
+                }
+                showToast(`Updated ${updated.rubricCode}: ${updated.name}.`, 'ok');
+              }
+            } else {
+              const newId = typeof crypto !== 'undefined' && crypto.randomUUID
+                ? `rubric-${crypto.randomUUID().slice(0, 8)}`
+                : `rubric-${Date.now()}`;
+              const created = {
+                id: newId,
+                ...payload,
+                usageCountThisTerm: 0,
+                version: 1
+              };
+              if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                const apiRes = await window.rapiderApi.create('EduBehaviorRubric', payload);
+                if (apiRes && apiRes.id) created.id = apiRes.id;
+                clearSwrEntityCache('EduBehaviorRubric');
+              }
+              state.rubrics.unshift(created);
+              showToast(`Created ${created.rubricCode}: ${created.name}.`, 'ok');
+            }
+
+            renderAll();
+            el('rubricModal').close();
+          } catch (err) {
+            showToast(`Could not save rubric: ${err.message || err}`, 'danger');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        // Custom Template Form Submit
+        el('templateForm').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const btn = el('btnSaveTemplate');
+          const origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving...</span>';
+
+          try {
+            const feeVal = Number(el('tplFeeInput').value || 0);
+            const kind = el('tplKindSelect').value;
+            const tpl = {
+              id: `tpl-custom-${Date.now()}`,
+              code: el('tplCodeInput').value.trim().toUpperCase(),
+              kind: kind,
+              mode: kind === 'PERMISSION_SLIP' ? 'PERMISSION_SLIP' : 'STORY',
+              slipType: kind === 'PERMISSION_SLIP' ? 'FIELD_TRIP' : undefined,
+              scopeType: el('tplScopeSelect').value,
+              title: el('tplTitleInput').value.trim(),
+              summary: 'Custom campus-verified communication template ready for multilingual cloning.',
+              icon: kind === 'PERMISSION_SLIP' ? 'fas fa-file-signature' : kind === 'WEEKLY_DIGEST' ? 'fas fa-calendar-week' : 'fas fa-bullhorn',
+              requiresFee: feeVal > 0,
+              feeAmount: feeVal,
+              allowFeeWaiverRequest: feeVal > 0,
+              volunteerSlots: [],
+              tags: ['Custom Template', 'Auto-Translated', 'Custody Screened'],
+              isCustom: true,
+              translations: {
+                en: el('tplBodyInput').value.trim(),
+                es: `[Traducción automática ES] ${el('tplBodyInput').value.trim()}`,
+                zh: `[自动翻译 ZH] ${el('tplBodyInput').value.trim()}`,
+                vi: `[Tự động dịch VI] ${el('tplBodyInput').value.trim()}`,
+                ar: `[ترجمة تلقائية AR] ${el('tplBodyInput').value.trim()}`
+              }
+            };
+            state.templates.unshift(tpl);
+            saveCustomTemplates(state.templates);
+            renderAll();
+            el('templateModal').close();
+            switchTab('templates');
+            showToast(`Saved template ${tpl.code}.`, 'ok');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+      }
+
+      async function init() {
+        setupDialogFallbacks();
+        bindEvents();
+
+        const [rubrics, skills, locations, broadcasts] = await Promise.all([
+          safeFindSWR('EduBehaviorRubric', FALLBACK_RUBRICS),
+          safeFindSWR('LrnSkillDefinition', FALLBACK_SKILLS),
+          safeFindSWR('HrLocation', FALLBACK_LOCATIONS),
+          safeFindSWR('EduClassroomBroadcast', [])
+        ]);
+
+        state.rubrics = rubrics;
+        state.skills = skills;
+        state.locations = locations;
+        state.templates = [...BASE_TEMPLATES, ...loadCustomTemplates()];
+        state.scheduledDigest = broadcasts.find((b) => b.broadcastCode === 'STR-2026-106' || b.status === 'SCHEDULED') || null;
+
+        populateFilterDropdowns();
+        renderAll();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>

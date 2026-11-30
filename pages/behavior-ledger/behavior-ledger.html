@@ -1,0 +1,3332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Behavior &amp; SEL History — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5641cc;
+      --accent-soft: #f0ecfb;
+      --accent-border: #dcd5fa;
+      --hero-bg: #252840;
+      --hero-border: #333756;
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d8deea;
+      --ok: #16805c;
+      --ok-soft: #e7f6f0;
+      --warn: #b4690e;
+      --warn-soft: #fff4e5;
+      --danger: #c2364a;
+      --danger-soft: #fdecee;
+      --info: #2d6ca8;
+      --info-soft: #ebf3fb;
+      --radius-card: 14px;
+      --radius-sm: 9px;
+      --radius-tag: 5px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+    }
+
+    .suite-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--accent-border);
+    }
+
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+    }
+
+    .suite-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #67728a;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--subtle);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: #f3f0ff;
+      color: #53389e;
+      font-weight: 600;
+    }
+
+    .nav-item svg, .nav-item i {
+      width: 15px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .sidebar-foot strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Workspace */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 24px 32px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: #c7d0e0; }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.danger:hover {
+      background: #a92b3d;
+      border-color: #a92b3d;
+    }
+
+    .btn.soft-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .btn.soft-accent:hover {
+      background: #e6defa;
+    }
+
+    .btn.soft-warn {
+      background: var(--warn-soft);
+      border-color: #f3d7ad;
+      color: var(--warn);
+    }
+
+    .btn.soft-warn:hover {
+      background: #fbe8cb;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn-icon-danger {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      color: var(--danger);
+      border-color: #f2cfd5;
+      background: var(--card);
+    }
+
+    .btn-icon-danger:hover {
+      background: var(--danger-soft);
+      border-color: #e4aeb7;
+    }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag-ok { background: var(--ok-soft); color: var(--ok); }
+    .tag-warn { background: var(--warn-soft); color: var(--warn); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-neutral { background: #eef1f7; color: #556177; }
+
+    /* Top 3-Card Culture Ratio Banner */
+    .ratio-banner {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+    }
+
+    .hero-card {
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-tag);
+      background: rgba(22, 128, 92, 0.24);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      color: #a7f3d0;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .hero-pill.below {
+      background: rgba(180, 105, 14, 0.28);
+      border-color: rgba(251, 191, 36, 0.4);
+      color: #fde68a;
+    }
+
+    .hero-main-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-kpi-val {
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.8px;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .hero-grade-meta {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .ratio-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .ratio-bar-pos {
+      background: #34d399;
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .ratio-bar-coach {
+      background: #fb7185;
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .hero-breakdown-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 500;
+    }
+
+    .metric-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .metric-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .metric-title {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .metric-val {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .metric-detail {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 3px;
+    }
+
+    .metric-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .metric-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .metric-link:hover { text-decoration: underline; }
+
+    /* SEL Climate & Privacy Strip */
+    .sel-climate-strip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 12px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sel-guard-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .sel-guard-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-tag);
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .mood-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .mood-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .mood-chip-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .mood-chip-btn.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff !important;
+    }
+
+    /* Operational Ledger Panel */
+    .ledger-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .ledger-toolbar {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 280px;
+      max-width: 440px;
+      padding: 0 12px;
+      height: 38px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+    }
+
+    .search-box:focus-within {
+      border-color: var(--accent);
+      background: var(--card);
+    }
+
+    .search-box svg {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      border: 0;
+      outline: 0;
+      background: transparent;
+      width: 100%;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .event-type-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      flex-wrap: wrap;
+    }
+
+    .type-pill {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .type-pill:hover { color: var(--ink); }
+
+    .type-pill.active {
+      background: var(--card);
+      color: var(--accent);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.08);
+    }
+
+    .toolbar-filters {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .select-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-select {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .result-counter {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Active Filter Tags Bar */
+    .active-filter-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      background: var(--subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .active-filter-bar.visible {
+      display: flex;
+    }
+
+    .active-filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 2px;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: var(--radius-tag);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 12px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .filter-chip button:hover {
+      color: var(--ink);
+    }
+
+    .btn-clear-all {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 6px;
+    }
+
+    .btn-clear-all:hover { text-decoration: underline; }
+
+    /* Ledger Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1040px;
+    }
+
+    table.ledger-table thead th {
+      text-align: left;
+      padding: 11px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--subtle);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.ledger-table tbody td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 13px;
+    }
+
+    table.ledger-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    table.ledger-table tbody tr:hover {
+      background: #fafbfe;
+    }
+
+    .event-code-text {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .event-time-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .student-cell {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .avatar-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .student-link {
+      font-weight: 600;
+      color: var(--accent);
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .student-link:hover {
+      text-decoration: underline;
+    }
+
+    .student-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .rubric-title {
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .obs-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      max-width: 320px;
+    }
+
+    .translation-toggle-btn {
+      margin-top: 6px;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: var(--info);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .translation-toggle-btn:hover { text-decoration: underline; }
+
+    .translation-box {
+      margin-top: 6px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--info-soft);
+      border: 1px solid #cfe2f5;
+      font-size: 12px;
+      color: var(--ink);
+      max-width: 320px;
+    }
+
+    .pts-display {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .pts-pos { color: var(--ok); }
+    .pts-neg { color: var(--danger); }
+    .pts-zero { color: var(--muted); }
+
+    .share-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .case-pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: var(--radius-tag);
+      border: 1px solid #f2cfd5;
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .case-pill-btn.monitoring {
+      border-color: #f3d7ad;
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .case-pill-btn:hover {
+      filter: brightness(0.97);
+    }
+
+    .actions-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: var(--ink);
+    }
+
+    .empty-state p {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Modals */
+    dialog.modal-dialog {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      width: min(580px, calc(100vw - 24px));
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 20px 48px rgba(23, 33, 55, 0.2);
+    }
+
+    dialog.modal-dialog::backdrop {
+      background: rgba(23, 33, 55, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .modal-head p {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-row {
+      margin-bottom: 12px;
+    }
+
+    .form-row label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .field-control {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .field-control:focus {
+      outline: 0;
+      border-color: var(--accent);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12.5px;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+    }
+
+    .modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-top: 14px;
+    }
+
+    .detail-box {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.55;
+      margin-bottom: 12px;
+    }
+
+    .ai-prompt-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    /* Toast */
+    .toast-host {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 390px;
+    }
+
+    .toast-item {
+      background: var(--hero-bg);
+      color: #ffffff;
+      border: 1px solid var(--hero-border);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(23, 33, 55, 0.22);
+    }
+
+    .toast-item.error {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .ratio-banner {
+        grid-template-columns: 1fr;
+      }
+      .page {
+        padding: 20px 20px 40px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 248px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 18px 16px 36px; }
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="sidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <span class="suite-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="suite-title">Classroom &amp; Family</div>
+          <div class="suite-sub">Oakridge EDU Suite</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Classroom">
+        <div class="nav-group-label">Classroom</div>
+        <a class="nav-item" href="#/classroom-pulse" data-route="classroom-pulse">
+          <i class="fas fa-bolt" aria-hidden="true"></i><span>Classroom &amp; PBIS Live</span>
+        </a>
+        <a class="nav-item" href="#/portfolio-moderation" data-route="portfolio-moderation">
+          <i class="fas fa-layer-group" aria-hidden="true"></i><span>Student Portfolios</span>
+        </a>
+        <a class="nav-item active" href="#/behavior-ledger" data-route="behavior-ledger" aria-current="page">
+          <i class="fas fa-clipboard-list" aria-hidden="true"></i><span>Behavior &amp; SEL History</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Family Engagement">
+        <div class="nav-group-label">Family Engagement</div>
+        <a class="nav-item" href="#/stories-broadcasts" data-route="stories-broadcasts">
+          <i class="fas fa-bullhorn" aria-hidden="true"></i><span>Class &amp; School Stories</span>
+        </a>
+        <a class="nav-item" href="#/family-messages" data-route="family-messages">
+          <i class="fas fa-comments" aria-hidden="true"></i><span>Two-Way Family Inbox</span>
+        </a>
+        <a class="nav-item" href="#/slips-conferences" data-route="slips-conferences">
+          <i class="fas fa-file-signature" aria-hidden="true"></i><span>Slips, Sign-Ups &amp; Conferences</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Governance">
+        <div class="nav-group-label">Governance</div>
+        <a class="nav-item" href="#/engagement-analytics" data-route="engagement-analytics">
+          <i class="fas fa-chart-line" aria-hidden="true"></i><span>Walk-the-Halls Analytics</span>
+        </a>
+        <a class="nav-item" href="#/rubrics-templates" data-route="rubrics-templates">
+          <i class="fas fa-award" aria-hidden="true"></i><span>PBIS Rubrics &amp; Templates</span>
+        </a>
+        <a class="nav-item" href="#/comm-safety-policies" data-route="comm-safety-policies">
+          <i class="fas fa-shield-alt" aria-hidden="true"></i><span>Quiet Hours &amp; Safety Audit</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>#161 SIS &amp; FERPA Live</strong>
+        Private SEL check-ins &amp; custodial contact blocks are enforced automatically across all sections.
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;max-width:1580px;margin:0 auto;padding:24px 32px 48px;box-sizing:border-box">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" aria-label="Open navigation">
+              <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div>
+              <span class="eyebrow">EDU · PBIS CULTURE &amp; SEL AUDIT LEDGER</span>
+              <h1 class="page-title">Behavior &amp; SEL History</h1>
+              <p class="subtitle">Audit PBIS praise points, private SEL Reflect check-ins, auto-translated family shares, and #161 counselor escalations across sections.</p>
+            </div>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn" id="btnExportCsv">
+              <i class="fas fa-file-export" aria-hidden="true"></i><span>Export CSV</span>
+            </button>
+            <button type="button" class="btn primary" id="btnOpenLogModal" style="color: #ffffff !important;">
+              <i class="fas fa-plus" aria-hidden="true"></i><span>+ Log Behavior / SEL Event</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Top 3-Card Culture Ratio Banner -->
+        <section class="ratio-banner" aria-label="Campus PBIS and SEL telemetry">
+          <div class="hero-card">
+            <div class="hero-head">
+              <span class="hero-eyebrow">Campus Positive-to-Coaching Ratio</span>
+              <span class="hero-pill" id="heroTargetPill">
+                <i class="fas fa-check-circle" aria-hidden="true"></i><span>&gt;= 4.0 : 1 Target Met</span>
+              </span>
+            </div>
+            <div class="hero-main-row">
+              <div class="hero-kpi-val tabular" id="heroRatioValue">5.0 : 1</div>
+              <div class="hero-grade-meta tabular" id="heroGradeBreakdown">Grade 4: 3 pos / 0 coach · Grade 7: 2 pos / 1 coach</div>
+            </div>
+            <div class="ratio-bar" role="img" aria-label="Positive vs coaching event split">
+              <div class="ratio-bar-pos" id="ratioBarPos" style="width: 83.3%;"></div>
+              <div class="ratio-bar-coach" id="ratioBarCoach" style="width: 16.7%;"></div>
+            </div>
+            <div class="hero-breakdown-row tabular">
+              <span class="hero-chip" id="heroPositiveChip">5 Positive (+10.00 pts)</span>
+              <span class="hero-chip" id="heroCoachingChip">1 Coaching (-1.00 pt)</span>
+              <span class="hero-chip" id="heroSelChip">2 Private SEL</span>
+            </div>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-head">
+              <span class="metric-title">Family Sharing &amp; Translation</span>
+              <span class="tag tag-info"><i class="fas fa-language" aria-hidden="true"></i> 100+ Languages</span>
+            </div>
+            <div>
+              <div class="metric-val tabular" id="metricSharedValue">6 of 8 Shared</div>
+              <div class="metric-detail" id="metricSharedDetail">Auto-translated across es, zh, ar, vi, en · 2 private SEL check-ins shielded.</div>
+            </div>
+            <div class="metric-foot">
+              <button type="button" class="btn btn-sm soft-warn" id="btnQuickFilterUnreached">
+                <i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span id="unreachedBadgeText">1 Unreached Household</span>
+              </button>
+              <a class="metric-link" href="#/family-messages">
+                <span>Family Inbox</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-head">
+              <span class="metric-title">#161 SIS &amp; MTSS Escalations</span>
+              <span class="tag tag-ok"><i class="fas fa-link" aria-hidden="true"></i> Live Sync</span>
+            </div>
+            <div>
+              <div class="metric-val tabular" id="metricEscalatedValue">2 Linked Cases</div>
+              <div class="metric-detail" id="metricEscalatedDetail">1 Active Referral · 1 Counselor SEL Monitoring active.</div>
+            </div>
+            <div class="metric-foot">
+              <button type="button" class="btn btn-sm soft-accent" id="btnQuickFilterEscalated">
+                <i class="fas fa-filter" aria-hidden="true"></i><span>Show Escalated</span>
+              </button>
+              <a class="metric-link" href="#/engagement-analytics">
+                <span>Walk-the-Halls</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- SEL Reflect Climate & Privacy Strip -->
+        <section class="sel-climate-strip" aria-label="SEL Reflect mood distribution and privacy guard">
+          <div class="sel-guard-info">
+            <span class="sel-guard-badge"><i class="fas fa-lock" aria-hidden="true"></i> SEL Reflect Privacy Guard</span>
+            <span>SEL check-ins default to <code class="mono">visibleToGuardian: false</code> and stay hidden from peers. Filter by mood:</span>
+          </div>
+          <div class="mood-pills-row" id="moodClimatePills"></div>
+        </section>
+
+        <!-- Operational Behavior & SEL Audit Ledger -->
+        <section class="ledger-panel" aria-label="Behavior and SEL events ledger">
+          <div class="ledger-toolbar">
+            <div class="toolbar-top">
+              <div class="search-box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input id="ledgerSearchInput" type="search" placeholder="Search student name, code (BEV-2026-...), rubric, or observation..." aria-label="Search behavior and SEL events">
+              </div>
+
+              <div class="event-type-tabs" role="group" aria-label="Filter by event type">
+                <button type="button" class="type-pill active" data-event-type="ALL">All Events</button>
+                <button type="button" class="type-pill" data-event-type="PBIS_POINT">PBIS Points</button>
+                <button type="button" class="type-pill" data-event-type="SEL_CHECKIN">SEL Check-Ins</button>
+                <button type="button" class="type-pill" data-event-type="INCIDENT_REFERRAL">Incident Referrals</button>
+              </div>
+            </div>
+
+            <div class="toolbar-filters">
+              <div class="select-group">
+                <select id="sectionFilterSelect" class="filter-select" aria-label="Filter by course section">
+                  <option value="ALL">All Sections</option>
+                </select>
+                <select id="moodFilterSelect" class="filter-select" aria-label="Filter by SEL mood">
+                  <option value="ALL">All SEL Moods</option>
+                  <option value="ENERGIZED">Energized</option>
+                  <option value="CALM">Calm</option>
+                  <option value="ANXIOUS">Anxious</option>
+                  <option value="FRUSTRATED">Frustrated</option>
+                  <option value="TIRED">Tired</option>
+                </select>
+                <select id="visibilityFilterSelect" class="filter-select" aria-label="Filter by family visibility or case status">
+                  <option value="ALL">All Visibility &amp; Case Status</option>
+                  <option value="SHARED">Shared with Families</option>
+                  <option value="PRIVATE">Counselor Private Only</option>
+                  <option value="ESCALATED">Linked to #161 Case</option>
+                  <option value="UNREACHED">Unreached Household</option>
+                </select>
+              </div>
+              <div class="result-counter tabular" id="ledgerResultCount">Showing 0 of 0 events</div>
+            </div>
+          </div>
+
+          <div class="active-filter-bar" id="activeFilterTagsBar" role="region" aria-label="Active filters"></div>
+
+          <div class="table-wrap">
+            <table class="ledger-table">
+              <thead>
+                <tr>
+                  <th>Event &amp; Time</th>
+                  <th>Student &amp; Section</th>
+                  <th>Rubric &amp; Observation</th>
+                  <th>Points &amp; SEL Mood</th>
+                  <th>Family Share &amp; Language</th>
+                  <th>#161 Case &amp; MTSS</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="behaviorLedgerBody"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="emptyLedgerState">
+            <div class="empty-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></div>
+            <h3>No behavior or SEL check-in events match your filters</h3>
+            <p>Adjust your search query, event type, section, or SEL mood filter, or log a new observation.</p>
+            <button type="button" class="btn primary" id="btnEmptyClearFilters" style="color: #ffffff !important;">
+              <i class="fas fa-times-circle" aria-hidden="true"></i><span>Clear all</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Create / Edit Behavior or SEL Event Modal -->
+  <dialog class="modal-dialog" id="eventFormModal" aria-labelledby="eventModalTitle">
+    <form id="eventForm">
+      <div class="modal-head">
+        <div>
+          <h2 id="eventModalTitle">Log Behavior / SEL Event</h2>
+          <p id="eventModalSubtitle">Record positive PBIS recognition, coaching feedback, or a private SEL Reflect check-in.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnCloseEventModal" aria-label="Close modal">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label class="field-label" for="formStudentSelect">Student</label>
+          <select class="field-control" id="formStudentSelect" required></select>
+        </div>
+        <div class="form-row">
+          <label class="field-label" for="formSectionSelect">Course Section</label>
+          <select class="field-control" id="formSectionSelect" required></select>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label class="field-label" for="formEventType">Event Type</label>
+          <select class="field-control" id="formEventType" required>
+            <option value="PBIS_POINT">PBIS Point (Positive / Coaching)</option>
+            <option value="SEL_CHECKIN">SEL Reflect Check-In (Private Default)</option>
+            <option value="INCIDENT_REFERRAL">Incident Referral / Redirection</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="field-label" for="formRubricSelect">PBIS Rubric / Prompt</label>
+          <select class="field-control" id="formRubricSelect"></select>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label class="field-label" for="formPoints">Points Awarded (Decimal128)</label>
+          <input class="field-control tabular" id="formPoints" type="number" step="0.5" value="2">
+        </div>
+        <div class="form-row">
+          <label class="field-label" for="formSelMood">SEL Mood</label>
+          <select class="field-control" id="formSelMood">
+            <option value="ENERGIZED">Energized</option>
+            <option value="CALM">Calm</option>
+            <option value="TIRED">Tired</option>
+            <option value="FRUSTRATED">Frustrated</option>
+            <option value="ANXIOUS">Anxious</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label class="field-label" for="formNote">Observation / Reflection Note</label>
+        <textarea class="field-control" id="formNote" rows="3" placeholder="Describe the positive moment, coaching redirection, or SEL check-in context..." required></textarea>
+      </div>
+
+      <div class="form-row">
+        <label class="check-row" for="formVisibleToGuardian">
+          <input type="checkbox" id="formVisibleToGuardian">
+          <span>
+            <strong>Share with Custodial Guardian (Auto-Translated)</strong><br>
+            <span style="color: var(--muted); font-size: 12px;">SEL check-ins stay private (<code class="mono">visibleToGuardian: false</code>) unless explicitly shared. Non-contact restricted contacts are always blocked.</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btnCancelEventModal">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSaveEvent" style="color: #ffffff !important;">Save Event</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Escalate to #161 Success Case & Counselor Modal -->
+  <dialog class="modal-dialog" id="escalateModal" aria-labelledby="escalateModalTitle">
+    <form id="escalateForm">
+      <div class="modal-head">
+        <div>
+          <h2 id="escalateModalTitle">Escalate to #161 Counselor Case</h2>
+          <p id="escalateModalSubtitle">Create a linked #161 EduSuccessCase and notify the Campus Counselor via Home WorkItem.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnCloseEscalateModal" aria-label="Close modal">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="detail-box" id="escalateEventPreview"></div>
+
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label class="field-label" for="escAlertSource">Alert Source</label>
+          <select class="field-control" id="escAlertSource">
+            <option value="BEHAVIOR_REFERRAL_163">Behavioral Referral (#163)</option>
+            <option value="SEL_REFLECT_TREND">SEL Reflect Trend Alert</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="field-label" for="escSeverity">Severity Level</label>
+          <select class="field-control" id="escSeverity">
+            <option value="HIGH">HIGH — Immediate Counselor Review</option>
+            <option value="MEDIUM" selected>MEDIUM — MTSS Counselor Monitoring</option>
+            <option value="LOW">LOW — Advisor Follow-Up</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label class="field-label" for="escCounselor">Assigned Counselor / Dean</label>
+        <select class="field-control" id="escCounselor">
+          <option value="Ms. Priya Nair (Campus Counselor &amp; Dean of Students)">Ms. Priya Nair (Campus Counselor &amp; Dean of Students)</option>
+          <option value="Principal Dr. Marcus Sterling">Principal Dr. Marcus Sterling</option>
+          <option value="Mr. David Morales (Bilingual Family Liaison)">Mr. David Morales (Bilingual Family Liaison)</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label class="field-label" for="escSummary">Restorative Handoff Summary</label>
+        <textarea class="field-control" id="escSummary" rows="3" required></textarea>
+      </div>
+
+      <div class="form-row">
+        <label class="check-row" for="escCreateWorkItem">
+          <input type="checkbox" id="escCreateWorkItem" checked>
+          <span>Dispatch Rapider Home <code class="mono">WorkItem</code> alert to Counselor without duplicating SIS disciplinary transcripts</span>
+        </label>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btnCancelEscalateModal">Cancel</button>
+        <button type="submit" class="btn primary" id="btnConfirmEscalate" style="color: #ffffff !important;">Create #161 Case &amp; Escalate</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- #161 Success Case Details Modal -->
+  <dialog class="modal-dialog" id="caseDetailModal" aria-labelledby="caseDetailTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="caseDetailTitle">#161 Student Success Case</h2>
+        <p id="caseDetailSubtitle">Linked MTSS / Counselor intervention record</p>
+      </div>
+      <button type="button" class="btn btn-sm" id="btnCloseCaseModal" aria-label="Close modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="detail-box" id="caseDetailBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="btnDismissCaseModal">Close</button>
+      <button type="button" class="btn primary" id="btnCaseOpenStudent" style="color: #ffffff !important;">Open Student 360° View</button>
+    </div>
+  </dialog>
+
+  <!-- Custom Delete Confirmation Modal -->
+  <dialog class="modal-dialog" id="confirmDeleteModal" aria-labelledby="confirmDeleteTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="confirmDeleteTitle">Delete Behavior / SEL Event</h2>
+        <p>This will soft-delete the record from the active classroom ledger.</p>
+      </div>
+      <button type="button" class="btn btn-sm" id="btnCloseDeleteModal" aria-label="Close modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="detail-box" id="confirmDeleteMessage"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="btnCancelDeleteModal">Cancel</button>
+      <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Delete Event</button>
+    </div>
+  </dialog>
+
+  <!-- Ask Rapider AI Modal -->
+  <dialog class="modal-dialog" id="askRapiderModal" aria-labelledby="askRapiderTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="askRapiderTitle"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Ask Rapider · Behavior &amp; SEL Insights</h2>
+        <p>Grounded analysis citing live PBIS ratios, private SEL trends, and #161 counselor cases.</p>
+      </div>
+      <button type="button" class="btn btn-sm" id="btnCloseAiModal" aria-label="Close modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="ai-prompt-chips">
+      <button type="button" class="btn btn-sm soft-accent" data-ai-preset="ratio">Analyze 5.0:1 PBIS Ratio</button>
+      <button type="button" class="btn btn-sm soft-accent" data-ai-preset="escalation">Inspect CASE-161-409 &amp; SEL</button>
+      <button type="button" class="btn btn-sm soft-accent" data-ai-preset="unreached">Check Unreached &amp; Custody</button>
+    </div>
+    <div class="detail-box" id="aiOutputBox"></div>
+    <form id="aiPromptForm" class="form-row" style="margin-bottom:0;">
+      <label class="field-label" for="aiCustomInput">Ask a follow-up question</label>
+      <div style="display:flex;gap:8px;">
+        <input class="field-control" id="aiCustomInput" type="text" placeholder="e.g. Compare Grade 4 vs Grade 7 PBIS momentum...">
+        <button type="submit" class="btn primary" id="btnSendAiQuery" style="color: #ffffff !important;">Ask</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const FILTER_STORAGE_KEY = 'rapider_edu_behavior_ledger_filters';
+
+      const DOMAIN_PREVIEW_SEED = {
+        EduCourseSection: [
+          {
+            id: 'sec-g4-hr-204',
+            sectionCode: 'G4-HR-204',
+            title: 'Grade 4 Homeroom — Rm 204',
+            leadTeacherName: 'Ms. Elena Rostova',
+            isDeleted: false
+          },
+          {
+            id: 'sec-g7-stem-112',
+            sectionCode: 'G7-STEM-112',
+            title: 'Grade 7 STEM Robotics — Rm 112',
+            leadTeacherName: 'Mr. Marcus Vance',
+            isDeleted: false
+          },
+          {
+            id: 'sec-g4-sci-206',
+            sectionCode: 'G4-SCI-206',
+            title: 'Grade 4 Earth Science Lab — Rm 206',
+            leadTeacherName: 'Ms. Elena Rostova',
+            isDeleted: false
+          },
+          {
+            id: 'sec-g7-ela-118',
+            sectionCode: 'G7-ELA-118',
+            title: 'Grade 7 Humanities & Civic Debate — Rm 118',
+            leadTeacherName: 'Ms. Hannah Park',
+            isDeleted: false
+          }
+        ],
+        EduStudentProfile: [
+          {
+            id: 'stu-sofia-rivera',
+            studentNumber: 'STU-2026-401',
+            fullName: 'Sofia Rivera',
+            gradeLevelOrYear: 'Grade 4',
+            ferpaDirectoryOptOut: false,
+            custodyAlertFlag: true,
+            primarySectionName: 'Grade 4 Homeroom — Rm 204',
+            isDeleted: false
+          },
+          {
+            id: 'stu-liam-chen',
+            studentNumber: 'STU-2026-402',
+            fullName: 'Liam Chen',
+            gradeLevelOrYear: 'Grade 4',
+            ferpaDirectoryOptOut: false,
+            custodyAlertFlag: false,
+            primarySectionName: 'Grade 4 Homeroom — Rm 204',
+            isDeleted: false
+          },
+          {
+            id: 'stu-noah-kowalski',
+            studentNumber: 'STU-2026-403',
+            fullName: 'Noah Kowalski',
+            gradeLevelOrYear: 'Grade 4',
+            ferpaDirectoryOptOut: false,
+            custodyAlertFlag: false,
+            primarySectionName: 'Grade 4 Homeroom — Rm 204',
+            isDeleted: false
+          },
+          {
+            id: 'stu-maya-linata',
+            studentNumber: 'STU-2026-404',
+            fullName: 'Maya Lin-ata',
+            gradeLevelOrYear: 'Grade 4',
+            ferpaDirectoryOptOut: false,
+            custodyAlertFlag: false,
+            primarySectionName: 'Grade 4 Homeroom — Rm 204',
+            isDeleted: false
+          },
+          {
+            id: 'stu-amira-almansoor',
+            studentNumber: 'STU-2026-701',
+            fullName: 'Amira Al-Mansoor',
+            gradeLevelOrYear: 'Grade 7',
+            ferpaDirectoryOptOut: false,
+            custodyAlertFlag: false,
+            primarySectionName: 'Grade 7 STEM Robotics — Rm 112',
+            isDeleted: false
+          },
+          {
+            id: 'stu-jayden-brooks',
+            studentNumber: 'STU-2026-702',
+            fullName: 'Jayden Brooks',
+            gradeLevelOrYear: 'Grade 7',
+            ferpaDirectoryOptOut: false,
+            custodyAlertFlag: false,
+            primarySectionName: 'Grade 7 STEM Robotics — Rm 112',
+            isDeleted: false
+          },
+          {
+            id: 'stu-mateo-delgado',
+            studentNumber: 'STU-2026-703',
+            fullName: 'Mateo Delgado',
+            gradeLevelOrYear: 'Grade 7',
+            ferpaDirectoryOptOut: true,
+            custodyAlertFlag: false,
+            primarySectionName: 'Grade 7 STEM Robotics — Rm 112',
+            isDeleted: false
+          }
+        ],
+        EduGuardianLink: [
+          {
+            id: 'gua-rivera-maria',
+            studentId: 'stu-sofia-rivera',
+            studentName: 'Sofia Rivera',
+            guardianName: 'Maria Elena Rivera',
+            hasCustody: true,
+            nonContactRestriction: false,
+            preferredLanguageCode: 'es',
+            reachabilityStatus: 'REACHABLE',
+            isDeleted: false
+          },
+          {
+            id: 'gua-rivera-carlos',
+            studentId: 'stu-sofia-rivera',
+            studentName: 'Sofia Rivera',
+            guardianName: 'Carlos Rivera',
+            hasCustody: false,
+            nonContactRestriction: true,
+            preferredLanguageCode: 'es',
+            reachabilityStatus: 'CUSTODY_BLOCKED',
+            isDeleted: false
+          },
+          {
+            id: 'gua-chen-wei',
+            studentId: 'stu-liam-chen',
+            studentName: 'Liam Chen',
+            guardianName: 'Wei Chen',
+            hasCustody: true,
+            nonContactRestriction: false,
+            preferredLanguageCode: 'zh',
+            reachabilityStatus: 'REACHABLE',
+            isDeleted: false
+          },
+          {
+            id: 'gua-almansoor-nadia',
+            studentId: 'stu-amira-almansoor',
+            studentName: 'Amira Al-Mansoor',
+            guardianName: 'Nadia Al-Mansoor',
+            hasCustody: true,
+            nonContactRestriction: false,
+            preferredLanguageCode: 'ar',
+            reachabilityStatus: 'REACHABLE',
+            isDeleted: false
+          },
+          {
+            id: 'gua-kowalski-hannah',
+            studentId: 'stu-noah-kowalski',
+            studentName: 'Noah Kowalski',
+            guardianName: 'Hannah Kowalski',
+            hasCustody: true,
+            nonContactRestriction: false,
+            preferredLanguageCode: 'en',
+            reachabilityStatus: 'REACHABLE',
+            isDeleted: false
+          },
+          {
+            id: 'gua-brooks-derek',
+            studentId: 'stu-jayden-brooks',
+            studentName: 'Jayden Brooks',
+            guardianName: 'Derek Brooks',
+            hasCustody: true,
+            nonContactRestriction: false,
+            preferredLanguageCode: 'en',
+            reachabilityStatus: 'REACHABLE',
+            isDeleted: false
+          },
+          {
+            id: 'gua-linata-linh',
+            studentId: 'stu-maya-linata',
+            studentName: 'Maya Lin-ata',
+            guardianName: 'Linh Nguyen',
+            hasCustody: true,
+            nonContactRestriction: false,
+            preferredLanguageCode: 'vi',
+            reachabilityStatus: 'REACHABLE',
+            isDeleted: false
+          },
+          {
+            id: 'gua-delgado-rosa',
+            studentId: 'stu-mateo-delgado',
+            studentName: 'Mateo Delgado',
+            guardianName: 'Rosa Delgado',
+            hasCustody: true,
+            nonContactRestriction: false,
+            preferredLanguageCode: 'es',
+            reachabilityStatus: 'UNREACHED_BOUNCED',
+            isDeleted: false
+          }
+        ],
+        EduBehaviorRubric: [
+          {
+            id: 'rub-pbis-01',
+            rubricCode: 'PBIS-01',
+            name: 'Collaborative Teamwork',
+            category: 'POSITIVE_PRAISE',
+            defaultPoints: 2,
+            shareWithGuardiansDefault: true,
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'rub-pbis-02',
+            rubricCode: 'PBIS-02',
+            name: 'Scientific Curiosity & Inquiry',
+            category: 'POSITIVE_PRAISE',
+            defaultPoints: 2,
+            shareWithGuardiansDefault: true,
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'rub-pbis-03',
+            rubricCode: 'PBIS-03',
+            name: 'Perseverance Through Challenge',
+            category: 'POSITIVE_PRAISE',
+            defaultPoints: 3,
+            shareWithGuardiansDefault: true,
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'rub-pbis-04',
+            rubricCode: 'PBIS-04',
+            name: 'Digital Citizenship & Lab Safety',
+            category: 'POSITIVE_PRAISE',
+            defaultPoints: 1,
+            shareWithGuardiansDefault: true,
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'rub-coach-01',
+            rubricCode: 'COACH-01',
+            name: 'Off-Task Device / Redirection Needed',
+            category: 'COACHING_NEEDS_WORK',
+            defaultPoints: -1,
+            shareWithGuardiansDefault: false,
+            status: 'ACTIVE',
+            isDeleted: false
+          }
+        ],
+        EduSuccessCase: [
+          {
+            id: 'case-161-409',
+            caseCode: 'CASE-161-409',
+            studentId: 'stu-jayden-brooks',
+            studentName: 'Jayden Brooks',
+            alertSource: 'BEHAVIOR_REFERRAL_163',
+            stage: 'OPEN_COUNSELOR_REVIEW',
+            severity: 'HIGH',
+            summary: 'Lab safety redirection escalation from Grade 7 STEM Robotics; restorative check-in scheduled with Ms. Priya Nair.',
+            postedAt: '2026-05-12T14:15:00Z',
+            status: 'OPEN',
+            isDeleted: false
+          },
+          {
+            id: 'case-161-410',
+            caseCode: 'CASE-161-410',
+            studentId: 'stu-noah-kowalski',
+            studentName: 'Noah Kowalski',
+            alertSource: 'SEL_REFLECT_TREND',
+            stage: 'COUNSELOR_MONITORING',
+            severity: 'MEDIUM',
+            summary: 'Morning SEL Reflect check-ins flagged anxiety before oral reading presentations; quiet prep support active.',
+            postedAt: '2026-05-12T08:45:00Z',
+            status: 'ACTIVE',
+            isDeleted: false
+          },
+          {
+            id: 'case-161-411',
+            caseCode: 'CASE-161-411',
+            studentId: 'stu-mateo-delgado',
+            studentName: 'Mateo Delgado',
+            alertSource: 'UNREACHED_HOUSEHOLD_163',
+            stage: 'REGISTRAR_OUTREACH',
+            severity: 'MEDIUM',
+            summary: 'Primary guardian email bounced and portal inactive for 30+ days; Bilingual Liaison follow-up open.',
+            postedAt: '2026-05-10T10:30:00Z',
+            status: 'OPEN',
+            isDeleted: false
+          }
+        ],
+        EduBehaviorEvent: [
+          {
+            id: 'bev-2026-885',
+            eventCode: 'BEV-2026-885',
+            studentId: 'stu-jayden-brooks',
+            studentName: 'Jayden Brooks',
+            gradeLevel: 'Grade 7',
+            sectionId: 'sec-g7-stem-112',
+            sectionName: 'Grade 7 STEM Robotics — Rm 112',
+            rubricId: 'rub-coach-01',
+            rubricName: 'Off-Task Device / Redirection Needed',
+            eventType: 'INCIDENT_REFERRAL',
+            pointsAwarded: -1,
+            selMoodCode: 'FRUSTRATED',
+            note: 'Repeated lab safety redirection needed during soldering station prep; referred to Grade 7 Advisor for restorative check-in.',
+            visibleToGuardian: true,
+            guardianLanguage: 'English (en)',
+            occurredAt: '2026-05-12T14:10:00Z',
+            recordedByTeacher: 'Mr. Marcus Vance',
+            escalatedSuccessCaseId: 'case-161-409',
+            status: 'ESCALATED_TO_SIS_CASE',
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'bev-2026-887',
+            eventCode: 'BEV-2026-887',
+            studentId: 'stu-mateo-delgado',
+            studentName: 'Mateo Delgado',
+            gradeLevel: 'Grade 7',
+            sectionId: 'sec-g7-stem-112',
+            sectionName: 'Grade 7 STEM Robotics — Rm 112',
+            rubricId: 'rub-pbis-04',
+            rubricName: 'Digital Citizenship & Lab Safety',
+            eventType: 'PBIS_POINT',
+            pointsAwarded: 1,
+            selMoodCode: 'ENERGIZED',
+            note: 'Completed full safety-goggle and battery storage inspection for the robotics pit team.',
+            visibleToGuardian: true,
+            guardianLanguage: 'Spanish (es) — Unreached Household',
+            occurredAt: '2026-05-12T13:55:00Z',
+            recordedByTeacher: 'Mr. Marcus Vance',
+            escalatedSuccessCaseId: '',
+            status: 'SHARED_WITH_FAMILY',
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'bev-2026-883',
+            eventCode: 'BEV-2026-883',
+            studentId: 'stu-amira-almansoor',
+            studentName: 'Amira Al-Mansoor',
+            gradeLevel: 'Grade 7',
+            sectionId: 'sec-g7-stem-112',
+            sectionName: 'Grade 7 STEM Robotics — Rm 112',
+            rubricId: 'rub-pbis-01',
+            rubricName: 'Collaborative Teamwork',
+            eventType: 'PBIS_POINT',
+            pointsAwarded: 2,
+            selMoodCode: 'ENERGIZED',
+            note: 'Debugged autonomous line-follower sensor loop with her partner and documented wiring changes.',
+            visibleToGuardian: true,
+            guardianLanguage: 'Arabic (ar) — Auto-Translated',
+            occurredAt: '2026-05-12T13:20:00Z',
+            recordedByTeacher: 'Mr. Marcus Vance',
+            escalatedSuccessCaseId: '',
+            status: 'SHARED_WITH_FAMILY',
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'bev-2026-882',
+            eventCode: 'BEV-2026-882',
+            studentId: 'stu-liam-chen',
+            studentName: 'Liam Chen',
+            gradeLevel: 'Grade 4',
+            sectionId: 'sec-g4-hr-204',
+            sectionName: 'Grade 4 Homeroom — Rm 204',
+            rubricId: 'rub-pbis-03',
+            rubricName: 'Perseverance Through Challenge',
+            eventType: 'PBIS_POINT',
+            pointsAwarded: 3,
+            selMoodCode: 'CALM',
+            note: 'Completed multi-step fraction word problems independently and explained common denominators at the board.',
+            visibleToGuardian: true,
+            guardianLanguage: 'Mandarin (zh) — Auto-Translated',
+            occurredAt: '2026-05-12T11:05:00Z',
+            recordedByTeacher: 'Ms. Elena Rostova',
+            escalatedSuccessCaseId: '',
+            status: 'SHARED_WITH_FAMILY',
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'bev-2026-881',
+            eventCode: 'BEV-2026-881',
+            studentId: 'stu-sofia-rivera',
+            studentName: 'Sofia Rivera',
+            gradeLevel: 'Grade 4',
+            sectionId: 'sec-g4-hr-204',
+            sectionName: 'Grade 4 Homeroom — Rm 204',
+            rubricId: 'rub-pbis-02',
+            rubricName: 'Scientific Curiosity & Inquiry',
+            eventType: 'PBIS_POINT',
+            pointsAwarded: 2,
+            selMoodCode: 'ENERGIZED',
+            note: 'Led Table Group B during the watershed filtration experiment and helped peers record pH observations.',
+            visibleToGuardian: true,
+            guardianLanguage: 'Spanish (es) — Auto-Translated',
+            occurredAt: '2026-05-12T10:15:00Z',
+            recordedByTeacher: 'Ms. Elena Rostova',
+            escalatedSuccessCaseId: '',
+            status: 'SHARED_WITH_FAMILY',
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'bev-2026-886',
+            eventCode: 'BEV-2026-886',
+            studentId: 'stu-maya-linata',
+            studentName: 'Maya Lin-ata',
+            gradeLevel: 'Grade 4',
+            sectionId: 'sec-g4-hr-204',
+            sectionName: 'Grade 4 Homeroom — Rm 204',
+            rubricId: 'rub-pbis-01',
+            rubricName: 'Collaborative Teamwork',
+            eventType: 'PBIS_POINT',
+            pointsAwarded: 2,
+            selMoodCode: 'CALM',
+            note: 'Shared bilingual vocabulary cards with Table Group A during California history primary-source reading.',
+            visibleToGuardian: true,
+            guardianLanguage: 'Vietnamese (vi) — Auto-Translated',
+            occurredAt: '2026-05-12T09:40:00Z',
+            recordedByTeacher: 'Ms. Hannah Park',
+            escalatedSuccessCaseId: '',
+            status: 'SHARED_WITH_FAMILY',
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'bev-2026-884',
+            eventCode: 'BEV-2026-884',
+            studentId: 'stu-noah-kowalski',
+            studentName: 'Noah Kowalski',
+            gradeLevel: 'Grade 4',
+            sectionId: 'sec-g4-hr-204',
+            sectionName: 'Grade 4 Homeroom — Rm 204',
+            rubricId: 'rub-pbis-01',
+            rubricName: 'Morning SEL Reflect Check-In',
+            eventType: 'SEL_CHECKIN',
+            pointsAwarded: 0,
+            selMoodCode: 'ANXIOUS',
+            note: 'Student checked in feeling anxious about upcoming reading presentation; teacher scheduled quiet prep time.',
+            visibleToGuardian: false,
+            guardianLanguage: 'English (en)',
+            occurredAt: '2026-05-12T08:35:00Z',
+            recordedByTeacher: 'Ms. Elena Rostova',
+            escalatedSuccessCaseId: 'case-161-410',
+            status: 'COUNSELOR_PRIVATE',
+            version: 1,
+            isDeleted: false
+          },
+          {
+            id: 'bev-2026-888',
+            eventCode: 'BEV-2026-888',
+            studentId: 'stu-sofia-rivera',
+            studentName: 'Sofia Rivera',
+            gradeLevel: 'Grade 4',
+            sectionId: 'sec-g4-hr-204',
+            sectionName: 'Grade 4 Homeroom — Rm 204',
+            rubricId: 'rub-pbis-01',
+            rubricName: 'Morning SEL Reflect Check-In',
+            eventType: 'SEL_CHECKIN',
+            pointsAwarded: 0,
+            selMoodCode: 'ENERGIZED',
+            note: 'Excited for science filtration build and Friday museum trip.',
+            visibleToGuardian: false,
+            guardianLanguage: 'Spanish (es)',
+            occurredAt: '2026-05-12T08:30:00Z',
+            recordedByTeacher: 'Ms. Elena Rostova',
+            escalatedSuccessCaseId: '',
+            status: 'COUNSELOR_PRIVATE',
+            version: 1,
+            isDeleted: false
+          }
+        ]
+      };
+
+      const TRANSLATED_NOTE_PREVIEWS = {
+        'BEV-2026-881': 'ES · "Lideró el Grupo B durante el experimento de filtración de agua y ayudó a sus compañeros a registrar el pH."',
+        'BEV-2026-882': 'ZH · "独立完成多步分数应用题，并在黑板上清晰讲解了公分母方法。"',
+        'BEV-2026-883': 'AR · "قامت بتصحيح حلقة مستشعر الروبوت الذاتي مع زميلتها وتوثيق تغييرات الأسلاك."',
+        'BEV-2026-886': 'VI · "Đã chia sẻ thẻ từ vựng song ngữ cùng Nhóm A trong giờ đọc tài liệu lịch sử California."',
+        'BEV-2026-887': 'ES · "Completó la inspección de gafas de seguridad y almacenamiento de baterías del equipo de robótica."'
+      };
+
+      const state = {
+        events: [],
+        sections: [],
+        students: [],
+        guardians: [],
+        rubrics: [],
+        cases: [],
+        totalServerCount: 0,
+        filters: {
+          search: '',
+          eventType: 'ALL',
+          sectionId: 'ALL',
+          selMood: 'ALL',
+          visibility: 'ALL'
+        },
+        expandedTranslations: new Set(),
+        editingEventId: null,
+        escalatingEventId: null,
+        deletingEventId: null,
+        activeCaseStudentId: null
+      };
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function initialsOf(name) {
+        return String(name || 'ST')
+          .split(/\s+/)
+          .filter(Boolean)
+          .slice(0, 2)
+          .map(p => p[0].toUpperCase())
+          .join('');
+      }
+
+      function formatSignedPts(val) {
+        const n = Number(val || 0);
+        if (n > 0) return `+${n.toFixed(2)} pts`;
+        if (n < 0) return `${n.toFixed(2)} pt`;
+        return '0.00 (SEL)';
+      }
+
+      function formatTimestamp(iso) {
+        if (!iso) return 'Today';
+        const d = new Date(iso);
+        if (Number.isNaN(d.getTime())) return String(iso);
+        return d.toLocaleString('en-US', {
+          month: 'short',
+          day: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+          timeZone: 'UTC'
+        });
+      }
+
+      function clearSwrEntityCache(entityName) {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+            window.rapiderApi.clearCache(entityName);
+          }
+          for (let i = sessionStorage.length - 1; i >= 0; i--) {
+            const k = sessionStorage.key(i);
+            if (k && (k.includes(`swr_find_${entityName}`) || k.includes(`swr_count_${entityName}`))) {
+              sessionStorage.removeItem(k);
+            }
+          }
+        } catch (_) {}
+      }
+
+      function showToast(message, isError) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: isError ? 'error' : 'success', message: message });
+          return;
+        }
+        const host = document.getElementById('toastHost');
+        if (!host) return;
+        const el = document.createElement('div');
+        el.className = `toast-item${isError ? ' error' : ''}`;
+        el.textContent = message;
+        host.appendChild(el);
+        setTimeout(() => { if (el.parentNode) el.remove(); }, 4200);
+      }
+      window.toast = showToast;
+
+      function navigateToRoute(segments, hashFallback) {
+        saveFilterState();
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(segments);
+          return;
+        }
+        window.location.hash = hashFallback || `#/${segments.map(encodeURIComponent).join('/')}`;
+      }
+
+      function saveFilterState() {
+        try {
+          sessionStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify(state.filters));
+        } catch (_) {}
+      }
+
+      function restoreFilterState() {
+        try {
+          const raw = sessionStorage.getItem(FILTER_STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            state.filters.search = typeof parsed.search === 'string' ? parsed.search : '';
+            state.filters.eventType = parsed.eventType || 'ALL';
+            state.filters.sectionId = parsed.sectionId || 'ALL';
+            state.filters.selMood = parsed.selMood || 'ALL';
+            state.filters.visibility = parsed.visibility || 'ALL';
+          }
+        } catch (_) {}
+      }
+
+      async function safeFindSWR(entityName, filter) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const res = await window.rapiderApi.findSWR(entityName, filter);
+            if (Array.isArray(res) && res.length > 0) {
+              return res.filter(r => r && r.isDeleted !== true);
+            }
+          } catch (_) {}
+        }
+        return (DOMAIN_PREVIEW_SEED[entityName] || []).filter(r => r && r.isDeleted !== true);
+      }
+
+      async function safeCountSWR(entityName, fallbackCount) {
+        if (window.rapiderApi && typeof window.rapiderApi.countSWR === 'function') {
+          try {
+            const res = await window.rapiderApi.countSWR(entityName, {});
+            if (typeof res === 'number') return res;
+            if (res && typeof res.count === 'number') return res.count;
+          } catch (_) {}
+        }
+        return fallbackCount;
+      }
+
+      function getStudentForEvent(ev) {
+        return (
+          state.students.find(s => s.id === ev.studentId) ||
+          state.students.find(s => s.fullName && ev.studentName && s.fullName.toLowerCase() === ev.studentName.toLowerCase()) ||
+          null
+        );
+      }
+
+      function getSectionForEvent(ev) {
+        return (
+          state.sections.find(sec => sec.id === ev.sectionId) ||
+          state.sections.find(sec => sec.title && ev.sectionName && sec.title.toLowerCase() === ev.sectionName.toLowerCase()) ||
+          null
+        );
+      }
+
+      function getRubricForEvent(ev) {
+        return (
+          state.rubrics.find(r => r.id === ev.rubricId) ||
+          state.rubrics.find(r => r.name && ev.rubricName && r.name.toLowerCase() === ev.rubricName.toLowerCase()) ||
+          null
+        );
+      }
+
+      function getCaseForEvent(ev) {
+        if (!ev.escalatedSuccessCaseId) return null;
+        return (
+          state.cases.find(c => c.id === ev.escalatedSuccessCaseId) ||
+          state.cases.find(c => c.caseCode === ev.escalatedSuccessCaseId) ||
+          null
+        );
+      }
+
+      function getGuardiansForStudent(studentId, studentName) {
+        return state.guardians.filter(
+          g => (studentId && g.studentId === studentId) || (studentName && g.studentName === studentName)
+        );
+      }
+
+      function isUnreachedEvent(ev) {
+        const stu = getStudentForEvent(ev);
+        const gs = getGuardiansForStudent(stu ? stu.id : ev.studentId, ev.studentName);
+        return gs.some(g => g.reachabilityStatus === 'UNREACHED_BOUNCED') ||
+          String(ev.guardianLanguage || '').toLowerCase().includes('unreached');
+      }
+
+      function hasCustodyRestriction(ev) {
+        const stu = getStudentForEvent(ev);
+        if (stu && stu.custodyAlertFlag) return true;
+        const gs = getGuardiansForStudent(stu ? stu.id : ev.studentId, ev.studentName);
+        return gs.some(g => g.nonContactRestriction === true);
+      }
+
+      function getFilteredEvents() {
+        const q = state.filters.search.trim().toLowerCase();
+        return state.events.filter(ev => {
+          if (!ev || ev.isDeleted === true) return false;
+
+          if (state.filters.eventType !== 'ALL' && ev.eventType !== state.filters.eventType) {
+            return false;
+          }
+
+          if (state.filters.sectionId !== 'ALL') {
+            const sec = getSectionForEvent(ev);
+            const matchesId = ev.sectionId === state.filters.sectionId || (sec && sec.id === state.filters.sectionId);
+            if (!matchesId) return false;
+          }
+
+          if (state.filters.selMood !== 'ALL' && ev.selMoodCode !== state.filters.selMood) {
+            return false;
+          }
+
+          if (state.filters.visibility === 'SHARED' && ev.visibleToGuardian !== true) return false;
+          if (state.filters.visibility === 'PRIVATE' && ev.visibleToGuardian !== false) return false;
+          if (state.filters.visibility === 'ESCALATED' && !ev.escalatedSuccessCaseId) return false;
+          if (state.filters.visibility === 'UNREACHED' && !isUnreachedEvent(ev)) return false;
+
+          if (q) {
+            const stu = getStudentForEvent(ev);
+            const sec = getSectionForEvent(ev);
+            const c = getCaseForEvent(ev);
+            const hay = [
+              ev.eventCode,
+              ev.studentName,
+              stu ? stu.studentNumber : '',
+              ev.sectionName,
+              sec ? sec.sectionCode : '',
+              ev.rubricName,
+              ev.note,
+              ev.recordedByTeacher,
+              ev.guardianLanguage,
+              ev.selMoodCode,
+              c ? c.caseCode : ''
+            ].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+
+          return true;
+        });
+      }
+
+      function renderBannerMetrics() {
+        const positiveEvents = state.events.filter(e => e.eventType === 'PBIS_POINT' && Number(e.pointsAwarded || 0) >= 0);
+        const coachingEvents = state.events.filter(e => e.eventType === 'INCIDENT_REFERRAL' || Number(e.pointsAwarded || 0) < 0);
+        const selEvents = state.events.filter(e => e.eventType === 'SEL_CHECKIN');
+
+        const posCount = positiveEvents.length;
+        const coachCount = coachingEvents.length;
+        const posPoints = positiveEvents.reduce((sum, e) => sum + Number(e.pointsAwarded || 0), 0);
+        const coachPoints = coachingEvents.reduce((sum, e) => sum + Number(e.pointsAwarded || 0), 0);
+
+        const ratioNum = coachCount > 0 ? (posCount / coachCount) : posCount;
+        const ratioText = coachCount > 0 ? `${ratioNum.toFixed(1)} : 1` : `${posCount}.0 : 0`;
+
+        const heroRatio = document.getElementById('heroRatioValue');
+        if (heroRatio) heroRatio.textContent = ratioText;
+
+        const targetPill = document.getElementById('heroTargetPill');
+        if (targetPill) {
+          const met = coachCount === 0 || ratioNum >= 4;
+          targetPill.className = `hero-pill${met ? '' : ' below'}`;
+          targetPill.innerHTML = met
+            ? '<i class="fas fa-check-circle" aria-hidden="true"></i><span>&gt;= 4.0 : 1 Target Met</span>'
+            : '<i class="fas fa-exclamation-circle" aria-hidden="true"></i><span>Below 4.0 : 1 Target</span>';
+        }
+
+        const totalCulture = posCount + coachCount;
+        const posPct = totalCulture > 0 ? Math.round((posCount / totalCulture) * 1000) / 10 : 100;
+        const coachPct = totalCulture > 0 ? Math.max(0, 100 - posPct) : 0;
+        const barPos = document.getElementById('ratioBarPos');
+        const barCoach = document.getElementById('ratioBarCoach');
+        if (barPos) barPos.style.width = `${posPct}%`;
+        if (barCoach) barCoach.style.width = `${coachPct}%`;
+
+        const g4Pos = positiveEvents.filter(e => String(e.gradeLevel || e.sectionName || '').includes('4')).length;
+        const g4Coach = coachingEvents.filter(e => String(e.gradeLevel || e.sectionName || '').includes('4')).length;
+        const g7Pos = positiveEvents.filter(e => String(e.gradeLevel || e.sectionName || '').includes('7')).length;
+        const g7Coach = coachingEvents.filter(e => String(e.gradeLevel || e.sectionName || '').includes('7')).length;
+        const gradeBreak = document.getElementById('heroGradeBreakdown');
+        if (gradeBreak) {
+          gradeBreak.textContent = `Grade 4: ${g4Pos} pos / ${g4Coach} coach · Grade 7: ${g7Pos} pos / ${g7Coach} coach`;
+        }
+
+        const posChip = document.getElementById('heroPositiveChip');
+        const coachChip = document.getElementById('heroCoachingChip');
+        const selChip = document.getElementById('heroSelChip');
+        if (posChip) posChip.textContent = `${posCount} Positive (+${posPoints.toFixed(2)} pts)`;
+        if (coachChip) coachChip.textContent = `${coachCount} Coaching (${coachPoints.toFixed(2)} pt)`;
+        if (selChip) selChip.textContent = `${selEvents.length} Private SEL`;
+
+        const sharedCount = state.events.filter(e => e.visibleToGuardian === true).length;
+        const privateCount = state.events.filter(e => e.visibleToGuardian === false).length;
+        const sharedEl = document.getElementById('metricSharedValue');
+        const sharedDetailEl = document.getElementById('metricSharedDetail');
+        if (sharedEl) sharedEl.textContent = `${sharedCount} of ${state.events.length} Shared`;
+        if (sharedDetailEl) {
+          sharedDetailEl.textContent = `Auto-translated across es, zh, ar, vi, en · ${privateCount} private SEL check-in${privateCount === 1 ? '' : 's'} shielded.`;
+        }
+
+        const unreachedEvents = state.events.filter(isUnreachedEvent);
+        const unreachedText = document.getElementById('unreachedBadgeText');
+        if (unreachedText) {
+          unreachedText.textContent = `${unreachedEvents.length} Unreached Household`;
+        }
+
+        const linkedEvents = state.events.filter(e => Boolean(e.escalatedSuccessCaseId));
+        const referralsCount = linkedEvents.filter(e => e.eventType === 'INCIDENT_REFERRAL').length;
+        const selMonCount = linkedEvents.filter(e => e.eventType === 'SEL_CHECKIN').length;
+        const escValEl = document.getElementById('metricEscalatedValue');
+        const escDetEl = document.getElementById('metricEscalatedDetail');
+        if (escValEl) escValEl.textContent = `${linkedEvents.length} Linked Case${linkedEvents.length === 1 ? '' : 's'}`;
+        if (escDetEl) {
+          const codeLabels = linkedEvents
+            .map(e => {
+              const c = getCaseForEvent(e);
+              return c ? `${c.caseCode} (${e.studentName})` : null;
+            })
+            .filter(Boolean)
+            .slice(0, 2);
+          escDetEl.textContent = codeLabels.length > 0
+            ? `${referralsCount} Referral · ${selMonCount} SEL Monitoring (${codeLabels.join(', ')})`
+            : 'No #161 counselor escalations active.';
+        }
+      }
+
+      function renderMoodClimatePills() {
+        const container = document.getElementById('moodClimatePills');
+        if (!container) return;
+        const moods = [
+          { code: 'ENERGIZED', label: 'Energized', icon: 'fas fa-bolt' },
+          { code: 'CALM', label: 'Calm', icon: 'fas fa-leaf' },
+          { code: 'ANXIOUS', label: 'Anxious', icon: 'fas fa-wave-square' },
+          { code: 'FRUSTRATED', label: 'Frustrated', icon: 'fas fa-fire' },
+          { code: 'TIRED', label: 'Tired', icon: 'fas fa-moon' }
+        ];
+        container.innerHTML = moods.map(m => {
+          const cnt = state.events.filter(e => e.selMoodCode === m.code).length;
+          const active = state.filters.selMood === m.code;
+          return `<button type="button" class="mood-chip-btn${active ? ' active' : ''}" data-mood-pill="${esc(m.code)}" aria-pressed="${active ? 'true' : 'false'}"${active ? ' style="color:#ffffff !important;"' : ''}>
+            <i class="${esc(m.icon)}" aria-hidden="true"></i>
+            <span>${esc(m.label)}</span>
+            <span class="tabular">(${cnt})</span>
+          </button>`;
+        }).join('');
+      }
+
+      function renderSectionFilterOptions() {
+        const sel = document.getElementById('sectionFilterSelect');
+        if (!sel) return;
+        const current = state.filters.sectionId;
+        sel.innerHTML = '<option value="ALL">All Sections</option>' + state.sections.map(s =>
+          `<option value="${esc(s.id)}">${esc(s.sectionCode ? `${s.sectionCode} · ${s.title}` : s.title)}</option>`
+        ).join('');
+        sel.value = state.sections.some(s => s.id === current) ? current : 'ALL';
+      }
+
+      function syncFilterControls() {
+        const searchEl = document.getElementById('ledgerSearchInput');
+        if (searchEl && searchEl.value !== state.filters.search) {
+          searchEl.value = state.filters.search;
+        }
+        document.querySelectorAll('[data-event-type]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-event-type') === state.filters.eventType);
+        });
+        const secEl = document.getElementById('sectionFilterSelect');
+        if (secEl) secEl.value = state.filters.sectionId;
+        const moodEl = document.getElementById('moodFilterSelect');
+        if (moodEl) moodEl.value = state.filters.selMood;
+        const visEl = document.getElementById('visibilityFilterSelect');
+        if (visEl) visEl.value = state.filters.visibility;
+      }
+
+      function renderActiveFilterTagsBar() {
+        const bar = document.getElementById('activeFilterTagsBar');
+        if (!bar) return;
+
+        const chips = [];
+        if (state.filters.search.trim()) {
+          chips.push({ key: 'search', label: `Search: "${state.filters.search.trim()}"` });
+        }
+        if (state.filters.eventType !== 'ALL') {
+          chips.push({ key: 'eventType', label: `Event: "${state.filters.eventType}"` });
+        }
+        if (state.filters.sectionId !== 'ALL') {
+          const sec = state.sections.find(s => s.id === state.filters.sectionId);
+          chips.push({ key: 'sectionId', label: `Section: "${sec ? (sec.sectionCode || sec.title) : 'Selected'}"` });
+        }
+        if (state.filters.selMood !== 'ALL') {
+          chips.push({ key: 'selMood', label: `Mood: "${state.filters.selMood}"` });
+        }
+        if (state.filters.visibility !== 'ALL') {
+          chips.push({ key: 'visibility', label: `Scope: "${state.filters.visibility}"` });
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+
+        bar.classList.add('visible');
+        bar.innerHTML =
+          '<span class="active-filter-label">Active:</span>' +
+          chips.map(ch =>
+            `<span class="filter-chip">${esc(ch.label)} <button type="button" data-remove-filter="${esc(ch.key)}" aria-label="Remove ${esc(ch.key)} filter"><i class="fas fa-times" aria-hidden="true"></i></button></span>`
+          ).join('') +
+          '<button type="button" class="btn-clear-all" id="btnClearAllFilters"><i class="fas fa-times-circle" aria-hidden="true"></i><span>Clear all</span></button>';
+      }
+
+      function getEventTypeBadge(evType) {
+        if (evType === 'SEL_CHECKIN') {
+          return '<span class="tag tag-info"><i class="fas fa-heart-pulse" aria-hidden="true"></i> SEL Check-In</span>';
+        }
+        if (evType === 'INCIDENT_REFERRAL') {
+          return '<span class="tag tag-danger"><i class="fas fa-exclamation-triangle" aria-hidden="true"></i> Incident Referral</span>';
+        }
+        return '<span class="tag tag-ok"><i class="fas fa-star" aria-hidden="true"></i> PBIS Point</span>';
+      }
+
+      function getMoodBadge(mood) {
+        const m = String(mood || 'CALM').toUpperCase();
+        if (m === 'ENERGIZED') return '<span class="tag tag-ok">Energized</span>';
+        if (m === 'ANXIOUS') return '<span class="tag tag-warn">Anxious</span>';
+        if (m === 'FRUSTRATED') return '<span class="tag tag-danger">Frustrated</span>';
+        if (m === 'TIRED') return '<span class="tag tag-neutral">Tired</span>';
+        return '<span class="tag tag-info">Calm</span>';
+      }
+
+      function renderLedgerTable() {
+        const tbody = document.getElementById('behaviorLedgerBody');
+        const emptyEl = document.getElementById('emptyLedgerState');
+        const counterEl = document.getElementById('ledgerResultCount');
+        if (!tbody || !emptyEl || !counterEl) return;
+
+        const filtered = getFilteredEvents();
+        counterEl.textContent = `Showing ${filtered.length} of ${state.events.length} events`;
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          emptyEl.classList.add('visible');
+          return;
+        }
+        emptyEl.classList.remove('visible');
+
+        tbody.innerHTML = filtered.map(ev => {
+          const stu = getStudentForEvent(ev);
+          const sec = getSectionForEvent(ev);
+          const rub = getRubricForEvent(ev);
+          const linkedCase = getCaseForEvent(ev);
+
+          const studentName = (stu && stu.fullName) || ev.studentName || 'Student';
+          const studentId = (stu && stu.id) || ev.studentId || '';
+          const studentCode = (stu && stu.studentNumber) || '';
+          const sectionLabel = (sec && sec.title) || ev.sectionName || 'Assigned Section';
+          const rubricTitle = (rub && rub.name) || ev.rubricName || 'Classroom Observation';
+          const eventCode = ev.eventCode || 'BEV-RECORD';
+
+          const pts = Number(ev.pointsAwarded || 0);
+          const ptsClass = ev.eventType === 'SEL_CHECKIN' ? 'pts-zero' : (pts >= 0 ? 'pts-pos' : 'pts-neg');
+
+          const custodyFlag = hasCustodyRestriction(ev);
+          const unreachedFlag = isUnreachedEvent(ev);
+          const ferpaFlag = Boolean(stu && stu.ferpaDirectoryOptOut);
+
+          const hasTranslatedPreview = Boolean(TRANSLATED_NOTE_PREVIEWS[eventCode]) && ev.visibleToGuardian === true;
+          const isExpanded = state.expandedTranslations.has(ev.id);
+
+          let shareHtml = '';
+          if (ev.visibleToGuardian === false) {
+            shareHtml = '<span class="tag tag-neutral"><i class="fas fa-lock" aria-hidden="true"></i> Counselor Private</span>' +
+              '<div class="share-sub">Hidden from family &amp; peer feeds</div>';
+          } else if (unreachedFlag) {
+            shareHtml = '<span class="tag tag-warn"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Unreached (es)</span>' +
+              '<div class="share-sub">Email bounced · Registrar fix open</div>';
+          } else {
+            const langText = ev.guardianLanguage || 'English (en)';
+            shareHtml = `<span class="tag tag-info"><i class="fas fa-language" aria-hidden="true"></i> ${esc(langText)}</span>` +
+              `<div class="share-sub">${custodyFlag ? 'Custodial only · Non-contact blocked' : 'Delivered to custodial household'}</div>`;
+          }
+
+          let caseHtml = '';
+          if (linkedCase) {
+            const isMonitoring = String(linkedCase.severity || '').toUpperCase() !== 'HIGH';
+            caseHtml = `<button type="button" class="case-pill-btn${isMonitoring ? ' monitoring' : ''}" data-action="inspect-case" data-event-id="${esc(ev.id)}">
+              <i class="fas fa-folder-open" aria-hidden="true"></i>
+              <span>${esc(linkedCase.caseCode)} · ${esc(linkedCase.severity || 'OPEN')}</span>
+            </button>
+            <div class="share-sub">${esc(String(linkedCase.stage || '').replace(/_/g, ' '))}</div>`;
+          } else {
+            const needsFocus = ev.eventType === 'INCIDENT_REFERRAL' || ev.selMoodCode === 'ANXIOUS' || ev.selMoodCode === 'FRUSTRATED';
+            caseHtml = `<button type="button" class="btn btn-sm${needsFocus ? ' soft-warn' : ''}" data-action="escalate" data-event-id="${esc(ev.id)}">
+              <i class="fas fa-user-shield" aria-hidden="true"></i><span>Escalate to Counselor</span>
+            </button>`;
+          }
+
+          const complianceBadges = [];
+          if (custodyFlag) complianceBadges.push('<span class="tag tag-danger"><i class="fas fa-shield-halved" aria-hidden="true"></i> Custody Shield</span>');
+          if (ferpaFlag) complianceBadges.push('<span class="tag tag-warn">FERPA Opt-Out</span>');
+
+          return `<tr>
+            <td>
+              <div class="event-code-text mono">${esc(eventCode)}</div>
+              <div class="event-time-sub tabular">${esc(formatTimestamp(ev.occurredAt))}</div>
+              <div style="margin-top:6px;">${getEventTypeBadge(ev.eventType)}</div>
+              <div class="event-time-sub" style="margin-top:4px;">By ${esc(ev.recordedByTeacher || 'Assigned Educator')}</div>
+            </td>
+            <td>
+              <div class="student-cell">
+                <span class="avatar-badge" aria-hidden="true">${esc(initialsOf(studentName))}</span>
+                <div>
+                  <a class="student-link" href="#/student-engagement-detail/${encodeURIComponent(studentId)}" data-student-link="${esc(studentId)}" data-record-code="${esc(eventCode)}">${esc(studentName)}</a>
+                  <div class="student-meta">${esc(studentCode ? `${studentCode} · ` : '')}${esc(sectionLabel)}</div>
+                  ${complianceBadges.length > 0 ? `<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:5px;">${complianceBadges.join('')}</div>` : ''}
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="rubric-title">${esc(rubricTitle)}</div>
+              <div class="obs-note">${esc(ev.note || 'No additional observation note.')}</div>
+              ${hasTranslatedPreview ? `
+                <button type="button" class="translation-toggle-btn" data-action="toggle-translation" data-event-id="${esc(ev.id)}">
+                  <i class="fas fa-language" aria-hidden="true"></i>
+                  <span>${isExpanded ? 'Hide Translated Copy' : 'Show Translated Copy'}</span>
+                </button>
+                ${isExpanded ? `<div class="translation-box">${esc(TRANSLATED_NOTE_PREVIEWS[eventCode])}</div>` : ''}
+              ` : ''}
+            </td>
+            <td>
+              <div class="pts-display tabular ${ptsClass}">${esc(formatSignedPts(pts))}</div>
+              <div>${getMoodBadge(ev.selMoodCode)}</div>
+            </td>
+            <td>${shareHtml}</td>
+            <td>${caseHtml}</td>
+            <td>
+              <div class="actions-cell">
+                <button type="button" class="btn btn-sm" data-action="edit" data-event-id="${esc(ev.id)}">
+                  <i class="fas fa-edit" aria-hidden="true"></i><span>Edit</span>
+                </button>
+                <button type="button" class="btn btn-sm btn-icon-danger" data-action="delete" data-event-id="${esc(ev.id)}" title="Delete" aria-label="Delete">
+                  <i class="fas fa-trash-alt" aria-hidden="true"></i>
+                </button>
+              </div>
+            </td>
+          </tr>`;
+        }).join('');
+      }
+
+      function renderAll() {
+        renderSectionFilterOptions();
+        syncFilterControls();
+        renderBannerMetrics();
+        renderMoodClimatePills();
+        renderActiveFilterTagsBar();
+        renderLedgerTable();
+      }
+
+      function clearAllFilters() {
+        state.filters.search = '';
+        state.filters.eventType = 'ALL';
+        state.filters.sectionId = 'ALL';
+        state.filters.selMood = 'ALL';
+        state.filters.visibility = 'ALL';
+        saveFilterState();
+        renderAll();
+      }
+      window.clearAllFilters = clearAllFilters;
+
+      function populateFormSelects() {
+        const stuSel = document.getElementById('formStudentSelect');
+        const secSel = document.getElementById('formSectionSelect');
+        const rubSel = document.getElementById('formRubricSelect');
+        if (stuSel) {
+          stuSel.innerHTML = state.students.map(s =>
+            `<option value="${esc(s.id)}">${esc(s.fullName)} (${esc(s.studentNumber || s.gradeLevelOrYear || 'Enrolled')})</option>`
+          ).join('');
+        }
+        if (secSel) {
+          secSel.innerHTML = state.sections.map(s =>
+            `<option value="${esc(s.id)}">${esc(s.sectionCode ? `${s.sectionCode} · ${s.title}` : s.title)}</option>`
+          ).join('');
+        }
+        if (rubSel) {
+          rubSel.innerHTML = state.rubrics.map(r =>
+            `<option value="${esc(r.id)}">${esc(r.name)} (${r.defaultPoints >= 0 ? '+' : ''}${r.defaultPoints})</option>`
+          ).join('');
+        }
+      }
+
+      function openEventModal(eventObj) {
+        populateFormSelects();
+        const modal = document.getElementById('eventFormModal');
+        const titleEl = document.getElementById('eventModalTitle');
+        const stuSel = document.getElementById('formStudentSelect');
+        const secSel = document.getElementById('formSectionSelect');
+        const typeSel = document.getElementById('formEventType');
+        const rubSel = document.getElementById('formRubricSelect');
+        const ptsEl = document.getElementById('formPoints');
+        const moodEl = document.getElementById('formSelMood');
+        const noteEl = document.getElementById('formNote');
+        const visEl = document.getElementById('formVisibleToGuardian');
+
+        if (eventObj) {
+          state.editingEventId = eventObj.id;
+          titleEl.textContent = `Edit ${eventObj.eventCode || 'Behavior Event'}`;
+          const stu = getStudentForEvent(eventObj);
+          const sec = getSectionForEvent(eventObj);
+          const rub = getRubricForEvent(eventObj);
+          if (stu) stuSel.value = stu.id;
+          if (sec) secSel.value = sec.id;
+          typeSel.value = eventObj.eventType || 'PBIS_POINT';
+          if (rub) rubSel.value = rub.id;
+          ptsEl.value = String(eventObj.pointsAwarded ?? 0);
+          moodEl.value = eventObj.selMoodCode || 'CALM';
+          noteEl.value = eventObj.note || '';
+          visEl.checked = eventObj.visibleToGuardian === true;
+        } else {
+          state.editingEventId = null;
+          titleEl.textContent = 'Log Behavior / SEL Event';
+          typeSel.value = 'PBIS_POINT';
+          if (state.rubrics[0]) {
+            rubSel.value = state.rubrics[0].id;
+            ptsEl.value = String(state.rubrics[0].defaultPoints ?? 2);
+          } else {
+            ptsEl.value = '2';
+          }
+          moodEl.value = 'ENERGIZED';
+          noteEl.value = '';
+          visEl.checked = true;
+        }
+
+        if (modal && typeof modal.showModal === 'function') modal.showModal();
+      }
+
+      function openEscalateModal(eventObj) {
+        state.escalatingEventId = eventObj.id;
+        const stu = getStudentForEvent(eventObj);
+        const studentName = (stu && stu.fullName) || eventObj.studentName || 'Student';
+        const preview = document.getElementById('escalateEventPreview');
+        const srcEl = document.getElementById('escAlertSource');
+        const sevEl = document.getElementById('escSeverity');
+        const sumEl = document.getElementById('escSummary');
+
+        preview.innerHTML = `<strong>${esc(eventObj.eventCode || 'Event')} · ${esc(studentName)}</strong> (${esc(eventObj.sectionName || 'Section')})<br>
+          <span style="color:var(--muted);">${esc(eventObj.rubricName || '')} — ${esc(eventObj.note || '')}</span>`;
+
+        srcEl.value = eventObj.eventType === 'SEL_CHECKIN' ? 'SEL_REFLECT_TREND' : 'BEHAVIOR_REFERRAL_163';
+        sevEl.value = eventObj.eventType === 'INCIDENT_REFERRAL' ? 'HIGH' : 'MEDIUM';
+        sumEl.value = `${eventObj.rubricName || 'Behavior/SEL Observation'} for ${studentName}: ${eventObj.note || 'Counselor check-in requested.'}`;
+
+        const modal = document.getElementById('escalateModal');
+        if (modal && typeof modal.showModal === 'function') modal.showModal();
+      }
+
+      function openCaseDetailModal(eventObj) {
+        const c = getCaseForEvent(eventObj);
+        if (!c) return;
+        const stu = getStudentForEvent(eventObj);
+        state.activeCaseStudentId = (stu && stu.id) || eventObj.studentId || '';
+        const body = document.getElementById('caseDetailBody');
+        body.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+            <strong class="mono" style="font-size:15px;">${esc(c.caseCode)}</strong>
+            <span class="tag ${c.severity === 'HIGH' ? 'tag-danger' : 'tag-warn'}">${esc(c.severity || 'MEDIUM')} · ${esc(c.status || 'OPEN')}</span>
+          </div>
+          <div><strong>Student:</strong> ${esc(c.studentName || eventObj.studentName || 'Student')}</div>
+          <div><strong>Stage:</strong> ${esc(String(c.stage || '').replace(/_/g, ' '))}</div>
+          <div><strong>Alert Source:</strong> <code class="mono">${esc(c.alertSource || 'BEHAVIOR_REFERRAL_163')}</code></div>
+          <div style="margin-top:8px;"><strong>Counselor Summary:</strong><br>${esc(c.summary || '')}</div>
+        `;
+        const modal = document.getElementById('caseDetailModal');
+        if (modal && typeof modal.showModal === 'function') modal.showModal();
+      }
+
+      function openDeleteModal(eventObj) {
+        state.deletingEventId = eventObj.id;
+        const msg = document.getElementById('confirmDeleteMessage');
+        msg.innerHTML = `Are you sure you want to delete <strong>${esc(eventObj.eventCode || 'this event')}</strong> for <strong>${esc(eventObj.studentName || 'this student')}</strong>?<br><span style="color:var(--muted);font-size:12px;">Campus PBIS ratios and family feed visibility counters will recalculate immediately.</span>`;
+        const modal = document.getElementById('confirmDeleteModal');
+        if (modal && typeof modal.showModal === 'function') modal.showModal();
+      }
+
+      function buildAiInsightText(presetOrQuery) {
+        const pos = state.events.filter(e => e.eventType === 'PBIS_POINT' && Number(e.pointsAwarded || 0) >= 0);
+        const coach = state.events.filter(e => e.eventType === 'INCIDENT_REFERRAL' || Number(e.pointsAwarded || 0) < 0);
+        const sel = state.events.filter(e => e.eventType === 'SEL_CHECKIN');
+        const ratio = coach.length > 0 ? `${(pos.length / coach.length).toFixed(1)} : 1` : `${pos.length}.0 : 0`;
+        const escalated = state.events.filter(e => Boolean(e.escalatedSuccessCaseId));
+        const unreached = state.events.filter(isUnreachedEvent);
+
+        if (presetOrQuery === 'escalation') {
+          const items = escalated.map(e => {
+            const c = getCaseForEvent(e);
+            return `• <strong>${esc(e.eventCode)}</strong> (${esc(e.studentName)}) → <strong>${esc(c ? c.caseCode : 'Linked Case')}</strong> (${esc(c ? c.stage : 'OPEN')})`;
+          }).join('<br>');
+          return `<strong>Escalated #161 Cases &amp; Private SEL Reflect Summary:</strong><br>${items || 'No escalated events.'}<br><br>Private SEL check-ins (${sel.length} total) remain masked from guardian feeds (<code class="mono">visibleToGuardian: false</code>).`;
+        }
+        if (presetOrQuery === 'unreached') {
+          return `<strong>Custody &amp; Reachability Audit:</strong><br>• <strong>Unreached Households:</strong> ${unreached.length} event(s) (${unreached.map(e => esc(e.studentName)).join(', ') || 'None'}) have bounced guardian email on file.<br>• <strong>Custody Shield:</strong> Sofia Rivera's events enforce <code class="mono">nonContactRestriction: true</code> exclusion on Carlos Rivera while delivering Spanish translations to Maria Elena Rivera.`;
+        }
+        return `<strong>Campus PBIS &amp; SEL Snapshot (${esc(ratio)} Positive-to-Coaching Ratio):</strong><br>
+          • <strong>${pos.length} Positive PBIS events</strong> (+${pos.reduce((a, b) => a + Number(b.pointsAwarded || 0), 0).toFixed(2)} pts) vs. <strong>${coach.length} Coaching referral</strong> (exceeds 4.0:1 benchmark).<br>
+          • <strong>Private SEL Check-Ins:</strong> ${sel.length} recorded today (${sel.filter(e => e.selMoodCode === 'ANXIOUS').length} flagged Anxious for counselor follow-up).<br>
+          • <strong>Active #161 Linkages:</strong> ${escalated.length} event(s) synced to <code class="mono">EduSuccessCase</code>.`;
+      }
+
+      function openAiModal(preset) {
+        const box = document.getElementById('aiOutputBox');
+        box.innerHTML = buildAiInsightText(preset || 'ratio');
+        const modal = document.getElementById('askRapiderModal');
+        if (modal && typeof modal.showModal === 'function') modal.showModal();
+      }
+
+      function exportLedgerCsv() {
+        const rows = getFilteredEvents();
+        const headers = ['EventCode', 'OccurredAt', 'EventType', 'StudentName', 'Section', 'Rubric', 'Points', 'SELMood', 'VisibleToGuardian', 'Language', 'Teacher'];
+        const csvLines = [headers.join(',')].concat(
+          rows.map(ev => [
+            ev.eventCode || '',
+            ev.occurredAt || '',
+            ev.eventType || '',
+            ev.studentName || '',
+            ev.sectionName || '',
+            ev.rubricName || '',
+            ev.pointsAwarded ?? 0,
+            ev.selMoodCode || '',
+            ev.visibleToGuardian === true ? 'true' : 'false',
+            ev.guardianLanguage || '',
+            ev.recordedByTeacher || ''
+          ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','))
+        );
+        const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'behavior-sel-ledger.csv';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Exported ${rows.length} behavior & SEL event(s) to CSV.`);
+      }
+
+      async function hydrateLedgerData() {
+        const [events, sections, students, guardians, rubrics, cases] = await Promise.all([
+          safeFindSWR('EduBehaviorEvent', { order: ['occurredAt DESC'] }),
+          safeFindSWR('EduCourseSection', { order: ['sectionCode ASC'] }),
+          safeFindSWR('EduStudentProfile', { order: ['studentNumber ASC'] }),
+          safeFindSWR('EduGuardianLink', {}),
+          safeFindSWR('EduBehaviorRubric', { order: ['rubricCode ASC'] }),
+          safeFindSWR('EduSuccessCase', {})
+        ]);
+
+        state.events = events;
+        state.sections = sections;
+        state.students = students;
+        state.guardians = guardians;
+        state.rubrics = rubrics.filter(r => String(r.status || 'ACTIVE').toUpperCase() === 'ACTIVE');
+        state.cases = cases;
+        state.totalServerCount = await safeCountSWR('EduBehaviorEvent', events.length);
+
+        renderAll();
+      }
+
+      function bindEvents() {
+        const mobileBtn = document.getElementById('btnMobileMenu');
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
+        if (mobileBtn && sidebar && backdrop) {
+          mobileBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+            backdrop.classList.toggle('open');
+          });
+          backdrop.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            backdrop.classList.remove('open');
+          });
+        }
+
+        document.querySelectorAll('.nav-item').forEach(link => {
+          link.addEventListener('click', (e) => {
+            const route = link.getAttribute('data-route');
+            if (!route) return;
+            if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+              e.preventDefault();
+              navigateToRoute([route], `#/${route}`);
+            }
+          });
+        });
+
+        const searchEl = document.getElementById('ledgerSearchInput');
+        if (searchEl) {
+          searchEl.addEventListener('input', () => {
+            state.filters.search = searchEl.value;
+            saveFilterState();
+            renderActiveFilterTagsBar();
+            renderLedgerTable();
+          });
+        }
+
+        document.querySelectorAll('[data-event-type]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.filters.eventType = btn.getAttribute('data-event-type') || 'ALL';
+            saveFilterState();
+            renderAll();
+          });
+        });
+
+        const secSelect = document.getElementById('sectionFilterSelect');
+        if (secSelect) {
+          secSelect.addEventListener('change', () => {
+            state.filters.sectionId = secSelect.value;
+            saveFilterState();
+            renderAll();
+          });
+        }
+
+        const moodSelect = document.getElementById('moodFilterSelect');
+        if (moodSelect) {
+          moodSelect.addEventListener('change', () => {
+            state.filters.selMood = moodSelect.value;
+            saveFilterState();
+            renderAll();
+          });
+        }
+
+        const visSelect = document.getElementById('visibilityFilterSelect');
+        if (visSelect) {
+          visSelect.addEventListener('change', () => {
+            state.filters.visibility = visSelect.value;
+            saveFilterState();
+            renderAll();
+          });
+        }
+
+        const moodPills = document.getElementById('moodClimatePills');
+        if (moodPills) {
+          moodPills.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-mood-pill]');
+            if (!btn) return;
+            const mood = btn.getAttribute('data-mood-pill');
+            state.filters.selMood = state.filters.selMood === mood ? 'ALL' : mood;
+            saveFilterState();
+            renderAll();
+          });
+        }
+
+        const filterBar = document.getElementById('activeFilterTagsBar');
+        if (filterBar) {
+          filterBar.addEventListener('click', (e) => {
+            const rem = e.target.closest('[data-remove-filter]');
+            if (rem) {
+              const key = rem.getAttribute('data-remove-filter');
+              state.filters[key] = key === 'search' ? '' : 'ALL';
+              saveFilterState();
+              renderAll();
+              return;
+            }
+            if (e.target.closest('#btnClearAllFilters')) {
+              clearAllFilters();
+            }
+          });
+        }
+
+        const btnEmptyClear = document.getElementById('btnEmptyClearFilters');
+        if (btnEmptyClear) btnEmptyClear.addEventListener('click', clearAllFilters);
+
+        const btnQuickEsc = document.getElementById('btnQuickFilterEscalated');
+        if (btnQuickEsc) {
+          btnQuickEsc.addEventListener('click', () => {
+            state.filters.visibility = state.filters.visibility === 'ESCALATED' ? 'ALL' : 'ESCALATED';
+            saveFilterState();
+            renderAll();
+          });
+        }
+
+        const btnQuickUnreached = document.getElementById('btnQuickFilterUnreached');
+        if (btnQuickUnreached) {
+          btnQuickUnreached.addEventListener('click', () => {
+            state.filters.visibility = state.filters.visibility === 'UNREACHED' ? 'ALL' : 'UNREACHED';
+            saveFilterState();
+            renderAll();
+          });
+        }
+
+        const tbody = document.getElementById('behaviorLedgerBody');
+        if (tbody) {
+          tbody.addEventListener('click', (e) => {
+            const stuLink = e.target.closest('[data-student-link]');
+            if (stuLink) {
+              e.preventDefault();
+              const stuId = stuLink.getAttribute('data-student-link');
+              navigateToRoute(['student-engagement-detail', stuId], `#/student-engagement-detail/${encodeURIComponent(stuId)}`);
+              return;
+            }
+
+            const btn = e.target.closest('[data-action]');
+            if (!btn) return;
+            const action = btn.getAttribute('data-action');
+            const evId = btn.getAttribute('data-event-id');
+            const ev = state.events.find(item => item.id === evId);
+            if (!ev) return;
+
+            if (action === 'toggle-translation') {
+              if (state.expandedTranslations.has(ev.id)) state.expandedTranslations.delete(ev.id);
+              else state.expandedTranslations.add(ev.id);
+              renderLedgerTable();
+            } else if (action === 'edit') {
+              openEventModal(ev);
+            } else if (action === 'delete') {
+              openDeleteModal(ev);
+            } else if (action === 'escalate') {
+              openEscalateModal(ev);
+            } else if (action === 'inspect-case') {
+              openCaseDetailModal(ev);
+            }
+          });
+        }
+
+        document.getElementById('btnOpenLogModal')?.addEventListener('click', () => openEventModal(null));
+        document.getElementById('btnExportCsv')?.addEventListener('click', exportLedgerCsv);
+        document.getElementById('btnAskRapider')?.addEventListener('click', () => openAiModal('ratio'));
+
+        // Event Form wiring
+        const formEventType = document.getElementById('formEventType');
+        const formRubric = document.getElementById('formRubricSelect');
+        const formPoints = document.getElementById('formPoints');
+        const formVis = document.getElementById('formVisibleToGuardian');
+
+        if (formEventType) {
+          formEventType.addEventListener('change', () => {
+            if (formEventType.value === 'SEL_CHECKIN') {
+              formPoints.value = '0';
+              formVis.checked = false;
+            } else if (formEventType.value === 'INCIDENT_REFERRAL') {
+              formPoints.value = '-1';
+              formVis.checked = true;
+            } else {
+              const r = state.rubrics.find(item => item.id === formRubric.value);
+              formPoints.value = String(r ? r.defaultPoints : 2);
+              formVis.checked = true;
+            }
+          });
+        }
+
+        if (formRubric) {
+          formRubric.addEventListener('change', () => {
+            const r = state.rubrics.find(item => item.id === formRubric.value);
+            if (r && formEventType.value !== 'SEL_CHECKIN') {
+              formPoints.value = String(r.defaultPoints ?? 2);
+            }
+          });
+        }
+
+        const eventModal = document.getElementById('eventFormModal');
+        document.getElementById('btnCloseEventModal')?.addEventListener('click', () => eventModal.close());
+        document.getElementById('btnCancelEventModal')?.addEventListener('click', () => eventModal.close());
+
+        document.getElementById('eventForm')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const saveBtn = document.getElementById('btnSaveEvent');
+          const origHtml = saveBtn.innerHTML;
+          saveBtn.disabled = true;
+          saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Saving...';
+
+          try {
+            const stu = state.students.find(s => s.id === document.getElementById('formStudentSelect').value);
+            const sec = state.sections.find(s => s.id === document.getElementById('formSectionSelect').value);
+            const rub = state.rubrics.find(r => r.id === document.getElementById('formRubricSelect').value);
+            const evType = document.getElementById('formEventType').value;
+            const visible = document.getElementById('formVisibleToGuardian').checked;
+
+            const payload = {
+              studentId: stu ? stu.id : '',
+              studentName: stu ? stu.fullName : 'Student',
+              gradeLevel: stu ? (stu.gradeLevelOrYear || 'Grade 4') : 'Grade 4',
+              sectionId: sec ? sec.id : '',
+              sectionName: sec ? sec.title : 'Assigned Section',
+              rubricId: rub ? rub.id : '',
+              rubricName: evType === 'SEL_CHECKIN' ? 'SEL Reflect Check-In' : (rub ? rub.name : 'Classroom Observation'),
+              eventType: evType,
+              pointsAwarded: Number(document.getElementById('formPoints').value || 0),
+              selMoodCode: document.getElementById('formSelMood').value,
+              note: document.getElementById('formNote').value.trim(),
+              visibleToGuardian: visible,
+              status: visible ? 'SHARED_WITH_FAMILY' : 'COUNSELOR_PRIVATE',
+              occurredAt: new Date().toISOString()
+            };
+
+            if (state.editingEventId) {
+              const targetId = state.editingEventId;
+              const prevSnapshot = state.events.map(item => ({ ...item }));
+              state.events = state.events.map(item => item.id === targetId ? { ...item, ...payload } : item);
+              renderAll();
+
+              if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+                try {
+                  await window.rapiderApi.updateById('EduBehaviorEvent', targetId, payload);
+                  clearSwrEntityCache('EduBehaviorEvent');
+                  window.rapiderApi.broadcast?.('RECORD_UPDATED', { entity: 'EduBehaviorEvent', id: targetId });
+                } catch (err) {
+                  state.events = prevSnapshot;
+                  renderAll();
+                  throw err;
+                }
+              }
+              showToast('Behavior / SEL event updated.');
+            } else {
+              const nextCode = `BEV-2026-${889 + state.events.length}`;
+              const newRecord = {
+                id: `bev-local-${Date.now()}`,
+                eventCode: nextCode,
+                guardianLanguage: 'Auto-Translated (Household Pref)',
+                recordedByTeacher: sec ? (sec.leadTeacherName || 'Assigned Educator') : 'Assigned Educator',
+                escalatedSuccessCaseId: '',
+                version: 1,
+                isDeleted: false,
+                ...payload
+              };
+
+              if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+                const created = await window.rapiderApi.create('EduBehaviorEvent', { ...payload, eventCode: nextCode });
+                clearSwrEntityCache('EduBehaviorEvent');
+                state.events = [{ ...newRecord, ...(created || {}) }, ...state.events];
+                window.rapiderApi.broadcast?.('RECORD_CREATED', { entity: 'EduBehaviorEvent' });
+              } else {
+                state.events = [newRecord, ...state.events];
+              }
+              renderAll();
+              showToast(`Logged ${nextCode} for ${payload.studentName}.`);
+            }
+            eventModal.close();
+          } catch (err) {
+            showToast(`Could not save event: ${err?.message || 'Unexpected error'}`, true);
+          } finally {
+            saveBtn.disabled = false;
+            saveBtn.innerHTML = origHtml;
+          }
+        });
+
+        // Escalate Modal wiring
+        const escalateModal = document.getElementById('escalateModal');
+        document.getElementById('btnCloseEscalateModal')?.addEventListener('click', () => escalateModal.close());
+        document.getElementById('btnCancelEscalateModal')?.addEventListener('click', () => escalateModal.close());
+
+        document.getElementById('escalateForm')?.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const btn = document.getElementById('btnConfirmEscalate');
+          const origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Escalating...';
+
+          try {
+            const ev = state.events.find(item => item.id === state.escalatingEventId);
+            if (!ev) return;
+
+            const caseCode = `CASE-161-${412 + state.cases.length}`;
+            const casePayload = {
+              caseCode: caseCode,
+              studentId: ev.studentId,
+              studentName: ev.studentName,
+              alertSource: document.getElementById('escAlertSource').value,
+              stage: 'OPEN_COUNSELOR_REVIEW',
+              severity: document.getElementById('escSeverity').value,
+              summary: document.getElementById('escSummary').value.trim(),
+              postedAt: new Date().toISOString(),
+              isImmutablePosted: false,
+              status: 'OPEN',
+              version: '1'
+            };
+
+            let createdCase = { id: `case-local-${Date.now()}`, ...casePayload, isDeleted: false };
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              const res = await window.rapiderApi.create('EduSuccessCase', casePayload);
+              if (res && res.id) createdCase = res;
+              clearSwrEntityCache('EduSuccessCase');
+            }
+            state.cases = [createdCase, ...state.cases];
+
+            const evPatch = {
+              escalatedSuccessCaseId: createdCase.id,
+              status: 'ESCALATED_TO_SIS_CASE'
+            };
+            state.events = state.events.map(item => item.id === ev.id ? { ...item, ...evPatch } : item);
+
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('EduBehaviorEvent', ev.id, evPatch);
+              clearSwrEntityCache('EduBehaviorEvent');
+              window.rapiderApi.broadcast?.('RECORD_UPDATED', { entity: 'EduBehaviorEvent', id: ev.id });
+            }
+
+            renderAll();
+            escalateModal.close();
+            showToast(`Escalated ${ev.eventCode || 'event'} to #161 ${caseCode}.`);
+          } catch (err) {
+            showToast(`Escalation failed: ${err?.message || 'Unexpected error'}`, true);
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        // Case Detail Modal wiring
+        const caseModal = document.getElementById('caseDetailModal');
+        document.getElementById('btnCloseCaseModal')?.addEventListener('click', () => caseModal.close());
+        document.getElementById('btnDismissCaseModal')?.addEventListener('click', () => caseModal.close());
+        document.getElementById('btnCaseOpenStudent')?.addEventListener('click', () => {
+          caseModal.close();
+          if (state.activeCaseStudentId) {
+            navigateToRoute(['student-engagement-detail', state.activeCaseStudentId], `#/student-engagement-detail/${encodeURIComponent(state.activeCaseStudentId)}`);
+          }
+        });
+
+        // Delete Modal wiring
+        const deleteModal = document.getElementById('confirmDeleteModal');
+        document.getElementById('btnCloseDeleteModal')?.addEventListener('click', () => deleteModal.close());
+        document.getElementById('btnCancelDeleteModal')?.addEventListener('click', () => deleteModal.close());
+
+        document.getElementById('rapiderConfirmOkBtn')?.addEventListener('click', async () => {
+          const btn = document.getElementById('rapiderConfirmOkBtn');
+          const targetId = state.deletingEventId;
+          if (!targetId) return;
+
+          const origHtml = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Deleting...';
+
+          const prevSnapshot = state.events.map(item => ({ ...item }));
+          state.events = state.events.filter(item => item.id !== targetId);
+          renderAll();
+
+          try {
+            if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function') {
+              await window.rapiderApi.deleteById('EduBehaviorEvent', targetId);
+              clearSwrEntityCache('EduBehaviorEvent');
+              window.rapiderApi.broadcast?.('RECORD_DELETED', { entity: 'EduBehaviorEvent', id: targetId });
+            }
+            deleteModal.close();
+            showToast('Behavior / SEL event deleted.');
+          } catch (err) {
+            state.events = prevSnapshot;
+            renderAll();
+            showToast(`Delete failed: ${err?.message || 'Unexpected error'}`, true);
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = origHtml;
+          }
+        });
+
+        // Ask Rapider AI Modal wiring
+        const aiModal = document.getElementById('askRapiderModal');
+        document.getElementById('btnCloseAiModal')?.addEventListener('click', () => aiModal.close());
+        document.querySelectorAll('[data-ai-preset]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.getElementById('aiOutputBox').innerHTML = buildAiInsightText(btn.getAttribute('data-ai-preset'));
+          });
+        });
+
+        document.getElementById('aiPromptForm')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const input = document.getElementById('aiCustomInput');
+          const prompt = input.value.trim();
+          if (!prompt) return;
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'classroom-management-and-parent-communication',
+              route: 'behavior-ledger',
+              prompt: prompt,
+              recordCount: state.events.length
+            });
+          }
+          document.getElementById('aiOutputBox').innerHTML =
+            `<div style="margin-bottom:8px;color:var(--muted);font-size:12px;"><strong>Query:</strong> ${esc(prompt)}</div>` +
+            buildAiInsightText('ratio');
+          input.value = '';
+        });
+
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          window.rapiderApi.on('RECORD_CREATED', () => hydrateLedgerData());
+          window.rapiderApi.on('RECORD_UPDATED', () => hydrateLedgerData());
+        }
+      }
+
+      restoreFilterState();
+      bindEvents();
+      hydrateLedgerData();
+    })();
+  </script>
+</body>
+</html>

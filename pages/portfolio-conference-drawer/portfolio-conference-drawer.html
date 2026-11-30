@@ -1,0 +1,3921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Submit Artifact / Conference Block — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <script src="/assets/js/rapider-components.js" defer></script>
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5641cc;
+      --accent-soft: #f0ecfb;
+      --accent-border: #dcd5fa;
+      --hero-bg: #252840;
+      --hero-border: #333756;
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d8deea;
+      --ok: #16805c;
+      --ok-soft: #e7f6f0;
+      --warn: #b4690e;
+      --warn-soft: #fff4e5;
+      --danger: #c2364a;
+      --danger-soft: #fdecee;
+      --info: #2d6ca8;
+      --info-soft: #ebf3fb;
+      --radius-card: 14px;
+      --radius-sm: 9px;
+      --radius-tag: 5px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    :where(a:any-link, button, select, input, textarea):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .sr-only,
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+    }
+
+    .suite-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--accent-border);
+    }
+
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+    }
+
+    .suite-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #67728a;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--subtle);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: #f3f0ff;
+      color: #53389e;
+      font-weight: 600;
+    }
+
+    .nav-item svg, .nav-item i {
+      width: 15px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .sidebar-foot strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Workspace */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 24px 32px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Crumb Bar */
+    .crumb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .crumb-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--subtle);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .crumb-trail {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .crumb-trail strong { color: var(--ink); font-weight: 600; }
+
+    .record-switcher-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .head-select {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      max-width: 360px;
+    }
+
+    /* Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: #c7d0e0; }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+    .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+    .btn.danger:hover { background: #a92b3d; border-color: #a92b3d; }
+
+    .btn.soft-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .btn.soft-accent:hover { background: #e6defa; }
+
+    .btn.soft-ok {
+      background: var(--ok-soft);
+      border-color: #bfe6d7;
+      color: var(--ok);
+    }
+
+    .btn.soft-warn {
+      background: var(--warn-soft);
+      border-color: #f3d7ad;
+      color: var(--warn);
+    }
+
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+    .btn-xs { padding: 3px 8px; font-size: 11px; border-radius: 6px; }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tag-ok { background: var(--ok-soft); color: var(--ok); }
+    .tag-warn { background: var(--warn-soft); color: var(--warn); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-neutral { background: #eef1f7; color: #556177; }
+
+    /* Accessible Mode Tab Bar (modern-web-guidance: tabs) */
+    .mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 6px 14px 0;
+      margin-bottom: 18px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .mode-tabs::-webkit-scrollbar { display: none; }
+
+    [role="tab"].mode-tab {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px 13px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      flex: none;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    [role="tab"].mode-tab:hover { color: var(--ink); }
+
+    [role="tab"].mode-tab[aria-selected="true"] {
+      color: var(--accent);
+    }
+
+    [role="tab"].mode-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      border-block-end: 3px solid var(--accent);
+    }
+
+    .mode-status-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Tab panels must keep zero margin/padding/border directly on [role="tabpanel"] */
+    .tabpanel-shell {
+      display: block;
+    }
+
+    /* Split Drawer Grid */
+    .composer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.62fr) 340px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .composer-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .step-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .panel-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .panel-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Interactive 4-Stage Moderation Pipeline */
+    .stage-flow-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stage-flow-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stage-flow-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .stage-step-btn {
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .stage-step-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--card);
+    }
+
+    .stage-step-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .stage-step-btn.stage-locked {
+      background: var(--danger-soft);
+      border-color: #f2cfd5;
+      color: var(--danger);
+      cursor: not-allowed;
+      opacity: 0.85;
+    }
+
+    .stage-step-num {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .stage-step-btn.active .stage-step-num { color: var(--accent); }
+    .stage-step-btn.stage-locked .stage-step-num { color: var(--danger); }
+
+    .stage-step-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .stage-step-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    /* Form Controls & Post-Interaction Validation */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .field-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .req-star { color: var(--danger); }
+
+    .field-hint {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .control {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13.5px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .control:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(104, 84, 223, 0.12);
+    }
+
+    textarea.control {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .error-msg {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    :is(.control:user-invalid, .control.user-invalid-fallback) {
+      border-color: var(--danger);
+      background-color: var(--danger-soft);
+    }
+
+    :is(.control:user-invalid, .control.user-invalid-fallback) + .error-msg {
+      display: flex;
+    }
+
+    :is(.control:user-valid, .control.user-valid-fallback) {
+      border-color: var(--ok);
+    }
+
+    .field.manual-invalid .error-msg { display: flex; }
+
+    /* Choice Cards */
+    .choice-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .choice-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .choice-grid.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .choice-card {
+      text-align: left;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: var(--accent-border);
+      background: var(--card);
+    }
+
+    .choice-card.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .choice-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .choice-sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    /* Curriculum LrnSkillDefinition Matrix */
+    .skill-matrix {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .skill-card {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .skill-card:hover {
+      border-color: var(--accent-border);
+      background: var(--card);
+    }
+
+    .skill-card.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .skill-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .skill-code {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .skill-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .skill-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* Governance Alert Banners */
+    .gov-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .gov-banner.show { display: flex; }
+
+    .gov-banner.warn {
+      background: var(--warn-soft);
+      border: 1px solid #f3d7ad;
+      color: var(--warn);
+    }
+
+    .gov-banner.ok {
+      background: var(--ok-soft);
+      border: 1px solid #bfe6d7;
+      color: var(--ok);
+    }
+
+    .gov-banner.danger {
+      background: var(--danger-soft);
+      border: 1px solid #f2cfd5;
+      color: var(--danger);
+    }
+
+    /* FERPA Media Check Box */
+    .ferpa-box {
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toggle-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .toggle-check input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .roster-tag-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .student-photo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .student-photo-pill.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .student-photo-pill.ferpa-flagged.selected {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* Conference Batch Generated Slot Grid */
+    .slot-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .slot-gen-card {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .slot-gen-card.excluded {
+      opacity: 0.55;
+      background: var(--subtle);
+    }
+
+    .slot-gen-card.conflict {
+      border-color: #f3d7ad;
+      background: var(--warn-soft);
+    }
+
+    .slot-gen-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .slot-gen-time {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .slot-gen-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Composer Action Footer */
+    .composer-footer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    /* Right Sticky Pre-Flight Rail */
+    .rail-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: sticky;
+      top: 18px;
+    }
+
+    .hero-preflight {
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-preflight-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+    }
+
+    .hero-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .hero-stat-box {
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .hero-stat-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .hero-stat-val {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .rail-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rail-title {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .gate-item {
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      line-height: 1.45;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .gate-item.ok { background: var(--ok-soft); border: 1px solid #bfe6d7; color: var(--ok); }
+    .gate-item.warn { background: var(--warn-soft); border: 1px solid #f3d7ad; color: var(--warn); }
+    .gate-item.danger { background: var(--danger-soft); border: 1px solid #f2cfd5; color: var(--danger); }
+    .gate-item.info { background: var(--info-soft); border: 1px solid #c5ddf5; color: var(--info); }
+
+    .family-preview-box {
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .media-stage-thumb {
+      border-radius: 9px;
+      border: 1px dashed var(--accent-border);
+      background: var(--card);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .media-stage-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 15px;
+    }
+
+    .timeline-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .timeline-mini-row {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .timeline-mini-row:hover {
+      border-color: var(--accent-border);
+      background: var(--card);
+    }
+
+    /* Native Dialog Modals */
+    dialog.rapider-dialog {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-card);
+      background: var(--card);
+      color: var(--ink);
+      width: min(620px, calc(100vw - 28px));
+      max-height: calc(100vh - 36px);
+      overflow: hidden;
+      box-shadow: 0 24px 54px rgba(18, 25, 44, 0.28);
+    }
+
+    dialog.rapider-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog.rapider-dialog.confirm-sm {
+      width: min(460px, calc(100vw - 28px));
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(23, 33, 55, 0.48);
+      backdrop-filter: blur(2px);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dlg-head {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .dlg-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dlg-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dlg-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dlg-foot {
+      padding: 13px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ai-response-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    /* Toast Stack */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      max-width: 420px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--hero-border);
+      background: var(--hero-bg);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 30px rgba(17, 24, 39, 0.25);
+    }
+
+    .toast-item.ok { border-color: rgba(16, 185, 129, 0.5); }
+    .toast-item.warn { border-color: rgba(245, 158, 11, 0.6); }
+    .toast-item.error { background: #7f1d1d; border-color: rgba(248, 113, 113, 0.55); }
+
+    .toast-close-btn {
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 1160px) {
+      .composer-grid { grid-template-columns: 1fr; }
+      .rail-stack { position: static; }
+    }
+
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: minmax(0, 1fr) !important; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 248px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .choice-grid, .choice-grid.cols-3, .choice-grid.cols-2, .form-grid-2, .form-grid-3, .skill-matrix, .stage-flow-steps, .slot-preview-grid {
+        grid-template-columns: 1fr;
+      }
+      .page { padding: 18px 16px 36px; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="sidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <span class="suite-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="suite-title">Classroom &amp; Family</div>
+          <div class="suite-sub">Oakridge EDU Suite</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Classroom">
+        <div class="nav-group-label">Classroom</div>
+        <a class="nav-item" href="#/classroom-pulse" data-route="classroom-pulse">
+          <i class="fas fa-bolt" aria-hidden="true"></i><span>Classroom &amp; PBIS Live</span>
+        </a>
+        <a class="nav-item active" href="#/portfolio-moderation" data-route="portfolio-moderation" id="navPortfolioLink">
+          <i class="fas fa-layer-group" aria-hidden="true"></i><span>Student Portfolios</span>
+        </a>
+        <a class="nav-item" href="#/behavior-ledger" data-route="behavior-ledger">
+          <i class="fas fa-clipboard-list" aria-hidden="true"></i><span>Behavior &amp; SEL History</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Family Engagement">
+        <div class="nav-group-label">Family Engagement</div>
+        <a class="nav-item" href="#/stories-broadcasts" data-route="stories-broadcasts">
+          <i class="fas fa-bullhorn" aria-hidden="true"></i><span>Class &amp; School Stories</span>
+        </a>
+        <a class="nav-item" href="#/family-messages" data-route="family-messages">
+          <i class="fas fa-comments" aria-hidden="true"></i><span>Two-Way Family Inbox</span>
+        </a>
+        <a class="nav-item" href="#/slips-conferences" data-route="slips-conferences" id="navConferencesLink">
+          <i class="fas fa-file-signature" aria-hidden="true"></i><span>Slips, Sign-Ups &amp; Conferences</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Governance">
+        <div class="nav-group-label">Governance</div>
+        <a class="nav-item" href="#/engagement-analytics" data-route="engagement-analytics">
+          <i class="fas fa-chart-line" aria-hidden="true"></i><span>Walk-the-Halls Analytics</span>
+        </a>
+        <a class="nav-item" href="#/rubrics-templates" data-route="rubrics-templates">
+          <i class="fas fa-award" aria-hidden="true"></i><span>PBIS Rubrics &amp; Templates</span>
+        </a>
+        <a class="nav-item" href="#/comm-safety-policies" data-route="comm-safety-policies">
+          <i class="fas fa-shield-alt" aria-hidden="true"></i><span>Quiet Hours &amp; Safety Audit</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>#161 FERPA &amp; Concurrency Gate</strong>
+        Multi-student photos screen #161 directory opt-outs before family release, and conference slots enforce expectedVersion locks.
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;max-width:1580px;margin:0 auto;padding:24px 32px 48px;box-sizing:border-box">
+        <!-- Crumb & Existing Record Switcher -->
+        <div class="crumb-bar">
+          <div class="crumb-left">
+            <button type="button" class="back-btn" id="btnCloseDrawerTop">
+              <i class="fas fa-arrow-left" aria-hidden="true"></i>
+              <span>Close Drawer / Back</span>
+            </button>
+            <nav class="crumb-trail" aria-label="Breadcrumb">
+              <span id="crumbGroupLabel">Classroom</span>
+              <span aria-hidden="true">/</span>
+              <a href="#/portfolio-moderation" id="crumbParentLink" style="color:var(--accent);font-weight:600;">Student Portfolios</a>
+              <span aria-hidden="true">/</span>
+              <strong id="crumbRecordLabel">New Portfolio Artifact</strong>
+            </nav>
+          </div>
+          <div class="record-switcher-wrap">
+            <label for="existingRecordSelect">Load Artifact / Slot:</label>
+            <select id="existingRecordSelect" class="head-select" aria-label="Load existing portfolio artifact or conference slot"></select>
+          </div>
+        </div>
+
+        <!-- Editorial Header -->
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div>
+              <span class="eyebrow">EDU · PORTFOLIO SUBMISSION, FERPA GATE &amp; CONFERENCE BLOCK DRAWER</span>
+              <h1 class="page-title" id="drawerPageTitle">Submit or Moderate Portfolio Artifact</h1>
+              <p class="subtitle" id="drawerPageSubtitle">Capture multimodal learning artifacts mapped to LRN curriculum standards with FERPA photo clearance, or generate 15-minute parent-teacher conference time blocks.</p>
+            </div>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider" data-action="ai">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn" id="btnResetForm">
+              <i class="fas fa-rotate-left" aria-hidden="true"></i><span>Reset</span>
+            </button>
+            <button type="button" class="btn" id="btnCloseHeader">
+              <i class="fas fa-times" aria-hidden="true"></i><span>Close</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Accessible Dual-Mode Tab Bar -->
+        <div class="mode-bar">
+          <div class="mode-tabs" focusgroup="tablist nomemory" role="tablist" aria-label="Drawer workflow mode">
+            <button type="button" class="mode-tab" role="tab" id="tabPortfolio" aria-selected="true" focusgroupstart data-mode="PORTFOLIO">
+              <i class="fas fa-photo-film" aria-hidden="true"></i>
+              <span>Upload / Moderate Portfolio (EduPortfolioArtifact)</span>
+            </button>
+            <button type="button" class="mode-tab" role="tab" id="tabConference" aria-selected="false" data-mode="CONFERENCE">
+              <i class="fas fa-calendar-plus" aria-hidden="true"></i>
+              <span>Conference Slot Blocks (EduConferenceSlot)</span>
+            </button>
+          </div>
+          <div class="mode-status-meta">
+            <span class="tag tag-info" id="drawerEditModeTag">New Submission</span>
+            <span class="tag tag-neutral mono" id="drawerCodeBadge">PORT-NEW</span>
+          </div>
+        </div>
+
+        <!-- TABPANEL 1: Portfolio Artifact Submission & Moderation -->
+        <div id="panelPortfolio" role="tabpanel" aria-labelledby="tabPortfolio" tabindex="0">
+          <div class="tabpanel-shell">
+            <div class="composer-grid">
+              <div class="composer-col">
+                <form id="portfolioForm" novalidate class="composer-col">
+                  <!-- Interactive 4-Stage Moderation Stepper -->
+                  <section class="stage-flow-card" aria-label="Portfolio moderation workflow stage">
+                    <div class="stage-flow-head">
+                      <div>
+                        <strong style="font-size:13.5px;color:var(--ink);">Teacher Pre-Publish Moderation Gate (CMP-007)</strong>
+                        <div class="panel-sub">Guardians only view artifacts once transitioned to <code>PUBLISHED_TO_FAMILY</code> with FERPA clearance.</div>
+                      </div>
+                      <select id="artStageSelect" class="head-select" aria-label="Portfolio moderation stage" style="height:32px;font-size:12px;">
+                        <option value="DRAFT">DRAFT</option>
+                        <option value="SUBMITTED_FOR_REVIEW" selected>SUBMITTED_FOR_REVIEW</option>
+                        <option value="NEEDS_REVISION">NEEDS_REVISION</option>
+                        <option value="PUBLISHED_TO_FAMILY">PUBLISHED_TO_FAMILY</option>
+                      </select>
+                    </div>
+                    <div class="stage-flow-steps" id="artStageStepper" role="group" aria-label="Moderation stages">
+                      <button type="button" class="stage-step-btn" data-stage-val="DRAFT">
+                        <span class="stage-step-num">Stage 1</span>
+                        <span class="stage-step-name">Draft</span>
+                        <span class="stage-step-desc">Student work-in-progress</span>
+                      </button>
+                      <button type="button" class="stage-step-btn active" data-stage-val="SUBMITTED_FOR_REVIEW">
+                        <span class="stage-step-num">Stage 2</span>
+                        <span class="stage-step-name">Submitted</span>
+                        <span class="stage-step-desc">In teacher review queue</span>
+                      </button>
+                      <button type="button" class="stage-step-btn" data-stage-val="NEEDS_REVISION">
+                        <span class="stage-step-num">Stage 3</span>
+                        <span class="stage-step-name">Needs Revision</span>
+                        <span class="stage-step-desc">Returned with coaching</span>
+                      </button>
+                      <button type="button" class="stage-step-btn" data-stage-val="PUBLISHED_TO_FAMILY" id="btnStagePublished">
+                        <span class="stage-step-num">Stage 4</span>
+                        <span class="stage-step-name"><span>Published</span><i class="fas fa-lock-open" id="stagePublishLockIcon" aria-hidden="true"></i></span>
+                        <span class="stage-step-desc">Visible to custodial family</span>
+                      </button>
+                    </div>
+                  </section>
+
+                  <!-- Panel 1: Student, Section & Multimodal Media -->
+                  <section class="panel" aria-labelledby="portPanel1Heading">
+                    <div class="panel-head">
+                      <div class="panel-title-wrap">
+                        <span class="step-badge">1</span>
+                        <div>
+                          <h2 class="panel-title" id="portPanel1Heading">Learner, Section &amp; Multimodal Evidence (CMP-006)</h2>
+                          <div class="panel-sub">Select the #161 student, course section, and multimodal Drive asset.</div>
+                        </div>
+                      </div>
+                      <span class="tag" id="artSectionBadge">G4-HR-204</span>
+                    </div>
+                    <div class="panel-body">
+                      <div class="form-grid-3">
+                        <div class="field">
+                          <label class="field-label" for="artStudentSelect">Student (EduStudentProfile) <span class="req-star">*</span></label>
+                          <span class="field-hint">Linked to #161 SIS custodial records.</span>
+                          <select id="artStudentSelect" class="control" required data-error="artStudentError"></select>
+                          <div id="artStudentError" class="error-msg"><span role="img" aria-label="Error">!</span> Select a student profile.</div>
+                        </div>
+                        <div class="field">
+                          <label class="field-label" for="artSectionSelect">Course Section (EduCourseSection) <span class="req-star">*</span></label>
+                          <span class="field-hint">Auto-matched to student enrollment.</span>
+                          <select id="artSectionSelect" class="control" required data-error="artSectionError"></select>
+                          <div id="artSectionError" class="error-msg"><span role="img" aria-label="Error">!</span> Select a course section.</div>
+                        </div>
+                        <div class="field">
+                          <label class="field-label" for="artModeratorSelect">Moderating Educator (HrEmployee)</label>
+                          <span class="field-hint">Educator signing off before release.</span>
+                          <select id="artModeratorSelect" class="control"></select>
+                        </div>
+                      </div>
+
+                      <div class="field">
+                        <label class="field-label" for="artTitle">Portfolio Artifact Title <span class="req-star">*</span></label>
+                        <span class="field-hint">Descriptive project or lab name visible to families and on conference prep cards.</span>
+                        <input type="text" id="artTitle" class="control" required minlength="4" maxlength="160" placeholder="e.g., Watershed Filtration Lab Model & pH Data Chart" data-error="artTitleError">
+                        <div id="artTitleError" class="error-msg"><span role="img" aria-label="Error">!</span> Enter a descriptive artifact title (at least 4 characters).</div>
+                      </div>
+
+                      <div class="field">
+                        <span class="field-label">Multimodal Capture Type <span class="req-star">*</span></span>
+                        <div class="choice-grid" role="group" aria-label="Portfolio media type">
+                          <button type="button" class="choice-card active" data-media-type="IMAGE">
+                            <span class="choice-title"><i class="fas fa-image" aria-hidden="true"></i> Photo</span>
+                            <span class="choice-sub">Lab / work image</span>
+                          </button>
+                          <button type="button" class="choice-card" data-media-type="VIDEO">
+                            <span class="choice-title"><i class="fas fa-video" aria-hidden="true"></i> Video</span>
+                            <span class="choice-sub">Demo / explainer</span>
+                          </button>
+                          <button type="button" class="choice-card" data-media-type="AUDIO">
+                            <span class="choice-title"><i class="fas fa-microphone" aria-hidden="true"></i> Audio</span>
+                            <span class="choice-sub">Fluency reading</span>
+                          </button>
+                          <button type="button" class="choice-card" data-media-type="DOCUMENT">
+                            <span class="choice-title"><i class="fas fa-file-pdf" aria-hidden="true"></i> Document</span>
+                            <span class="choice-sub">PDF / lab sheet</span>
+                          </button>
+                          <button type="button" class="choice-card" data-media-type="JOURNAL_TEXT">
+                            <span class="choice-title"><i class="fas fa-book-open" aria-hidden="true"></i> Journal</span>
+                            <span class="choice-sub">Written entry</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="field">
+                        <label class="field-label" for="artDriveFileId">Rapider Files / Drive Reference <span class="req-star">*</span></label>
+                        <span class="field-hint">Private signed Drive URI scoped strictly to student, educators, and custodial guardians.</span>
+                        <input type="text" id="artDriveFileId" class="control mono" required minlength="8" placeholder="drive://edu-portfolios/2026/student-artifact.jpg" data-error="artDriveError">
+                        <div id="artDriveError" class="error-msg"><span role="img" aria-label="Error">!</span> Enter a valid Rapider Files / Drive reference URI.</div>
+                        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px;">
+                          <span style="font-size:11.5px;color:var(--muted);font-weight:600;">Quick Attach:</span>
+                          <button type="button" class="btn btn-xs" data-sample-drive="IMAGE|drive://edu-portfolios/2026/watershed-lab-model.jpg">Watershed Lab JPG</button>
+                          <button type="button" class="btn btn-xs" data-sample-drive="VIDEO|drive://edu-portfolios/2026/fractions-explainer.mp4">Fractions MP4</button>
+                          <button type="button" class="btn btn-xs" data-sample-drive="AUDIO|drive://edu-portfolios/2026/pollinators-reading.m4a">Oral Reading M4A</button>
+                          <button type="button" class="btn btn-xs" data-sample-drive="IMAGE|drive://edu-portfolios/2026/bridge-truss-group.jpg">Bridge Group JPG</button>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- Panel 2: LrnSkillDefinition Competency Tagging -->
+                  <section class="panel" aria-labelledby="portPanel2Heading">
+                    <div class="panel-head">
+                      <div class="panel-title-wrap">
+                        <span class="step-badge">2</span>
+                        <div>
+                          <h2 class="panel-title" id="portPanel2Heading">Curriculum Skill &amp; Competency Tags (LrnSkillDefinition · CMP-008)</h2>
+                          <div class="panel-sub">Tag canonical LRN standards so families and conferences track growth evidence over time.</div>
+                        </div>
+                      </div>
+                      <span class="tag tag-info tabular" id="selectedSkillsCountTag">1 Skill Selected</span>
+                    </div>
+                    <div class="panel-body">
+                      <div class="skill-matrix" id="skillMatrixGrid" role="group" aria-label="Select curriculum skills"></div>
+                      <div class="field">
+                        <label class="field-label" for="artSkillTagsDisplay">Resolved Competency Summary (skillTags)</label>
+                        <span class="field-hint">Automatically synced from selected LrnSkillDefinition chips (editable for custom standard notes).</span>
+                        <input type="text" id="artSkillTagsDisplay" class="control" placeholder="NGSS 4-ESS2-1 Earth Systems, Scientific Inquiry">
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- Panel 3: FERPA Photo Gate & Reflection -->
+                  <section class="panel" aria-labelledby="portPanel3Heading">
+                    <div class="panel-head">
+                      <div class="panel-title-wrap">
+                        <span class="step-badge">3</span>
+                        <div>
+                          <h2 class="panel-title" id="portPanel3Heading">FERPA Photo Clearance, Student Reflection &amp; Coaching (CMP-021)</h2>
+                          <div class="panel-sub">Screen multi-student media for #161 directory opt-outs prior to publishing.</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="panel-body">
+                      <div class="ferpa-box">
+                        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                          <strong style="font-size:12.5px;color:var(--ink);"><i class="fas fa-user-shield" aria-hidden="true"></i> Multi-Student Media Check (Peers Visible in Photo / Video)</strong>
+                          <span class="tag tag-neutral" id="ferpaMediaScopeTag">Photo / Video Screening Active</span>
+                        </div>
+                        <div class="roster-tag-pills" id="artPeerPills"></div>
+
+                        <div class="gov-banner danger" id="artFerpaHoldBanner" role="alert">
+                          <i class="fas fa-user-lock" style="margin-top:2px;" aria-hidden="true"></i>
+                          <div>
+                            <strong>FERPA PHOTO HOLD (CMP-021):</strong> <span id="artFerpaHoldText">Tagged learner has ferpaDirectoryOptOut = true in #161 SIS.</span>
+                            <div style="margin-top:3px;">Publishing to <code>PUBLISHED_TO_FAMILY</code> is blocked until you crop/blur restricted peers and check clearance below.</div>
+                          </div>
+                        </div>
+
+                        <div class="gov-banner ok" id="artFerpaCleanBanner">
+                          <i class="fas fa-circle-check" style="margin-top:2px;" aria-hidden="true"></i>
+                          <div id="artFerpaCleanText">FERPA directory check passed — single learner or cleared media ready for family release.</div>
+                        </div>
+
+                        <label class="toggle-check">
+                          <input type="checkbox" id="artFerpaCleared" checked>
+                          <span>
+                            <strong>FERPA Photo Clearance Verified</strong>
+                            <span style="display:block;font-size:11.5px;color:var(--muted);">I confirm no unapproved student with <code>ferpaDirectoryOptOut = true</code> is identifiable in this artifact.</span>
+                          </span>
+                        </label>
+                      </div>
+
+                      <div class="form-grid-2">
+                        <div class="field">
+                          <label class="field-label" for="artStudentReflection">Student Reflection</label>
+                          <span class="field-hint">Learner voice captured in class or via audio transcript.</span>
+                          <textarea id="artStudentReflection" class="control" placeholder="What did you build, test, or discover in this assignment?"></textarea>
+                        </div>
+                        <div class="field">
+                          <label class="field-label" for="artTeacherFeedback">Teacher Moderation Feedback</label>
+                          <span class="field-hint">Visible to the student (and custodial guardians when published).</span>
+                          <textarea id="artTeacherFeedback" class="control" placeholder="Strengths observed, coaching next steps, or conference highlights..."></textarea>
+                        </div>
+                      </div>
+
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                        <span style="font-size:11.5px;color:var(--muted);font-weight:600;">Feedback Starters:</span>
+                        <button type="button" class="btn btn-xs" data-feedback-preset="conference">Ready for Thursday Conference</button>
+                        <button type="button" class="btn btn-xs" data-feedback-preset="revision">Request Revision (Add Evidence)</button>
+                        <button type="button" class="btn btn-xs" data-feedback-preset="ferpa_hold">HOLD: Crop Opt-Out Peer</button>
+                      </div>
+                    </div>
+                  </section>
+
+                  <!-- Mode 1 Action Footer -->
+                  <div class="composer-footer">
+                    <div class="footer-meta">
+                      <i class="fas fa-shield-halved" style="color:var(--ok);" aria-hidden="true"></i>
+                      <span id="artFooterMetaText">Custodial-only access · Auto-translated skill labels on family feed.</span>
+                    </div>
+                    <div class="footer-actions">
+                      <button type="button" class="btn" id="btnCancelPortfolio">Cancel</button>
+                      <button type="button" class="btn danger" id="btnDeletePortfolio" style="display:none;color: #ffffff !important;">
+                        <i class="fas fa-trash-alt" aria-hidden="true"></i><span>Delete</span>
+                      </button>
+                      <button type="button" class="btn soft-accent" id="btnSaveArtDraft">
+                        <i class="fas fa-floppy-disk" aria-hidden="true"></i><span>Save Draft</span>
+                      </button>
+                      <button type="submit" class="btn primary" id="btnSubmitPortfolio" style="color: #ffffff !important;">
+                        <i class="fas fa-paper-plane" aria-hidden="true"></i><span>Save &amp; Update Stage</span>
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Mode 1 Sticky Right Rail -->
+              <aside class="rail-stack" aria-label="Portfolio pre-flight and family showcase preview">
+                <section class="hero-preflight">
+                  <div class="hero-preflight-head">
+                    <span style="font-size:11px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:rgba(255,255,255,0.74);">Portfolio Gate Telemetry</span>
+                    <span class="hero-chip" id="railArtStageChip">SUBMITTED_FOR_REVIEW</span>
+                  </div>
+                  <div>
+                    <div style="font-size:19px;font-weight:700;color:#ffffff;line-height:1.25;" id="railArtStudentName">Sofia Rivera</div>
+                    <div style="font-size:12px;color:rgba(255,255,255,0.75);margin-top:3px;" id="railArtStudentMeta">STU-2026-401 · Grade 4 Homeroom — Rm 204</div>
+                  </div>
+                  <div class="hero-stat-grid">
+                    <div class="hero-stat-box">
+                      <div class="hero-stat-label">FERPA Photo Gate</div>
+                      <div class="hero-stat-val" id="railArtFerpaState">Cleared</div>
+                    </div>
+                    <div class="hero-stat-box">
+                      <div class="hero-stat-label">Skills Tagged</div>
+                      <div class="hero-stat-val tabular" id="railArtSkillCount">1 Standard</div>
+                    </div>
+                  </div>
+                  <a href="#/student-engagement-detail" id="railArtStudentDetailLink" class="btn btn-sm" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.25);color:#ffffff;">
+                    <i class="fas fa-id-card" aria-hidden="true"></i><span>Open 360° Student &amp; AI Talking Points</span>
+                  </a>
+                </section>
+
+                <section class="rail-card">
+                  <div class="rail-head">
+                    <h3 class="rail-title"><i class="fas fa-shield-alt" style="color:var(--accent);" aria-hidden="true"></i><span>Custodial Visibility &amp; Privacy</span></h3>
+                    <span class="tag tag-ok" id="railCustodyTag">Verified</span>
+                  </div>
+                  <div id="railArtCustodyList" style="display:flex;flex-direction:column;gap:8px;"></div>
+                </section>
+
+                <section class="rail-card">
+                  <div class="rail-head">
+                    <h3 class="rail-title"><i class="fas fa-eye" style="color:var(--accent);" aria-hidden="true"></i><span>Family Showcase Preview</span></h3>
+                    <span class="tag tag-neutral" id="railArtPreviewVisTag">Educator Queue</span>
+                  </div>
+                  <div class="family-preview-box">
+                    <div class="media-stage-thumb">
+                      <span class="media-stage-icon" id="railArtPreviewIcon"><i class="fas fa-image" aria-hidden="true"></i></span>
+                      <div style="min-width:0;">
+                        <div style="font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="railArtPreviewTitle">Untitled Portfolio Artifact</div>
+                        <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" class="mono" id="railArtPreviewDrive">drive://edu-portfolios/2026/...</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;gap:5px;flex-wrap:wrap;" id="railArtPreviewSkills"></div>
+                    <p style="margin:0;font-size:12px;color:var(--ink);line-height:1.45;" id="railArtPreviewReflection">Student reflection preview will appear here.</p>
+                    <div style="font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:7px;" id="railArtPreviewGateNote">
+                      Hidden from families until stage moves to <strong>PUBLISHED_TO_FAMILY</strong>.
+                    </div>
+                  </div>
+                </section>
+              </aside>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABPANEL 2: Parent-Teacher Conference Slot Generator & Single-Slot Booking Editor -->
+        <div id="panelConference" role="tabpanel" aria-labelledby="tabConference" hidden="until-found">
+          <div class="tabpanel-shell">
+            <div class="composer-grid">
+              <div class="composer-col">
+                <!-- Sub-Mode Switcher: Batch Generator vs Edit Existing Slot -->
+                <section class="stage-flow-card" aria-label="Conference workflow type">
+                  <div class="stage-flow-head">
+                    <div>
+                      <strong style="font-size:13.5px;color:var(--ink);">Conference Block Workflow (CMP-018)</strong>
+                      <div class="panel-sub">Generate a chronological block of 15-minute slots or update/book an individual slot with expectedVersion concurrency.</div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button type="button" class="btn btn-sm soft-accent" id="btnConfSubBatch">
+                        <i class="fas fa-layer-group" aria-hidden="true"></i><span>Batch Block Generator</span>
+                      </button>
+                      <button type="button" class="btn btn-sm" id="btnConfSubSingle">
+                        <i class="fas fa-calendar-check" aria-hidden="true"></i><span>Edit / Book Single Slot</span>
+                      </button>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- SUB-MODE A: Batch Slot Block Generator -->
+                <form id="conferenceBatchForm" novalidate class="composer-col">
+                  <section class="panel" aria-labelledby="confBatch1Heading">
+                    <div class="panel-head">
+                      <div class="panel-title-wrap">
+                        <span class="step-badge">1</span>
+                        <div>
+                          <h2 class="panel-title" id="confBatch1Heading">Host Teacher, Date Window &amp; Cadence</h2>
+                          <div class="panel-sub">Configure time window, slot duration, and interpreter transition buffers.</div>
+                        </div>
+                      </div>
+                      <span class="tag tag-ok tabular" id="confBatchCountTag">4 Slots Ready</span>
+                    </div>
+                    <div class="panel-body">
+                      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                        <span style="font-size:11.5px;color:var(--muted);font-weight:600;">Quick Presets:</span>
+                        <button type="button" class="btn btn-xs soft-accent" data-conf-preset="afternoon4">Afternoon Block (4 × 15m · 16:00–17:15)</button>
+                        <button type="button" class="btn btn-xs" data-conf-preset="evening16">Evening Marathon (16 × 15m + 5m · Journey 4)</button>
+                        <button type="button" class="btn btn-xs" data-conf-preset="friday6">Friday Rapid Check-Ins (6 × 10m + 5m)</button>
+                      </div>
+
+                      <div class="form-grid-2">
+                        <div class="field">
+                          <label class="field-label" for="confHostSelect">Host Educator (HrEmployee) <span class="req-star">*</span></label>
+                          <span class="field-hint">Educator hosting conferences (atomic conflict check applied).</span>
+                          <select id="confHostSelect" class="control" required data-error="confHostError"></select>
+                          <div id="confHostError" class="error-msg"><span role="img" aria-label="Error">!</span> Select a host educator.</div>
+                        </div>
+                        <div class="field">
+                          <label class="field-label" for="confSectionSelect">Target Course Section (EduCourseSection) <span class="req-star">*</span></label>
+                          <span class="field-hint">Determines eligible households and interpreter demand.</span>
+                          <select id="confSectionSelect" class="control" required data-error="confSectionError"></select>
+                          <div id="confSectionError" class="error-msg"><span role="img" aria-label="Error">!</span> Select a course section.</div>
+                        </div>
+                      </div>
+
+                      <div class="form-grid-3">
+                        <div class="field">
+                          <label class="field-label" for="confDate">Conference Date <span class="req-star">*</span></label>
+                          <span class="field-hint">Target calendar day for slots.</span>
+                          <input type="date" id="confDate" class="control tabular" required value="2026-05-14" data-error="confDateError">
+                          <div id="confDateError" class="error-msg"><span role="img" aria-label="Error">!</span> Choose a valid conference date.</div>
+                        </div>
+                        <div class="field">
+                          <label class="field-label" for="confStartTime">Window Start <span class="req-star">*</span></label>
+                          <span class="field-hint">First slot start time (local).</span>
+                          <input type="time" id="confStartTime" class="control tabular" required value="16:00" data-error="confStartError">
+                          <div id="confStartError" class="error-msg"><span role="img" aria-label="Error">!</span> Choose a start time.</div>
+                        </div>
+                        <div class="field" id="confEndTimeField">
+                          <label class="field-label" for="confEndTime">Window End <span class="req-star">*</span></label>
+                          <span class="field-hint">Must be after start time.</span>
+                          <input type="time" id="confEndTime" class="control tabular" required value="17:15" data-error="confEndError">
+                          <div id="confEndError" class="error-msg"><span role="img" aria-label="Error">!</span> End time must be later than start time.</div>
+                        </div>
+                      </div>
+
+                      <div class="form-grid-2">
+                        <div class="field">
+                          <label class="field-label" for="confDurationSelect">Slot Duration</label>
+                          <span class="field-hint">Length of each parent-teacher meeting.</span>
+                          <select id="confDurationSelect" class="control tabular">
+                            <option value="10">10 minutes</option>
+                            <option value="15" selected>15 minutes (Standard)</option>
+                            <option value="20">20 minutes</option>
+                            <option value="30">30 minutes</option>
+                          </select>
+                        </div>
+                        <div class="field">
+                          <label class="field-label" for="confBufferSelect">Break / Interpreter Buffer</label>
+                          <span class="field-hint">Buffer between consecutive sessions.</span>
+                          <select id="confBufferSelect" class="control tabular">
+                            <option value="0">0 minutes (Back-to-back)</option>
+                            <option value="5" selected>5 minutes (Recommended for Interpreter Handoff)</option>
+                            <option value="10">10 minutes</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="panel" aria-labelledby="confBatch2Heading">
+                    <div class="panel-head">
+                      <div class="panel-title-wrap">
+                        <span class="step-badge">2</span>
+                        <div>
+                          <h2 class="panel-title" id="confBatch2Heading">Meeting Mode, Location &amp; Interpreter Coordination</h2>
+                          <div class="panel-sub">Supports In-Person, Video Link, and Masked Phone conferences with multilingual interpreter support.</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="panel-body">
+                      <div class="field">
+                        <span class="field-label">Meeting Mode</span>
+                        <div class="choice-grid cols-3" role="group" aria-label="Conference meeting mode">
+                          <button type="button" class="choice-card active" data-conf-mode="IN_PERSON">
+                            <span class="choice-title"><i class="fas fa-chalkboard-user" aria-hidden="true"></i> In Person</span>
+                            <span class="choice-sub">Classroom or campus room</span>
+                          </button>
+                          <button type="button" class="choice-card" data-conf-mode="VIDEO_LINK">
+                            <span class="choice-title"><i class="fas fa-video" aria-hidden="true"></i> Video Link</span>
+                            <span class="choice-sub">Rapider Meet video room</span>
+                          </button>
+                          <button type="button" class="choice-card" data-conf-mode="PHONE">
+                            <span class="choice-title"><i class="fas fa-phone-alt" aria-hidden="true"></i> Masked Phone</span>
+                            <span class="choice-sub">Educator relay callback</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="field">
+                        <label class="field-label" for="confLocation">Location / Room or Video Room <span class="req-star">*</span></label>
+                        <span class="field-hint">Shown on booked confirmation notices and translated reminders.</span>
+                        <input type="text" id="confLocation" class="control" required minlength="2" value="Room 204" data-error="confLocationError">
+                        <div id="confLocationError" class="error-msg"><span role="img" aria-label="Error">!</span> Enter a room or meeting location.</div>
+                      </div>
+
+                      <div class="form-grid-2">
+                        <label class="toggle-check" style="padding:10px 12px;border-radius:9px;border:1px solid var(--border);background:var(--subtle);">
+                          <input type="checkbox" id="confInterpreterEligible" checked>
+                          <span>
+                            <strong>On-Demand Interpreter Eligible</strong>
+                            <span style="display:block;font-size:11.5px;color:var(--muted);">Lets guardians request Spanish, Mandarin, Vietnamese, or Arabic interpreters upon booking.</span>
+                          </span>
+                        </label>
+                        <label class="toggle-check" style="padding:10px 12px;border-radius:9px;border:1px solid var(--border);background:var(--subtle);">
+                          <input type="checkbox" id="confSkipConflicts" checked>
+                          <span>
+                            <strong>Skip Conflicting Existing Slots</strong>
+                            <span style="display:block;font-size:11.5px;color:var(--muted);">Protects already booked or published host times on the selected date.</span>
+                          </span>
+                        </label>
+                      </div>
+                    </div>
+                  </section>
+
+                  <section class="panel" aria-labelledby="confBatch3Heading">
+                    <div class="panel-head">
+                      <div class="panel-title-wrap">
+                        <span class="step-badge">3</span>
+                        <div>
+                          <h2 class="panel-title" id="confBatch3Heading">Generated Time-Slot Preview (Click to Exclude / Include Breaks)</h2>
+                          <div class="panel-sub">Review exact generated slots before publishing as <code>AVAILABLE</code> in <code>EduConferenceSlot</code>.</div>
+                        </div>
+                      </div>
+                      <span class="tag tag-info tabular" id="confPreviewSummaryTag">16:00–17:15</span>
+                    </div>
+                    <div class="panel-body">
+                      <div class="slot-preview-grid" id="confGeneratedPreviewGrid"></div>
+                    </div>
+                  </section>
+
+                  <div class="composer-footer">
+                    <div class="footer-meta">
+                      <i class="fas fa-lock" style="color:var(--ok);" aria-hidden="true"></i>
+                      <span>Optimistic <code>version: 1</code> initialized per slot · Custody exclusions enforced.</span>
+                    </div>
+                    <div class="footer-actions">
+                      <button type="button" class="btn" id="btnCancelConfBatch">Cancel</button>
+                      <button type="submit" class="btn primary" id="btnSubmitConfBatch" style="color: #ffffff !important;">
+                        <i class="fas fa-calendar-check" aria-hidden="true"></i><span id="btnSubmitConfBatchText">Generate &amp; Publish Open Slots (4)</span>
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- SUB-MODE B: Single-Slot Edit & Atomic Booking -->
+                <form id="conferenceSingleForm" novalidate class="composer-col" style="display:none;">
+                  <section class="panel" aria-labelledby="confSingleHeading">
+                    <div class="panel-head">
+                      <div class="panel-title-wrap">
+                        <span class="step-badge">1</span>
+                        <div>
+                          <h2 class="panel-title" id="confSingleHeading">Single Conference Slot Editor &amp; Atomic Booking</h2>
+                          <div class="panel-sub">Assign custodial guardians, confirm interpreter language, and persist with <code>expectedVersion</code> locking.</div>
+                        </div>
+                      </div>
+                      <span class="tag tag-ok mono tabular" id="singleSlotVersionTag">v1 · AVAILABLE</span>
+                    </div>
+                    <div class="panel-body">
+                      <div class="form-grid-3">
+                        <div class="field">
+                          <label class="field-label" for="singleSlotCode">Slot Code <span class="req-star">*</span></label>
+                          <span class="field-hint">Business slot identifier.</span>
+                          <input type="text" id="singleSlotCode" class="control mono" required placeholder="CONF-THU-1700" data-error="singleCodeError">
+                          <div id="singleCodeError" class="error-msg"><span role="img" aria-label="Error">!</span> Enter a slot code.</div>
+                        </div>
+                        <div class="field">
+                          <label class="field-label" for="singleSlotStatus">Slot Status</label>
+                          <span class="field-hint">Lifecycle status for this slot.</span>
+                          <select id="singleSlotStatus" class="control">
+                            <option value="AVAILABLE">AVAILABLE</option>
+                            <option value="BOOKED">BOOKED</option>
+                            <option value="COMPLETED">COMPLETED</option>
+                            <option value="CANCELLED">CANCELLED</option>
+                          </select>
+                        </div>
+                        <div class="field">
+                          <label class="field-label" for="singleSlotMode">Meeting Mode</label>
+                          <span class="field-hint">In-person, video, or masked phone.</span>
+                          <select id="singleSlotMode" class="control">
+                            <option value="IN_PERSON">IN_PERSON</option>
+                            <option value="VIDEO_LINK">VIDEO_LINK</option>
+                            <option value="PHONE">PHONE</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div class="form-grid-2">
+                        <div class="field">
+                          <label class="field-label" for="singleSlotHostSelect">Host Educator</label>
+                          <select id="singleSlotHostSelect" class="control"></select>
+                        </div>
+                        <div class="field">
+                          <label class="field-label" for="singleSlotSectionSelect">Course Section</label>
+                          <select id="singleSlotSectionSelect" class="control"></select>
+                        </div>
+                      </div>
+
+                      <div class="form-grid-3">
+                        <div class="field">
+                          <label class="field-label" for="singleSlotDate">Date <span class="req-star">*</span></label>
+                          <input type="date" id="singleSlotDate" class="control tabular" required data-error="singleDateError">
+                          <div id="singleDateError" class="error-msg"><span role="img" aria-label="Error">!</span> Select a date.</div>
+                        </div>
+                        <div class="field">
+                          <label class="field-label" for="singleSlotStart">Start Time <span class="req-star">*</span></label>
+                          <input type="time" id="singleSlotStart" class="control tabular" required data-error="singleStartError">
+                          <div id="singleStartError" class="error-msg"><span role="img" aria-label="Error">!</span> Select a start time.</div>
+                        </div>
+                        <div class="field">
+                          <label class="field-label" for="singleSlotEnd">End Time <span class="req-star">*</span></label>
+                          <input type="time" id="singleSlotEnd" class="control tabular" required data-error="singleEndError">
+                          <div id="singleEndError" class="error-msg"><span role="img" aria-label="Error">!</span> Select an end time.</div>
+                        </div>
+                      </div>
+
+                      <div class="field">
+                        <label class="field-label" for="singleSlotLocation">Location / Room <span class="req-star">*</span></label>
+                        <input type="text" id="singleSlotLocation" class="control" required placeholder="Room 204" data-error="singleLocError">
+                        <div id="singleLocError" class="error-msg"><span role="img" aria-label="Error">!</span> Enter a location or room.</div>
+                      </div>
+
+                      <div class="form-grid-2">
+                        <div class="field">
+                          <label class="field-label" for="singleSlotStudentSelect">Booked Student (Optional when Available)</label>
+                          <span class="field-hint">Automatically screens #161 nonContactRestriction links.</span>
+                          <select id="singleSlotStudentSelect" class="control"></select>
+                        </div>
+                        <div class="field">
+                          <label class="field-label" for="singleSlotGuardianSelect">Custodial Guardian (Verified)</label>
+                          <span class="field-hint">Non-contact restricted links are hard-excluded.</span>
+                          <select id="singleSlotGuardianSelect" class="control"></select>
+                        </div>
+                      </div>
+
+                      <div class="gov-banner danger" id="singleSlotCustodyWarning" role="status">
+                        <i class="fas fa-user-slash" style="margin-top:2px;" aria-hidden="true"></i>
+                        <div id="singleSlotCustodyWarningText">Non-custodial / non-contact guardian excluded from booking options.</div>
+                      </div>
+
+                      <div class="field">
+                        <label class="field-label" for="singleSlotInterpreter">Interpreter Language &amp; Confirmation</label>
+                        <span class="field-hint">Coordinated with Bilingual Family Liaison (Mr. David Morales).</span>
+                        <select id="singleSlotInterpreter" class="control">
+                          <option value="On-Demand Interpreter Eligible">On-Demand Interpreter Eligible</option>
+                          <option value="Spanish (es) — Confirmed">Spanish (es) — Confirmed</option>
+                          <option value="Mandarin (zh) — Confirmed">Mandarin (zh) — Confirmed</option>
+                          <option value="Vietnamese (vi) — Confirmed">Vietnamese (vi) — Confirmed</option>
+                          <option value="Arabic (ar) — Confirmed">Arabic (ar) — Confirmed</option>
+                          <option value="None Required">None Required</option>
+                        </select>
+                      </div>
+                    </div>
+                  </section>
+
+                  <div class="composer-footer">
+                    <div class="footer-meta">
+                      <i class="fas fa-shield-alt" style="color:var(--ok);" aria-hidden="true"></i>
+                      <span>Optimistic concurrency guard: <code>expectedVersion</code> incremented on save.</span>
+                    </div>
+                    <div class="footer-actions">
+                      <button type="button" class="btn" id="btnCancelConfSingle">Cancel</button>
+                      <button type="button" class="btn danger" id="btnDeleteConfSingle" style="display:none;color: #ffffff !important;">
+                        <i class="fas fa-trash-alt" aria-hidden="true"></i><span>Delete</span>
+                      </button>
+                      <button type="submit" class="btn primary" id="btnSubmitConfSingle" style="color: #ffffff !important;">
+                        <i class="fas fa-check" aria-hidden="true"></i><span>Save Slot (Atomic Version)</span>
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+
+              <!-- Mode 2 Sticky Right Rail -->
+              <aside class="rail-stack" aria-label="Conference block summary and interpreter readiness">
+                <section class="hero-preflight">
+                  <div class="hero-preflight-head">
+                    <span style="font-size:11px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:rgba(255,255,255,0.74);">Conference Block Preview</span>
+                    <span class="hero-chip" id="railConfLockChip">expectedVersion Lock</span>
+                  </div>
+                  <div>
+                    <div style="font-size:18px;font-weight:700;color:#ffffff;line-height:1.25;" id="railConfSummaryHeadline">4 × 15-min slots + 5-min buffer</div>
+                    <div style="font-size:12px;color:rgba(255,255,255,0.75);margin-top:3px;" id="railConfHostLine">Ms. Elena Rostova · 2026-05-14 · 16:00–17:15</div>
+                  </div>
+                  <div class="hero-stat-grid">
+                    <div class="hero-stat-box">
+                      <div class="hero-stat-label">Publishable Slots</div>
+                      <div class="hero-stat-val tabular" id="railConfSlotCount">4 Open</div>
+                    </div>
+                    <div class="hero-stat-box">
+                      <div class="hero-stat-label">Conflicts Skipped</div>
+                      <div class="hero-stat-val tabular" id="railConfConflictCount">0</div>
+                    </div>
+                  </div>
+                  <a href="#/slips-conferences" class="btn btn-sm" style="background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.25);color:#ffffff;">
+                    <i class="fas fa-calendar-days" aria-hidden="true"></i><span>View Full Conference Schedule</span>
+                  </a>
+                </section>
+
+                <section class="rail-card">
+                  <div class="rail-head">
+                    <h3 class="rail-title"><i class="fas fa-language" style="color:var(--accent);" aria-hidden="true"></i><span>Interpreter &amp; Custody Readiness</span></h3>
+                    <span class="tag tag-info" id="railConfLangCountTag">3 Languages</span>
+                  </div>
+                  <div id="railConfReadinessList" style="display:flex;flex-direction:column;gap:8px;"></div>
+                </section>
+
+                <section class="rail-card">
+                  <div class="rail-head">
+                    <h3 class="rail-title"><i class="fas fa-clock" style="color:var(--accent);" aria-hidden="true"></i><span>Existing Host Slots</span></h3>
+                    <span class="tag tag-neutral tabular" id="railExistingSlotsCount">0 Slots</span>
+                  </div>
+                  <div class="timeline-mini-list" id="railExistingSlotsList"></div>
+                </section>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Native Ask Rapider Dialog -->
+  <dialog id="askRapiderDialog" class="rapider-dialog" closedby="any" aria-labelledby="askRapiderDlgTitle">
+    <div class="dlg-head">
+      <h1 class="dlg-title" id="askRapiderDlgTitle"><i class="fas fa-wand-magic-sparkles" style="color:var(--accent);margin-right:7px;" aria-hidden="true"></i>Ask Rapider — Portfolio &amp; Conference Assistant</h1>
+      <button type="button" class="dlg-close" id="btnCloseAiDialog" aria-label="Close Ask Rapider dialog">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dlg-body">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-xs soft-accent" data-ai-prompt="Audit FERPA photo clearance and LrnSkillDefinition alignment for this portfolio submission.">FERPA &amp; Skill Audit</button>
+        <button type="button" class="btn btn-xs soft-accent" data-ai-prompt="Verify interpreter readiness, custody exclusions, and time-slot conflicts for this conference block.">Conference Interpreter Check</button>
+        <button type="button" class="btn btn-xs soft-accent" data-ai-prompt="Summarize why PORT-2026-305 is held from family publishing until cropped.">Why PORT-2026-305 is Held</button>
+      </div>
+      <div class="field">
+        <label class="field-label" for="askRapiderPromptInput">Grounded Assistant Prompt</label>
+        <span class="field-hint">Queries cite live student, skill, FERPA, and conference slot context.</span>
+        <textarea id="askRapiderPromptInput" class="control" autofocus style="min-height:76px;" placeholder="Ask about LRN standards, FERPA photo clearance, or interpreter buffer scheduling..."></textarea>
+      </div>
+      <div class="ai-response-box" id="askRapiderOutput">
+        Ready to review the current portfolio artifact or conference schedule block against #161 custody and FERPA rules.
+      </div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="btnCancelAiDialog">Close</button>
+      <button type="button" class="btn primary" id="btnSendAiPrompt" style="color: #ffffff !important;">
+        <i class="fas fa-paper-plane" aria-hidden="true"></i><span>Run Grounded Check</span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Native Confirm Delete Dialog -->
+  <dialog id="rapiderConfirmModal" class="rapider-dialog confirm-sm" aria-labelledby="confirmModalTitle">
+    <div class="dlg-head">
+      <h1 class="dlg-title" id="confirmModalTitle">Confirm Deletion</h1>
+      <button type="button" class="dlg-close" id="btnCloseConfirmDialog" aria-label="Close confirmation dialog">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dlg-body">
+      <p id="confirmModalMessage" style="margin:0;font-size:13.5px;color:var(--ink);line-height:1.5;">Are you sure you want to delete this record?</p>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" class="btn" id="rapiderConfirmCancelBtn" autofocus>Cancel</button>
+      <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Delete</button>
+    </div>
+  </dialog>
+
+  <!-- Toast Stack -->
+  <div class="toast-region" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+       * Preview Baseline Data (Aligned with sample-data.json, non-zero IDs)
+       * -------------------------------------------------------------------- */
+      var PREVIEW_EMPLOYEES = [
+        { id: 'prev-emp-401', employeeNumber: 'EMP-401', preferredName: 'Ms. Elena Rostova', firstName: 'Elena', lastName: 'Rostova', jobTitle: 'Grade 4 Lead Teacher', status: 'ACTIVE' },
+        { id: 'prev-emp-402', employeeNumber: 'EMP-402', preferredName: 'Mr. Marcus Vance', firstName: 'Marcus', lastName: 'Vance', jobTitle: 'Grade 7 STEM Robotics Teacher', status: 'ACTIVE' },
+        { id: 'prev-emp-403', employeeNumber: 'EMP-403', preferredName: 'Principal Dr. Marcus Sterling', firstName: 'Marcus', lastName: 'Sterling', jobTitle: 'Campus Principal', status: 'ACTIVE' },
+        { id: 'prev-emp-404', employeeNumber: 'EMP-404', preferredName: 'Ms. Priya Nair', firstName: 'Priya', lastName: 'Nair', jobTitle: 'Campus Counselor & Dean of Students', status: 'ACTIVE' },
+        { id: 'prev-emp-405', employeeNumber: 'EMP-405', preferredName: 'Mr. David Morales', firstName: 'David', lastName: 'Morales', jobTitle: 'Bilingual Family Liaison & Interpreter Coordinator', status: 'ACTIVE' },
+        { id: 'prev-emp-406', employeeNumber: 'EMP-406', preferredName: 'Ms. Hannah Park', firstName: 'Hannah', lastName: 'Park', jobTitle: 'Grade 4 Co-Teacher', status: 'ACTIVE' }
+      ];
+
+      var PREVIEW_SECTIONS = [
+        { id: 'prev-sec-g4hr', sectionCode: 'G4-HR-204', title: 'Grade 4 Homeroom — Rm 204', enrolledCount: 24, leadTeacherId: 'prev-emp-401', leadTeacherName: 'Ms. Elena Rostova', status: 'ACTIVE' },
+        { id: 'prev-sec-g7stem', sectionCode: 'G7-STEM-112', title: 'Grade 7 STEM Robotics — Rm 112', enrolledCount: 28, leadTeacherId: 'prev-emp-402', leadTeacherName: 'Mr. Marcus Vance', status: 'ACTIVE' },
+        { id: 'prev-sec-g4sci', sectionCode: 'G4-SCI-206', title: 'Grade 4 Earth Science Lab — Rm 206', enrolledCount: 24, leadTeacherId: 'prev-emp-401', leadTeacherName: 'Ms. Elena Rostova', status: 'ACTIVE' },
+        { id: 'prev-sec-g7ela', sectionCode: 'G7-ELA-118', title: 'Grade 7 Humanities & Civic Debate — Rm 118', enrolledCount: 26, leadTeacherId: 'prev-emp-406', leadTeacherName: 'Ms. Hannah Park', status: 'ACTIVE' }
+      ];
+
+      var PREVIEW_STUDENTS = [
+        { id: 'prev-stu-401', studentNumber: 'STU-2026-401', fullName: 'Sofia Rivera', gradeLevelOrYear: 'Grade 4', ferpaDirectoryOptOut: false, custodyAlertFlag: true, primarySectionName: 'Grade 4 Homeroom — Rm 204' },
+        { id: 'prev-stu-402', studentNumber: 'STU-2026-402', fullName: 'Liam Chen', gradeLevelOrYear: 'Grade 4', ferpaDirectoryOptOut: false, custodyAlertFlag: false, primarySectionName: 'Grade 4 Homeroom — Rm 204' },
+        { id: 'prev-stu-701', studentNumber: 'STU-2026-701', fullName: 'Amira Al-Mansoor', gradeLevelOrYear: 'Grade 7', ferpaDirectoryOptOut: false, custodyAlertFlag: false, primarySectionName: 'Grade 7 STEM Robotics — Rm 112' },
+        { id: 'prev-stu-403', studentNumber: 'STU-2026-403', fullName: 'Noah Kowalski', gradeLevelOrYear: 'Grade 4', ferpaDirectoryOptOut: false, custodyAlertFlag: false, primarySectionName: 'Grade 4 Homeroom — Rm 204' },
+        { id: 'prev-stu-702', studentNumber: 'STU-2026-702', fullName: 'Jayden Brooks', gradeLevelOrYear: 'Grade 7', ferpaDirectoryOptOut: false, custodyAlertFlag: false, primarySectionName: 'Grade 7 STEM Robotics — Rm 112' },
+        { id: 'prev-stu-404', studentNumber: 'STU-2026-404', fullName: 'Maya Lin-ata', gradeLevelOrYear: 'Grade 4', ferpaDirectoryOptOut: false, custodyAlertFlag: false, primarySectionName: 'Grade 4 Homeroom — Rm 204' },
+        { id: 'prev-stu-703', studentNumber: 'STU-2026-703', fullName: 'Mateo Delgado', gradeLevelOrYear: 'Grade 7', ferpaDirectoryOptOut: true, custodyAlertFlag: false, primarySectionName: 'Grade 7 STEM Robotics — Rm 112' }
+      ];
+
+      var PREVIEW_ENROLLMENTS = [
+        { id: 'prev-enr-1', studentId: 'prev-stu-401', sectionId: 'prev-sec-g4hr', status: 'ENROLLED' },
+        { id: 'prev-enr-2', studentId: 'prev-stu-402', sectionId: 'prev-sec-g4hr', status: 'ENROLLED' },
+        { id: 'prev-enr-3', studentId: 'prev-stu-403', sectionId: 'prev-sec-g4hr', status: 'ENROLLED' },
+        { id: 'prev-enr-4', studentId: 'prev-stu-404', sectionId: 'prev-sec-g4hr', status: 'ENROLLED' },
+        { id: 'prev-enr-5', studentId: 'prev-stu-401', sectionId: 'prev-sec-g4sci', status: 'ENROLLED' },
+        { id: 'prev-enr-6', studentId: 'prev-stu-701', sectionId: 'prev-sec-g7stem', status: 'ENROLLED' },
+        { id: 'prev-enr-7', studentId: 'prev-stu-702', sectionId: 'prev-sec-g7stem', status: 'ENROLLED' },
+        { id: 'prev-enr-8', studentId: 'prev-stu-703', sectionId: 'prev-sec-g7stem', status: 'ENROLLED' }
+      ];
+
+      var PREVIEW_GUARDIANS = [
+        { id: 'prev-grd-1', studentId: 'prev-stu-401', studentName: 'Sofia Rivera', guardianName: 'Maria Elena Rivera', relationshipType: 'MOTHER', hasCustody: true, nonContactRestriction: false, portalAccessEnabled: true, preferredLanguageCode: 'es', reachabilityStatus: 'REACHABLE' },
+        { id: 'prev-grd-2', studentId: 'prev-stu-401', studentName: 'Sofia Rivera', guardianName: 'Carlos Rivera', relationshipType: 'FATHER', hasCustody: false, nonContactRestriction: true, portalAccessEnabled: false, preferredLanguageCode: 'es', reachabilityStatus: 'CUSTODY_BLOCKED' },
+        { id: 'prev-grd-3', studentId: 'prev-stu-402', studentName: 'Liam Chen', guardianName: 'Wei Chen', relationshipType: 'FATHER', hasCustody: true, nonContactRestriction: false, portalAccessEnabled: true, preferredLanguageCode: 'zh', reachabilityStatus: 'REACHABLE' },
+        { id: 'prev-grd-4', studentId: 'prev-stu-701', studentName: 'Amira Al-Mansoor', guardianName: 'Nadia Al-Mansoor', relationshipType: 'MOTHER', hasCustody: true, nonContactRestriction: false, portalAccessEnabled: true, preferredLanguageCode: 'ar', reachabilityStatus: 'REACHABLE' },
+        { id: 'prev-grd-5', studentId: 'prev-stu-403', studentName: 'Noah Kowalski', guardianName: 'Hannah Kowalski', relationshipType: 'MOTHER', hasCustody: true, nonContactRestriction: false, portalAccessEnabled: true, preferredLanguageCode: 'en', reachabilityStatus: 'REACHABLE' },
+        { id: 'prev-grd-6', studentId: 'prev-stu-702', studentName: 'Jayden Brooks', guardianName: 'Derek Brooks', relationshipType: 'FATHER', hasCustody: true, nonContactRestriction: false, portalAccessEnabled: true, preferredLanguageCode: 'en', reachabilityStatus: 'REACHABLE' },
+        { id: 'prev-grd-7', studentId: 'prev-stu-404', studentName: 'Maya Lin-ata', guardianName: 'Linh Nguyen', relationshipType: 'MOTHER', hasCustody: true, nonContactRestriction: false, portalAccessEnabled: true, preferredLanguageCode: 'vi', reachabilityStatus: 'REACHABLE' },
+        { id: 'prev-grd-8', studentId: 'prev-stu-703', studentName: 'Mateo Delgado', guardianName: 'Rosa Delgado', relationshipType: 'MOTHER', hasCustody: true, nonContactRestriction: false, portalAccessEnabled: false, preferredLanguageCode: 'es', reachabilityStatus: 'UNREACHED_BOUNCED' }
+      ];
+
+      var PREVIEW_SKILLS = [
+        { id: 'prev-skl-1', code: 'NGSS-4-ESS2-1', label: 'NGSS 4-ESS2-1 Earth Systems & Scientific Inquiry', description: 'Observe, measure, and explain physical weathering and watershed filtration systems.', category: 'SCIENCE', localeLabels: { es: 'Indagacion Cientifica', zh: '科学探究', vi: 'Tim hieu khoa hoc' } },
+        { id: 'prev-skl-2', code: 'CCSS-MATH-4-NF-A1', label: 'CCSS.MATH.4.NF.A.1 Equivalent Fractions', description: 'Recognize and generate equivalent fractions using visual area and number line models.', category: 'MATHEMATICS', localeLabels: { es: 'Fracciones Equivalentes', zh: '等值分数' } },
+        { id: 'prev-skl-3', code: 'CSTA-2-AP-12', label: 'CSTA 2-AP-12 Control Structures & Engineering Design', description: 'Design and iteratively test programs combining nested conditionals, sensor loops, and PID tuning.', category: 'COMPUTER_SCIENCE', localeLabels: { ar: 'هندسة التحكم والروبوتات', es: 'Diseno de Ingenieria' } },
+        { id: 'prev-skl-4', code: 'CCSS-ELA-W4-1', label: 'CCSS.ELA-LITERACY.W.4.1 Opinion Writing & Oral Fluency', description: 'Write opinion pieces supporting a point of view with organized reasons, evidence, and expressive delivery.', category: 'LITERACY', localeLabels: { es: 'Escritura Persuasiva' } },
+        { id: 'prev-skl-5', code: 'NGSS-MS-ETS1-4', label: 'NGSS MS-ETS1-4 Iterative Testing & Structural Analysis', description: 'Develop structural models to generate load-bearing data for iterative design optimization.', category: 'ENGINEERING', localeLabels: { es: 'Pruebas Iterativas' } },
+        { id: 'prev-skl-6', code: 'SEL-REL-01', label: 'SEL: Relationship Skills & Lab Collaboration', description: 'Communicate constructively, listen actively, and collaborate safely in team lab settings.', category: 'SEL_PBIS', localeLabels: { es: 'Trabajo en Equipo', vi: 'Hop tac nhom' } }
+      ];
+
+      var PREVIEW_ARTIFACTS = [
+        { id: 'prev-art-301', artifactCode: 'PORT-2026-301', studentId: 'prev-stu-401', studentName: 'Sofia Rivera', sectionId: 'prev-sec-g4hr', sectionName: 'Grade 4 Homeroom — Rm 204', title: 'Watershed Filtration Lab Model & pH Data Chart', mediaType: 'IMAGE', driveFileId: 'drive://edu-portfolios/2026/sofia-watershed-lab.jpg', skillIds: ['prev-skl-1'], skillTags: 'NGSS 4-ESS2-1 Earth Systems, Scientific Inquiry', studentReflection: 'We tested gravel, sand, and activated charcoal layers. Our charcoal filter reduced turbidity from 85 NTU to 12 NTU!', teacherFeedback: 'Exemplary data table and clear hypothesis testing, Sofia! Ready to share at Thursday parent conferences.', moderationStage: 'PUBLISHED_TO_FAMILY', ferpaCleared: true, ferpaWarningNote: 'Single student work — Custodial Guardian (Maria Rivera) verified', familyReactionCount: 3, moderatedByEmployeeId: 'prev-emp-401', status: 'PUBLISHED_TO_FAMILY', version: 2 },
+        { id: 'prev-art-302', artifactCode: 'PORT-2026-302', studentId: 'prev-stu-402', studentName: 'Liam Chen', sectionId: 'prev-sec-g4hr', sectionName: 'Grade 4 Homeroom — Rm 204', title: 'Visual Fractions & Equivalent Denominators Explainer', mediaType: 'VIDEO', driveFileId: 'drive://edu-portfolios/2026/liam-fractions-explainer.mp4', skillIds: ['prev-skl-2'], skillTags: 'CCSS.MATH.4.NF.A.1 Equivalent Fractions, Mathematical Communication', studentReflection: 'I recorded a 90-second screencast showing why 3/4 equals 9/12 using fraction bar models.', teacherFeedback: 'Pending final teacher review before publishing to family feed.', moderationStage: 'SUBMITTED_FOR_REVIEW', ferpaCleared: true, ferpaWarningNote: 'FERPA Cleared — No other students visible in video', familyReactionCount: 0, moderatedByEmployeeId: 'prev-emp-401', status: 'SUBMITTED_FOR_REVIEW', version: 1 },
+        { id: 'prev-art-303', artifactCode: 'PORT-2026-303', studentId: 'prev-stu-701', studentName: 'Amira Al-Mansoor', sectionId: 'prev-sec-g7stem', sectionName: 'Grade 7 STEM Robotics — Rm 112', title: 'Autonomous Line-Follower PID Sensor Code & Demo', mediaType: 'VIDEO', driveFileId: 'drive://edu-portfolios/2026/amira-robotics-pid.mp4', skillIds: ['prev-skl-3'], skillTags: 'CSTA 2-AP-12 Control Structures, Engineering Design', studentReflection: 'Our robot overshot sharp corners until we tuned the proportional sensor gain from 1.8 to 1.2.', teacherFeedback: 'Outstanding root-cause debugging and engineering reflection!', moderationStage: 'PUBLISHED_TO_FAMILY', ferpaCleared: true, ferpaWarningNote: 'FERPA Cleared — Custodial household verified', familyReactionCount: 4, moderatedByEmployeeId: 'prev-emp-402', status: 'PUBLISHED_TO_FAMILY', version: 2 },
+        { id: 'prev-art-304', artifactCode: 'PORT-2026-304', studentId: 'prev-stu-403', studentName: 'Noah Kowalski', sectionId: 'prev-sec-g4hr', sectionName: 'Grade 4 Homeroom — Rm 204', title: 'Persuasive Essay Audio Reading: Protecting Local Pollinators', mediaType: 'AUDIO', driveFileId: 'drive://edu-portfolios/2026/noah-pollinators-audio.m4a', skillIds: ['prev-skl-4'], skillTags: 'CCSS.ELA-LITERACY.W.4.1 Opinion Writing, Oral Fluency', studentReflection: 'I practiced reading my three evidence paragraphs aloud with expression.', teacherFeedback: 'Great hook and vocal pacing! Please add your concluding call-to-action sentence and resubmit.', moderationStage: 'NEEDS_REVISION', ferpaCleared: true, ferpaWarningNote: 'Audio only — FERPA directory opt-out check passed', familyReactionCount: 0, moderatedByEmployeeId: 'prev-emp-401', status: 'NEEDS_REVISION', version: 1 },
+        { id: 'prev-art-305', artifactCode: 'PORT-2026-305', studentId: 'prev-stu-702', studentName: 'Jayden Brooks', sectionId: 'prev-sec-g7stem', sectionName: 'Grade 7 STEM Robotics — Rm 112', title: 'Group Bridge Truss Stress-Test Photo & Lab Journal', mediaType: 'IMAGE', driveFileId: 'drive://edu-portfolios/2026/jayden-bridge-truss.jpg', skillIds: ['prev-skl-5'], skillTags: 'NGSS MS-ETS1-4 Iterative Testing, Structural Load Analysis', studentReflection: 'Our balsa wood Pratt truss held 14.5 kg before buckling at the center joint.', teacherFeedback: 'HOLD: Background photo includes Mateo Delgado (#161 ferpaDirectoryOptOut = true). Crop to bridge structure before publishing.', moderationStage: 'SUBMITTED_FOR_REVIEW', ferpaCleared: false, ferpaWarningNote: 'FERPA PHOTO HOLD: Tagged peer Mateo Delgado has Directory Opt-Out active', taggedPeerIds: ['prev-stu-703'], familyReactionCount: 0, moderatedByEmployeeId: 'prev-emp-402', status: 'SUBMITTED_FOR_REVIEW', version: 1 },
+        { id: 'prev-art-306', artifactCode: 'PORT-2026-306', studentId: 'prev-stu-404', studentName: 'Maya Lin-ata', sectionId: 'prev-sec-g4hr', sectionName: 'Grade 4 Homeroom — Rm 204', title: 'California Missions Historical Primary Source Journal', mediaType: 'JOURNAL_TEXT', driveFileId: 'drive://edu-portfolios/2026/maya-history-journal.pdf', skillIds: ['prev-skl-4'], skillTags: 'HSS-4.2 Historical Inquiry, Primary Source Analysis', studentReflection: 'Drafting my comparison of daily agricultural tools and irrigation systems.', teacherFeedback: 'Student is still drafting paragraph 2.', moderationStage: 'DRAFT', ferpaCleared: true, ferpaWarningNote: 'FERPA Cleared', familyReactionCount: 0, moderatedByEmployeeId: 'prev-emp-406', status: 'DRAFT', version: 1 }
+      ];
+
+      var PREVIEW_SLOTS = [
+        { id: 'prev-slot-thu-1540', slotCode: 'CONF-THU-1540', sectionId: 'prev-sec-g4hr', sectionName: 'Grade 4 Homeroom — Rm 204', hostEmployeeId: 'prev-emp-401', hostTeacherName: 'Ms. Elena Rostova', startAt: '2026-05-14T15:40:00Z', endAt: '2026-05-14T15:55:00Z', meetingMode: 'VIDEO_LINK', locationOrRoom: 'Rapider Meet Video Room', bookedStudentId: 'prev-stu-404', bookedStudentName: 'Maya Lin-ata', bookedGuardianLinkId: 'prev-grd-7', bookedGuardianName: 'Linh Nguyen', interpreterLanguageCode: 'Vietnamese (vi) — Completed', status: 'COMPLETED', version: 3 },
+        { id: 'prev-slot-thu-1600', slotCode: 'CONF-THU-1600', sectionId: 'prev-sec-g4hr', sectionName: 'Grade 4 Homeroom — Rm 204', hostEmployeeId: 'prev-emp-401', hostTeacherName: 'Ms. Elena Rostova', startAt: '2026-05-14T16:00:00Z', endAt: '2026-05-14T16:15:00Z', meetingMode: 'IN_PERSON', locationOrRoom: 'Room 204', bookedStudentId: 'prev-stu-401', bookedStudentName: 'Sofia Rivera', bookedGuardianLinkId: 'prev-grd-1', bookedGuardianName: 'Maria Rivera', interpreterLanguageCode: 'Spanish (es) — Confirmed', status: 'BOOKED', version: 2 },
+        { id: 'prev-slot-thu-1620', slotCode: 'CONF-THU-1620', sectionId: 'prev-sec-g4hr', sectionName: 'Grade 4 Homeroom — Rm 204', hostEmployeeId: 'prev-emp-401', hostTeacherName: 'Ms. Elena Rostova', startAt: '2026-05-14T16:20:00Z', endAt: '2026-05-14T16:35:00Z', meetingMode: 'VIDEO_LINK', locationOrRoom: 'Rapider Meet Video Room', bookedStudentId: 'prev-stu-402', bookedStudentName: 'Liam Chen', bookedGuardianLinkId: 'prev-grd-3', bookedGuardianName: 'Wei Chen', interpreterLanguageCode: 'Mandarin (zh) — Confirmed', status: 'BOOKED', version: 2 },
+        { id: 'prev-slot-thu-1640', slotCode: 'CONF-THU-1640', sectionId: 'prev-sec-g4hr', sectionName: 'Grade 4 Homeroom — Rm 204', hostEmployeeId: 'prev-emp-401', hostTeacherName: 'Ms. Elena Rostova', startAt: '2026-05-14T16:40:00Z', endAt: '2026-05-14T16:55:00Z', meetingMode: 'IN_PERSON', locationOrRoom: 'Room 204', bookedStudentId: 'prev-stu-403', bookedStudentName: 'Noah Kowalski', bookedGuardianLinkId: 'prev-grd-5', bookedGuardianName: 'Hannah Kowalski', interpreterLanguageCode: 'None Required', status: 'BOOKED', version: 2 },
+        { id: 'prev-slot-thu-1700', slotCode: 'CONF-THU-1700', sectionId: 'prev-sec-g4hr', sectionName: 'Grade 4 Homeroom — Rm 204', hostEmployeeId: 'prev-emp-401', hostTeacherName: 'Ms. Elena Rostova', startAt: '2026-05-14T17:00:00Z', endAt: '2026-05-14T17:15:00Z', meetingMode: 'IN_PERSON', locationOrRoom: 'Room 204', bookedStudentId: '', bookedStudentName: 'Open Slot — Available', bookedGuardianLinkId: '', bookedGuardianName: '', interpreterLanguageCode: 'On-Demand Interpreter Eligible', status: 'AVAILABLE', version: 1 },
+        { id: 'prev-slot-fri-1600', slotCode: 'CONF-FRI-1600', sectionId: 'prev-sec-g7stem', sectionName: 'Grade 7 STEM Robotics — Rm 112', hostEmployeeId: 'prev-emp-402', hostTeacherName: 'Mr. Marcus Vance', startAt: '2026-05-15T16:00:00Z', endAt: '2026-05-15T16:15:00Z', meetingMode: 'IN_PERSON', locationOrRoom: 'Room 112', bookedStudentId: '', bookedStudentName: 'Open Slot — Available', bookedGuardianLinkId: '', bookedGuardianName: '', interpreterLanguageCode: 'On-Demand Interpreter Eligible', status: 'AVAILABLE', version: 1 }
+      ];
+
+      /* --------------------------------------------------------------------
+       * Application State
+       * -------------------------------------------------------------------- */
+      var state = {
+        mode: 'PORTFOLIO',          // 'PORTFOLIO' | 'CONFERENCE'
+        confSubMode: 'BATCH',       // 'BATCH' | 'SINGLE'
+        editingId: null,
+        editingEntity: null,
+        editingVersion: 1,
+        employees: [],
+        sections: [],
+        students: [],
+        enrollments: [],
+        guardians: [],
+        skills: [],
+        artifacts: [],
+        slots: [],
+        mediaType: 'IMAGE',
+        moderationStage: 'SUBMITTED_FOR_REVIEW',
+        selectedSkillIds: ['prev-skl-1'],
+        taggedPeerIds: [],
+        confMode: 'IN_PERSON',
+        excludedGenKeys: new Set(),
+        confirmCallback: null
+      };
+
+      function el(id) { return document.getElementById(id); }
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function isPreviewId(id) {
+        return !id || String(id).indexOf('prev-') === 0 || String(id).indexOf('00000000-') === 0;
+      }
+
+      function getTargetRouteParamId() {
+        if (window.rapiderApi && typeof window.rapiderApi.getRouteParam === 'function') {
+          var p = window.rapiderApi.getRouteParam('id');
+          if (p) return p;
+        }
+        var hash = window.location.hash || '';
+        var match = hash.match(/#\/portfolio-conference-drawer\/([^/?#]+)/);
+        if (match && match[1]) return decodeURIComponent(match[1]);
+        return null;
+      }
+
+      function showToast(message, type) {
+        var stack = el('toastStack');
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({
+              type: type === 'ok' ? 'success' : (type === 'warn' ? 'warning' : (type || 'info')),
+              message: message
+            });
+          } catch (_) {}
+        }
+        if (!stack) return;
+        var toast = document.createElement('div');
+        toast.className = 'toast-item ' + (type || 'info');
+        toast.innerHTML = '<span>' + esc(message) + '</span><button type="button" class="toast-close-btn" aria-label="Dismiss notification">Dismiss</button>';
+        var btn = toast.querySelector('button');
+        btn.addEventListener('click', function () { toast.remove(); });
+        stack.appendChild(toast);
+        setTimeout(function () {
+          if (toast.parentNode) toast.remove();
+        }, 4800);
+      }
+
+      function clearSwrCache(entityName) {
+        if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+          try { window.rapiderApi.clearCache(entityName); } catch (_) {}
+        }
+        try {
+          var keysToRemove = [];
+          for (var i = 0; i < sessionStorage.length; i++) {
+            var k = sessionStorage.key(i);
+            if (k && (k.indexOf('swr_find_' + entityName) === 0 || k.indexOf('swr_count_' + entityName) === 0)) {
+              keysToRemove.push(k);
+            }
+          }
+          keysToRemove.forEach(function (k) { sessionStorage.removeItem(k); });
+        } catch (_) {}
+      }
+
+      function navigateRoute(route, paramId) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(paramId ? [route, paramId] : [route]);
+        } else {
+          window.location.hash = paramId ? '#/' + route + '/' + encodeURIComponent(paramId) : '#/' + route;
+        }
+      }
+
+      function closeDrawerOrReturn() {
+        if (window.rapiderApi && typeof window.rapiderApi.closePageDrawer === 'function') {
+          try {
+            window.rapiderApi.closePageDrawer();
+            return;
+          } catch (_) {}
+        }
+        if (window.parent && window.parent !== window) {
+          try {
+            window.parent.postMessage({ type: 'RAPIDER_UI_ACTION', action: { type: 'closePageDrawer' } }, '*');
+          } catch (_) {}
+        }
+        navigateRoute(state.mode === 'CONFERENCE' ? 'slips-conferences' : 'portfolio-moderation');
+      }
+
+      /* --------------------------------------------------------------------
+       * Accessible Post-Interaction Validation (validate-input-after-interaction)
+       * -------------------------------------------------------------------- */
+      function initAccessibleValidation() {
+        var linkError = function (node, shown) {
+          var errorId = node.dataset.error;
+          if (!errorId) return;
+          var ids = (node.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (id) {
+            return id && id !== errorId;
+          });
+          if (shown) ids.push(errorId);
+          if (ids.length) node.setAttribute('aria-describedby', ids.join(' '));
+          else node.removeAttribute('aria-describedby');
+        };
+
+        var announcer = document.createElement('div');
+        announcer.setAttribute('aria-live', 'polite');
+        announcer.className = 'visually-hidden';
+        document.body.appendChild(announcer);
+        var announceTimer = null;
+        var announcedField = null;
+
+        var spokenText = function (node) {
+          var copy = node.cloneNode(true);
+          copy.querySelectorAll('[aria-hidden="true"]').forEach(function (n) { n.remove(); });
+          copy.querySelectorAll('[role="img"][aria-label]').forEach(function (n) {
+            n.replaceWith(n.getAttribute('aria-label') + ': ');
+          });
+          return copy.textContent.replace(/\s+/g, ' ').trim();
+        };
+
+        var announceError = function (node) {
+          var error = document.getElementById(node.dataset.error);
+          if (!error) return;
+          var label = node.labels && node.labels[0] ? (spokenText(node.labels[0]) + ': ') : '';
+          clearTimeout(announceTimer);
+          announcer.textContent = '';
+          announcedField = node;
+          announceTimer = setTimeout(function () {
+            announcer.textContent = label + spokenText(error);
+          }, 500);
+        };
+
+        var supportsUserInvalid = false;
+        try { supportsUserInvalid = CSS.supports('selector(:user-invalid)'); } catch (_) {}
+
+        var flagged = new WeakSet();
+        var announced = new WeakSet();
+        var dirtyState = new WeakMap();
+
+        var syncControl = function (ctrl, announce, eventType) {
+          if (!ctrl || !ctrl.matches || !ctrl.matches('input.control, select.control, textarea.control')) return;
+          var isInvalid = false;
+          if (supportsUserInvalid) {
+            isInvalid = ctrl.matches(':user-invalid');
+          } else {
+            var st = dirtyState.get(ctrl) || { interacted: false, blurred: false };
+            if (eventType === 'invalid') { st.interacted = true; st.blurred = true; }
+            else if (eventType === 'input' || eventType === 'change') { st.interacted = true; }
+            else if (eventType === 'blur') { st.blurred = true; }
+            dirtyState.set(ctrl, st);
+            if (st.interacted && st.blurred) {
+              var ok = ctrl.validity.valid;
+              ctrl.classList.toggle('user-invalid-fallback', !ok);
+              ctrl.classList.toggle('user-valid-fallback', ok);
+              isInvalid = !ok;
+            }
+          }
+
+          if (isInvalid) {
+            if (announce && !announced.has(ctrl)) {
+              announceError(ctrl);
+              announced.add(ctrl);
+            }
+            ctrl.setAttribute('aria-invalid', 'true');
+            linkError(ctrl, true);
+            flagged.add(ctrl);
+          } else if (flagged.has(ctrl) || ctrl.getAttribute('aria-invalid') !== 'true') {
+            ctrl.setAttribute('aria-invalid', 'false');
+            linkError(ctrl, false);
+            flagged.delete(ctrl);
+            announced.delete(ctrl);
+            if (announcedField === ctrl) {
+              clearTimeout(announceTimer);
+              announcer.textContent = '';
+            }
+          }
+        };
+
+        document.querySelectorAll('input.control, select.control, textarea.control').forEach(function (ctrl) {
+          ctrl.setAttribute('aria-invalid', 'false');
+        });
+        document.addEventListener('blur', function (e) { syncControl(e.target, true, 'blur'); }, true);
+        document.addEventListener('input', function (e) {
+          if (e.target && e.target.hasAttribute && e.target.hasAttribute('aria-invalid')) {
+            syncControl(e.target, false, 'input');
+          }
+        });
+        document.addEventListener('change', function (e) { syncControl(e.target, true, 'change'); }, true);
+        document.addEventListener('invalid', function (e) {
+          announced.add(e.target);
+          syncControl(e.target, false, 'invalid');
+        }, true);
+        document.addEventListener('reset', function (e) {
+          setTimeout(function () {
+            if (!e.target || !e.target.elements) return;
+            Array.prototype.forEach.call(e.target.elements, function (ctrl) {
+              dirtyState.delete(ctrl);
+              ctrl.classList.remove('user-invalid-fallback', 'user-valid-fallback');
+              if (ctrl.matches && ctrl.matches('input.control, select.control, textarea.control')) {
+                ctrl.setAttribute('aria-invalid', 'false');
+                linkError(ctrl, false);
+              }
+            });
+          }, 0);
+        }, true);
+      }
+
+      /* --------------------------------------------------------------------
+       * Native Dialog Helpers (modern-web-guidance: dialog)
+       * -------------------------------------------------------------------- */
+      function initDialogs() {
+        document.querySelectorAll('dialog').forEach(function (dlg) {
+          dlg.addEventListener('close', function () {
+            dlg.returnValue = '';
+          });
+        });
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          var isOutside = function (e, dlg) {
+            var r = dlg.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          document.querySelectorAll('dialog[closedby="any"]').forEach(function (dlg) {
+            var pressedOutside = false;
+            dlg.addEventListener('pointerdown', function (e) { pressedOutside = isOutside(e, dlg); });
+            dlg.addEventListener('pointerup', function (e) {
+              if (pressedOutside && isOutside(e, dlg)) dlg.close();
+            });
+          });
+        }
+      }
+
+      function openConfirmModal(title, message, okLabel, onConfirm) {
+        el('confirmModalTitle').textContent = title || 'Confirm Deletion';
+        el('confirmModalMessage').textContent = message || 'Are you sure you want to delete this record?';
+        var okBtn = el('rapiderConfirmOkBtn');
+        okBtn.textContent = okLabel || 'Delete';
+        okBtn.style.setProperty('color', '#ffffff', 'important');
+        state.confirmCallback = onConfirm;
+        el('rapiderConfirmModal').showModal();
+      }
+
+      /* --------------------------------------------------------------------
+       * Accessible Tab Bar & Mode Switching (modern-web-guidance: tabs)
+       * -------------------------------------------------------------------- */
+      function switchDrawerMode(mode, focusTab) {
+        state.mode = mode === 'CONFERENCE' ? 'CONFERENCE' : 'PORTFOLIO';
+        var isPort = state.mode === 'PORTFOLIO';
+        var tabPort = el('tabPortfolio');
+        var tabConf = el('tabConference');
+        var panelPort = el('panelPortfolio');
+        var panelConf = el('panelConference');
+
+        tabPort.setAttribute('aria-selected', isPort ? 'true' : 'false');
+        tabConf.setAttribute('aria-selected', isPort ? 'false' : 'true');
+        tabPort.toggleAttribute('focusgroupstart', isPort);
+        tabConf.toggleAttribute('focusgroupstart', !isPort);
+
+        if (isPort) {
+          panelPort.removeAttribute('hidden');
+          panelPort.setAttribute('tabindex', '0');
+          panelConf.setAttribute('hidden', 'until-found');
+          panelConf.removeAttribute('tabindex');
+          if (focusTab) tabPort.focus();
+        } else {
+          panelConf.removeAttribute('hidden');
+          panelConf.setAttribute('tabindex', '0');
+          panelPort.setAttribute('hidden', 'until-found');
+          panelPort.removeAttribute('tabindex');
+          if (focusTab) tabConf.focus();
+        }
+
+        // Sync header, breadcrumbs, and sidebar active link
+        el('navPortfolioLink').classList.toggle('active', isPort);
+        el('navConferencesLink').classList.toggle('active', !isPort);
+        el('crumbGroupLabel').textContent = isPort ? 'Classroom' : 'Family Engagement';
+        el('crumbParentLink').textContent = isPort ? 'Student Portfolios' : 'Slips, Sign-Ups & Conferences';
+        el('crumbParentLink').setAttribute('href', isPort ? '#/portfolio-moderation' : '#/slips-conferences');
+
+        if (isPort) {
+          el('drawerPageTitle').textContent = state.editingEntity === 'EduPortfolioArtifact'
+            ? 'Moderate Student Portfolio Artifact'
+            : 'Submit or Moderate Portfolio Artifact';
+          el('drawerPageSubtitle').textContent = 'Tag multimodal student evidence to LrnSkillDefinition competencies and verify FERPA multi-student photo clearance before publishing to families.';
+        } else {
+          el('drawerPageTitle').textContent = state.confSubMode === 'SINGLE'
+            ? 'Edit & Book Parent-Teacher Conference Slot'
+            : 'Generate Conference Time-Slot Blocks';
+          el('drawerPageSubtitle').textContent = 'Publish 15-minute parent-teacher conference slots with interpreter buffers and optimistic expectedVersion concurrency locks.';
+        }
+
+        renderAll();
+      }
+
+      function initAccessibleTabsFallback() {
+        var tabs = [el('tabPortfolio'), el('tabConference')];
+        var panels = [el('panelPortfolio'), el('panelConference')];
+
+        panels.forEach(function (pnl) {
+          pnl.addEventListener('beforematch', function () {
+            switchDrawerMode(pnl.id === 'panelConference' ? 'CONFERENCE' : 'PORTFOLIO', false);
+          });
+        });
+
+        tabs.forEach(function (tab, idx) {
+          tab.addEventListener('click', function () {
+            switchDrawerMode(tab.getAttribute('data-mode'), false);
+          });
+          if (!Object.hasOwn(HTMLElement.prototype, 'focusGroup')) {
+            tab.addEventListener('keydown', function (e) {
+              var nextIdx = -1;
+              if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+              else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+              else if (e.key === 'Home') nextIdx = 0;
+              else if (e.key === 'End') nextIdx = tabs.length - 1;
+              if (nextIdx >= 0) {
+                e.preventDefault();
+                switchDrawerMode(tabs[nextIdx].getAttribute('data-mode'), true);
+              }
+            });
+          }
+        });
+      }
+
+      /* --------------------------------------------------------------------
+       * SWR Data Loading & Normalization
+       * -------------------------------------------------------------------- */
+      async function safeFindSWR(entity, fallback) {
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            var rows = await window.rapiderApi.findSWR(entity, {});
+            if (Array.isArray(rows) && rows.length > 0) {
+              return rows.filter(function (r) { return r && r.isDeleted !== true; });
+            }
+          } catch (_) {}
+        }
+        return JSON.parse(JSON.stringify(fallback));
+      }
+
+      async function loadAllContext() {
+        var results = await Promise.all([
+          safeFindSWR('HrEmployee', PREVIEW_EMPLOYEES),
+          safeFindSWR('EduCourseSection', PREVIEW_SECTIONS),
+          safeFindSWR('EduStudentProfile', PREVIEW_STUDENTS),
+          safeFindSWR('EduSectionEnrollment', PREVIEW_ENROLLMENTS),
+          safeFindSWR('EduGuardianLink', PREVIEW_GUARDIANS),
+          safeFindSWR('LrnSkillDefinition', PREVIEW_SKILLS),
+          safeFindSWR('EduPortfolioArtifact', PREVIEW_ARTIFACTS),
+          safeFindSWR('EduConferenceSlot', PREVIEW_SLOTS)
+        ]);
+
+        state.employees = results[0];
+        state.sections = results[1];
+        state.students = results[2];
+        state.enrollments = results[3];
+        state.guardians = results[4];
+        state.skills = results[5];
+        state.artifacts = results[6];
+        state.slots = results[7];
+
+        populateSelectors();
+        resolveInitialRecordFromRoute();
+        renderAll();
+      }
+
+      function populateSelectors() {
+        // Record loader dropdown
+        var recSel = el('existingRecordSelect');
+        var recOpts = ['<option value="">+ New Portfolio Artifact / Conference Block</option>'];
+        if (state.artifacts.length > 0) {
+          recOpts.push('<optgroup label="Portfolio Artifacts (EduPortfolioArtifact)">');
+          state.artifacts.forEach(function (a) {
+            var holdFlag = a.ferpaCleared === false ? ' [FERPA HOLD]' : '';
+            recOpts.push('<option value="ART:' + esc(a.id) + '">' + esc((a.artifactCode || 'PORT') + ' · ' + (a.studentName || 'Student') + ' — ' + (a.title || '') + holdFlag) + '</option>');
+          });
+          recOpts.push('</optgroup>');
+        }
+        if (state.slots.length > 0) {
+          recOpts.push('<optgroup label="Conference Slots (EduConferenceSlot)">');
+          state.slots.forEach(function (s) {
+            recOpts.push('<option value="SLOT:' + esc(s.id) + '">' + esc((s.slotCode || 'CONF') + ' · ' + (s.status || 'AVAILABLE') + ' — ' + (s.bookedStudentName || 'Open Slot')) + '</option>');
+          });
+          recOpts.push('</optgroup>');
+        }
+        recSel.innerHTML = recOpts.join('');
+
+        // Students
+        var stuOpts = state.students.map(function (st) {
+          var flags = [];
+          if (st.ferpaDirectoryOptOut) flags.push('FERPA Opt-Out');
+          if (st.custodyAlertFlag) flags.push('Custody Shield');
+          var suffix = flags.length ? ' [' + flags.join(', ') + ']' : '';
+          return '<option value="' + esc(st.id) + '">' + esc(st.fullName + ' (' + (st.studentNumber || 'STU') + ')' + suffix) + '</option>';
+        }).join('');
+        el('artStudentSelect').innerHTML = stuOpts;
+        el('singleSlotStudentSelect').innerHTML = '<option value="">-- Open / Unbooked Slot --</option>' + stuOpts;
+
+        // Course Sections
+        var secOpts = state.sections.map(function (sec) {
+          return '<option value="' + esc(sec.id) + '">' + esc((sec.sectionCode ? sec.sectionCode + ' — ' : '') + (sec.title || 'Section')) + '</option>';
+        }).join('');
+        el('artSectionSelect').innerHTML = secOpts;
+        el('confSectionSelect').innerHTML = secOpts;
+        el('singleSlotSectionSelect').innerHTML = secOpts;
+
+        // Educators
+        var empOpts = state.employees.map(function (emp) {
+          var label = (emp.preferredName || (emp.firstName + ' ' + emp.lastName)) + ' — ' + (emp.jobTitle || 'Staff');
+          return '<option value="' + esc(emp.id) + '">' + esc(label) + '</option>';
+        }).join('');
+        el('artModeratorSelect').innerHTML = empOpts;
+        el('confHostSelect').innerHTML = empOpts;
+        el('singleSlotHostSelect').innerHTML = empOpts;
+
+        // Defaults for clean new forms
+        if (state.students[0]) el('artStudentSelect').value = state.students[0].id;
+        if (state.sections[0]) {
+          el('artSectionSelect').value = state.sections[0].id;
+          el('confSectionSelect').value = state.sections[0].id;
+        }
+        if (state.employees[0]) {
+          el('artModeratorSelect').value = state.employees[0].id;
+          el('confHostSelect').value = state.employees[0].id;
+        }
+        if (!el('artDriveFileId').value) {
+          el('artDriveFileId').value = 'drive://edu-portfolios/2026/sofia-watershed-lab.jpg';
+        }
+        syncSkillTagsTextFromSelection();
+      }
+
+      function resolveInitialRecordFromRoute() {
+        var paramId = getTargetRouteParamId();
+        if (!paramId) {
+          switchDrawerMode('PORTFOLIO', false);
+          return;
+        }
+        var artMatch = state.artifacts.find(function (a) { return String(a.id) === String(paramId); });
+        if (artMatch) {
+          loadArtifactIntoForm(artMatch);
+          return;
+        }
+        var slotMatch = state.slots.find(function (s) { return String(s.id) === String(paramId); });
+        if (slotMatch) {
+          loadSlotIntoForm(slotMatch);
+          return;
+        }
+        // Fallback if ID corresponds to a student profile passed from student-engagement-detail
+        var stuMatch = state.students.find(function (st) { return String(st.id) === String(paramId); });
+        if (stuMatch) {
+          el('artStudentSelect').value = stuMatch.id;
+          syncSectionForStudent(stuMatch.id);
+          switchDrawerMode('PORTFOLIO', false);
+          return;
+        }
+        switchDrawerMode('PORTFOLIO', false);
+      }
+
+      /* --------------------------------------------------------------------
+       * Portfolio Helpers, FERPA Screening & Form Loaders
+       * -------------------------------------------------------------------- */
+      function getStudentById(sid) {
+        return state.students.find(function (s) { return s.id === sid; }) || state.students[0] || {};
+      }
+
+      function getSectionById(secId) {
+        return state.sections.find(function (s) { return s.id === secId; }) || state.sections[0] || {};
+      }
+
+      function getEmployeeById(empId) {
+        return state.employees.find(function (e) { return e.id === empId; }) || state.employees[0] || {};
+      }
+
+      function syncSectionForStudent(studentId) {
+        var stu = getStudentById(studentId);
+        var enr = state.enrollments.find(function (e) { return e.studentId === studentId && e.status === 'ENROLLED'; });
+        var sec = enr ? getSectionById(enr.sectionId) : state.sections.find(function (s) { return s.title === stu.primarySectionName; });
+        if (sec && sec.id) {
+          el('artSectionSelect').value = sec.id;
+          if (sec.leadTeacherId) el('artModeratorSelect').value = sec.leadTeacherId;
+        }
+      }
+
+      function setMediaTypeChoice(mt) {
+        state.mediaType = mt || 'IMAGE';
+        document.querySelectorAll('[data-media-type]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-media-type') === state.mediaType);
+        });
+      }
+
+      function computePortfolioFerpaRisk() {
+        var primaryStu = getStudentById(el('artStudentSelect').value);
+        var isVisualMedia = state.mediaType === 'IMAGE' || state.mediaType === 'VIDEO';
+        var flaggedPeers = [];
+
+        if (isVisualMedia && primaryStu && primaryStu.ferpaDirectoryOptOut) {
+          flaggedPeers.push(primaryStu);
+        }
+        if (isVisualMedia) {
+          state.taggedPeerIds.forEach(function (pid) {
+            var peer = state.students.find(function (s) { return s.id === pid; });
+            if (peer && peer.ferpaDirectoryOptOut && !flaggedPeers.some(function (x) { return x.id === peer.id; })) {
+              flaggedPeers.push(peer);
+            }
+          });
+        }
+
+        var userCleared = el('artFerpaCleared').checked;
+        var hasOptOutInMedia = flaggedPeers.length > 0;
+        var publishBlocked = hasOptOutInMedia && !userCleared;
+        return {
+          isVisualMedia: isVisualMedia,
+          flaggedPeers: flaggedPeers,
+          hasOptOutInMedia: hasOptOutInMedia,
+          userCleared: userCleared,
+          publishBlocked: publishBlocked
+        };
+      }
+
+      function setModerationStage(stage) {
+        var target = stage || 'SUBMITTED_FOR_REVIEW';
+        var ferpa = computePortfolioFerpaRisk();
+        if (target === 'PUBLISHED_TO_FAMILY' && ferpa.publishBlocked) {
+          showToast('FERPA PHOTO HOLD: Crop/blur Mateo Delgado or verify FERPA Photo Clearance before publishing to families.', 'warn');
+          return false;
+        }
+        state.moderationStage = target;
+        el('artStageSelect').value = target;
+        renderPortfolioStageStepper();
+        renderPortfolioRightRail();
+        return true;
+      }
+
+      function syncSkillTagsTextFromSelection() {
+        var chosen = state.skills.filter(function (sk) {
+          return state.selectedSkillIds.indexOf(sk.id) !== -1;
+        });
+        el('artSkillTagsDisplay').value = chosen.map(function (sk) {
+          return sk.code + ' ' + (sk.synonyms && sk.synonyms[0] ? sk.synonyms[0] : sk.label);
+        }).join(', ');
+      }
+
+      function loadArtifactIntoForm(art) {
+        state.editingId = art.id;
+        state.editingEntity = 'EduPortfolioArtifact';
+        state.editingVersion = Number(art.version || 1);
+        el('existingRecordSelect').value = 'ART:' + art.id;
+
+        if (art.studentId) el('artStudentSelect').value = art.studentId;
+        if (art.sectionId) el('artSectionSelect').value = art.sectionId;
+        else syncSectionForStudent(art.studentId);
+        if (art.moderatedByEmployeeId) el('artModeratorSelect').value = art.moderatedByEmployeeId;
+
+        el('artTitle').value = art.title || '';
+        el('artDriveFileId').value = art.driveFileId || '';
+        el('artStudentReflection').value = art.studentReflection || '';
+        el('artTeacherFeedback').value = art.teacherFeedback || '';
+
+        setMediaTypeChoice(art.mediaType || 'IMAGE');
+        state.selectedSkillIds = Array.isArray(art.skillIds) && art.skillIds.length ? art.skillIds.slice() : [];
+        el('artSkillTagsDisplay').value = art.skillTags || '';
+
+        // Restore tagged peers (e.g. PORT-2026-305 tagging Mateo Delgado)
+        if (Array.isArray(art.taggedPeerIds)) {
+          state.taggedPeerIds = art.taggedPeerIds.slice();
+        } else if (art.ferpaCleared === false && (art.ferpaWarningNote || '').indexOf('Mateo Delgado') !== -1) {
+          var mateo = state.students.find(function (s) { return s.fullName === 'Mateo Delgado'; });
+          state.taggedPeerIds = mateo ? [mateo.id] : [];
+        } else {
+          state.taggedPeerIds = [];
+        }
+
+        el('artFerpaCleared').checked = art.ferpaCleared !== false;
+        state.moderationStage = art.moderationStage || art.status || 'SUBMITTED_FOR_REVIEW';
+        el('artStageSelect').value = state.moderationStage;
+
+        el('drawerEditModeTag').textContent = 'Editing Artifact';
+        el('drawerEditModeTag').className = 'tag tag-warn';
+        el('drawerCodeBadge').textContent = art.artifactCode || 'PORT-EDIT';
+        el('crumbRecordLabel').textContent = art.artifactCode || art.title;
+        el('btnDeletePortfolio').style.display = 'inline-flex';
+        switchDrawerMode('PORTFOLIO', false);
+      }
+
+      function resetToNewMode(targetMode) {
+        state.editingId = null;
+        state.editingEntity = null;
+        state.editingVersion = 1;
+        el('existingRecordSelect').value = '';
+        el('btnDeletePortfolio').style.display = 'none';
+        el('btnDeleteConfSingle').style.display = 'none';
+
+        if (!targetMode || targetMode === 'PORTFOLIO') {
+          el('portfolioForm').reset();
+          if (state.students[0]) {
+            el('artStudentSelect').value = state.students[0].id;
+            syncSectionForStudent(state.students[0].id);
+          }
+          el('artDriveFileId').value = 'drive://edu-portfolios/2026/new-student-artifact.jpg';
+          setMediaTypeChoice('IMAGE');
+          state.selectedSkillIds = state.skills[0] ? [state.skills[0].id] : [];
+          syncSkillTagsTextFromSelection();
+          state.taggedPeerIds = [];
+          el('artFerpaCleared').checked = true;
+          state.moderationStage = 'SUBMITTED_FOR_REVIEW';
+          el('artStageSelect').value = 'SUBMITTED_FOR_REVIEW';
+          el('drawerEditModeTag').textContent = 'New Submission';
+          el('drawerEditModeTag').className = 'tag tag-info';
+          el('drawerCodeBadge').textContent = 'PORT-NEW';
+          el('crumbRecordLabel').textContent = 'New Portfolio Artifact';
+        } else {
+          state.confSubMode = 'BATCH';
+          state.excludedGenKeys.clear();
+          el('confDate').value = '2026-05-14';
+          el('confStartTime').value = '16:00';
+          el('confEndTime').value = '17:15';
+          el('confDurationSelect').value = '15';
+          el('confBufferSelect').value = '5';
+          setConfMode('IN_PERSON');
+          el('confLocation').value = 'Room 204';
+          el('drawerEditModeTag').textContent = 'Batch Generator';
+          el('drawerEditModeTag').className = 'tag tag-info';
+          el('drawerCodeBadge').textContent = 'CONF-BLOCK';
+          el('crumbRecordLabel').textContent = 'Generate Conference Block';
+        }
+        renderAll();
+      }
+
+      /* --------------------------------------------------------------------
+       * Conference Helpers & Slot Generation
+       * -------------------------------------------------------------------- */
+      function setConfMode(mode) {
+        state.confMode = mode || 'IN_PERSON';
+        document.querySelectorAll('[data-conf-mode]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-conf-mode') === state.confMode);
+        });
+        var locInput = el('confLocation');
+        if (!locInput.value || ['Room 204', 'Room 112', 'Rapider Meet Video Room', 'Masked Classroom Relay (+14155550901)'].indexOf(locInput.value) !== -1) {
+          var sec = getSectionById(el('confSectionSelect').value);
+          var roomGuess = sec.sectionCode && sec.sectionCode.indexOf('112') !== -1 ? 'Room 112' : 'Room 204';
+          if (state.confMode === 'IN_PERSON') locInput.value = roomGuess;
+          else if (state.confMode === 'VIDEO_LINK') locInput.value = 'Rapider Meet Video Room';
+          else locInput.value = 'Masked Classroom Relay (+14155550901)';
+        }
+      }
+
+      function setConfSubMode(subMode) {
+        state.confSubMode = subMode === 'SINGLE' ? 'SINGLE' : 'BATCH';
+        var isBatch = state.confSubMode === 'BATCH';
+        el('conferenceBatchForm').style.display = isBatch ? 'flex' : 'none';
+        el('conferenceSingleForm').style.display = isBatch ? 'none' : 'flex';
+        el('btnConfSubBatch').className = isBatch ? 'btn btn-sm soft-accent' : 'btn btn-sm';
+        el('btnConfSubSingle').className = isBatch ? 'btn btn-sm' : 'btn btn-sm soft-accent';
+        if (state.mode === 'CONFERENCE') {
+          el('drawerPageTitle').textContent = isBatch
+            ? 'Generate Conference Time-Slot Blocks'
+            : 'Edit & Book Parent-Teacher Conference Slot';
+        }
+        renderConferenceRightRail();
+      }
+
+      function timeStrToMins(str) {
+        if (!str || str.indexOf(':') === -1) return 0;
+        var parts = str.split(':');
+        return Number(parts[0]) * 60 + Number(parts[1]);
+      }
+
+      function minsToTimeStr(mins) {
+        var h = Math.floor(mins / 60) % 24;
+        var m = mins % 60;
+        return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+      }
+
+      function getDayCodeFromDate(dateStr) {
+        if (!dateStr) return 'CONF';
+        var d = new Date(dateStr + 'T12:00:00Z');
+        var names = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+        return names[d.getUTCDay()] || 'DAY';
+      }
+
+      function computeGeneratedSlots() {
+        var dateStr = el('confDate').value || '2026-05-14';
+        var startMins = timeStrToMins(el('confStartTime').value || '16:00');
+        var endMins = timeStrToMins(el('confEndTime').value || '17:15');
+        var duration = Math.max(5, Number(el('confDurationSelect').value || 15));
+        var buffer = Math.max(0, Number(el('confBufferSelect').value || 5));
+        var hostId = el('confHostSelect').value;
+        var skipConflicts = el('confSkipConflicts').checked;
+
+        var dayCode = getDayCodeFromDate(dateStr);
+        var hostExisting = state.slots.filter(function (s) {
+          return s.hostEmployeeId === hostId && (s.startAt || '').slice(0, 10) === dateStr && s.status !== 'CANCELLED';
+        });
+
+        var list = [];
+        var cursor = startMins;
+        var guard = 0;
+        while (cursor + duration <= endMins && guard < 40) {
+          guard++;
+          var sTime = minsToTimeStr(cursor);
+          var eTime = minsToTimeStr(cursor + duration);
+          var startIso = dateStr + 'T' + sTime + ':00Z';
+          var endIso = dateStr + 'T' + eTime + ':00Z';
+          var key = dateStr + '_' + sTime;
+          var slotCode = 'CONF-' + dayCode + '-' + sTime.replace(':', '');
+
+          var conflictSlot = hostExisting.find(function (ex) {
+            var exS = timeStrToMins((ex.startAt || '').slice(11, 16));
+            var exE = timeStrToMins((ex.endAt || '').slice(11, 16));
+            return cursor < exE && (cursor + duration) > exS;
+          });
+
+          list.push({
+            key: key,
+            slotCode: slotCode,
+            startTime: sTime,
+            endTime: eTime,
+            startAt: startIso,
+            endAt: endIso,
+            hasConflict: Boolean(conflictSlot),
+            conflictNote: conflictSlot ? (conflictSlot.slotCode + ' (' + conflictSlot.status + ')') : '',
+            excluded: state.excludedGenKeys.has(key) || (skipConflicts && Boolean(conflictSlot))
+          });
+
+          cursor += duration + buffer;
+        }
+        return list;
+      }
+
+      function populateSingleSlotGuardians(studentId, selectedGuardianId) {
+        var gSel = el('singleSlotGuardianSelect');
+        var warnBox = el('singleSlotCustodyWarning');
+        if (!studentId) {
+          gSel.innerHTML = '<option value="">-- No Guardian Assigned --</option>';
+          warnBox.classList.remove('show');
+          return;
+        }
+        var links = state.guardians.filter(function (g) { return g.studentId === studentId; });
+        var eligible = links.filter(function (g) { return !g.nonContactRestriction && g.hasCustody; });
+        var blocked = links.filter(function (g) { return g.nonContactRestriction || !g.hasCustody; });
+
+        if (eligible.length === 0) {
+          gSel.innerHTML = '<option value="">No Eligible Custodial Guardian Found</option>';
+        } else {
+          gSel.innerHTML = eligible.map(function (g) {
+            return '<option value="' + esc(g.id) + '">' + esc(g.guardianName + ' (' + (g.preferredLanguageCode || 'en').toUpperCase() + ' · Custodial)') + '</option>';
+          }).join('');
+          if (selectedGuardianId && eligible.some(function (g) { return g.id === selectedGuardianId; })) {
+            gSel.value = selectedGuardianId;
+          }
+          // Auto-suggest interpreter language for newly assigned custodial guardian
+          var chosen = eligible.find(function (g) { return g.id === gSel.value; }) || eligible[0];
+          if (chosen && !selectedGuardianId) {
+            var langMap = {
+              es: 'Spanish (es) — Confirmed',
+              zh: 'Mandarin (zh) — Confirmed',
+              vi: 'Vietnamese (vi) — Confirmed',
+              ar: 'Arabic (ar) — Confirmed',
+              en: 'None Required'
+            };
+            el('singleSlotInterpreter').value = langMap[chosen.preferredLanguageCode] || 'On-Demand Interpreter Eligible';
+          }
+        }
+
+        if (blocked.length > 0) {
+          warnBox.classList.add('show');
+          el('singleSlotCustodyWarningText').textContent = 'CMP-021 Hard Custody Exclusion: ' +
+            blocked.map(function (b) { return b.guardianName + ' (' + (b.relationshipType || 'Restricted') + ', nonContactRestriction=true)'; }).join(', ') +
+            ' cannot book or view conferences.';
+        } else {
+          warnBox.classList.remove('show');
+        }
+      }
+
+      function loadSlotIntoForm(slot) {
+        state.editingId = slot.id;
+        state.editingEntity = 'EduConferenceSlot';
+        state.editingVersion = Number(slot.version || 1);
+        el('existingRecordSelect').value = 'SLOT:' + slot.id;
+
+        setConfSubMode('SINGLE');
+        el('singleSlotCode').value = slot.slotCode || '';
+        el('singleSlotStatus').value = slot.status || 'AVAILABLE';
+        el('singleSlotMode').value = slot.meetingMode || 'IN_PERSON';
+        if (slot.hostEmployeeId) el('singleSlotHostSelect').value = slot.hostEmployeeId;
+        if (slot.sectionId) el('singleSlotSectionSelect').value = slot.sectionId;
+        el('singleSlotDate').value = (slot.startAt || '2026-05-14T16:00:00Z').slice(0, 10);
+        el('singleSlotStart').value = (slot.startAt || '2026-05-14T16:00:00Z').slice(11, 16);
+        el('singleSlotEnd').value = (slot.endAt || '2026-05-14T16:15:00Z').slice(11, 16);
+        el('singleSlotLocation').value = slot.locationOrRoom || 'Room 204';
+        el('singleSlotStudentSelect').value = slot.bookedStudentId || '';
+        populateSingleSlotGuardians(slot.bookedStudentId || '', slot.bookedGuardianLinkId || '');
+        if (slot.interpreterLanguageCode) {
+          var interpEl = el('singleSlotInterpreter');
+          if (!Array.prototype.some.call(interpEl.options, function (o) { return o.value === slot.interpreterLanguageCode; })) {
+            var opt = document.createElement('option');
+            opt.value = slot.interpreterLanguageCode;
+            opt.textContent = slot.interpreterLanguageCode;
+            interpEl.appendChild(opt);
+          }
+          interpEl.value = slot.interpreterLanguageCode;
+        }
+
+        el('singleSlotVersionTag').textContent = 'v' + state.editingVersion + ' · ' + (slot.status || 'AVAILABLE');
+        el('drawerEditModeTag').textContent = 'Editing Slot';
+        el('drawerEditModeTag').className = 'tag tag-warn';
+        el('drawerCodeBadge').textContent = slot.slotCode || 'CONF-EDIT';
+        el('crumbRecordLabel').textContent = slot.slotCode || 'Edit Conference Slot';
+        el('btnDeleteConfSingle').style.display = 'inline-flex';
+
+        switchDrawerMode('CONFERENCE', false);
+      }
+
+      /* --------------------------------------------------------------------
+       * Rendering Functions
+       * -------------------------------------------------------------------- */
+      function renderPortfolioStageStepper() {
+        var ferpa = computePortfolioFerpaRisk();
+        document.querySelectorAll('#artStageStepper .stage-step-btn').forEach(function (btn) {
+          var v = btn.getAttribute('data-stage-val');
+          btn.classList.toggle('active', v === state.moderationStage);
+          if (v === 'PUBLISHED_TO_FAMILY') {
+            btn.classList.toggle('stage-locked', ferpa.publishBlocked);
+            btn.setAttribute('aria-disabled', ferpa.publishBlocked ? 'true' : 'false');
+            var icon = el('stagePublishLockIcon');
+            if (icon) icon.className = ferpa.publishBlocked ? 'fas fa-lock' : 'fas fa-lock-open';
+          }
+        });
+        var pubOpt = el('artStageSelect').querySelector('option[value="PUBLISHED_TO_FAMILY"]');
+        if (pubOpt) pubOpt.disabled = ferpa.publishBlocked;
+      }
+
+      function renderSkillMatrix() {
+        var grid = el('skillMatrixGrid');
+        grid.innerHTML = state.skills.map(function (sk) {
+          var selected = state.selectedSkillIds.indexOf(sk.id) !== -1;
+          var locCount = sk.localeLabels ? Object.keys(sk.localeLabels).length : 0;
+          return '<button type="button" class="skill-card' + (selected ? ' selected' : '') + '" data-toggle-skill="' + esc(sk.id) + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
+            '<div class="skill-card-top">' +
+              '<span class="skill-code mono">' + esc(sk.code) + '</span>' +
+              '<span class="tag ' + (selected ? 'tag-ok' : 'tag-neutral') + '">' + esc(sk.category || 'LRN') + (locCount ? ' · ' + locCount + ' langs' : '') + '</span>' +
+            '</div>' +
+            '<div class="skill-label">' + esc(sk.label) + '</div>' +
+            '<div class="skill-desc">' + esc(sk.description || '') + '</div>' +
+          '</button>';
+        }).join('');
+        el('selectedSkillsCountTag').textContent = state.selectedSkillIds.length + (state.selectedSkillIds.length === 1 ? ' Skill Selected' : ' Skills Selected');
+      }
+
+      function renderPortfolioFerpaGate() {
+        var primaryId = el('artStudentSelect').value;
+        var secId = el('artSectionSelect').value;
+        var sec = getSectionById(secId);
+        el('artSectionBadge').textContent = sec.sectionCode || 'EDU';
+
+        // Classmates in same grade/section for multi-student photo tagging
+        var peers = state.students.filter(function (s) {
+          if (s.id === primaryId) return false;
+          return state.enrollments.some(function (e) { return e.studentId === s.id && e.sectionId === secId; }) ||
+                 s.primarySectionName === sec.title;
+        });
+        if (peers.length === 0) peers = state.students.filter(function (s) { return s.id !== primaryId; });
+
+        var pillsHtml = peers.map(function (p) {
+          var sel = state.taggedPeerIds.indexOf(p.id) !== -1;
+          var isOptOut = Boolean(p.ferpaDirectoryOptOut);
+          return '<button type="button" class="student-photo-pill' + (sel ? ' selected' : '') + (isOptOut ? ' ferpa-flagged' : '') + '" data-toggle-art-peer="' + esc(p.id) + '" aria-pressed="' + (sel ? 'true' : 'false') + '">' +
+            (isOptOut ? '<i class="fas fa-user-lock" aria-hidden="true"></i>' : '<i class="fas fa-user-check" aria-hidden="true"></i>') +
+            '<span>' + esc(p.fullName) + (isOptOut ? ' (FERPA Opt-Out)' : '') + '</span>' +
+          '</button>';
+        }).join('');
+        el('artPeerPills').innerHTML = pillsHtml || '<span style="font-size:12px;color:var(--muted);">No additional classmates enrolled in section.</span>';
+
+        var ferpa = computePortfolioFerpaRisk();
+        el('ferpaMediaScopeTag').textContent = ferpa.isVisualMedia ? 'Photo / Video Screening Active' : 'Text / Audio Mode (Low Photo Risk)';
+        el('artFerpaHoldBanner').classList.toggle('show', ferpa.publishBlocked);
+        el('artFerpaCleanBanner').classList.toggle('show', !ferpa.publishBlocked);
+
+        if (ferpa.publishBlocked) {
+          var names = ferpa.flaggedPeers.map(function (p) { return p.fullName + ' (' + (p.studentNumber || 'STU') + ')'; }).join(', ');
+          el('artFerpaHoldText').textContent = names + ' has ferpaDirectoryOptOut = true in #161 SIS.';
+          if (state.moderationStage === 'PUBLISHED_TO_FAMILY') {
+            state.moderationStage = 'SUBMITTED_FOR_REVIEW';
+            el('artStageSelect').value = 'SUBMITTED_FOR_REVIEW';
+          }
+        } else if (ferpa.hasOptOutInMedia && ferpa.userCleared) {
+          el('artFerpaCleanText').textContent = 'FERPA Photo Clearance confirmed — restricted peer cropped/blurred prior to family publishing.';
+        } else {
+          el('artFerpaCleanText').textContent = 'FERPA directory check passed — ready for family showcase release when published.';
+        }
+
+        renderPortfolioStageStepper();
+      }
+
+      function renderPortfolioRightRail() {
+        var stu = getStudentById(el('artStudentSelect').value);
+        var sec = getSectionById(el('artSectionSelect').value);
+        var ferpa = computePortfolioFerpaRisk();
+
+        el('railArtStageChip').textContent = state.moderationStage;
+        el('railArtStudentName').textContent = stu.fullName || 'Select Student';
+        el('railArtStudentMeta').textContent = (stu.studentNumber || 'STU') + ' · ' + (sec.title || 'Course Section');
+        el('railArtFerpaState').textContent = ferpa.publishBlocked ? 'HOLD BLOCKED' : 'Cleared';
+        el('railArtSkillCount').textContent = state.selectedSkillIds.length + (state.selectedSkillIds.length === 1 ? ' Standard' : ' Standards');
+
+        if (stu.id && !isPreviewId(stu.id)) {
+          el('railArtStudentDetailLink').setAttribute('href', '#/student-engagement-detail/' + encodeURIComponent(stu.id));
+        } else {
+          el('railArtStudentDetailLink').setAttribute('href', '#/student-engagement-detail');
+        }
+
+        // Custodial visibility readout
+        var links = state.guardians.filter(function (g) { return g.studentId === stu.id; });
+        var custodyHtml = [];
+        links.forEach(function (g) {
+          if (g.nonContactRestriction) {
+            custodyHtml.push('<div class="gate-item danger"><i class="fas fa-ban" style="margin-top:2px;" aria-hidden="true"></i><div><strong>' + esc(g.guardianName) + ' (EXCLUDED):</strong> Court-ordered nonContactRestriction active. Zero portfolio visibility.</div></div>');
+          } else if (g.reachabilityStatus === 'UNREACHED_BOUNCED') {
+            custodyHtml.push('<div class="gate-item warn"><i class="fas fa-triangle-exclamation" style="margin-top:2px;" aria-hidden="true"></i><div><strong>' + esc(g.guardianName) + ' (' + esc((g.preferredLanguageCode || 'es').toUpperCase()) + '):</strong> Portal inactive / email bounced (#161 registrar outreach open).</div></div>');
+          } else {
+            custodyHtml.push('<div class="gate-item ok"><i class="fas fa-check-circle" style="margin-top:2px;" aria-hidden="true"></i><div><strong>' + esc(g.guardianName) + ' (' + esc((g.preferredLanguageCode || 'en').toUpperCase()) + '):</strong> Verified custodial link · auto-translated skill labels enabled.</div></div>');
+          }
+        });
+        if (custodyHtml.length === 0) {
+          custodyHtml.push('<div class="gate-item info"><i class="fas fa-info-circle" style="margin-top:2px;" aria-hidden="true"></i><div>No guardian links loaded for selected student.</div></div>');
+        }
+        el('railArtCustodyList').innerHTML = custodyHtml.join('');
+
+        // Live Family Feed Preview Card
+        var iconMap = {
+          IMAGE: 'fas fa-image',
+          VIDEO: 'fas fa-video',
+          AUDIO: 'fas fa-microphone',
+          DOCUMENT: 'fas fa-file-pdf',
+          JOURNAL_TEXT: 'fas fa-book-open'
+        };
+        el('railArtPreviewIcon').innerHTML = '<i class="' + (iconMap[state.mediaType] || 'fas fa-image') + '" aria-hidden="true"></i>';
+        el('railArtPreviewTitle').textContent = el('artTitle').value.trim() || 'Untitled Portfolio Artifact';
+        el('railArtPreviewDrive').textContent = el('artDriveFileId').value.trim() || 'drive://edu-portfolios/2026/...';
+        el('railArtPreviewReflection').textContent = el('artStudentReflection').value.trim() || 'Student reflection text will display cleanly here for custodial families.';
+
+        var isPublished = state.moderationStage === 'PUBLISHED_TO_FAMILY' && !ferpa.publishBlocked;
+        el('railArtPreviewVisTag').textContent = isPublished ? 'Family Live' : 'Educator Queue';
+        el('railArtPreviewVisTag').className = isPublished ? 'tag tag-ok' : 'tag tag-neutral';
+        el('railArtPreviewGateNote').innerHTML = isPublished
+          ? 'Visible in custodial family feed for <strong>' + esc(stu.fullName) + '</strong> with localized competency tags.'
+          : 'Private educator queue — hidden from guardians until stage is <strong>PUBLISHED_TO_FAMILY</strong>.';
+
+        var chosenSkills = state.skills.filter(function (sk) { return state.selectedSkillIds.indexOf(sk.id) !== -1; });
+        el('railArtPreviewSkills').innerHTML = chosenSkills.map(function (sk) {
+          return '<span class="tag">' + esc(sk.code) + '</span>';
+        }).join('') || '<span class="tag tag-neutral">No Skills Tagged</span>';
+      }
+
+      function renderConferenceBatchPreview() {
+        var slots = computeGeneratedSlots();
+        var activeSlots = slots.filter(function (s) { return !s.excluded; });
+        var conflictCount = slots.filter(function (s) { return s.hasConflict; }).length;
+
+        el('confBatchCountTag').textContent = activeSlots.length + (activeSlots.length === 1 ? ' Slot Ready' : ' Slots Ready');
+        el('confPreviewSummaryTag').textContent = (el('confStartTime').value || '16:00') + '–' + (el('confEndTime').value || '17:15');
+        el('btnSubmitConfBatchText').textContent = 'Generate & Publish Open Slots (' + activeSlots.length + ')';
+
+        if (slots.length === 0) {
+          el('confGeneratedPreviewGrid').innerHTML = '<div class="gate-item warn" style="grid-column:1 / -1;"><i class="fas fa-clock" aria-hidden="true"></i><div>No slots fit within the selected Start/End time window and duration. Extend the End Time to generate conference slots.</div></div>';
+        } else {
+          el('confGeneratedPreviewGrid').innerHTML = slots.map(function (sl) {
+            var cls = 'slot-gen-card' + (sl.excluded ? ' excluded' : '') + (sl.hasConflict ? ' conflict' : '');
+            var statusTag = sl.hasConflict
+              ? '<span class="tag tag-warn">Conflict: ' + esc(sl.conflictNote) + '</span>'
+              : (sl.excluded ? '<span class="tag tag-neutral">Skipped</span>' : '<span class="tag tag-ok">AVAILABLE</span>');
+            return '<div class="' + cls + '">' +
+              '<div class="slot-gen-left">' +
+                '<div class="slot-gen-time tabular">' + esc(sl.startTime + ' – ' + sl.endTime) + ' <span class="mono" style="font-size:11px;color:var(--muted);">(' + esc(sl.slotCode) + ')</span></div>' +
+                '<div class="slot-gen-meta">' + statusTag + '</div>' +
+              '</div>' +
+              '<button type="button" class="btn btn-xs" data-toggle-gen-slot="' + esc(sl.key) + '">' + (sl.excluded ? 'Include' : 'Skip') + '</button>' +
+            '</div>';
+          }).join('');
+        }
+
+        return { total: slots.length, publishable: activeSlots.length, conflicts: conflictCount };
+      }
+
+      function renderConferenceRightRail() {
+        var batchStats = renderConferenceBatchPreview();
+        var host = getEmployeeById(state.confSubMode === 'SINGLE' ? el('singleSlotHostSelect').value : el('confHostSelect').value);
+        var sec = getSectionById(state.confSubMode === 'SINGLE' ? el('singleSlotSectionSelect').value : el('confSectionSelect').value);
+
+        if (state.confSubMode === 'SINGLE') {
+          el('railConfLockChip').textContent = 'expectedVersion v' + state.editingVersion;
+          el('railConfSummaryHeadline').textContent = (el('singleSlotCode').value || 'CONF-SLOT') + ' · ' + (el('singleSlotStatus').value || 'AVAILABLE');
+          el('railConfHostLine').textContent = (host.preferredName || 'Educator') + ' · ' + (el('singleSlotDate').value || '') + ' · ' + (el('singleSlotStart').value || '') + '–' + (el('singleSlotEnd').value || '');
+          el('railConfSlotCount').textContent = el('singleSlotStatus').value || 'AVAILABLE';
+          el('railConfConflictCount').textContent = 'v' + state.editingVersion;
+        } else {
+          var dur = el('confDurationSelect').value || '15';
+          var buf = el('confBufferSelect').value || '5';
+          el('railConfLockChip').textContent = 'expectedVersion Lock';
+          el('railConfSummaryHeadline').textContent = batchStats.publishable + ' × ' + dur + '-min slots + ' + buf + '-min buffer';
+          el('railConfHostLine').textContent = (host.preferredName || 'Educator') + ' · ' + (el('confDate').value || '') + ' · ' + (el('confStartTime').value || '') + '–' + (el('confEndTime').value || '');
+          el('railConfSlotCount').textContent = batchStats.publishable + ' Open';
+          el('railConfConflictCount').textContent = String(batchStats.conflicts);
+        }
+
+        // Interpreter & Custody readiness for the target section
+        var enrolledStudentIds = state.enrollments.filter(function (e) { return e.sectionId === sec.id; }).map(function (e) { return e.studentId; });
+        var secGuardians = state.guardians.filter(function (g) {
+          return enrolledStudentIds.length === 0 || enrolledStudentIds.indexOf(g.studentId) !== -1;
+        });
+        var langs = [];
+        var blockedCount = 0;
+        var bouncedCount = 0;
+        secGuardians.forEach(function (g) {
+          if (g.nonContactRestriction) { blockedCount++; return; }
+          if (g.reachabilityStatus === 'UNREACHED_BOUNCED') bouncedCount++;
+          var lc = (g.preferredLanguageCode || 'en').toLowerCase();
+          if (lc !== 'en' && langs.indexOf(lc) === -1) langs.push(lc);
+        });
+
+        var langNames = { es: 'Spanish (es)', zh: 'Mandarin (zh)', vi: 'Vietnamese (vi)', ar: 'Arabic (ar)' };
+        el('railConfLangCountTag').textContent = langs.length + (langs.length === 1 ? ' Interpreter' : ' Interpreters');
+        var readinessItems = [];
+        readinessItems.push('<div class="gate-item info"><i class="fas fa-language" style="margin-top:2px;" aria-hidden="true"></i><div><strong>Section Language Demand:</strong> ' + (langs.length ? langs.map(function (c) { return langNames[c] || c; }).join(', ') : 'English Only') + ' · Coordinator: Mr. David Morales (EMP-405).</div></div>');
+        if (blockedCount > 0) {
+          readinessItems.push('<div class="gate-item danger"><i class="fas fa-user-lock" style="margin-top:2px;" aria-hidden="true"></i><div><strong>' + blockedCount + ' Custody Block(s) Enforced:</strong> Restricted non-contact links cannot book slots in ' + esc(sec.sectionCode || 'section') + '.</div></div>');
+        }
+        if (bouncedCount > 0) {
+          readinessItems.push('<div class="gate-item warn"><i class="fas fa-exclamation-triangle" style="margin-top:2px;" aria-hidden="true"></i><div><strong>' + bouncedCount + ' Unreached Household:</strong> Rosa Delgado (Mateo Delgado) needs #161 registrar outreach.</div></div>');
+        }
+        el('railConfReadinessList').innerHTML = readinessItems.join('');
+
+        // Existing host slots timeline
+        var hostSlots = state.slots.filter(function (s) { return s.hostEmployeeId === host.id; });
+        el('railExistingSlotsCount').textContent = hostSlots.length + (hostSlots.length === 1 ? ' Slot' : ' Slots');
+        el('railExistingSlotsList').innerHTML = hostSlots.map(function (sl) {
+          var badgeCls = sl.status === 'BOOKED' ? 'tag-ok' : (sl.status === 'COMPLETED' ? 'tag-info' : (sl.status === 'AVAILABLE' ? 'tag' : 'tag-neutral'));
+          var timeWindow = (sl.startAt || '').slice(11, 16) + '–' + (sl.endAt || '').slice(11, 16);
+          return '<button type="button" class="timeline-mini-row" data-pick-existing-slot="' + esc(sl.id) + '">' +
+            '<div style="min-width:0;">' +
+              '<div style="font-size:12px;font-weight:700;color:var(--ink);">' + esc(sl.slotCode + ' · ' + timeWindow) + '</div>' +
+              '<div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + esc(sl.bookedStudentName || 'Open Slot') + '</div>' +
+            '</div>' +
+            '<span class="tag ' + badgeCls + '">' + esc(sl.status) + '</span>' +
+          '</button>';
+        }).join('') || '<div style="font-size:12px;color:var(--muted);">No slots scheduled yet for this educator.</div>';
+      }
+
+      function renderAll() {
+        renderSkillMatrix();
+        renderPortfolioFerpaGate();
+        renderPortfolioRightRail();
+        renderConferenceRightRail();
+      }
+
+      /* --------------------------------------------------------------------
+       * Persistence Handlers (try ... catch ... finally + SWR invalidation)
+       * -------------------------------------------------------------------- */
+      async function persistPortfolio(forcedStage) {
+        var form = el('portfolioForm');
+        if (!form.checkValidity()) {
+          form.querySelectorAll('input.control, select.control, textarea.control').forEach(function (ctrl) {
+            ctrl.dispatchEvent(new Event('invalid', { cancelable: true }));
+          });
+          var firstInvalid = form.querySelector(':invalid');
+          if (firstInvalid) firstInvalid.focus();
+          showToast('Please complete all required portfolio artifact fields.', 'error');
+          return;
+        }
+
+        var targetStage = forcedStage || el('artStageSelect').value || state.moderationStage;
+        var ferpa = computePortfolioFerpaRisk();
+        if (targetStage === 'PUBLISHED_TO_FAMILY' && ferpa.publishBlocked) {
+          showToast('FERPA PHOTO HOLD: Crop restricted peer or confirm FERPA Photo Clearance before publishing to families.', 'warn');
+          return;
+        }
+
+        var isDraft = forcedStage === 'DRAFT';
+        var btn = isDraft ? el('btnSaveArtDraft') : el('btnSubmitPortfolio');
+        var origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving...</span>';
+
+        try {
+          var stu = getStudentById(el('artStudentSelect').value);
+          var sec = getSectionById(el('artSectionSelect').value);
+          var payload = {
+            artifactCode: state.editingEntity === 'EduPortfolioArtifact' ? el('drawerCodeBadge').textContent : ('PORT-2026-' + Math.floor(310 + Math.random() * 680)),
+            studentId: stu.id || '',
+            studentName: stu.fullName || '',
+            sectionId: sec.id || '',
+            sectionName: sec.title || '',
+            title: el('artTitle').value.trim(),
+            mediaType: state.mediaType,
+            driveFileId: el('artDriveFileId').value.trim(),
+            skillIds: state.selectedSkillIds.slice(),
+            skillTags: el('artSkillTagsDisplay').value.trim(),
+            studentReflection: el('artStudentReflection').value.trim(),
+            teacherFeedback: el('artTeacherFeedback').value.trim(),
+            moderationStage: targetStage,
+            ferpaCleared: !ferpa.publishBlocked,
+            ferpaWarningNote: ferpa.publishBlocked
+              ? 'FERPA PHOTO HOLD active'
+              : (ferpa.hasOptOutInMedia ? 'FERPA Cleared — Cropped / blurred directory opt-out peer' : 'FERPA Cleared'),
+            moderatedByEmployeeId: el('artModeratorSelect').value,
+            publishedAt: targetStage === 'PUBLISHED_TO_FAMILY' ? new Date().toISOString() : null,
+            status: targetStage,
+            version: state.editingEntity === 'EduPortfolioArtifact' ? (state.editingVersion + 1) : 1
+          };
+
+          if (window.rapiderApi) {
+            if (state.editingId && state.editingEntity === 'EduPortfolioArtifact' && !isPreviewId(state.editingId) && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('EduPortfolioArtifact', state.editingId, payload);
+              clearSwrCache('EduPortfolioArtifact');
+              if (window.rapiderApi.broadcast) window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'EduPortfolioArtifact', id: state.editingId, moderationStage: targetStage });
+            } else if (typeof window.rapiderApi.create === 'function') {
+              var created = await window.rapiderApi.create('EduPortfolioArtifact', payload);
+              clearSwrCache('EduPortfolioArtifact');
+              if (window.rapiderApi.broadcast) window.rapiderApi.broadcast('RECORD_CREATED', { entity: 'EduPortfolioArtifact', id: created && created.id });
+            }
+          }
+
+          // Optimistic local state update
+          if (state.editingId && state.editingEntity === 'EduPortfolioArtifact') {
+            state.artifacts = state.artifacts.map(function (a) {
+              return a.id === state.editingId ? Object.assign({}, a, payload) : a;
+            });
+          } else {
+            state.artifacts.unshift(Object.assign({ id: 'prev-art-' + Date.now() }, payload));
+          }
+
+          showToast(
+            targetStage === 'PUBLISHED_TO_FAMILY'
+              ? 'Portfolio artifact "' + payload.artifactCode + '" published to custodial family feed.'
+              : 'Portfolio artifact "' + payload.artifactCode + '" saved (' + targetStage + ').',
+            'ok'
+          );
+          closeDrawerOrReturn();
+        } catch (err) {
+          showToast('Failed to save portfolio artifact: ' + (err && err.message ? err.message : 'Error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      async function persistBatchConferenceSlots() {
+        var form = el('conferenceBatchForm');
+        var endInvalid = timeStrToMins(el('confEndTime').value) <= timeStrToMins(el('confStartTime').value);
+        el('confEndTimeField').classList.toggle('manual-invalid', endInvalid);
+
+        if (!form.checkValidity() || endInvalid) {
+          form.querySelectorAll('input.control, select.control').forEach(function (ctrl) {
+            ctrl.dispatchEvent(new Event('invalid', { cancelable: true }));
+          });
+          if (endInvalid) el('confEndTime').focus();
+          showToast('Enter a valid conference window where End Time is after Start Time.', 'error');
+          return;
+        }
+
+        var toCreate = computeGeneratedSlots().filter(function (s) { return !s.excluded; });
+        if (toCreate.length === 0) {
+          showToast('No publishable slots selected. Include at least one time block.', 'warn');
+          return;
+        }
+
+        var btn = el('btnSubmitConfBatch');
+        var origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Publishing ' + toCreate.length + ' slots...</span>';
+
+        try {
+          var host = getEmployeeById(el('confHostSelect').value);
+          var sec = getSectionById(el('confSectionSelect').value);
+          var loc = el('confLocation').value.trim();
+          var interpNote = el('confInterpreterEligible').checked ? 'On-Demand Interpreter Eligible' : 'None Required';
+
+          for (var i = 0; i < toCreate.length; i++) {
+            var s = toCreate[i];
+            var payload = {
+              slotCode: s.slotCode,
+              sectionId: sec.id || '',
+              sectionName: sec.title || '',
+              hostEmployeeId: host.id || '',
+              hostTeacherName: host.preferredName || (host.firstName + ' ' + host.lastName),
+              startAt: s.startAt,
+              endAt: s.endAt,
+              meetingMode: state.confMode,
+              locationOrRoom: loc,
+              bookedStudentId: '',
+              bookedStudentName: 'Open Slot — Available',
+              bookedGuardianLinkId: '',
+              bookedGuardianName: '',
+              interpreterLanguageCode: interpNote,
+              status: 'AVAILABLE',
+              version: 1
+            };
+            if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+              await window.rapiderApi.create('EduConferenceSlot', payload);
+            }
+            state.slots.push(Object.assign({ id: 'prev-slot-' + Date.now() + '-' + i }, payload));
+          }
+
+          clearSwrCache('EduConferenceSlot');
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RECORD_CREATED', { entity: 'EduConferenceSlot', count: toCreate.length });
+          }
+
+          showToast('Published ' + toCreate.length + ' conference slot(s) for ' + (host.preferredName || 'Educator') + '.', 'ok');
+          closeDrawerOrReturn();
+        } catch (err) {
+          showToast('Failed to generate conference slots: ' + (err && err.message ? err.message : 'Error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      async function persistSingleConferenceSlot() {
+        var form = el('conferenceSingleForm');
+        if (!form.checkValidity()) {
+          form.querySelectorAll('input.control, select.control').forEach(function (ctrl) {
+            ctrl.dispatchEvent(new Event('invalid', { cancelable: true }));
+          });
+          showToast('Complete all required conference slot fields.', 'error');
+          return;
+        }
+
+        var btn = el('btnSubmitConfSingle');
+        var origHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving...</span>';
+
+        try {
+          var host = getEmployeeById(el('singleSlotHostSelect').value);
+          var sec = getSectionById(el('singleSlotSectionSelect').value);
+          var stuId = el('singleSlotStudentSelect').value;
+          var stu = stuId ? getStudentById(stuId) : null;
+          var grdId = el('singleSlotGuardianSelect').value;
+          var grd = grdId ? state.guardians.find(function (g) { return g.id === grdId; }) : null;
+          var dateStr = el('singleSlotDate').value;
+
+          var payload = {
+            slotCode: el('singleSlotCode').value.trim(),
+            sectionId: sec.id || '',
+            sectionName: sec.title || '',
+            hostEmployeeId: host.id || '',
+            hostTeacherName: host.preferredName || (host.firstName + ' ' + host.lastName),
+            startAt: dateStr + 'T' + el('singleSlotStart').value + ':00Z',
+            endAt: dateStr + 'T' + el('singleSlotEnd').value + ':00Z',
+            meetingMode: el('singleSlotMode').value,
+            locationOrRoom: el('singleSlotLocation').value.trim(),
+            bookedStudentId: stu ? stu.id : '',
+            bookedStudentName: stu ? stu.fullName : 'Open Slot — Available',
+            bookedGuardianLinkId: grd ? grd.id : '',
+            bookedGuardianName: grd ? grd.guardianName : '',
+            interpreterLanguageCode: el('singleSlotInterpreter').value,
+            status: el('singleSlotStatus').value,
+            version: state.editingEntity === 'EduConferenceSlot' ? (state.editingVersion + 1) : 1
+          };
+
+          if (window.rapiderApi) {
+            if (state.editingId && state.editingEntity === 'EduConferenceSlot' && !isPreviewId(state.editingId) && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('EduConferenceSlot', state.editingId, payload);
+              clearSwrCache('EduConferenceSlot');
+              if (window.rapiderApi.broadcast) window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'EduConferenceSlot', id: state.editingId });
+            } else if (typeof window.rapiderApi.create === 'function') {
+              await window.rapiderApi.create('EduConferenceSlot', payload);
+              clearSwrCache('EduConferenceSlot');
+              if (window.rapiderApi.broadcast) window.rapiderApi.broadcast('RECORD_CREATED', { entity: 'EduConferenceSlot' });
+            }
+          }
+
+          if (state.editingId && state.editingEntity === 'EduConferenceSlot') {
+            state.slots = state.slots.map(function (s) {
+              return s.id === state.editingId ? Object.assign({}, s, payload) : s;
+            });
+          } else {
+            state.slots.push(Object.assign({ id: 'prev-slot-' + Date.now() }, payload));
+          }
+
+          showToast('Saved slot "' + payload.slotCode + '" (v' + payload.version + ').', 'ok');
+          closeDrawerOrReturn();
+        } catch (err) {
+          showToast('Failed to update conference slot: ' + (err && err.message ? err.message : 'Error'), 'error');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      async function deleteCurrentRecord(entityName, id, label) {
+        if (!id) return;
+        openConfirmModal(
+          'Delete ' + (entityName === 'EduPortfolioArtifact' ? 'Portfolio Artifact' : 'Conference Slot'),
+          'Are you sure you want to delete "' + label + '"? This action cannot be undone.',
+          'Delete',
+          async function () {
+            try {
+              if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function' && !isPreviewId(id)) {
+                await window.rapiderApi.deleteById(entityName, id);
+              }
+              clearSwrCache(entityName);
+              if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+                window.rapiderApi.broadcast('RECORD_DELETED', { entity: entityName, id: id });
+              }
+              if (entityName === 'EduPortfolioArtifact') {
+                state.artifacts = state.artifacts.filter(function (a) { return a.id !== id; });
+              } else {
+                state.slots = state.slots.filter(function (s) { return s.id !== id; });
+              }
+              showToast('Deleted "' + label + '".', 'ok');
+              closeDrawerOrReturn();
+            } catch (err) {
+              showToast('Failed to delete record: ' + (err && err.message ? err.message : 'Error'), 'error');
+            }
+          }
+        );
+      }
+
+      function runAskRapiderQuery() {
+        var prompt = el('askRapiderPromptInput').value.trim() || 'Audit FERPA photo gate and conference slot readiness.';
+        var stu = getStudentById(el('artStudentSelect').value);
+        var ferpa = computePortfolioFerpaRisk();
+        var batchStats = renderConferenceBatchPreview();
+
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          try {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'classroom-management-and-parent-communication',
+              route: 'portfolio-conference-drawer',
+              mode: state.mode,
+              prompt: prompt,
+              studentName: stu.fullName
+            });
+          } catch (_) {}
+        }
+
+        el('askRapiderOutput').innerHTML =
+          '<strong>Grounded Drawer Audit (' + esc(state.mode === 'PORTFOLIO' ? (stu.fullName || 'Portfolio') : 'Conference Block') + '):</strong>' +
+          '<ul style="margin:6px 0 0;padding-left:18px;">' +
+            '<li><strong>FERPA Multi-Student Gate (CMP-021):</strong> ' + (ferpa.publishBlocked ? 'HOLD active — Mateo Delgado (STU-2026-703) has ferpaDirectoryOptOut = true. Crop restricted peer before publishing.' : 'Cleared for family visibility when published.') + '</li>' +
+            '<li><strong>Competency Alignment (CMP-008):</strong> ' + state.selectedSkillIds.length + ' LrnSkillDefinition standard(s) tagged (' + esc(el('artSkillTagsDisplay').value || 'None') + ').</li>' +
+            '<li><strong>Conference Slot Cadence (CMP-018):</strong> ' + batchStats.publishable + ' publishable open slot(s) configured with ' + esc(el('confBufferSelect').value || '5') + '-minute interpreter handoff buffer (' + batchStats.conflicts + ' conflict(s) skipped).</li>' +
+          '</ul>';
+      }
+
+      /* --------------------------------------------------------------------
+       * Event Bindings
+       * -------------------------------------------------------------------- */
+      function bindEvents() {
+        // Mobile sidebar drawer
+        el('btnMobileMenu').addEventListener('click', function () {
+          el('sidebar').classList.add('open');
+          el('sidebarBackdrop').classList.add('open');
+        });
+        el('sidebarBackdrop').addEventListener('click', function () {
+          el('sidebar').classList.remove('open');
+          el('sidebarBackdrop').classList.remove('open');
+        });
+
+        // Close / Cancel / Reset buttons
+        el('btnCloseDrawerTop').addEventListener('click', closeDrawerOrReturn);
+        el('btnCloseHeader').addEventListener('click', closeDrawerOrReturn);
+        el('btnCancelPortfolio').addEventListener('click', closeDrawerOrReturn);
+        el('btnCancelConfBatch').addEventListener('click', closeDrawerOrReturn);
+        el('btnCancelConfSingle').addEventListener('click', closeDrawerOrReturn);
+        el('btnResetForm').addEventListener('click', function () {
+          resetToNewMode(state.mode);
+          showToast('Reset form to clean draft.', 'info');
+        });
+
+        // Record Loader
+        el('existingRecordSelect').addEventListener('change', function () {
+          var val = el('existingRecordSelect').value;
+          if (!val) {
+            resetToNewMode(state.mode);
+            return;
+          }
+          var sep = val.indexOf(':');
+          var kind = val.slice(0, sep);
+          var id = val.slice(sep + 1);
+          if (kind === 'ART') {
+            var art = state.artifacts.find(function (a) { return a.id === id; });
+            if (art) loadArtifactIntoForm(art);
+          } else if (kind === 'SLOT') {
+            var sl = state.slots.find(function (s) { return s.id === id; });
+            if (sl) loadSlotIntoForm(sl);
+          }
+        });
+
+        // Mode 1: Stage Stepper & Dropdown
+        el('artStageStepper').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-stage-val]');
+          if (!btn) return;
+          setModerationStage(btn.getAttribute('data-stage-val'));
+        });
+        el('artStageSelect').addEventListener('change', function () {
+          if (!setModerationStage(el('artStageSelect').value)) {
+            el('artStageSelect').value = state.moderationStage;
+          }
+        });
+
+        // Mode 1: Student, Section, Media Type, Quick Attach
+        el('artStudentSelect').addEventListener('change', function () {
+          syncSectionForStudent(el('artStudentSelect').value);
+          renderAll();
+        });
+        el('artSectionSelect').addEventListener('change', renderAll);
+        document.querySelectorAll('[data-media-type]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setMediaTypeChoice(btn.getAttribute('data-media-type'));
+            renderAll();
+          });
+        });
+        document.querySelectorAll('[data-sample-drive]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var parts = btn.getAttribute('data-sample-drive').split('|');
+            setMediaTypeChoice(parts[0]);
+            el('artDriveFileId').value = parts[1];
+            renderAll();
+          });
+        });
+        ['artTitle', 'artDriveFileId', 'artStudentReflection', 'artTeacherFeedback'].forEach(function (id) {
+          el(id).addEventListener('input', renderPortfolioRightRail);
+        });
+
+        // Mode 1: Skill Matrix toggle
+        el('skillMatrixGrid').addEventListener('click', function (e) {
+          var card = e.target.closest('[data-toggle-skill]');
+          if (!card) return;
+          var sid = card.getAttribute('data-toggle-skill');
+          var idx = state.selectedSkillIds.indexOf(sid);
+          if (idx === -1) state.selectedSkillIds.push(sid);
+          else state.selectedSkillIds.splice(idx, 1);
+          syncSkillTagsTextFromSelection();
+          renderSkillMatrix();
+          renderPortfolioRightRail();
+        });
+
+        // Mode 1: FERPA peer pills & checkbox
+        el('artPeerPills').addEventListener('click', function (e) {
+          var pill = e.target.closest('[data-toggle-art-peer]');
+          if (!pill) return;
+          var pid = pill.getAttribute('data-toggle-art-peer');
+          var idx = state.taggedPeerIds.indexOf(pid);
+          if (idx === -1) state.taggedPeerIds.push(pid);
+          else state.taggedPeerIds.splice(idx, 1);
+          var peer = state.students.find(function (s) { return s.id === pid; });
+          if (idx === -1 && peer && peer.ferpaDirectoryOptOut) {
+            el('artFerpaCleared').checked = false;
+          }
+          renderAll();
+        });
+        el('artFerpaCleared').addEventListener('change', renderAll);
+
+        // Mode 1: Feedback starters
+        document.querySelectorAll('[data-feedback-preset]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var kind = btn.getAttribute('data-feedback-preset');
+            if (kind === 'conference') {
+              el('artTeacherFeedback').value = 'Exemplary inquiry evidence and clear reflection! Ready to highlight during Thursday parent conferences.';
+            } else if (kind === 'revision') {
+              el('artTeacherFeedback').value = 'Strong start! Please add two specific measurements from your lab notebook and resubmit for family publishing.';
+              setModerationStage('NEEDS_REVISION');
+            } else {
+              el('artTeacherFeedback').value = 'HOLD: Background photo includes a student with #161 ferpaDirectoryOptOut = true. Crop to project focus before family release.';
+              el('artFerpaCleared').checked = false;
+              setModerationStage('SUBMITTED_FOR_REVIEW');
+            }
+            renderAll();
+          });
+        });
+
+        // Mode 1: Submit / Draft / Delete
+        el('portfolioForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          persistPortfolio(null);
+        });
+        el('btnSaveArtDraft').addEventListener('click', function () {
+          persistPortfolio('DRAFT');
+        });
+        el('btnDeletePortfolio').addEventListener('click', function () {
+          deleteCurrentRecord('EduPortfolioArtifact', state.editingId, el('artTitle').value.trim() || el('drawerCodeBadge').textContent);
+        });
+
+        // Mode 2: Sub-mode switches & Presets
+        el('btnConfSubBatch').addEventListener('click', function () { setConfSubMode('BATCH'); });
+        el('btnConfSubSingle').addEventListener('click', function () {
+          if (state.editingEntity !== 'EduConferenceSlot' && state.slots[0]) {
+            loadSlotIntoForm(state.slots.find(function (s) { return s.status === 'AVAILABLE'; }) || state.slots[0]);
+          } else {
+            setConfSubMode('SINGLE');
+          }
+        });
+
+        document.querySelectorAll('[data-conf-preset]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var p = btn.getAttribute('data-conf-preset');
+            state.excludedGenKeys.clear();
+            if (p === 'afternoon4') {
+              el('confDate').value = '2026-05-14';
+              el('confStartTime').value = '16:00';
+              el('confEndTime').value = '17:15';
+              el('confDurationSelect').value = '15';
+              el('confBufferSelect').value = '5';
+            } else if (p === 'evening16') {
+              el('confDate').value = '2026-05-14';
+              el('confStartTime').value = '16:00';
+              el('confEndTime').value = '21:15';
+              el('confDurationSelect').value = '15';
+              el('confBufferSelect').value = '5';
+            } else if (p === 'friday6') {
+              el('confDate').value = '2026-05-15';
+              el('confStartTime').value = '15:00';
+              el('confEndTime').value = '16:25';
+              el('confDurationSelect').value = '10';
+              el('confBufferSelect').value = '5';
+            }
+            renderConferenceRightRail();
+          });
+        });
+
+        document.querySelectorAll('[data-conf-mode]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            setConfMode(btn.getAttribute('data-conf-mode'));
+          });
+        });
+
+        ['confHostSelect', 'confSectionSelect', 'confDate', 'confStartTime', 'confEndTime', 'confDurationSelect', 'confBufferSelect', 'confSkipConflicts', 'confInterpreterEligible'].forEach(function (id) {
+          var node = el(id);
+          node.addEventListener('change', function () {
+            el('confEndTimeField').classList.remove('manual-invalid');
+            renderConferenceRightRail();
+          });
+        });
+
+        el('confGeneratedPreviewGrid').addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-toggle-gen-slot]');
+          if (!btn) return;
+          var key = btn.getAttribute('data-toggle-gen-slot');
+          if (state.excludedGenKeys.has(key)) state.excludedGenKeys.delete(key);
+          else state.excludedGenKeys.add(key);
+          renderConferenceRightRail();
+        });
+
+        el('railExistingSlotsList').addEventListener('click', function (e) {
+          var row = e.target.closest('[data-pick-existing-slot]');
+          if (!row) return;
+          var sid = row.getAttribute('data-pick-existing-slot');
+          var slot = state.slots.find(function (s) { return s.id === sid; });
+          if (slot) loadSlotIntoForm(slot);
+        });
+
+        // Mode 2 Single Slot interactions
+        el('singleSlotStudentSelect').addEventListener('change', function () {
+          var sid = el('singleSlotStudentSelect').value;
+          populateSingleSlotGuardians(sid, '');
+          if (sid && el('singleSlotStatus').value === 'AVAILABLE') {
+            el('singleSlotStatus').value = 'BOOKED';
+          } else if (!sid && el('singleSlotStatus').value === 'BOOKED') {
+            el('singleSlotStatus').value = 'AVAILABLE';
+          }
+          renderConferenceRightRail();
+        });
+        ['singleSlotCode', 'singleSlotStatus', 'singleSlotHostSelect', 'singleSlotSectionSelect', 'singleSlotDate', 'singleSlotStart', 'singleSlotEnd'].forEach(function (id) {
+          el(id).addEventListener('change', renderConferenceRightRail);
+        });
+
+        el('conferenceBatchForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          persistBatchConferenceSlots();
+        });
+        el('conferenceSingleForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          persistSingleConferenceSlot();
+        });
+        el('btnDeleteConfSingle').addEventListener('click', function () {
+          deleteCurrentRecord('EduConferenceSlot', state.editingId, el('singleSlotCode').value.trim() || 'Conference Slot');
+        });
+
+        // Dialogs
+        el('btnAskRapider').addEventListener('click', function () {
+          el('askRapiderDialog').showModal();
+        });
+        el('btnCloseAiDialog').addEventListener('click', function () { el('askRapiderDialog').close(); });
+        el('btnCancelAiDialog').addEventListener('click', function () { el('askRapiderDialog').close(); });
+        el('btnSendAiPrompt').addEventListener('click', runAskRapiderQuery);
+        el('askRapiderDialog').addEventListener('click', function (e) {
+          var pBtn = e.target.closest('[data-ai-prompt]');
+          if (!pBtn) return;
+          el('askRapiderPromptInput').value = pBtn.getAttribute('data-ai-prompt');
+          runAskRapiderQuery();
+        });
+
+        el('btnCloseConfirmDialog').addEventListener('click', function () { el('rapiderConfirmModal').close(); });
+        el('rapiderConfirmCancelBtn').addEventListener('click', function () { el('rapiderConfirmModal').close(); });
+        el('rapiderConfirmOkBtn').addEventListener('click', function () {
+          var cb = state.confirmCallback;
+          state.confirmCallback = null;
+          el('rapiderConfirmModal').close();
+          if (typeof cb === 'function') cb();
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        initAccessibleValidation();
+        initDialogs();
+        initAccessibleTabsFallback();
+        bindEvents();
+        loadAllContext();
+      });
+    })();
+  </script>
+</body>
+</html>

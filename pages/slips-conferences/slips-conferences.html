@@ -1,0 +1,4089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slips, Sign-Ups &amp; Conferences — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <script src="/assets/js/rapider-components.js" defer></script>
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5641cc;
+      --accent-soft: #f0ecfb;
+      --accent-border: #dcd5fa;
+      --hero-bg: #252840;
+      --hero-border: #333756;
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d8deea;
+      --ok: #16805c;
+      --ok-soft: #e7f6f0;
+      --warn: #b4690e;
+      --warn-soft: #fff4e5;
+      --danger: #c2364a;
+      --danger-soft: #fdecee;
+      --info: #2d6ca8;
+      --info-soft: #ebf3fb;
+      --radius-card: 14px;
+      --radius-sm: 9px;
+      --radius-tag: 5px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+    }
+
+    .suite-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--accent-border);
+    }
+
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+    }
+
+    .suite-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #67728a;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--subtle);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: #f3f0ff;
+      color: #53389e;
+      font-weight: 600;
+    }
+
+    .nav-item svg, .nav-item i {
+      width: 15px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .sidebar-foot strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Workspace */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 24px 32px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 790px;
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: #c7d0e0; }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+    .btn.primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+    .btn.danger:hover {
+      background: #a92b3d;
+      border-color: #a92b3d;
+    }
+
+    .btn.soft-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .btn.soft-accent:hover { background: #e6defa; }
+
+    .btn.soft-warn {
+      background: var(--warn-soft);
+      border-color: #f3d7ad;
+      color: var(--warn);
+    }
+    .btn.soft-warn:hover { background: #fbe8cb; }
+
+    .btn.soft-ok {
+      background: var(--ok-soft);
+      border-color: #bfe6d7;
+      color: var(--ok);
+    }
+    .btn.soft-ok:hover { background: #d6efe5; }
+
+    .btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+    .btn-xs { padding: 3px 8px; font-size: 11px; border-radius: 6px; }
+
+    .btn-icon-danger {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      color: var(--danger);
+      border-color: #f2cfd5;
+      background: var(--card);
+    }
+    .btn-icon-danger:hover {
+      background: var(--danger-soft);
+      border-color: #e4aeb7;
+    }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .tag-ok { background: var(--ok-soft); color: var(--ok); }
+    .tag-warn { background: var(--warn-soft); color: var(--warn); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-neutral { background: #eef1f7; color: #556177; }
+
+    /* Top Asymmetric 3-Card Coordination Strip */
+    .coord-strip {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+    }
+
+    .hero-card {
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      background: rgba(245, 158, 11, 0.22);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .hero-main-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-kpi-val {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.7px;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .hero-sub-meta {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .hero-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      display: flex;
+    }
+
+    .hero-bar-fill {
+      background: #34d399;
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .hero-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .hero-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--accent);
+      border: 1px solid #7c6ae6;
+      color: #ffffff !important;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hero-btn:hover { background: var(--accent-hover); }
+
+    .metric-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .metric-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .metric-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .metric-val {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .metric-detail {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .metric-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .fin-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+
+    /* Accessible Dual-Workspace Tabs */
+    .tabs-bar-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-strong);
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .workspace-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 100%;
+    }
+    .workspace-tabs::-webkit-scrollbar { display: none; }
+
+    .workspace-tabs [role="tab"] {
+      position: relative;
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px 12px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .workspace-tabs [role="tab"]:hover {
+      color: var(--ink);
+    }
+
+    .workspace-tabs [role="tab"][aria-selected="true"] {
+      color: var(--accent);
+    }
+
+    .workspace-tabs [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 8px 0;
+      border-block-end: 3px solid var(--accent);
+      border-radius: 3px 3px 0 0;
+    }
+
+    .tab-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .workspace-tabs [role="tab"][aria-selected="true"] .tab-badge {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .tabs-meta-note {
+      font-size: 12px;
+      color: var(--muted);
+      padding-bottom: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Tabpanel container MUST have no padding/border/bg so hidden="until-found" leaves zero empty strip */
+    [role="tabpanel"] {
+      display: block;
+    }
+    [role="tabpanel"][hidden] {
+      display: block;
+    }
+    [role="tabpanel"][hidden="until-found"]:not(:target) {
+      content-visibility: hidden;
+    }
+    [role="tabpanel"][hidden=""] {
+      display: none;
+    }
+
+    .tabpanel-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Filter Toolbar & Active Tags Bar */
+    .toolbar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 11px;
+      height: 36px;
+      min-width: 240px;
+      flex: 1 1 260px;
+      max-width: 360px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--subtle);
+    }
+    .search-box:focus-within {
+      border-color: var(--accent);
+      background: var(--card);
+    }
+    .search-box i { color: var(--muted); font-size: 13px; flex-shrink: 0; }
+    .search-box input {
+      border: 0;
+      background: transparent;
+      width: 100%;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 0;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-pill:hover { color: var(--ink); }
+    .filter-pill.active {
+      background: var(--card);
+      color: var(--accent);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.08);
+    }
+
+    .select-ctl {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .view-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+    .view-switch button {
+      border: 0;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .view-switch button.active {
+      background: var(--card);
+      color: var(--accent);
+      box-shadow: 0 1px 2px rgba(23, 33, 55, 0.08);
+    }
+
+    /* Active Filter Tags Bar */
+    .active-tags-bar {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .active-tags-bar.visible { display: flex; }
+
+    .active-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .filter-chip button {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .clear-all-link {
+      margin-left: auto;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+    .clear-all-link:hover {
+      background: var(--accent-soft);
+      text-decoration: underline;
+    }
+
+    /* Split Dual-Column Layouts */
+    .slips-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) 340px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .conf-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) 330px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Tab 1: Campaign Cards */
+    .campaign-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .campaign-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .campaign-card.focused {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-border);
+    }
+
+    .campaign-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .campaign-code-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .code-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--subtle);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+    }
+
+    .primary-id-link {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.3;
+      cursor: pointer;
+      display: inline-block;
+    }
+    .primary-id-link:hover {
+      text-decoration: underline;
+    }
+
+    .campaign-meta-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .campaign-desc {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.48;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .meter-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .meter-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 6px;
+      background: #e4e8f2;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 6px;
+      background: var(--ok);
+      transition: width 0.25s ease;
+    }
+
+    .progress-fill.accent {
+      background: var(--accent);
+    }
+
+    .volunteer-block {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .volunteer-block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .slot-quota-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .slot-quota-label {
+      color: var(--muted);
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .slot-quota-val {
+      font-weight: 700;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .fin-summary-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #faf9fe;
+      border: 1px solid var(--accent-border);
+      font-size: 11.5px;
+    }
+
+    .campaign-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .actions-cluster {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Compact Table View */
+    .table-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.ds-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    table.ds-table th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: var(--subtle);
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    table.ds-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 13px;
+    }
+
+    table.ds-table tbody tr:last-child td { border-bottom: 0; }
+    table.ds-table tbody tr:hover td { background: #fbfbfd; }
+
+    /* Sticky Right Rails */
+    .rail-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: sticky;
+      top: 18px;
+    }
+
+    .rail-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rail-title {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .phone-field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .fallback-phone-row {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--card);
+      overflow: hidden;
+    }
+    .fallback-phone-prefix {
+      padding: 7px 9px;
+      background: var(--subtle);
+      border-right: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .fallback-phone-input {
+      border: 0;
+      padding: 7px 10px;
+      width: 100%;
+      font-size: 12.5px;
+      outline: none;
+      background: transparent;
+    }
+
+    .response-item {
+      padding: 10px 11px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+    }
+
+    .response-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .student-link {
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .student-link:hover { text-decoration: underline; }
+
+    .custody-rule-row {
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12px;
+    }
+    .custody-rule-row.danger {
+      background: var(--danger-soft);
+      border-color: #f2cfd5;
+    }
+    .custody-rule-row.warn {
+      background: var(--warn-soft);
+      border-color: #f3d7ad;
+    }
+
+    /* Tab 2: Conference Chronological Schedule Blocks */
+    .timeline-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .day-group-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .day-group-head {
+      padding: 12px 18px;
+      background: var(--subtle);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .day-group-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slot-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slot-row {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 168px minmax(0, 1fr) auto;
+      gap: 16px;
+      align-items: center;
+    }
+    .slot-row:last-child { border-bottom: 0; }
+    .slot-row.available { background: #fbfcfe; }
+
+    .slot-time-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .slot-time-range {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .slot-code-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .slot-detail-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .slot-detail-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .slot-participants {
+      font-size: 13px;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .slot-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .slot-actions-col {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .interp-pill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .interp-row {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .ai-prep-preview {
+      padding: 11px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      font-size: 12px;
+      color: var(--ink);
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ai-prep-preview ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-card);
+      padding: 36px 24px;
+      text-align: center;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .empty-state.visible { display: flex; }
+    .empty-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    .empty-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .empty-sub {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 460px;
+    }
+
+    /* Native <dialog> Modals */
+    dialog {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      background: var(--card);
+      color: var(--ink);
+      width: min(560px, calc(100vw - 32px));
+      max-width: calc(100vw - 32px);
+      box-shadow: 0 22px 48px rgba(23, 33, 55, 0.24);
+    }
+
+    dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(23, 33, 55, 0.48);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .dialog-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dialog-close:hover { color: var(--ink); }
+
+    .dialog-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .field input:not([type="checkbox"]):not([type="radio"]),
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13px;
+      background: var(--card);
+      outline: none;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .field-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .dialog-foot {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    /* Toast Notifications (Popover API + Fallback) */
+    .toast-region {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 400px;
+      pointer-events: none;
+    }
+
+    .toast-popover {
+      position: static;
+      margin: 0;
+      inset: auto;
+      pointer-events: auto;
+      background: var(--hero-bg);
+      color: #ffffff;
+      border: 1px solid var(--hero-border);
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(23, 33, 55, 0.24);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      transition-behavior: allow-discrete;
+    }
+
+    .toast-popover.error {
+      background: var(--danger);
+      border-color: var(--danger);
+    }
+    .toast-popover.ok {
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+
+    [popover]:is(:popover-open, .\:popover-open) {
+      display: flex;
+    }
+
+    @supports not selector(:popover-open) {
+      [popover]:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toast-popover,
+      .btn,
+      .sidebar {
+        transition: none !important;
+      }
+    }
+
+    .toast-close-btn {
+      border: 0;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .toast-close-btn:hover { background: rgba(255, 255, 255, 0.26); }
+
+    /* Responsive */
+    @media (max-width: 1240px) {
+      .coord-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+      .coord-strip .hero-card {
+        grid-column: 1 / -1;
+      }
+      .slips-workspace,
+      .conf-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .rail-stack {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .campaign-grid {
+        grid-template-columns: 1fr;
+      }
+      .slot-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .slot-actions-col {
+        justify-content: flex-start;
+      }
+      .rail-stack {
+        grid-template-columns: 1fr;
+      }
+      .page { padding: 20px 20px 40px; }
+    }
+
+    @media (max-width: 768px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr) !important;
+      }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 248px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .coord-strip { grid-template-columns: 1fr; }
+      .field-grid-2 { grid-template-columns: 1fr; }
+      .page { padding: 18px 16px 36px; }
+    }
+  </style>
+    <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="sidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <span class="suite-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="suite-title">Classroom &amp; Family</div>
+          <div class="suite-sub">Oakridge EDU Suite</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Classroom">
+        <div class="nav-group-label">Classroom</div>
+        <a class="nav-item" href="#/classroom-pulse" data-route="classroom-pulse">
+          <i class="fas fa-bolt" aria-hidden="true"></i><span>Classroom &amp; PBIS Live</span>
+        </a>
+        <a class="nav-item" href="#/portfolio-moderation" data-route="portfolio-moderation">
+          <i class="fas fa-layer-group" aria-hidden="true"></i><span>Student Portfolios</span>
+        </a>
+        <a class="nav-item" href="#/behavior-ledger" data-route="behavior-ledger">
+          <i class="fas fa-clipboard-list" aria-hidden="true"></i><span>Behavior &amp; SEL History</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Family Engagement">
+        <div class="nav-group-label">Family Engagement</div>
+        <a class="nav-item" href="#/stories-broadcasts" data-route="stories-broadcasts">
+          <i class="fas fa-bullhorn" aria-hidden="true"></i><span>Class &amp; School Stories</span>
+        </a>
+        <a class="nav-item" href="#/family-messages" data-route="family-messages">
+          <i class="fas fa-comments" aria-hidden="true"></i><span>Two-Way Family Inbox</span>
+        </a>
+        <a class="nav-item active" href="#/slips-conferences" data-route="slips-conferences" aria-current="page">
+          <i class="fas fa-file-signature" aria-hidden="true"></i><span>Slips, Sign-Ups &amp; Conferences</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Governance">
+        <div class="nav-group-label">Governance</div>
+        <a class="nav-item" href="#/engagement-analytics" data-route="engagement-analytics">
+          <i class="fas fa-chart-line" aria-hidden="true"></i><span>Walk-the-Halls Analytics</span>
+        </a>
+        <a class="nav-item" href="#/rubrics-templates" data-route="rubrics-templates">
+          <i class="fas fa-award" aria-hidden="true"></i><span>PBIS Rubrics &amp; Templates</span>
+        </a>
+        <a class="nav-item" href="#/comm-safety-policies" data-route="comm-safety-policies">
+          <i class="fas fa-shield-alt" aria-hidden="true"></i><span>Quiet Hours &amp; Safety Audit</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>#161 Custody &amp; FIN Sync</strong>
+        Custodial authority, FERPA opt-outs, and Decimal128 FinInvoice waivers enforce automatically across slips and slots.
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;max-width:1580px;margin:0 auto;padding:24px 32px 48px;box-sizing:border-box">
+        <header class="page-head">
+          <div class="head-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" data-action="menu" aria-label="Open navigation">
+              <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <div>
+              <span class="eyebrow">EDU · DIGITAL CONSENT, VOLUNTEER SIGN-UPS &amp; CONFERENCES</span>
+              <h1 class="page-title">Slips, Sign-Ups &amp; Conferences</h1>
+              <p class="subtitle">Manage digital permission slips, FIN field-trip fees and waivers, live volunteer slot quotas, and atomic parent-teacher conference schedules with interpreter support.</p>
+            </div>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn" id="btnNewSlipAction">
+              <i class="fas fa-file-circle-plus" aria-hidden="true"></i><span>+ New Permission Slip</span>
+            </button>
+            <button type="button" class="btn primary" id="btnGenerateSlotsAction" style="color: #ffffff !important;">
+              <i class="fas fa-calendar-plus" aria-hidden="true"></i><span>+ Generate Slot Block</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Top Asymmetric 3-Card Coordination Strip -->
+        <section class="coord-strip" aria-label="Consent campaigns, FIN fees, and conference blocks">
+          <div class="hero-card">
+            <div class="hero-head">
+              <span class="hero-eyebrow">Open Consent &amp; Sign-Up Velocity</span>
+              <span class="hero-pill tabular" id="heroPendingPill">
+                <i class="fas fa-clock" aria-hidden="true"></i><span id="heroPendingBadge">17 Pending Across 3 Open Slips</span>
+              </span>
+            </div>
+            <div class="hero-main-row">
+              <div class="hero-kpi-val tabular" id="heroConsentVal">59 / 76 Signed (77.6%)</div>
+              <div class="hero-sub-meta tabular" id="heroClosedRef">Closed campus policy: 409 / 412 (99.3%)</div>
+            </div>
+            <div class="hero-bar" role="img" aria-label="Open permission slip consent completion progress">
+              <div class="hero-bar-fill" id="heroBarFill" style="width: 77.6%;"></div>
+            </div>
+            <div class="hero-foot">
+              <span class="hero-chip tabular" id="heroCustodyChip">
+                <i class="fas fa-shield-alt" aria-hidden="true"></i><span>Custody &amp; FERPA Gates Active</span>
+              </span>
+              <button type="button" class="hero-btn tabular" id="btnHeroRemindPrimary" style="color: #ffffff !important;">
+                <i class="fas fa-bell" aria-hidden="true"></i><span id="heroRemindBtnText">Remind Pending on SLIP-2026-041 (4)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-head">
+              <span class="metric-title">FIN Fees, Waivers &amp; Volunteer Quotas</span>
+              <span class="tag tag-info tabular" id="metricFeeBadge">Decimal128 USD</span>
+            </div>
+            <div>
+              <div class="metric-val tabular" id="metricFinTotalVal">$25.00 Trip Fee</div>
+              <div class="metric-detail tabular" id="metricVolunteerDetail">10 / 15 volunteer &amp; supply slots filled across campaigns.</div>
+              <div class="fin-pills-row tabular" id="metricFinPills">
+                <span class="tag tag-ok">$75.00 Paid (3)</span>
+                <span class="tag tag-info">$25.00 Waived (#WI-802)</span>
+                <span class="tag tag-warn">$25.00 Open (1)</span>
+              </div>
+            </div>
+            <div class="metric-foot">
+              <span class="tag tag-neutral tabular" id="metricVolunteerBadge">3/3 Chaperones · 5/8 Fair</span>
+              <button type="button" class="btn btn-sm soft-accent" id="btnQuickFilterFeeSlips">
+                <i class="fas fa-filter" aria-hidden="true"></i><span>Fee &amp; Volunteer Slips</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card metric-card">
+            <div class="metric-head">
+              <span class="metric-title">Conference Blocks &amp; Interpreters</span>
+              <span class="tag tag-ok tabular" id="metricLockBadge">expectedVersion Lock</span>
+            </div>
+            <div>
+              <div class="metric-val tabular" id="metricConfSummaryVal">4 Booked / Done · 2 Open</div>
+              <div class="metric-detail tabular" id="metricConfDetail">3 interpreter sessions confirmed (Spanish, Mandarin, Vietnamese).</div>
+            </div>
+            <div class="metric-foot">
+              <span class="tag tag-neutral tabular" id="metricOpenSlotsTag">CONF-THU-1700 · CONF-FRI-1600</span>
+              <button type="button" class="btn btn-sm soft-ok" id="btnJumpToConferences">
+                <span>Conference Schedule</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Accessible Dual-Workspace Tab Bar -->
+        <div class="tabs-bar-wrap">
+          <div class="workspace-tabs" focusgroup="tablist nomemory" role="tablist" aria-label="Slips and conferences workspaces">
+            <button type="button" role="tab" id="tabSlips" aria-selected="true" focusgroupstart>
+              <i class="fas fa-file-signature" aria-hidden="true"></i>
+              <span>Permission Slips &amp; Volunteer Sign-Ups</span>
+              <span class="tab-badge tabular" id="tabSlipsCount">4</span>
+            </button>
+            <button type="button" role="tab" id="tabConferences" aria-selected="false">
+              <i class="fas fa-calendar-check" aria-hidden="true"></i>
+              <span>Parent-Teacher Conference Schedule</span>
+              <span class="tab-badge tabular" id="tabConferencesCount">6</span>
+            </button>
+          </div>
+          <div class="tabs-meta-note">
+            <i class="fas fa-user-lock" aria-hidden="true"></i>
+            <span>Non-contact restricted guardians are excluded from both consent campaigns and conference booking.</span>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 1: Permission Slips & Volunteer Sign-Ups -->
+        <div id="panelSlips" role="tabpanel" aria-labelledby="tabSlips" tabindex="0">
+          <div class="tabpanel-inner">
+            <section class="toolbar-card" aria-label="Permission slip filters">
+              <div class="toolbar-row">
+                <div class="toolbar-left">
+                  <div class="search-box">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input type="search" id="slipSearchInput" aria-label="Search permission slips" placeholder="Search by slip code, title, or section...">
+                  </div>
+                  <div class="pill-group" role="group" aria-label="Filter by slip type">
+                    <button type="button" class="filter-pill active" data-slip-type="ALL">All Types</button>
+                    <button type="button" class="filter-pill" data-slip-type="FIELD_TRIP">Field Trip</button>
+                    <button type="button" class="filter-pill" data-slip-type="MEDIA_CONSENT">Media Consent</button>
+                    <button type="button" class="filter-pill" data-slip-type="VOLUNTEER_SIGNUP">Volunteer Sign-Up</button>
+                    <button type="button" class="filter-pill" data-slip-type="POLICY_ACK">Policy Ack</button>
+                  </div>
+                  <select id="slipStatusFilter" class="select-ctl" aria-label="Filter by slip status">
+                    <option value="ALL">All Statuses</option>
+                    <option value="OPEN">Open Campaigns</option>
+                    <option value="CLOSED">Closed</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <div class="view-switch" role="group" aria-label="Slip layout mode">
+                    <button type="button" id="btnViewSlipCards" class="active" data-slip-view="CARDS">
+                      <i class="fas fa-th-large" aria-hidden="true"></i><span>Campaign Cards</span>
+                    </button>
+                    <button type="button" id="btnViewSlipTable" data-slip-view="TABLE">
+                      <i class="fas fa-table-list" aria-hidden="true"></i><span>Compact Register</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="active-tags-bar" id="activeFilterTagsBar" aria-live="polite"></div>
+            </section>
+
+            <div class="slips-workspace">
+              <!-- Left: Campaign Cards / Register -->
+              <div>
+                <div class="campaign-grid" id="slipCampaignCards"></div>
+
+                <div class="table-panel" id="slipCompactTableWrap" style="display: none;">
+                  <div class="table-wrap">
+                    <table class="ds-table">
+                      <thead>
+                        <tr>
+                          <th>Campaign &amp; Code</th>
+                          <th>Audience &amp; Dates</th>
+                          <th>Consent Progress</th>
+                          <th>Volunteer Quotas</th>
+                          <th>FIN Fee &amp; Waivers</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="slipCompactTableBody"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <div class="empty-state" id="slipEmptyState">
+                  <div class="empty-icon"><i class="fas fa-file-signature" aria-hidden="true"></i></div>
+                  <h2 class="empty-title">No permission slips or sign-ups match active filters</h2>
+                  <p class="empty-sub">Clear your search or slip-type filters to inspect all open field-trip slips, media releases, and family supply lists.</p>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                    <button type="button" class="btn" id="btnSlipEmptyClear">Clear all</button>
+                    <button type="button" class="btn primary" id="btnSlipEmptyNew" style="color: #ffffff !important;">+ New Permission Slip</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Sticky Coordination Rail -->
+              <aside class="rail-stack" aria-label="Coordinator phone, guardian signatures, and custody gates">
+                <div class="rail-card">
+                  <div class="rail-head">
+                    <h2 class="rail-title"><i class="fas fa-phone-volume" style="color: var(--accent);" aria-hidden="true"></i><span>Campaign Coordinator Relay</span></h2>
+                    <span class="tag tag-neutral mono" id="focusedSlipCodeTag">SLIP-2026-041</span>
+                  </div>
+                  <div style="font-size: 12.5px; color: var(--muted);" id="focusedCoordinatorMeta">
+                    Lead Coordinator: Ms. Elena Rostova · Grade 4 Homeroom — Rm 204
+                  </div>
+                  <div class="phone-field-wrap">
+                    <span class="field-label">Masked Trip / Event Coordinator Phone</span>
+                    <rapider-phone-input id="coordinatorPhoneInput" default-country="US"></rapider-phone-input>
+                    <div style="font-size: 11px; color: var(--muted);">Displayed to verified custodial parents on signed receipts; never exposes personal mobile lines.</div>
+                  </div>
+                  <button type="button" class="btn btn-sm" id="btnSaveCoordinatorPhone">
+                    <i class="fas fa-check" aria-hidden="true"></i><span>Update Coordinator Contact</span>
+                  </button>
+                </div>
+
+                <div class="rail-card">
+                  <div class="rail-head">
+                    <h2 class="rail-title"><i class="fas fa-signature" style="color: var(--ok);" aria-hidden="true"></i><span>Guardian Signatures &amp; FIN</span></h2>
+                    <span class="tag tag-info tabular" id="recentResponsesCountTag">6 Responses</span>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px;" id="recentResponsesList"></div>
+                </div>
+
+                <div class="rail-card">
+                  <div class="rail-head">
+                    <h2 class="rail-title"><i class="fas fa-shield-alt" style="color: var(--danger);" aria-hidden="true"></i><span>Custody &amp; FERPA Gates</span></h2>
+                    <span class="tag tag-ok">Enforced</span>
+                  </div>
+                  <div id="custodyFerpaGuardList" style="display:flex;flex-direction:column;gap:7px;"></div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 2: Parent-Teacher Conference Schedule -->
+        <div id="panelConferences" role="tabpanel" aria-labelledby="tabConferences" hidden="until-found">
+          <div class="tabpanel-inner">
+            <section class="toolbar-card" aria-label="Conference schedule filters">
+              <div class="toolbar-row">
+                <div class="toolbar-left">
+                  <div class="search-box">
+                    <i class="fas fa-search" aria-hidden="true"></i>
+                    <input type="search" id="confSearchInput" aria-label="Search conference slots" placeholder="Search by slot code, student, guardian, or room...">
+                  </div>
+                  <div class="pill-group" role="group" aria-label="Filter conference day">
+                    <button type="button" class="filter-pill active" data-conf-day="ALL">All Days</button>
+                    <button type="button" class="filter-pill" data-conf-day="2026-05-14">Thu May 14</button>
+                    <button type="button" class="filter-pill" data-conf-day="2026-05-15">Fri May 15</button>
+                  </div>
+                  <select id="confStatusFilter" class="select-ctl" aria-label="Filter by slot status">
+                    <option value="ALL">All Slot Statuses</option>
+                    <option value="AVAILABLE">Available Open Slots</option>
+                    <option value="BOOKED">Booked</option>
+                    <option value="COMPLETED">Completed</option>
+                  </select>
+                  <select id="confSectionFilter" class="select-ctl" aria-label="Filter by course section">
+                    <option value="ALL">All Sections</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <button type="button" class="btn btn-sm" id="btnFilterInterpreterOnly" aria-pressed="false">
+                    <i class="fas fa-language" aria-hidden="true"></i><span>Interpreter Requested</span>
+                  </button>
+                </div>
+              </div>
+              <div class="active-tags-bar" id="confActiveFilterTagsBar" aria-live="polite"></div>
+            </section>
+
+            <div class="conf-workspace">
+              <div>
+                <div class="timeline-groups" id="conferenceTimeline"></div>
+                <div class="empty-state" id="confEmptyState">
+                  <div class="empty-icon"><i class="fas fa-calendar-times" aria-hidden="true"></i></div>
+                  <h2 class="empty-title">No conference slots match active filters</h2>
+                  <p class="empty-sub">Clear your day, status, or interpreter filters, or generate new 15-minute conference time blocks.</p>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+                    <button type="button" class="btn" id="btnConfEmptyClear">Clear all</button>
+                    <button type="button" class="btn primary" id="btnConfEmptyGenerate" style="color: #ffffff !important;">+ Generate Slot Block</button>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="rail-stack" aria-label="Interpreter coordination, concurrency guard, and AI talking points">
+                <div class="rail-card">
+                  <div class="rail-head">
+                    <h2 class="rail-title"><i class="fas fa-language" style="color: var(--info);" aria-hidden="true"></i><span>Interpreter Coordination Desk</span></h2>
+                    <span class="tag tag-info">EMP-405</span>
+                  </div>
+                  <div style="font-size: 12px; color: var(--muted);">
+                    Coordinator: <strong style="color: var(--ink);">Mr. David Morales</strong> (Spanish, Mandarin, Vietnamese, Arabic)
+                  </div>
+                  <div class="interp-pill-list" id="interpreterDeskList"></div>
+                  <a class="btn btn-sm" href="#/family-messages">
+                    <span>Message Interpreter Desk</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+                  </a>
+                </div>
+
+                <div class="rail-card">
+                  <div class="rail-head">
+                    <h2 class="rail-title"><i class="fas fa-lock" style="color: var(--accent);" aria-hidden="true"></i><span>Optimistic Slot Concurrency</span></h2>
+                    <span class="tag tag-ok">Active</span>
+                  </div>
+                  <div style="font-size: 12px; color: var(--muted); line-height: 1.5;">
+                    Booking an <span class="mono">AVAILABLE</span> slot enforces <strong style="color: var(--ink);">expectedVersion</strong> locking in <span class="mono">edu.classroom.bookConferenceSlot</span> so two guardians never double-book the same 15-minute block.
+                  </div>
+                </div>
+
+                <div class="rail-card">
+                  <div class="rail-head">
+                    <h2 class="rail-title"><i class="fas fa-wand-magic-sparkles" style="color: var(--accent);" aria-hidden="true"></i><span>Next Conference AI Prep</span></h2>
+                    <span class="tag tag-neutral mono">CMP-028</span>
+                  </div>
+                  <div class="ai-prep-preview" id="nextConfAiPreview"></div>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Native Modal 1: Targeted Non-Responder Nudge -->
+  <dialog id="remindPendingDialog" closedby="any" aria-labelledby="remindDialogTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="remindDialogTitle">Remind Pending Custodial Households</h1>
+      <button type="button" class="dialog-close" id="btnCloseRemindDialog" aria-label="Close dialog">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div style="font-size: 13px; color: var(--muted);" id="remindDialogIntro"></div>
+      <div id="remindPendingList" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <div class="field">
+        <label for="remindCustomNote">Localized Reminder Note (Auto-Translated per Household)</label>
+        <textarea id="remindCustomNote" rows="3"></textarea>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="btnCancelRemind">Cancel</button>
+      <button type="button" class="btn primary" id="btnConfirmRemind" style="color: #ffffff !important;">
+        <i class="fas fa-paper-plane" aria-hidden="true"></i><span>Send Targeted Reminders</span>
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Native Modal 2: Book / Edit Conference Slot -->
+  <dialog id="bookSlotDialog" closedby="any" aria-labelledby="bookSlotDialogTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="bookSlotDialogTitle">Book Conference Slot</h1>
+      <button type="button" class="dialog-close" id="btnCloseBookSlotDialog" aria-label="Close dialog">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <form id="bookSlotForm">
+      <div class="dialog-body">
+        <div class="fin-summary-strip tabular" id="bookSlotMetaBanner"></div>
+        <div class="field">
+          <label for="bookSlotGuardianSelect">Verified Custodial Guardian &amp; Student (Non-Contact Restricted Excluded)</label>
+          <select id="bookSlotGuardianSelect" required autofocus></select>
+        </div>
+        <div class="field-grid-2">
+          <div class="field">
+            <label for="bookSlotModeSelect">Meeting Mode</label>
+            <select id="bookSlotModeSelect">
+              <option value="IN_PERSON">In Person (Classroom)</option>
+              <option value="VIDEO_LINK">Rapider Meet Video Link</option>
+              <option value="PHONE">Masked Phone Conference</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="bookSlotStatusSelect">Slot Status</label>
+            <select id="bookSlotStatusSelect">
+              <option value="BOOKED">BOOKED</option>
+              <option value="COMPLETED">COMPLETED</option>
+              <option value="AVAILABLE">Release to AVAILABLE</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-grid-2">
+          <div class="field">
+            <label for="bookSlotRoomInput">Room or Video Link</label>
+            <input type="text" id="bookSlotRoomInput" required>
+          </div>
+          <div class="field">
+            <label for="bookSlotInterpreterSelect">Interpreter Support</label>
+            <select id="bookSlotInterpreterSelect">
+              <option value="None Required">None Required</option>
+              <option value="Spanish (es) — Confirmed">Spanish (es) — Confirmed</option>
+              <option value="Mandarin (zh) — Confirmed">Mandarin (zh) — Confirmed</option>
+              <option value="Vietnamese (vi) — Confirmed">Vietnamese (vi) — Confirmed</option>
+              <option value="Arabic (ar) — Confirmed">Arabic (ar) — Confirmed</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="btnCancelBookSlot">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSubmitBookSlot" style="color: #ffffff !important;">Confirm Atomic Slot Update</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Modal 3: Manage Volunteer & Supply Slots -->
+  <dialog id="volunteerManageDialog" closedby="any" aria-labelledby="volDialogTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="volDialogTitle">Manage Volunteer &amp; Supply Slots</h1>
+      <button type="button" class="dialog-close" id="btnCloseVolDialog" aria-label="Close dialog">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div style="font-size: 13px; color: var(--muted);" id="volDialogSubtitle"></div>
+      <div id="volSlotsEditorList" style="display:flex;flex-direction:column;gap:9px;"></div>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="btnCloseVolFooter">Close</button>
+      <button type="button" class="btn primary" id="btnSaveVolQuotas" style="color: #ffffff !important;">Save Slot Inventory</button>
+    </div>
+  </dialog>
+
+  <!-- Native Modal 4: Grounded AI Conference Prep & Ask Rapider -->
+  <dialog id="aiPrepDialog" closedby="any" aria-labelledby="aiDialogTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="aiDialogTitle">Grounded AI Summary &amp; Talking Points</h1>
+      <button type="button" class="dialog-close" id="btnCloseAiDialog" aria-label="Close dialog">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body" id="aiDialogBody"></div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="btnCopyAiSummary">
+        <i class="fas fa-copy" aria-hidden="true"></i><span>Copy Summary</span>
+      </button>
+      <button type="button" class="btn primary" id="btnCloseAiFooter" style="color: #ffffff !important;">Done</button>
+    </div>
+  </dialog>
+
+  <!-- Native Modal 5: Destructive Delete Confirmation -->
+  <dialog id="confirmDeleteDialog" closedby="any" aria-labelledby="confirmDeleteTitle">
+    <div class="dialog-head">
+      <h1 class="dialog-title" id="confirmDeleteTitle">Confirm Deletion</h1>
+      <button type="button" class="dialog-close" id="btnCloseDeleteDialog" aria-label="Close dialog">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <p id="confirmDeleteMessage" style="margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.55;"></p>
+    </div>
+    <div class="dialog-foot">
+      <button type="button" class="btn" id="btnCancelDelete" autofocus>Cancel</button>
+      <button type="button" class="btn danger" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Delete</button>
+    </div>
+  </dialog>
+
+  <p class="sr-only">Screen reader live notifications</p>
+  <div id="srLiveRegion" aria-live="polite" class="sr-only"></div>
+  <div role="region" aria-label="Notifications" id="toastRegion" class="toast-region"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'rapider_slips_conferences_state';
+
+      var PREVIEW_SEED = {
+        sections: [
+          { id: 'sec-g4-204', sectionCode: 'G4-HR-204', title: 'Grade 4 Homeroom — Rm 204', leadTeacherName: 'Ms. Elena Rostova' },
+          { id: 'sec-g7-112', sectionCode: 'G7-STEM-112', title: 'Grade 7 STEM Robotics — Rm 112', leadTeacherName: 'Mr. Marcus Vance' }
+        ],
+        employees: [
+          { id: 'emp-401', employeeNumber: 'EMP-401', preferredName: 'Ms. Elena Rostova', phone: '+14155550192' },
+          { id: 'emp-402', employeeNumber: 'EMP-402', preferredName: 'Mr. Marcus Vance', phone: '+14155550198' },
+          { id: 'emp-403', employeeNumber: 'EMP-403', preferredName: 'Principal Dr. Marcus Sterling', phone: '+14155550100' },
+          { id: 'emp-405', employeeNumber: 'EMP-405', preferredName: 'Mr. David Morales', phone: '+14155550105' }
+        ],
+        students: [
+          { id: 'stu-401', studentNumber: 'STU-2026-401', fullName: 'Sofia Rivera', gradeLevelOrYear: 'Grade 4', ferpaDirectoryOptOut: false, custodyAlertFlag: true },
+          { id: 'stu-402', studentNumber: 'STU-2026-402', fullName: 'Liam Chen', gradeLevelOrYear: 'Grade 4', ferpaDirectoryOptOut: false, custodyAlertFlag: false },
+          { id: 'stu-701', studentNumber: 'STU-2026-701', fullName: 'Amira Al-Mansoor', gradeLevelOrYear: 'Grade 7', ferpaDirectoryOptOut: false, custodyAlertFlag: false },
+          { id: 'stu-403', studentNumber: 'STU-2026-403', fullName: 'Noah Kowalski', gradeLevelOrYear: 'Grade 4', ferpaDirectoryOptOut: false, custodyAlertFlag: false },
+          { id: 'stu-702', studentNumber: 'STU-2026-702', fullName: 'Jayden Brooks', gradeLevelOrYear: 'Grade 7', ferpaDirectoryOptOut: false, custodyAlertFlag: false },
+          { id: 'stu-404', studentNumber: 'STU-2026-404', fullName: 'Maya Lin-ata', gradeLevelOrYear: 'Grade 4', ferpaDirectoryOptOut: false, custodyAlertFlag: false },
+          { id: 'stu-703', studentNumber: 'STU-2026-703', fullName: 'Mateo Delgado', gradeLevelOrYear: 'Grade 7', ferpaDirectoryOptOut: true, custodyAlertFlag: false }
+        ],
+        guardians: [
+          { id: 'grd-401', studentId: 'stu-401', studentName: 'Sofia Rivera', guardianName: 'Maria Elena Rivera', phoneE164: '+14155550141', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'es', reachabilityStatus: 'REACHABLE' },
+          { id: 'grd-408', studentId: 'stu-401', studentName: 'Sofia Rivera', guardianName: 'Carlos Rivera', phoneE164: '+14155550199', hasCustody: false, nonContactRestriction: true, preferredLanguageCode: 'es', reachabilityStatus: 'CUSTODY_BLOCKED' },
+          { id: 'grd-402', studentId: 'stu-402', studentName: 'Liam Chen', guardianName: 'Wei Chen', phoneE164: '+14155550142', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'zh', reachabilityStatus: 'REACHABLE' },
+          { id: 'grd-403', studentId: 'stu-701', studentName: 'Amira Al-Mansoor', guardianName: 'Nadia Al-Mansoor', phoneE164: '+14155550143', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'ar', reachabilityStatus: 'REACHABLE' },
+          { id: 'grd-404', studentId: 'stu-403', studentName: 'Noah Kowalski', guardianName: 'Hannah Kowalski', phoneE164: '+14155550144', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'en', reachabilityStatus: 'REACHABLE' },
+          { id: 'grd-405', studentId: 'stu-702', studentName: 'Jayden Brooks', guardianName: 'Derek Brooks', phoneE164: '+14155550145', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'en', reachabilityStatus: 'REACHABLE' },
+          { id: 'grd-406', studentId: 'stu-404', studentName: 'Maya Lin-ata', guardianName: 'Linh Nguyen', phoneE164: '+14155550146', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'vi', reachabilityStatus: 'REACHABLE' },
+          { id: 'grd-407', studentId: 'stu-703', studentName: 'Mateo Delgado', guardianName: 'Rosa Delgado', phoneE164: '+14155550147', hasCustody: true, nonContactRestriction: false, preferredLanguageCode: 'es', reachabilityStatus: 'UNREACHED_BOUNCED' }
+        ],
+        slips: [
+          {
+            id: 'slip-041',
+            slipCode: 'SLIP-2026-041',
+            title: 'Natural History Museum & Planetarium Field Trip (May 15)',
+            slipType: 'FIELD_TRIP',
+            sectionId: 'sec-g4-204',
+            sectionName: 'Grade 4 Homeroom — Rm 204',
+            createdByEmployeeId: 'emp-401',
+            coordinatorName: 'Ms. Elena Rostova',
+            descriptionMarkdown: 'Full-day chartered bus excursion to the Natural History Museum Earth Hall and Planetarium dome show. Includes bus transport and planetarium admission.',
+            eventDate: '2026-05-15',
+            dueDate: '2026-05-14',
+            requiresFee: true,
+            feeAmount: 25,
+            currency: 'USD',
+            allowFeeWaiverRequest: true,
+            volunteerSlotsJson: [
+              { key: 'BUS_CHAP_A', label: 'Bus Chaperone Group A', capacity: 1, filled: 1 },
+              { key: 'PLANETARIUM_CHAP', label: 'Planetarium Group Chaperone', capacity: 1, filled: 1 },
+              { key: 'LUNCH_LEAD', label: 'Courtyard Lunch Supervision Lead', capacity: 1, filled: 1 }
+            ],
+            totalStudentsCount: 24,
+            approvedCount: 20,
+            pendingCount: 4,
+            volunteerSlotsFilled: '3 / 3 Chaperones Filled',
+            coordinatorPhone: '+14155550192',
+            status: 'OPEN',
+            version: 1
+          },
+          {
+            id: 'slip-042',
+            slipCode: 'SLIP-2026-042',
+            title: 'District Robotics Tournament Media & Livestream Release',
+            slipType: 'MEDIA_CONSENT',
+            sectionId: 'sec-g7-112',
+            sectionName: 'Grade 7 STEM Robotics — Rm 112',
+            createdByEmployeeId: 'emp-402',
+            coordinatorName: 'Mr. Marcus Vance',
+            descriptionMarkdown: 'Consent for student project showcase interviews and local education channel livestream during the Spring Robotics Invitational.',
+            eventDate: '2026-05-20',
+            dueDate: '2026-05-18',
+            requiresFee: false,
+            feeAmount: 0,
+            currency: 'USD',
+            allowFeeWaiverRequest: false,
+            volunteerSlotsJson: [
+              { key: 'PIT_JUDGE_1', label: 'Pit Safety Judge Shift 1', capacity: 2, filled: 1 },
+              { key: 'SNACK_TABLE', label: 'Team Hydration & Snack Station', capacity: 2, filled: 1 }
+            ],
+            totalStudentsCount: 28,
+            approvedCount: 25,
+            pendingCount: 3,
+            volunteerSlotsFilled: '2 / 4 Pit Judges Filled',
+            coordinatorPhone: '+14155550198',
+            status: 'OPEN',
+            version: 1
+          },
+          {
+            id: 'slip-044',
+            slipCode: 'SLIP-2026-044',
+            title: 'Spring Science Fair Lab Stations & Family Supply Sign-Up',
+            slipType: 'VOLUNTEER_SIGNUP',
+            sectionId: 'sec-g4-204',
+            sectionName: 'Grade 4 Homeroom — Rm 204',
+            createdByEmployeeId: 'emp-401',
+            coordinatorName: 'Ms. Elena Rostova',
+            descriptionMarkdown: 'Volunteer helper shifts and lab supply donations (pH test strips, activated charcoal kits, display boards) for our Grade 4 Family Science Night.',
+            eventDate: '2026-05-22',
+            dueDate: '2026-05-19',
+            requiresFee: false,
+            feeAmount: 0,
+            currency: 'USD',
+            allowFeeWaiverRequest: false,
+            volunteerSlotsJson: [
+              { key: 'PH_KIT', label: 'Watershed pH Strip Packs (4 needed)', capacity: 4, filled: 3 },
+              { key: 'SETUP_CREW', label: 'Multipurpose Room Table Setup (4 slots)', capacity: 4, filled: 2 }
+            ],
+            totalStudentsCount: 24,
+            approvedCount: 14,
+            pendingCount: 10,
+            volunteerSlotsFilled: '5 / 8 Stations & Kits Filled',
+            coordinatorPhone: '+14155550192',
+            status: 'OPEN',
+            version: 1
+          },
+          {
+            id: 'slip-043',
+            slipCode: 'SLIP-2026-043',
+            title: '1:1 Chromebook & Responsible AI Acceptable Use Policy',
+            slipType: 'POLICY_ACK',
+            sectionId: 'sec-g4-204',
+            sectionName: 'All Campus Homerooms (Grades 4–8)',
+            createdByEmployeeId: 'emp-403',
+            coordinatorName: 'Principal Dr. Marcus Sterling',
+            descriptionMarkdown: 'Annual digital citizenship, classroom device care, and supervised educational AI usage agreement.',
+            eventDate: '2026-05-01',
+            dueDate: '2026-05-10',
+            requiresFee: false,
+            feeAmount: 0,
+            currency: 'USD',
+            allowFeeWaiverRequest: false,
+            volunteerSlotsJson: [],
+            totalStudentsCount: 412,
+            approvedCount: 409,
+            pendingCount: 3,
+            volunteerSlotsFilled: 'N/A',
+            coordinatorPhone: '+14155550100',
+            status: 'CLOSED',
+            version: 1
+          }
+        ],
+        responses: [
+          {
+            id: 'resp-001', permissionSlipId: 'slip-041', slipTitle: 'Natural History Museum & Planetarium Field Trip (May 15)',
+            studentId: 'stu-401', studentName: 'Sofia Rivera', guardianLinkId: 'grd-401', guardianName: 'Maria Rivera (Custodial Mother)',
+            custodyVerified: true, decision: 'APPROVED', signedFullName: 'Maria Elena Rivera', signedAt: '2026-05-10T19:14:00Z',
+            emergencyPhoneE164: '+14155550141', selectedVolunteerSlotKey: 'Bus Chaperone Group A', feeWaiverRequested: false,
+            paymentStatus: 'PAID', finInvoiceId: 'inv-991', finInvoiceCode: 'INV-FIN-2026-991 ($25.00)'
+          },
+          {
+            id: 'resp-002', permissionSlipId: 'slip-041', slipTitle: 'Natural History Museum & Planetarium Field Trip (May 15)',
+            studentId: 'stu-402', studentName: 'Liam Chen', guardianLinkId: 'grd-402', guardianName: 'Wei Chen (Custodial Father)',
+            custodyVerified: true, decision: 'APPROVED', signedFullName: 'Wei Chen', signedAt: '2026-05-11T08:22:00Z',
+            emergencyPhoneE164: '+14155550142', selectedVolunteerSlotKey: 'Planetarium Group Chaperone', feeWaiverRequested: false,
+            paymentStatus: 'PAID', finInvoiceId: 'inv-992', finInvoiceCode: 'INV-FIN-2026-992 ($25.00)'
+          },
+          {
+            id: 'resp-003', permissionSlipId: 'slip-041', slipTitle: 'Natural History Museum & Planetarium Field Trip (May 15)',
+            studentId: 'stu-403', studentName: 'Noah Kowalski', guardianLinkId: 'grd-404', guardianName: 'Hannah Kowalski (Custodial Mother)',
+            custodyVerified: true, decision: 'APPROVED', signedFullName: 'Hannah Kowalski', signedAt: '2026-05-11T20:05:00Z',
+            emergencyPhoneE164: '+14155550144', selectedVolunteerSlotKey: 'None', feeWaiverRequested: true,
+            paymentStatus: 'WAIVED', finInvoiceId: 'inv-997', finInvoiceCode: 'Principal Waiver WorkItem #WI-802 Approved'
+          },
+          {
+            id: 'resp-004', permissionSlipId: 'slip-041', slipTitle: 'Natural History Museum & Planetarium Field Trip (May 15)',
+            studentId: 'stu-404', studentName: 'Maya Lin-ata', guardianLinkId: 'grd-406', guardianName: 'Linh Nguyen (Custodial Mother)',
+            custodyVerified: true, decision: 'PENDING', signedFullName: '', signedAt: null,
+            emergencyPhoneE164: '+14155550146', selectedVolunteerSlotKey: 'None', feeWaiverRequested: false,
+            paymentStatus: 'INVOICED', finInvoiceId: 'inv-996', finInvoiceCode: 'INV-FIN-2026-996 ($25.00 Pending)'
+          },
+          {
+            id: 'resp-005', permissionSlipId: 'slip-042', slipTitle: 'District Robotics Tournament Media & Livestream Release',
+            studentId: 'stu-701', studentName: 'Amira Al-Mansoor', guardianLinkId: 'grd-403', guardianName: 'Nadia Al-Mansoor (Custodial Mother)',
+            custodyVerified: true, decision: 'APPROVED', signedFullName: 'Nadia Al-Mansoor', signedAt: '2026-05-11T17:30:00Z',
+            emergencyPhoneE164: '+14155550143', selectedVolunteerSlotKey: 'Pit Safety Judge Shift 1', feeWaiverRequested: false,
+            paymentStatus: 'NOT_REQUIRED', finInvoiceId: '', finInvoiceCode: 'No Fee Required'
+          },
+          {
+            id: 'resp-006', permissionSlipId: 'slip-042', slipTitle: 'District Robotics Tournament Media & Livestream Release',
+            studentId: 'stu-703', studentName: 'Mateo Delgado', guardianLinkId: 'grd-407', guardianName: 'Rosa Delgado (Custodial Mother)',
+            custodyVerified: true, decision: 'DECLINED', signedFullName: 'Rosa Delgado', signedAt: '2026-05-11T18:10:00Z',
+            emergencyPhoneE164: '+14155550147', selectedVolunteerSlotKey: 'None', feeWaiverRequested: false,
+            paymentStatus: 'NOT_REQUIRED', finInvoiceId: '', finInvoiceCode: 'FERPA Media Opt-Out Active'
+          }
+        ],
+        invoices: [
+          { id: 'inv-991', invoiceNumber: 'INV-FIN-2026-991', totalAmount: 25, openAmount: 0, currency: 'USD', status: 'PAID', customerName: 'Maria Elena Rivera (Sofia Rivera)' },
+          { id: 'inv-992', invoiceNumber: 'INV-FIN-2026-992', totalAmount: 25, openAmount: 0, currency: 'USD', status: 'PAID', customerName: 'Wei Chen (Liam Chen)' },
+          { id: 'inv-997', invoiceNumber: 'INV-FIN-2026-997', totalAmount: 25, openAmount: 0, currency: 'USD', status: 'WAIVED', customerName: 'Hannah Kowalski (Noah Kowalski)' },
+          { id: 'inv-996', invoiceNumber: 'INV-FIN-2026-996', totalAmount: 25, openAmount: 25, currency: 'USD', status: 'OPEN', customerName: 'Linh Nguyen (Maya Lin-ata)' },
+          { id: 'inv-998', invoiceNumber: 'INV-FIN-2026-998', totalAmount: 25, openAmount: 0, currency: 'USD', status: 'PAID', customerName: 'Nadia Al-Mansoor (Amira Al-Mansoor)' }
+        ],
+        conferenceSlots: [
+          {
+            id: 'slot-thu-1540', slotCode: 'CONF-THU-1540', sectionId: 'sec-g4-204', sectionName: 'Grade 4 Homeroom — Rm 204',
+            hostEmployeeId: 'emp-401', hostTeacherName: 'Ms. Elena Rostova', startAt: '2026-05-14T15:40:00Z', endAt: '2026-05-14T15:55:00Z',
+            meetingMode: 'VIDEO_LINK', locationOrRoom: 'Rapider Meet Video Room', bookedStudentId: 'stu-404', bookedStudentName: 'Maya Lin-ata',
+            bookedGuardianLinkId: 'grd-406', bookedGuardianName: 'Linh Nguyen', interpreterLanguageCode: 'Vietnamese (vi) — Completed', status: 'COMPLETED', version: 3
+          },
+          {
+            id: 'slot-thu-1600', slotCode: 'CONF-THU-1600', sectionId: 'sec-g4-204', sectionName: 'Grade 4 Homeroom — Rm 204',
+            hostEmployeeId: 'emp-401', hostTeacherName: 'Ms. Elena Rostova', startAt: '2026-05-14T16:00:00Z', endAt: '2026-05-14T16:15:00Z',
+            meetingMode: 'IN_PERSON', locationOrRoom: 'Room 204', bookedStudentId: 'stu-401', bookedStudentName: 'Sofia Rivera',
+            bookedGuardianLinkId: 'grd-401', bookedGuardianName: 'Maria Rivera', interpreterLanguageCode: 'Spanish (es) — Confirmed', status: 'BOOKED', version: 2
+          },
+          {
+            id: 'slot-thu-1620', slotCode: 'CONF-THU-1620', sectionId: 'sec-g4-204', sectionName: 'Grade 4 Homeroom — Rm 204',
+            hostEmployeeId: 'emp-401', hostTeacherName: 'Ms. Elena Rostova', startAt: '2026-05-14T16:20:00Z', endAt: '2026-05-14T16:35:00Z',
+            meetingMode: 'VIDEO_LINK', locationOrRoom: 'Rapider Meet Video Room', bookedStudentId: 'stu-402', bookedStudentName: 'Liam Chen',
+            bookedGuardianLinkId: 'grd-402', bookedGuardianName: 'Wei Chen', interpreterLanguageCode: 'Mandarin (zh) — Confirmed', status: 'BOOKED', version: 2
+          },
+          {
+            id: 'slot-thu-1640', slotCode: 'CONF-THU-1640', sectionId: 'sec-g4-204', sectionName: 'Grade 4 Homeroom — Rm 204',
+            hostEmployeeId: 'emp-401', hostTeacherName: 'Ms. Elena Rostova', startAt: '2026-05-14T16:40:00Z', endAt: '2026-05-14T16:55:00Z',
+            meetingMode: 'IN_PERSON', locationOrRoom: 'Room 204', bookedStudentId: 'stu-403', bookedStudentName: 'Noah Kowalski',
+            bookedGuardianLinkId: 'grd-404', bookedGuardianName: 'Hannah Kowalski', interpreterLanguageCode: 'None Required', status: 'BOOKED', version: 2
+          },
+          {
+            id: 'slot-thu-1700', slotCode: 'CONF-THU-1700', sectionId: 'sec-g4-204', sectionName: 'Grade 4 Homeroom — Rm 204',
+            hostEmployeeId: 'emp-401', hostTeacherName: 'Ms. Elena Rostova', startAt: '2026-05-14T17:00:00Z', endAt: '2026-05-14T17:15:00Z',
+            meetingMode: 'IN_PERSON', locationOrRoom: 'Room 204', bookedStudentId: '', bookedStudentName: 'Open Slot — Available',
+            bookedGuardianLinkId: '', bookedGuardianName: '', interpreterLanguageCode: 'On-Demand Interpreter Eligible', status: 'AVAILABLE', version: 1
+          },
+          {
+            id: 'slot-fri-1600', slotCode: 'CONF-FRI-1600', sectionId: 'sec-g7-112', sectionName: 'Grade 7 STEM Robotics — Rm 112',
+            hostEmployeeId: 'emp-402', hostTeacherName: 'Mr. Marcus Vance', startAt: '2026-05-15T16:00:00Z', endAt: '2026-05-15T16:15:00Z',
+            meetingMode: 'IN_PERSON', locationOrRoom: 'Room 112', bookedStudentId: '', bookedStudentName: 'Open Slot — Available',
+            bookedGuardianLinkId: '', bookedGuardianName: '', interpreterLanguageCode: 'On-Demand Interpreter Eligible', status: 'AVAILABLE', version: 1
+          }
+        ]
+      };
+
+      var SLIP_TYPE_LABELS = {
+        FIELD_TRIP: 'Field Trip',
+        MEDIA_CONSENT: 'Media Consent',
+        VOLUNTEER_SIGNUP: 'Volunteer Sign-Up',
+        POLICY_ACK: 'Policy Ack'
+      };
+
+      var state = {
+        activeTab: 'slips',
+        slips: [],
+        responses: [],
+        conferenceSlots: [],
+        invoices: [],
+        students: [],
+        guardians: [],
+        sections: [],
+        employees: [],
+        focusedSlipId: '',
+        slipSearch: '',
+        slipTypeFilter: 'ALL',
+        slipStatusFilter: 'ALL',
+        slipViewMode: 'CARDS',
+        confSearch: '',
+        confDayFilter: 'ALL',
+        confStatusFilter: 'ALL',
+        confSectionFilter: 'ALL',
+        confInterpreterOnly: false,
+        pendingRemindSlipId: '',
+        editingSlotId: '',
+        managingVolSlipId: '',
+        aiSummaryClipboard: '',
+        pendingDelete: null
+      };
+
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      window.esc = esc;
+
+      function formatMoney(amount, currency) {
+        var n = Number(amount || 0);
+        return '$' + n.toFixed(2) + (currency ? ' ' + currency : '');
+      }
+
+      function formatUtcTimeRange(startIso, endIso) {
+        var s = new Date(startIso);
+        var e = new Date(endIso);
+        if (isNaN(s.getTime()) || isNaN(e.getTime())) return '16:00 – 16:15';
+        var fmt = function (d) {
+          return String(d.getUTCHours()).padStart(2, '0') + ':' + String(d.getUTCMinutes()).padStart(2, '0');
+        };
+        return fmt(s) + ' – ' + fmt(e);
+      }
+
+      function getUtcDateKey(isoStr) {
+        if (!isoStr) return '2026-05-14';
+        return String(isoStr).slice(0, 10);
+      }
+
+      function formatDayHeading(dateKey) {
+        if (dateKey === '2026-05-14') return 'Thursday, May 14, 2026 — Evening Conference Block';
+        if (dateKey === '2026-05-15') return 'Friday, May 15, 2026 — Afternoon Conference Block';
+        var d = new Date(dateKey + 'T12:00:00Z');
+        if (isNaN(d.getTime())) return dateKey;
+        return d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+      }
+
+      function showToast(message, type) {
+        var isObj = message && typeof message === 'object';
+        var text = isObj ? String(message.message || '') : String(message || '');
+        var tone = isObj ? String(message.type || 'info') : String(type || 'info');
+
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          try {
+            window.rapiderApi.showNotification({ type: tone === 'ok' ? 'success' : tone, message: text });
+          } catch (_) {}
+        }
+
+        var region = document.getElementById('toastRegion');
+        var live = document.getElementById('srLiveRegion');
+        if (live) live.textContent = text;
+        if (typeof document !== 'undefined' && typeof document.ariaNotify === 'function') {
+          try { document.ariaNotify(text); } catch (_) {}
+        }
+        if (!region) return;
+
+        var toastEl = document.createElement('div');
+        var tid = 'toast-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+        toastEl.id = tid;
+        toastEl.className = 'toast-popover ' + (tone === 'error' ? 'error' : tone === 'ok' || tone === 'success' ? 'ok' : '');
+        toastEl.setAttribute('popover', 'manual');
+        toastEl.innerHTML = '<span>' + esc(text) + '</span>' +
+          '<button type="button" class="toast-close-btn" popovertarget="' + tid + '" popovertargetaction="hide">Close</button>';
+
+        region.appendChild(toastEl);
+        try {
+          if (typeof toastEl.showPopover === 'function') {
+            toastEl.showPopover();
+          } else {
+            toastEl.classList.add(':popover-open');
+          }
+        } catch (_) {
+          toastEl.classList.add(':popover-open');
+        }
+
+        var closeBtn = toastEl.querySelector('.toast-close-btn');
+        var removeToast = function () {
+          try {
+            if (typeof toastEl.hidePopover === 'function' && toastEl.matches(':popover-open')) {
+              toastEl.hidePopover();
+            }
+          } catch (_) {}
+          if (toastEl.parentNode) toastEl.parentNode.removeChild(toastEl);
+        };
+        if (closeBtn) closeBtn.addEventListener('click', removeToast);
+
+        setTimeout(function () {
+          if (toastEl.contains(document.activeElement)) return;
+          removeToast();
+        }, 4200);
+      }
+      window.toast = showToast;
+
+      function clearSwrKeys(entityName) {
+        if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+          try { window.rapiderApi.clearCache(entityName); } catch (_) {}
+        }
+        try {
+          for (var i = sessionStorage.length - 1; i >= 0; i--) {
+            var k = sessionStorage.key(i);
+            if (k && (k.indexOf('swr_find_' + entityName) === 0 || k.indexOf('swr_count_' + entityName) === 0)) {
+              sessionStorage.removeItem(k);
+            }
+          }
+        } catch (_) {}
+      }
+
+      function navigateRoute(routeKey, recordId) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          if (recordId) window.rapiderApi.navigate([routeKey, recordId]);
+          else window.rapiderApi.navigate([routeKey]);
+        } else {
+          window.location.hash = '#/' + routeKey + (recordId ? '/' + encodeURIComponent(recordId) : '');
+        }
+      }
+
+      function persistFilterState() {
+        try {
+          sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+            activeTab: state.activeTab,
+            slipSearch: state.slipSearch,
+            slipTypeFilter: state.slipTypeFilter,
+            slipStatusFilter: state.slipStatusFilter,
+            slipViewMode: state.slipViewMode,
+            confSearch: state.confSearch,
+            confDayFilter: state.confDayFilter,
+            confStatusFilter: state.confStatusFilter,
+            confSectionFilter: state.confSectionFilter,
+            confInterpreterOnly: state.confInterpreterOnly
+          }));
+        } catch (_) {}
+      }
+
+      function restoreFilterState() {
+        try {
+          var raw = sessionStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return;
+          if (parsed.activeTab === 'conferences' || parsed.activeTab === 'slips') state.activeTab = parsed.activeTab;
+          if (typeof parsed.slipSearch === 'string') state.slipSearch = parsed.slipSearch;
+          if (typeof parsed.slipTypeFilter === 'string') state.slipTypeFilter = parsed.slipTypeFilter;
+          if (typeof parsed.slipStatusFilter === 'string') state.slipStatusFilter = parsed.slipStatusFilter;
+          if (parsed.slipViewMode === 'TABLE' || parsed.slipViewMode === 'CARDS') state.slipViewMode = parsed.slipViewMode;
+          if (typeof parsed.confSearch === 'string') state.confSearch = parsed.confSearch;
+          if (typeof parsed.confDayFilter === 'string') state.confDayFilter = parsed.confDayFilter;
+          if (typeof parsed.confStatusFilter === 'string') state.confStatusFilter = parsed.confStatusFilter;
+          if (typeof parsed.confSectionFilter === 'string') state.confSectionFilter = parsed.confSectionFilter;
+          if (typeof parsed.confInterpreterOnly === 'boolean') state.confInterpreterOnly = parsed.confInterpreterOnly;
+        } catch (_) {}
+      }
+
+      function syncFilterControlsFromState() {
+        var slipSearchEl = document.getElementById('slipSearchInput');
+        if (slipSearchEl) slipSearchEl.value = state.slipSearch;
+        var slipStatusEl = document.getElementById('slipStatusFilter');
+        if (slipStatusEl) slipStatusEl.value = state.slipStatusFilter;
+        document.querySelectorAll('[data-slip-type]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-slip-type') === state.slipTypeFilter);
+        });
+        document.querySelectorAll('[data-slip-view]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-slip-view') === state.slipViewMode);
+        });
+
+        var confSearchEl = document.getElementById('confSearchInput');
+        if (confSearchEl) confSearchEl.value = state.confSearch;
+        var confStatusEl = document.getElementById('confStatusFilter');
+        if (confStatusEl) confStatusEl.value = state.confStatusFilter;
+        var confSecEl = document.getElementById('confSectionFilter');
+        if (confSecEl) confSecEl.value = state.confSectionFilter;
+        document.querySelectorAll('[data-conf-day]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-conf-day') === state.confDayFilter);
+        });
+        var interpBtn = document.getElementById('btnFilterInterpreterOnly');
+        if (interpBtn) {
+          interpBtn.setAttribute('aria-pressed', state.confInterpreterOnly ? 'true' : 'false');
+          interpBtn.classList.toggle('soft-accent', state.confInterpreterOnly);
+        }
+      }
+
+      function getPhoneElValue(el) {
+        if (!el) return '';
+        if (typeof el.value === 'string') return el.value.trim();
+        var inner = el.querySelector('input');
+        return inner ? inner.value.trim() : (el.getAttribute('value') || '').trim();
+      }
+
+      function setPhoneElValue(el, val) {
+        if (!el) return;
+        try { el.value = val || ''; } catch (_) {}
+        el.setAttribute('value', val || '');
+        var inner = el.querySelector('input');
+        if (inner) inner.value = val || '';
+      }
+
+      function ensurePhoneComponentFallback() {
+        var phoneEl = document.getElementById('coordinatorPhoneInput');
+        if (!phoneEl) return;
+        if (typeof customElements !== 'undefined' && customElements.get('rapider-phone-input')) return;
+        if (phoneEl.querySelector('input')) return;
+
+        var wrap = document.createElement('div');
+        wrap.className = 'fallback-phone-row';
+        wrap.innerHTML = '<span class="fallback-phone-prefix">🇺🇸 E.164</span>' +
+          '<input type="tel" class="fallback-phone-input" aria-label="Coordinator masked phone number" placeholder="+1 (415) 555-0192">';
+        phoneEl.appendChild(wrap);
+        var input = wrap.querySelector('input');
+        Object.defineProperty(phoneEl, 'value', {
+          configurable: true,
+          get: function () { return input.value; },
+          set: function (v) { input.value = v || ''; }
+        });
+        var focused = getFocusedSlip();
+        if (focused) input.value = focused.coordinatorPhone || '+14155550192';
+      }
+
+      function normalizeList(res) {
+        var arr = Array.isArray(res) ? res : (res && Array.isArray(res.data) ? res.data : []);
+        return arr.filter(function (item) { return item && item.isDeleted !== true; });
+      }
+
+      async function safeFind(model, filter, fallbackArr) {
+        if (!window.rapiderApi || typeof window.rapiderApi.findSWR !== 'function') {
+          return fallbackArr.slice();
+        }
+        try {
+          var res = await window.rapiderApi.findSWR(model, filter || {});
+          return normalizeList(res);
+        } catch (_) {
+          return fallbackArr.slice();
+        }
+      }
+
+      async function hydrateDomainData() {
+        var hasSdk = Boolean(window.rapiderApi && typeof window.rapiderApi.findSWR === 'function');
+        var results = await Promise.allSettled([
+          safeFind('EduPermissionSlip', {}, PREVIEW_SEED.slips),
+          safeFind('EduGuardianSlipResponse', {}, PREVIEW_SEED.responses),
+          safeFind('EduConferenceSlot', {}, PREVIEW_SEED.conferenceSlots),
+          safeFind('FinInvoice', {}, PREVIEW_SEED.invoices),
+          safeFind('EduStudentProfile', {}, PREVIEW_SEED.students),
+          safeFind('EduGuardianLink', {}, PREVIEW_SEED.guardians),
+          safeFind('EduCourseSection', {}, PREVIEW_SEED.sections),
+          safeFind('HrEmployee', {}, PREVIEW_SEED.employees),
+          hasSdk && typeof window.rapiderApi.countSWR === 'function'
+            ? Promise.resolve(window.rapiderApi.countSWR('EduPermissionSlip', {})).catch(function () { return 0; })
+            : Promise.resolve(PREVIEW_SEED.slips.length)
+        ]);
+
+        var getVal = function (idx, fb) {
+          return results[idx] && results[idx].status === 'fulfilled' ? results[idx].value : fb.slice();
+        };
+
+        state.slips = hasSdk ? getVal(0, PREVIEW_SEED.slips) : PREVIEW_SEED.slips.slice();
+        state.responses = getVal(1, PREVIEW_SEED.responses);
+        state.conferenceSlots = hasSdk ? getVal(2, PREVIEW_SEED.conferenceSlots) : PREVIEW_SEED.conferenceSlots.slice();
+        state.invoices = getVal(3, PREVIEW_SEED.invoices);
+        state.students = getVal(4, PREVIEW_SEED.students);
+        state.guardians = getVal(5, PREVIEW_SEED.guardians);
+        state.sections = getVal(6, PREVIEW_SEED.sections);
+        state.employees = getVal(7, PREVIEW_SEED.employees);
+
+        // Sort slips: OPEN first, then by slipCode
+        state.slips.sort(function (a, b) {
+          if (a.status !== b.status) return a.status === 'OPEN' ? -1 : 1;
+          return String(a.slipCode || '').localeCompare(String(b.slipCode || ''));
+        });
+
+        // Sort conference slots chronologically
+        state.conferenceSlots.sort(function (a, b) {
+          return String(a.startAt || '').localeCompare(String(b.startAt || ''));
+        });
+
+        if (!state.focusedSlipId && state.slips.length > 0) {
+          state.focusedSlipId = state.slips[0].id;
+        }
+
+        populateSectionFilter();
+      }
+
+      function populateSectionFilter() {
+        var sel = document.getElementById('confSectionFilter');
+        if (!sel) return;
+        var seen = {};
+        var options = ['<option value="ALL">All Sections</option>'];
+        state.sections.forEach(function (sec) {
+          if (!sec || !sec.title || seen[sec.id]) return;
+          seen[sec.id] = true;
+          options.push('<option value="' + esc(sec.id) + '">' + esc(sec.title) + '</option>');
+        });
+        state.conferenceSlots.forEach(function (sl) {
+          if (!sl || !sl.sectionId || seen[sl.sectionId]) return;
+          seen[sl.sectionId] = true;
+          options.push('<option value="' + esc(sl.sectionId) + '">' + esc(sl.sectionName || sl.sectionId) + '</option>');
+        });
+        sel.innerHTML = options.join('');
+        sel.value = state.confSectionFilter || 'ALL';
+      }
+
+      function getEmployeeNameById(empId, fallbackName) {
+        var found = state.employees.find(function (e) { return e.id === empId; });
+        return found ? (found.preferredName || (found.firstName + ' ' + found.lastName)) : (fallbackName || 'Ms. Elena Rostova');
+      }
+
+      function getSectionTitle(secId, fallbackTitle) {
+        var found = state.sections.find(function (s) { return s.id === secId; });
+        return found ? found.title : (fallbackTitle || 'Grade 4 Homeroom — Rm 204');
+      }
+
+      function getFocusedSlip() {
+        return state.slips.find(function (s) { return s.id === state.focusedSlipId; }) || state.slips[0] || null;
+      }
+
+      function getVolunteerStats(slip) {
+        var slots = Array.isArray(slip.volunteerSlotsJson) ? slip.volunteerSlotsJson : [];
+        var cap = 0;
+        var filled = 0;
+        slots.forEach(function (s) {
+          cap += Number(s.capacity || 0);
+          filled += Number(s.filled || 0);
+        });
+        return { slots: slots, capacity: cap, filled: filled };
+      }
+
+      function getFilteredSlips() {
+        var q = state.slipSearch.trim().toLowerCase();
+        return state.slips.filter(function (s) {
+          if (state.slipTypeFilter !== 'ALL') {
+            if (state.slipTypeFilter === 'FEE_OR_VOLUNTEER') {
+              var hasVol = Array.isArray(s.volunteerSlotsJson) && s.volunteerSlotsJson.length > 0;
+              if (!s.requiresFee && !hasVol) return false;
+            } else if (s.slipType !== state.slipTypeFilter) {
+              return false;
+            }
+          }
+          if (state.slipStatusFilter !== 'ALL' && s.status !== state.slipStatusFilter) {
+            return false;
+          }
+          if (!q) return true;
+          var hay = [s.slipCode, s.title, s.sectionName, s.slipType, s.descriptionMarkdown].join(' ').toLowerCase();
+          return hay.indexOf(q) > -1;
+        });
+      }
+
+      function getFilteredConferenceSlots() {
+        var q = state.confSearch.trim().toLowerCase();
+        return state.conferenceSlots.filter(function (slot) {
+          if (state.confDayFilter !== 'ALL' && getUtcDateKey(slot.startAt) !== state.confDayFilter) {
+            return false;
+          }
+          if (state.confStatusFilter !== 'ALL' && slot.status !== state.confStatusFilter) {
+            return false;
+          }
+          if (state.confSectionFilter !== 'ALL' && slot.sectionId !== state.confSectionFilter) {
+            return false;
+          }
+          if (state.confInterpreterOnly) {
+            var interp = String(slot.interpreterLanguageCode || '').toLowerCase();
+            if (!interp || interp.indexOf('none') > -1 || interp.indexOf('eligible') > -1) return false;
+          }
+          if (!q) return true;
+          var hay = [
+            slot.slotCode, slot.bookedStudentName, slot.bookedGuardianName,
+            slot.hostTeacherName, slot.sectionName, slot.locationOrRoom, slot.interpreterLanguageCode
+          ].join(' ').toLowerCase();
+          return hay.indexOf(q) > -1;
+        });
+      }
+
+      function renderTopCoordStrip() {
+        var openSlips = state.slips.filter(function (s) { return s.status === 'OPEN'; });
+        var closedSlips = state.slips.filter(function (s) { return s.status === 'CLOSED'; });
+
+        var openTotal = 0;
+        var openApproved = 0;
+        var openPending = 0;
+        openSlips.forEach(function (s) {
+          openTotal += Number(s.totalStudentsCount || 0);
+          openApproved += Number(s.approvedCount || 0);
+          openPending += Number(s.pendingCount || 0);
+        });
+        var openPct = openTotal > 0 ? ((openApproved / openTotal) * 100).toFixed(1) : '0.0';
+
+        document.getElementById('heroPendingBadge').textContent = openPending + ' Pending Across ' + openSlips.length + ' Open Slips';
+        document.getElementById('heroConsentVal').textContent = openApproved + ' / ' + openTotal + ' Signed (' + openPct + '%)';
+        document.getElementById('heroBarFill').style.width = openPct + '%';
+
+        if (closedSlips.length > 0) {
+          var cs = closedSlips[0];
+          var cPct = cs.totalStudentsCount > 0 ? ((cs.approvedCount / cs.totalStudentsCount) * 100).toFixed(1) : '0.0';
+          document.getElementById('heroClosedRef').textContent = 'Closed (' + (cs.slipCode || 'Policy') + '): ' + cs.approvedCount + ' / ' + cs.totalStudentsCount + ' (' + cPct + '%)';
+        } else {
+          document.getElementById('heroClosedRef').textContent = 'No closed campaigns yet';
+        }
+
+        var primaryFeeSlip = state.slips.find(function (s) { return s.status === 'OPEN' && Number(s.pendingCount || 0) > 0; }) || state.slips[0];
+        var heroRemindBtn = document.getElementById('btnHeroRemindPrimary');
+        if (primaryFeeSlip) {
+          heroRemindBtn.disabled = Number(primaryFeeSlip.pendingCount || 0) === 0;
+          document.getElementById('heroRemindBtnText').textContent = 'Remind Pending on ' + (primaryFeeSlip.slipCode || 'Slip') + ' (' + (primaryFeeSlip.pendingCount || 0) + ')';
+        } else {
+          heroRemindBtn.disabled = true;
+          document.getElementById('heroRemindBtnText').textContent = 'No Open Slips';
+        }
+
+        // Card 2: FIN & Volunteer Quotas
+        var paidSum = 0;
+        var paidCount = 0;
+        var waivedSum = 0;
+        var waivedCount = 0;
+        var openSum = 0;
+        var openCount = 0;
+        state.invoices.forEach(function (inv) {
+          var amt = Number(inv.totalAmount || 0);
+          if (inv.status === 'PAID') { paidSum += amt; paidCount++; }
+          else if (inv.status === 'WAIVED') { waivedSum += amt; waivedCount++; }
+          else if (inv.status === 'OPEN') { openSum += amt; openCount++; }
+        });
+
+        var totalVolCap = 0;
+        var totalVolFilled = 0;
+        state.slips.forEach(function (s) {
+          var vs = getVolunteerStats(s);
+          totalVolCap += vs.capacity;
+          totalVolFilled += vs.filled;
+        });
+
+        var feeSlip = state.slips.find(function (s) { return s.requiresFee; });
+        document.getElementById('metricFinTotalVal').textContent = feeSlip ? (formatMoney(feeSlip.feeAmount, '') + ' Trip Fee') : 'No Active Trip Fees';
+        document.getElementById('metricVolunteerDetail').textContent = totalVolFilled + ' / ' + totalVolCap + ' volunteer & supply slots filled across campaigns.';
+        document.getElementById('metricFinPills').innerHTML =
+          '<span class="tag tag-ok">' + esc(formatMoney(paidSum)) + ' Paid (' + paidCount + ')</span>' +
+          '<span class="tag tag-info">' + esc(formatMoney(waivedSum)) + ' Waived (#WI-802)</span>' +
+          '<span class="tag tag-warn">' + esc(formatMoney(openSum)) + ' Open (' + openCount + ')</span>';
+        document.getElementById('metricVolunteerBadge').textContent = totalVolFilled + '/' + totalVolCap + ' Slots Filled';
+
+        // Card 3: Conferences
+        var booked = state.conferenceSlots.filter(function (c) { return c.status === 'BOOKED'; }).length;
+        var completed = state.conferenceSlots.filter(function (c) { return c.status === 'COMPLETED'; }).length;
+        var availSlots = state.conferenceSlots.filter(function (c) { return c.status === 'AVAILABLE'; });
+        var interpCount = state.conferenceSlots.filter(function (c) {
+          var txt = String(c.interpreterLanguageCode || '').toLowerCase();
+          return txt.indexOf('confirmed') > -1 || txt.indexOf('completed') > -1;
+        }).length;
+
+        document.getElementById('metricConfSummaryVal').textContent = (booked + completed) + ' Booked / Done · ' + availSlots.length + ' Open';
+        document.getElementById('metricConfDetail').textContent = interpCount + ' interpreter sessions coordinated (Spanish, Mandarin, Vietnamese).';
+        document.getElementById('metricOpenSlotsTag').textContent = availSlots.length > 0
+          ? availSlots.map(function (a) { return a.slotCode; }).slice(0, 2).join(' · ')
+          : 'All Slots Booked';
+
+        // Tab badges
+        document.getElementById('tabSlipsCount').textContent = String(state.slips.length);
+        document.getElementById('tabConferencesCount').textContent = String(state.conferenceSlots.length);
+      }
+
+      function renderActiveSlipFilterTags() {
+        var bar = document.getElementById('activeFilterTagsBar');
+        if (!bar) return;
+        var chips = [];
+        if (state.slipSearch.trim()) {
+          chips.push('<span class="filter-chip">Search: "' + esc(state.slipSearch.trim()) + '" <button type="button" data-clear-slip-filter="search" aria-label="Clear search">✕</button></span>');
+        }
+        if (state.slipTypeFilter !== 'ALL') {
+          var typeLabel = state.slipTypeFilter === 'FEE_OR_VOLUNTEER'
+            ? 'Fee & Volunteer Slips'
+            : (SLIP_TYPE_LABELS[state.slipTypeFilter] || state.slipTypeFilter);
+          chips.push('<span class="filter-chip">Type: "' + esc(typeLabel) + '" <button type="button" data-clear-slip-filter="type" aria-label="Clear type filter">✕</button></span>');
+        }
+        if (state.slipStatusFilter !== 'ALL') {
+          chips.push('<span class="filter-chip">Status: "' + esc(state.slipStatusFilter) + '" <button type="button" data-clear-slip-filter="status" aria-label="Clear status filter">✕</button></span>');
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+        bar.classList.add('visible');
+        bar.innerHTML = '<span class="active-label">Active:</span>' + chips.join('') +
+          '<button type="button" class="clear-all-link" id="btnClearAllFilters"><i class="fas fa-times-circle" aria-hidden="true"></i><span>Clear all</span></button>';
+      }
+
+      function clearAllSlipFilters() {
+        state.slipSearch = '';
+        state.slipTypeFilter = 'ALL';
+        state.slipStatusFilter = 'ALL';
+        syncFilterControlsFromState();
+        persistFilterState();
+        renderSlipsWorkspace();
+      }
+      window.clearAllFilters = clearAllSlipFilters;
+
+      function renderActiveConfFilterTags() {
+        var bar = document.getElementById('confActiveFilterTagsBar');
+        if (!bar) return;
+        var chips = [];
+        if (state.confSearch.trim()) {
+          chips.push('<span class="filter-chip">Search: "' + esc(state.confSearch.trim()) + '" <button type="button" data-clear-conf-filter="search" aria-label="Clear conference search">✕</button></span>');
+        }
+        if (state.confDayFilter !== 'ALL') {
+          chips.push('<span class="filter-chip">Day: "' + esc(state.confDayFilter) + '" <button type="button" data-clear-conf-filter="day" aria-label="Clear day filter">✕</button></span>');
+        }
+        if (state.confStatusFilter !== 'ALL') {
+          chips.push('<span class="filter-chip">Status: "' + esc(state.confStatusFilter) + '" <button type="button" data-clear-conf-filter="status" aria-label="Clear status filter">✕</button></span>');
+        }
+        if (state.confSectionFilter !== 'ALL') {
+          chips.push('<span class="filter-chip">Section: "' + esc(getSectionTitle(state.confSectionFilter, state.confSectionFilter)) + '" <button type="button" data-clear-conf-filter="section" aria-label="Clear section filter">✕</button></span>');
+        }
+        if (state.confInterpreterOnly) {
+          chips.push('<span class="filter-chip">Interpreter: "Requested" <button type="button" data-clear-conf-filter="interpreter" aria-label="Clear interpreter filter">✕</button></span>');
+        }
+
+        if (chips.length === 0) {
+          bar.classList.remove('visible');
+          bar.innerHTML = '';
+          return;
+        }
+        bar.classList.add('visible');
+        bar.innerHTML = '<span class="active-label">Active:</span>' + chips.join('') +
+          '<button type="button" class="clear-all-link" id="btnClearConfFilters"><i class="fas fa-times-circle" aria-hidden="true"></i><span>Clear all</span></button>';
+      }
+
+      function clearAllConfFilters() {
+        state.confSearch = '';
+        state.confDayFilter = 'ALL';
+        state.confStatusFilter = 'ALL';
+        state.confSectionFilter = 'ALL';
+        state.confInterpreterOnly = false;
+        syncFilterControlsFromState();
+        persistFilterState();
+        renderConferencesWorkspace();
+      }
+
+      function renderSlipsWorkspace() {
+        renderActiveSlipFilterTags();
+        var filtered = getFilteredSlips();
+        var cardsEl = document.getElementById('slipCampaignCards');
+        var tableWrap = document.getElementById('slipCompactTableWrap');
+        var tableBody = document.getElementById('slipCompactTableBody');
+        var emptyEl = document.getElementById('slipEmptyState');
+
+        if (filtered.length === 0) {
+          cardsEl.style.display = 'none';
+          tableWrap.style.display = 'none';
+          emptyEl.classList.add('visible');
+          renderSlipsRightRail();
+          return;
+        }
+
+        emptyEl.classList.remove('visible');
+        if (state.slipViewMode === 'TABLE') {
+          cardsEl.style.display = 'none';
+          tableWrap.style.display = 'block';
+        } else {
+          cardsEl.style.display = 'grid';
+          tableWrap.style.display = 'none';
+        }
+
+        cardsEl.innerHTML = filtered.map(function (slip) {
+          var total = Number(slip.totalStudentsCount || 0);
+          var approved = Number(slip.approvedCount || 0);
+          var pending = Number(slip.pendingCount || 0);
+          var pct = total > 0 ? ((approved / total) * 100).toFixed(1) : '0.0';
+          var vol = getVolunteerStats(slip);
+          var isFocused = state.focusedSlipId === slip.id;
+          var linkedResponses = state.responses.filter(function (r) { return r.permissionSlipId === slip.id; });
+          var statusCls = slip.status === 'OPEN' ? 'tag-ok' : 'tag-neutral';
+          var feeBadge = slip.requiresFee
+            ? '<span class="tag tag-info tabular"><i class="fas fa-receipt" aria-hidden="true"></i> ' + esc(formatMoney(slip.feeAmount, slip.currency || 'USD')) + (slip.allowFeeWaiverRequest ? ' · Waiver Allowed' : '') + '</span>'
+            : '<span class="tag tag-neutral">No Fee</span>';
+
+          var volHtml = vol.slots.length > 0
+            ? '<div class="volunteer-block">' +
+                '<div class="volunteer-block-head">' +
+                  '<span><i class="fas fa-hands-helping" style="color: var(--accent);" aria-hidden="true"></i> Volunteer &amp; Supply Slots</span>' +
+                  '<button type="button" class="btn btn-xs" data-manage-vol="' + esc(slip.id) + '">Manage Slots</button>' +
+                '</div>' +
+                vol.slots.map(function (vs) {
+                  var full = Number(vs.filled || 0) >= Number(vs.capacity || 0);
+                  return '<div class="slot-quota-row">' +
+                    '<span class="slot-quota-label">' + esc(vs.label) + '</span>' +
+                    '<span class="slot-quota-val tabular" style="color:' + (full ? 'var(--ok)' : 'var(--warn)') + ';">' + esc(vs.filled) + ' / ' + esc(vs.capacity) + (full ? ' Filled' : ' Open') + '</span>' +
+                  '</div>';
+                }).join('') +
+              '</div>'
+            : '';
+
+          var finHtml = '';
+          if (slip.requiresFee) {
+            var pPaid = linkedResponses.filter(function (r) { return r.paymentStatus === 'PAID'; }).length;
+            var pWaived = linkedResponses.filter(function (r) { return r.paymentStatus === 'WAIVED'; }).length;
+            var pOpen = linkedResponses.filter(function (r) { return r.paymentStatus === 'INVOICED'; }).length;
+            finHtml = '<div class="fin-summary-strip tabular">' +
+              '<i class="fas fa-file-invoice-dollar" style="color: var(--accent);" aria-hidden="true"></i>' +
+              '<strong>FIN Ledger:</strong>' +
+              '<span class="tag tag-ok">' + pPaid + ' Paid</span>' +
+              '<span class="tag tag-info">' + pWaived + ' Waived (#WI-802)</span>' +
+              '<span class="tag tag-warn">' + pOpen + ' Open</span>' +
+            '</div>';
+          }
+
+          return '<article class="campaign-card' + (isFocused ? ' focused' : '') + '" data-slip-card="' + esc(slip.id) + '">' +
+            '<div class="campaign-top">' +
+              '<div class="campaign-code-row">' +
+                '<span class="code-badge">' + esc(slip.slipCode) + '</span>' +
+                '<span class="tag">' + esc(SLIP_TYPE_LABELS[slip.slipType] || slip.slipType) + '</span>' +
+                '<span class="tag ' + statusCls + '">' + esc(slip.status) + '</span>' +
+              '</div>' +
+              feeBadge +
+            '</div>' +
+            '<div>' +
+              '<a class="primary-id-link" href="#/permission-slip-detail/' + encodeURIComponent(slip.id) + '" data-nav-route="permission-slip-detail" data-nav-id="' + esc(slip.id) + '" data-record-code="' + esc(slip.slipCode) + '">' + esc(slip.title) + '</a>' +
+              '<div class="campaign-meta-line tabular">' +
+                '<span><i class="fas fa-chalkboard-user" aria-hidden="true"></i> ' + esc(slip.sectionName || getSectionTitle(slip.sectionId)) + '</span>' +
+                '<span><i class="fas fa-calendar" aria-hidden="true"></i> Event: ' + esc(slip.eventDate || 'TBD') + ' · Due: ' + esc(slip.dueDate || 'TBD') + '</span>' +
+              '</div>' +
+            '</div>' +
+            '<p class="campaign-desc">' + esc(slip.descriptionMarkdown || '') + '</p>' +
+            '<div class="meter-box">' +
+              '<div class="meter-head tabular">' +
+                '<span><strong>' + approved + ' / ' + total + '</strong> signed (' + pct + '%)</span>' +
+                '<span class="tag ' + (pending > 0 ? 'tag-warn' : 'tag-ok') + '">' + pending + ' Pending</span>' +
+              '</div>' +
+              '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
+              '<div style="font-size:11px;color:var(--muted);">Custody pre-flight gate active · Carlos Rivera non-contact excluded</div>' +
+            '</div>' +
+            volHtml +
+            finHtml +
+            '<div class="campaign-foot">' +
+              '<button type="button" class="btn btn-sm" data-focus-slip="' + esc(slip.id) + '">' +
+                '<i class="fas fa-crosshairs" aria-hidden="true"></i><span>' + (isFocused ? 'In Coordinator Rail' : 'Inspect Rail') + '</span>' +
+              '</button>' +
+              '<div class="actions-cluster">' +
+                '<button type="button" class="btn btn-sm soft-warn tabular" data-remind-slip="' + esc(slip.id) + '"' + (pending <= 0 ? ' disabled' : '') + '>' +
+                  '<i class="fas fa-bell" aria-hidden="true"></i><span>Remind Pending (' + pending + ')</span>' +
+                '</button>' +
+                '<button type="button" class="btn btn-sm" data-edit-slip="' + esc(slip.id) + '">' +
+                  '<i class="fas fa-edit" aria-hidden="true"></i><span>Edit</span>' +
+                '</button>' +
+                '<button type="button" class="btn btn-icon-danger" data-delete-slip="' + esc(slip.id) + '" title="Delete" aria-label="Delete ' + esc(slip.slipCode) + '">' +
+                  '<i class="fas fa-trash-alt" aria-hidden="true"></i>' +
+                '</button>' +
+              '</div>' +
+            '</div>' +
+          '</article>';
+        }).join('');
+
+        tableBody.innerHTML = filtered.map(function (slip) {
+          var total = Number(slip.totalStudentsCount || 0);
+          var approved = Number(slip.approvedCount || 0);
+          var pending = Number(slip.pendingCount || 0);
+          var pct = total > 0 ? ((approved / total) * 100).toFixed(1) : '0.0';
+          var vol = getVolunteerStats(slip);
+          var statusCls = slip.status === 'OPEN' ? 'tag-ok' : 'tag-neutral';
+          return '<tr>' +
+            '<td>' +
+              '<div style="display:flex;flex-direction:column;gap:4px;">' +
+                '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">' +
+                  '<span class="code-badge">' + esc(slip.slipCode) + '</span>' +
+                  '<span class="tag ' + statusCls + '">' + esc(slip.status) + '</span>' +
+                '</div>' +
+                '<a class="primary-id-link" style="font-size:13.5px;" href="#/permission-slip-detail/' + encodeURIComponent(slip.id) + '" data-nav-route="permission-slip-detail" data-nav-id="' + esc(slip.id) + '" data-record-code="' + esc(slip.slipCode) + '">' + esc(slip.title) + '</a>' +
+              '</div>' +
+            '</td>' +
+            '<td class="tabular">' +
+              '<div style="font-weight:600;color:var(--ink);">' + esc(slip.sectionName || getSectionTitle(slip.sectionId)) + '</div>' +
+              '<div style="font-size:12px;color:var(--muted);">Event: ' + esc(slip.eventDate || 'TBD') + ' · Due: ' + esc(slip.dueDate || 'TBD') + '</div>' +
+            '</td>' +
+            '<td class="tabular">' +
+              '<div style="font-weight:700;">' + approved + ' / ' + total + ' (' + pct + '%)</div>' +
+              '<div style="font-size:12px;color:var(--warn);">' + pending + ' pending responses</div>' +
+            '</td>' +
+            '<td class="tabular">' +
+              (vol.slots.length > 0
+                ? '<span class="tag tag-neutral">' + vol.filled + ' / ' + vol.capacity + ' Slots</span>'
+                : '<span style="font-size:12px;color:var(--muted);">N/A</span>') +
+            '</td>' +
+            '<td class="tabular">' +
+              (slip.requiresFee
+                ? '<span class="tag tag-info">' + esc(formatMoney(slip.feeAmount, slip.currency || 'USD')) + '</span>' +
+                  (slip.allowFeeWaiverRequest ? '<div style="font-size:11px;color:var(--muted);margin-top:3px;">Waiver allowed</div>' : '')
+                : '<span class="tag tag-neutral">No Fee</span>') +
+            '</td>' +
+            '<td>' +
+              '<div class="actions-cluster">' +
+                '<button type="button" class="btn btn-sm soft-warn tabular" data-remind-slip="' + esc(slip.id) + '"' + (pending <= 0 ? ' disabled' : '') + '>' +
+                  '<i class="fas fa-bell" aria-hidden="true"></i><span>Remind (' + pending + ')</span>' +
+                '</button>' +
+                '<button type="button" class="btn btn-sm" data-edit-slip="' + esc(slip.id) + '">' +
+                  '<i class="fas fa-edit" aria-hidden="true"></i><span>Edit</span>' +
+                '</button>' +
+                '<button type="button" class="btn btn-icon-danger" data-delete-slip="' + esc(slip.id) + '" title="Delete" aria-label="Delete ' + esc(slip.slipCode) + '">' +
+                  '<i class="fas fa-trash-alt" aria-hidden="true"></i>' +
+                '</button>' +
+              '</div>' +
+            '</td>' +
+          '</tr>';
+        }).join('');
+
+        renderSlipsRightRail();
+      }
+
+      function renderSlipsRightRail() {
+        var focused = getFocusedSlip();
+        var codeTag = document.getElementById('focusedSlipCodeTag');
+        var metaEl = document.getElementById('focusedCoordinatorMeta');
+        var phoneEl = document.getElementById('coordinatorPhoneInput');
+
+        if (focused) {
+          codeTag.textContent = focused.slipCode || 'SLIP';
+          var coordName = focused.coordinatorName || getEmployeeNameById(focused.createdByEmployeeId, 'Ms. Elena Rostova');
+          metaEl.textContent = 'Lead Coordinator: ' + coordName + ' · ' + (focused.sectionName || getSectionTitle(focused.sectionId));
+          setPhoneElValue(phoneEl, focused.coordinatorPhone || '+14155550192');
+        } else {
+          codeTag.textContent = 'No Slip';
+          metaEl.textContent = 'Create a permission slip to configure masked coordinator contact.';
+          setPhoneElValue(phoneEl, '');
+        }
+
+        // Recent Guardian Signatures & FIN Invoices
+        var scoped = focused
+          ? state.responses.filter(function (r) { return r.permissionSlipId === focused.id; })
+          : state.responses;
+        var list = scoped.length > 0 ? scoped : state.responses;
+        document.getElementById('recentResponsesCountTag').textContent = list.length + ' Shown';
+
+        var respListEl = document.getElementById('recentResponsesList');
+        if (list.length === 0) {
+          respListEl.innerHTML = '<div style="font-size:12px;color:var(--muted);">No guardian signature responses recorded yet.</div>';
+        } else {
+          respListEl.innerHTML = list.slice(0, 6).map(function (r) {
+            var decCls = r.decision === 'APPROVED' ? 'tag-ok' : r.decision === 'DECLINED' ? 'tag-danger' : 'tag-warn';
+            var payCls = r.paymentStatus === 'PAID' ? 'tag-ok' : r.paymentStatus === 'WAIVED' ? 'tag-info' : r.paymentStatus === 'INVOICED' ? 'tag-warn' : 'tag-neutral';
+            return '<div class="response-item">' +
+              '<div class="response-item-top">' +
+                '<a class="student-link" href="#/student-engagement-detail/' + encodeURIComponent(r.studentId) + '" data-nav-route="student-engagement-detail" data-nav-id="' + esc(r.studentId) + '">' + esc(r.studentName) + '</a>' +
+                '<span class="tag ' + decCls + '">' + esc(r.decision) + '</span>' +
+              '</div>' +
+              '<div style="color:var(--muted);">' +
+                '<i class="fas fa-lock" style="color:var(--ok);margin-right:4px;" aria-hidden="true"></i>' + esc(r.guardianName) +
+              '</div>' +
+              (r.selectedVolunteerSlotKey && r.selectedVolunteerSlotKey !== 'None'
+                ? '<div><span class="tag tag-neutral"><i class="fas fa-hands-helping" aria-hidden="true"></i> ' + esc(r.selectedVolunteerSlotKey) + '</span></div>'
+                : '') +
+              '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">' +
+                '<span class="tag ' + payCls + ' tabular">' + esc(r.finInvoiceCode || r.paymentStatus) + '</span>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+
+        // Custody & FERPA Gates
+        var blockedGuardians = state.guardians.filter(function (g) { return g.nonContactRestriction; });
+        var ferpaStudents = state.students.filter(function (s) { return s.ferpaDirectoryOptOut; });
+        var guardEl = document.getElementById('custodyFerpaGuardList');
+        var rows = [];
+        blockedGuardians.forEach(function (bg) {
+          rows.push(
+            '<div class="custody-rule-row danger">' +
+              '<strong><i class="fas fa-ban" aria-hidden="true"></i> ' + esc(bg.guardianName) + ' (' + esc(bg.studentName) + ')</strong>' +
+              '<span>nonContactRestriction = true · Hard-blocked from slips, reminders &amp; booking.</span>' +
+            '</div>'
+          );
+        });
+        ferpaStudents.forEach(function (fs) {
+          rows.push(
+            '<div class="custody-rule-row warn">' +
+              '<strong><i class="fas fa-eye-slash" aria-hidden="true"></i> ' + esc(fs.fullName) + ' (' + esc(fs.studentNumber) + ')</strong>' +
+              '<span>ferpaDirectoryOptOut = true · Media &amp; livestream consent guarded.</span>' +
+            '</div>'
+          );
+        });
+        if (rows.length === 0) {
+          rows.push('<div class="custody-rule-row"><span>All active rosters verified against #161 custody &amp; FERPA registries.</span></div>');
+        }
+        guardEl.innerHTML = rows.join('');
+      }
+
+      function renderConferencesWorkspace() {
+        renderActiveConfFilterTags();
+        var filtered = getFilteredConferenceSlots();
+        var timelineEl = document.getElementById('conferenceTimeline');
+        var emptyEl = document.getElementById('confEmptyState');
+
+        if (filtered.length === 0) {
+          timelineEl.innerHTML = '';
+          emptyEl.classList.add('visible');
+          renderConferencesRightRail();
+          return;
+        }
+        emptyEl.classList.remove('visible');
+
+        var groups = {};
+        var dayOrder = [];
+        filtered.forEach(function (slot) {
+          var key = getUtcDateKey(slot.startAt);
+          if (!groups[key]) {
+            groups[key] = [];
+            dayOrder.push(key);
+          }
+          groups[key].push(slot);
+        });
+
+        timelineEl.innerHTML = dayOrder.map(function (dayKey) {
+          var daySlots = groups[dayKey];
+          var openCnt = daySlots.filter(function (s) { return s.status === 'AVAILABLE'; }).length;
+          return '<section class="day-group-card">' +
+            '<div class="day-group-head">' +
+              '<h2 class="day-group-title"><i class="fas fa-calendar-day" style="color: var(--accent);" aria-hidden="true"></i><span>' + esc(formatDayHeading(dayKey)) + '</span></h2>' +
+              '<span class="tag tag-neutral tabular">' + daySlots.length + ' Slots · ' + openCnt + ' Available</span>' +
+            '</div>' +
+            '<div class="slot-list">' +
+              daySlots.map(function (slot) {
+                var statusCls = slot.status === 'AVAILABLE' ? 'tag-ok' : slot.status === 'COMPLETED' ? 'tag-neutral' : 'tag-info';
+                var modeLabel = slot.meetingMode === 'VIDEO_LINK' ? 'Video Link' : slot.meetingMode === 'PHONE' ? 'Masked Phone' : 'In Person';
+                var isAvail = slot.status === 'AVAILABLE';
+                var interpText = slot.interpreterLanguageCode || 'None Required';
+                var hasInterp = interpText.toLowerCase().indexOf('confirmed') > -1 || interpText.toLowerCase().indexOf('completed') > -1;
+
+                var participantHtml = isAvail
+                  ? '<div class="slot-participants"><strong style="color: var(--ok);">Open Slot — Available for Guardian Booking</strong></div>'
+                  : '<div class="slot-participants">' +
+                      '<a class="student-link" href="#/student-engagement-detail/' + encodeURIComponent(slot.bookedStudentId) + '" data-nav-route="student-engagement-detail" data-nav-id="' + esc(slot.bookedStudentId) + '">' + esc(slot.bookedStudentName) + '</a>' +
+                      '<span style="color: var(--muted);">· Guardian: <strong style="color: var(--ink);">' + esc(slot.bookedGuardianName || 'Verified Guardian') + '</strong></span>' +
+                    '</div>';
+
+                var primaryActionBtn = isAvail
+                  ? '<button type="button" class="btn btn-sm primary" data-book-slot="' + esc(slot.id) + '" style="color: #ffffff !important;">' +
+                      '<i class="fas fa-calendar-plus" aria-hidden="true"></i><span>Book Slot</span>' +
+                    '</button>'
+                  : '<button type="button" class="btn btn-sm soft-accent" data-ai-prep-slot="' + esc(slot.id) + '">' +
+                      '<i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span>AI Prep</span>' +
+                    '</button>';
+
+                return '<article class="slot-row' + (isAvail ? ' available' : '') + '" data-slot-id="' + esc(slot.id) + '">' +
+                  '<div class="slot-time-col">' +
+                    '<div class="slot-time-range tabular">' + esc(formatUtcTimeRange(slot.startAt, slot.endAt)) + '</div>' +
+                    '<div class="slot-code-row">' +
+                      '<span class="code-badge">' + esc(slot.slotCode) + '</span>' +
+                      '<span class="tag tag-neutral tabular">v' + esc(slot.version || 1) + ' Lock</span>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="slot-detail-col">' +
+                    '<div class="slot-detail-top">' +
+                      '<span class="tag ' + statusCls + '">' + esc(slot.status) + '</span>' +
+                      '<span class="tag tag-neutral"><i class="fas ' + (slot.meetingMode === 'VIDEO_LINK' ? 'fa-video' : 'fa-door-open') + '" aria-hidden="true"></i> ' + esc(modeLabel) + ' · ' + esc(slot.locationOrRoom || 'Room 204') + '</span>' +
+                      '<span class="tag ' + (hasInterp ? 'tag-info' : 'tag-neutral') + '"><i class="fas fa-language" aria-hidden="true"></i> ' + esc(interpText) + '</span>' +
+                    '</div>' +
+                    participantHtml +
+                    '<div class="slot-meta">' +
+                      '<span><i class="fas fa-user-tie" aria-hidden="true"></i> ' + esc(slot.hostTeacherName || getEmployeeNameById(slot.hostEmployeeId)) + '</span>' +
+                      '<span>·</span>' +
+                      '<span>' + esc(slot.sectionName || getSectionTitle(slot.sectionId)) + '</span>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div class="slot-actions-col">' +
+                    primaryActionBtn +
+                    '<button type="button" class="btn btn-sm" data-book-slot="' + esc(slot.id) + '">' +
+                      '<i class="fas fa-edit" aria-hidden="true"></i><span>Edit</span>' +
+                    '</button>' +
+                    '<button type="button" class="btn btn-icon-danger" data-delete-slot="' + esc(slot.id) + '" title="Delete" aria-label="Delete ' + esc(slot.slotCode) + '">' +
+                      '<i class="fas fa-trash-alt" aria-hidden="true"></i>' +
+                    '</button>' +
+                  '</div>' +
+                '</article>';
+              }).join('') +
+            '</div>' +
+          '</section>';
+        }).join('');
+
+        renderConferencesRightRail();
+      }
+
+      function renderConferencesRightRail() {
+        var deskEl = document.getElementById('interpreterDeskList');
+        var interpSlots = state.conferenceSlots.filter(function (s) {
+          var txt = String(s.interpreterLanguageCode || '').toLowerCase();
+          return txt.indexOf('confirmed') > -1 || txt.indexOf('completed') > -1;
+        });
+
+        if (interpSlots.length === 0) {
+          deskEl.innerHTML = '<div style="font-size:12px;color:var(--muted);">No interpreter requests booked yet.</div>';
+        } else {
+          deskEl.innerHTML = interpSlots.map(function (s) {
+            return '<div class="interp-row">' +
+              '<div>' +
+                '<div style="font-weight:700;color:var(--ink);">' + esc(s.bookedStudentName || s.slotCode) + '</div>' +
+                '<div style="font-size:11px;color:var(--muted);">' + esc(s.slotCode) + ' · ' + esc(s.bookedGuardianName) + '</div>' +
+              '</div>' +
+              '<span class="tag tag-info">' + esc(s.interpreterLanguageCode) + '</span>' +
+            '</div>';
+          }).join('');
+        }
+
+        // Next Conference AI Talking Points Preview (CMP-028)
+        var nextBooked = state.conferenceSlots.find(function (s) { return s.status === 'BOOKED' && s.bookedStudentId; }) || state.conferenceSlots[0];
+        var previewEl = document.getElementById('nextConfAiPreview');
+        if (nextBooked && nextBooked.bookedStudentId) {
+          previewEl.innerHTML =
+            '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">' +
+              '<a class="student-link" href="#/student-engagement-detail/' + encodeURIComponent(nextBooked.bookedStudentId) + '" data-nav-route="student-engagement-detail" data-nav-id="' + esc(nextBooked.bookedStudentId) + '">' + esc(nextBooked.bookedStudentName) + '</a>' +
+              '<span class="code-badge">' + esc(nextBooked.slotCode) + '</span>' +
+            '</div>' +
+            '<ul>' +
+              '<li><strong>Portfolio Evidence:</strong> Watershed Filtration Lab (<span class="mono">PORT-2026-301</span>) — reduced turbidity 85 → 12 NTU.</li>' +
+              '<li><strong>PBIS &amp; Academics:</strong> +2.00 Scientific Inquiry (<span class="mono">BEV-2026-881</span>) · 96.4% section average.</li>' +
+              '<li><strong>Slip &amp; Custody Gate:</strong> Museum slip signed &amp; paid (<span class="mono">INV-FIN-2026-991</span>); interpreter ' + esc(nextBooked.interpreterLanguageCode || 'ready') + '.</li>' +
+            '</ul>' +
+            '<button type="button" class="btn btn-sm soft-accent" data-ai-prep-slot="' + esc(nextBooked.id) + '">' +
+              '<i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span>Open Full Conference Prep</span>' +
+            '</button>';
+        } else {
+          previewEl.innerHTML = '<span>Book a conference slot to preview grounded portfolio, PBIS, and attendance talking points.</span>';
+        }
+      }
+
+      function switchTab(targetTab, focusTabBtn) {
+        state.activeTab = targetTab === 'conferences' ? 'conferences' : 'slips';
+        var tabSlips = document.getElementById('tabSlips');
+        var tabConfs = document.getElementById('tabConferences');
+        var panelSlips = document.getElementById('panelSlips');
+        var panelConfs = document.getElementById('panelConferences');
+
+        var isSlips = state.activeTab === 'slips';
+        tabSlips.setAttribute('aria-selected', isSlips ? 'true' : 'false');
+        tabConfs.setAttribute('aria-selected', isSlips ? 'false' : 'true');
+        tabSlips.toggleAttribute('focusgroupstart', isSlips);
+        tabConfs.toggleAttribute('focusgroupstart', !isSlips);
+
+        if (isSlips) {
+          panelSlips.removeAttribute('hidden');
+          panelSlips.setAttribute('tabindex', '0');
+          panelConfs.setAttribute('hidden', 'until-found');
+          panelConfs.removeAttribute('tabindex');
+        } else {
+          panelConfs.removeAttribute('hidden');
+          panelConfs.setAttribute('tabindex', '0');
+          panelSlips.setAttribute('hidden', 'until-found');
+          panelSlips.removeAttribute('tabindex');
+        }
+
+        var selectedTabEl = isSlips ? tabSlips : tabConfs;
+        if (typeof selectedTabEl.scrollIntoView === 'function') {
+          try {
+            selectedTabEl.scrollIntoView({ block: 'nearest', inline: 'nearest', container: 'nearest' });
+          } catch (_) {
+            selectedTabEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          }
+        }
+        if (focusTabBtn) selectedTabEl.focus();
+        persistFilterState();
+      }
+
+      function openRemindDialog(slipId) {
+        var slip = state.slips.find(function (s) { return s.id === slipId; });
+        if (!slip) return;
+        state.pendingRemindSlipId = slip.id;
+
+        var pendingResps = state.responses.filter(function (r) {
+          return r.permissionSlipId === slip.id && r.decision === 'PENDING';
+        });
+
+        document.getElementById('remindDialogTitle').textContent = 'Remind Pending (' + (slip.pendingCount || pendingResps.length) + ') — ' + slip.slipCode;
+        document.getElementById('remindDialogIntro').textContent =
+          'Send a localized reminder exclusively to non-responding custodial households on "' + slip.title + '". Signed households and non-contact restricted contacts are automatically excluded.';
+
+        var listEl = document.getElementById('remindPendingList');
+        if (pendingResps.length > 0) {
+          listEl.innerHTML = pendingResps.map(function (r) {
+            return '<div class="interp-row">' +
+              '<div><strong>' + esc(r.studentName) + '</strong> · ' + esc(r.guardianName) + '</div>' +
+              '<span class="tag tag-warn">' + esc(r.finInvoiceCode || 'PENDING') + '</span>' +
+            '</div>';
+          }).join('');
+        } else {
+          listEl.innerHTML = '<div class="interp-row"><span>' + esc(slip.pendingCount || 0) + ' section households remain in PENDING state (custody non-contact excluded).</span><span class="tag tag-warn">Queued</span></div>';
+        }
+
+        document.getElementById('remindCustomNote').value =
+          'Friendly reminder: Please review and digitally sign "' + slip.title + '" before ' + (slip.dueDate || 'the deadline') + '.' +
+          (slip.requiresFee ? ' Field trip fee is ' + formatMoney(slip.feeAmount, slip.currency || 'USD') + ' (fee waiver requests remain discreet).' : '');
+
+        document.getElementById('remindPendingDialog').showModal();
+      }
+
+      function openBookSlotDialog(slotId) {
+        var slot = state.conferenceSlots.find(function (s) { return s.id === slotId; });
+        if (!slot) return;
+        state.editingSlotId = slot.id;
+
+        document.getElementById('bookSlotDialogTitle').textContent =
+          (slot.status === 'AVAILABLE' ? 'Book Conference Slot — ' : 'Update Conference Slot — ') + (slot.slotCode || 'Slot');
+        document.getElementById('bookSlotMetaBanner').innerHTML =
+          '<i class="fas fa-clock" style="color: var(--accent);" aria-hidden="true"></i>' +
+          '<strong>' + esc(formatUtcTimeRange(slot.startAt, slot.endAt)) + '</strong>' +
+          '<span>· ' + esc(slot.hostTeacherName || 'Ms. Elena Rostova') + '</span>' +
+          '<span class="tag tag-neutral" style="margin-left:auto;">expectedVersion: ' + esc(slot.version || 1) + '</span>';
+
+        var select = document.getElementById('bookSlotGuardianSelect');
+        var eligible = state.guardians.filter(function (g) { return !g.nonContactRestriction && g.hasCustody !== false; });
+        select.innerHTML = eligible.map(function (g) {
+          var lang = (g.preferredLanguageCode || 'en').toUpperCase();
+          return '<option value="' + esc(g.id) + '">' + esc(g.studentName) + ' — ' + esc(g.guardianName) + ' (' + esc(lang) + ')</option>';
+        }).join('');
+
+        if (slot.bookedGuardianLinkId) {
+          select.value = slot.bookedGuardianLinkId;
+        }
+        document.getElementById('bookSlotModeSelect').value = slot.meetingMode || 'IN_PERSON';
+        document.getElementById('bookSlotStatusSelect').value = slot.status === 'AVAILABLE' ? 'BOOKED' : (slot.status || 'BOOKED');
+        document.getElementById('bookSlotRoomInput').value = slot.locationOrRoom || 'Room 204';
+
+        var interpSelect = document.getElementById('bookSlotInterpreterSelect');
+        var existingInterp = slot.interpreterLanguageCode || 'None Required';
+        var hasMatch = Array.from(interpSelect.options).some(function (o) { return o.value === existingInterp; });
+        if (!hasMatch && existingInterp) {
+          var opt = document.createElement('option');
+          opt.value = existingInterp;
+          opt.textContent = existingInterp;
+          interpSelect.appendChild(opt);
+        }
+        interpSelect.value = existingInterp.indexOf('Eligible') > -1 ? 'None Required' : existingInterp;
+
+        document.getElementById('bookSlotDialog').showModal();
+      }
+
+      function openVolunteerManageDialog(slipId) {
+        var slip = state.slips.find(function (s) { return s.id === slipId; });
+        if (!slip) return;
+        state.managingVolSlipId = slip.id;
+        document.getElementById('volDialogTitle').textContent = 'Volunteer & Supply Slots — ' + (slip.slipCode || '');
+        document.getElementById('volDialogSubtitle').textContent = slip.title + ' · Adjust filled counts as families sign up or cancel.';
+
+        var slots = Array.isArray(slip.volunteerSlotsJson) ? slip.volunteerSlotsJson : [];
+        var listEl = document.getElementById('volSlotsEditorList');
+        if (slots.length === 0) {
+          listEl.innerHTML = '<div style="font-size:12.5px;color:var(--muted);">No volunteer slots attached to this campaign.</div>';
+        } else {
+          listEl.innerHTML = slots.map(function (vs, idx) {
+            return '<div class="interp-row" data-vol-row="' + idx + '">' +
+              '<div>' +
+                '<div style="font-weight:700;color:var(--ink);">' + esc(vs.label) + '</div>' +
+                '<div style="font-size:11px;color:var(--muted);" class="tabular">Capacity: ' + esc(vs.capacity) + '</div>' +
+              '</div>' +
+              '<div style="display:inline-flex;align-items:center;gap:6px;">' +
+                '<button type="button" class="btn btn-xs" data-vol-step="-1" data-vol-idx="' + idx + '" aria-label="Decrease filled">-</button>' +
+                '<strong class="tabular" id="volFilledVal_' + idx + '">' + esc(vs.filled) + ' / ' + esc(vs.capacity) + '</strong>' +
+                '<button type="button" class="btn btn-xs" data-vol-step="1" data-vol-idx="' + idx + '" aria-label="Increase filled">+</button>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+        }
+        document.getElementById('volunteerManageDialog').showModal();
+      }
+
+      function openAiDialogForSlot(slotId) {
+        var slot = state.conferenceSlots.find(function (s) { return s.id === slotId; });
+        var bodyEl = document.getElementById('aiDialogBody');
+        if (slot) {
+          document.getElementById('aiDialogTitle').textContent = 'Conference Talking Points — ' + (slot.bookedStudentName || slot.slotCode);
+          var summary = [
+            'Student: ' + (slot.bookedStudentName || 'Open Slot') + ' (' + (slot.sectionName || '') + ')',
+            'Slot: ' + slot.slotCode + ' (' + formatUtcTimeRange(slot.startAt, slot.endAt) + ') · Interpreter: ' + (slot.interpreterLanguageCode || 'None Required'),
+            '1. Portfolio Growth: Highlight approved portfolio artifacts and LrnSkillDefinition mastery tags.',
+            '2. Classroom PBIS & SEL: Share positive PBIS praise momentum (5.0:1 campus target); keep private SEL Reflect notes confidential.',
+            '3. Active Slips & Action Items: Confirm pending field-trip consent or museum chaperone coverage.'
+          ].join('\n');
+          state.aiSummaryClipboard = summary;
+
+          bodyEl.innerHTML =
+            '<div class="fin-summary-strip">' +
+              '<span class="code-badge">' + esc(slot.slotCode) + '</span>' +
+              '<strong>' + esc(slot.bookedStudentName || 'Student') + '</strong>' +
+              '<span>· Guardian: ' + esc(slot.bookedGuardianName || 'Verified') + '</span>' +
+            '</div>' +
+            '<div class="ai-prep-preview">' +
+              '<strong>Grounded Evidence Cited (CMP-028):</strong>' +
+              '<ul>' +
+                '<li><strong>Portfolio &amp; Skills:</strong> Approved work items in ' + esc(slot.sectionName) + ' ready to project during the 15-minute block.</li>' +
+                '<li><strong>PBIS Culture Momentum:</strong> Emphasize positive character rubric awards; private SEL check-ins remain shielded.</li>' +
+                '<li><strong>Interpreter &amp; Consent Readiness:</strong> ' + esc(slot.interpreterLanguageCode || 'None Required') + ' · Check active permission slips below.</li>' +
+              '</ul>' +
+            '</div>' +
+            (slot.bookedStudentId
+              ? '<a class="btn btn-sm" href="#/student-engagement-detail/' + encodeURIComponent(slot.bookedStudentId) + '" data-nav-route="student-engagement-detail" data-nav-id="' + esc(slot.bookedStudentId) + '"><span>Open 360° Student Engagement Profile</span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>'
+              : '');
+
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'classroom-management-and-parent-communication',
+              route: 'slips-conferences',
+              recordId: slot.id,
+              recordSummary: (slot.bookedStudentName || '') + ' — ' + slot.slotCode,
+              prompt: 'Generate grounded conference talking points for ' + (slot.bookedStudentName || 'this student') + '.'
+            });
+          }
+        } else {
+          document.getElementById('aiDialogTitle').textContent = 'Ask Rapider — Slips, Volunteers & Conferences';
+          var openSlips = state.slips.filter(function (s) { return s.status === 'OPEN'; });
+          var avail = state.conferenceSlots.filter(function (s) { return s.status === 'AVAILABLE'; });
+          var p041 = state.slips.find(function (s) { return s.slipCode === 'SLIP-2026-041'; });
+          state.aiSummaryClipboard =
+            'Slips Summary: ' + openSlips.length + ' open campaigns. ' +
+            (p041 ? p041.slipCode + ' has ' + p041.pendingCount + ' pending households and ' + (p041.volunteerSlotsFilled || 'volunteer slots') + '. ' : '') +
+            'Open conference slots: ' + avail.map(function (a) { return a.slotCode; }).join(', ') + '.';
+
+          bodyEl.innerHTML =
+            '<div class="ai-prep-preview">' +
+              '<strong>Live Campaign &amp; Schedule Synthesis:</strong>' +
+              '<ul>' +
+                '<li><strong>SLIP-2026-041 Non-Responders:</strong> ' + (p041 ? p041.pendingCount : 4) + ' pending households (including Maya Lin-ata / Linh Nguyen with open FIN invoice INV-FIN-2026-996).</li>' +
+                '<li><strong>Volunteer &amp; Supply Quotas:</strong> Museum Chaperones 3/3 filled; Robotics Pit Judges 2/4; Science Fair Stations &amp; Kits 5/8.</li>' +
+                '<li><strong>Open Conference Blocks:</strong> ' + (avail.length > 0 ? avail.map(function (a) { return a.slotCode; }).join(', ') : 'All booked') + ' (On-demand interpreter eligible).</li>' +
+              '</ul>' +
+            '</div>';
+
+          if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+            window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+              appSlug: 'classroom-management-and-parent-communication',
+              route: 'slips-conferences',
+              prompt: 'List the 4 pending households on SLIP-2026-041, summarize volunteer chaperone and supply slot coverage, and identify open conference slots with interpreter support.'
+            });
+          }
+        }
+        document.getElementById('aiPrepDialog').showModal();
+      }
+
+      function openConfirmDelete(entityType, id, label) {
+        state.pendingDelete = { entityType: entityType, id: id, label: label };
+        document.getElementById('confirmDeleteMessage').textContent =
+          'Are you sure you want to delete "' + label + '"? This removes it from active parent-facing workflows.';
+        document.getElementById('confirmDeleteDialog').showModal();
+      }
+
+      function setupDialogLightDismiss() {
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+          var outside = function (e, dialog) {
+            var r = dialog.getBoundingClientRect();
+            return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          };
+          document.querySelectorAll('dialog[closedby="any"]').forEach(function (dialog) {
+            var pressedOutside = false;
+            dialog.addEventListener('pointerdown', function (e) { pressedOutside = outside(e, dialog); });
+            dialog.addEventListener('pointerup', function (e) { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+          });
+        }
+        document.querySelectorAll('dialog').forEach(function (d) {
+          d.addEventListener('close', function () { d.returnValue = ''; });
+        });
+      }
+
+      function bindEvents() {
+        // Mobile Sidebar
+        var btnMobile = document.getElementById('btnMobileMenu');
+        var sidebar = document.getElementById('sidebar');
+        var backdrop = document.getElementById('sidebarBackdrop');
+        if (btnMobile && sidebar && backdrop) {
+          btnMobile.addEventListener('click', function () {
+            sidebar.classList.add('open');
+            backdrop.classList.add('open');
+          });
+          backdrop.addEventListener('click', function () {
+            sidebar.classList.remove('open');
+            backdrop.classList.remove('open');
+          });
+        }
+
+        // Header & Top Card CTAs
+        document.getElementById('btnAskRapider').addEventListener('click', function () {
+          openAiDialogForSlot('');
+        });
+        document.getElementById('btnNewSlipAction').addEventListener('click', function () {
+          navigateRoute('broadcast-slip-drawer');
+        });
+        document.getElementById('btnGenerateSlotsAction').addEventListener('click', function () {
+          navigateRoute('portfolio-conference-drawer');
+        });
+        document.getElementById('btnHeroRemindPrimary').addEventListener('click', function () {
+          var target = state.slips.find(function (s) { return s.status === 'OPEN' && Number(s.pendingCount || 0) > 0; }) || state.slips[0];
+          if (target) openRemindDialog(target.id);
+        });
+        document.getElementById('btnQuickFilterFeeSlips').addEventListener('click', function () {
+          switchTab('slips', false);
+          state.slipTypeFilter = 'FEE_OR_VOLUNTEER';
+          syncFilterControlsFromState();
+          persistFilterState();
+          renderSlipsWorkspace();
+        });
+        document.getElementById('btnJumpToConferences').addEventListener('click', function () {
+          switchTab('conferences', true);
+        });
+
+        // Accessible Tabs + beforematch (find-in-page) + keyboard fallback
+        var tabSlips = document.getElementById('tabSlips');
+        var tabConfs = document.getElementById('tabConferences');
+        tabSlips.addEventListener('click', function () { switchTab('slips', false); });
+        tabConfs.addEventListener('click', function () { switchTab('conferences', false); });
+
+        [tabSlips, tabConfs].forEach(function (tab) {
+          tab.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'Home' || e.key === 'End') {
+              e.preventDefault();
+              var next = tab === tabSlips ? 'conferences' : 'slips';
+              if (e.key === 'Home') next = 'slips';
+              if (e.key === 'End') next = 'conferences';
+              switchTab(next, true);
+            }
+          });
+        });
+
+        document.getElementById('panelSlips').addEventListener('beforematch', function () { switchTab('slips', false); });
+        document.getElementById('panelConferences').addEventListener('beforematch', function () { switchTab('conferences', false); });
+
+        // Tab 1 Filters
+        document.getElementById('slipSearchInput').addEventListener('input', function (e) {
+          state.slipSearch = e.target.value || '';
+          persistFilterState();
+          renderSlipsWorkspace();
+        });
+        document.querySelectorAll('[data-slip-type]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.slipTypeFilter = btn.getAttribute('data-slip-type') || 'ALL';
+            syncFilterControlsFromState();
+            persistFilterState();
+            renderSlipsWorkspace();
+          });
+        });
+        document.getElementById('slipStatusFilter').addEventListener('change', function (e) {
+          state.slipStatusFilter = e.target.value || 'ALL';
+          persistFilterState();
+          renderSlipsWorkspace();
+        });
+        document.querySelectorAll('[data-slip-view]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.slipViewMode = btn.getAttribute('data-slip-view') || 'CARDS';
+            syncFilterControlsFromState();
+            persistFilterState();
+            renderSlipsWorkspace();
+          });
+        });
+
+        document.getElementById('activeFilterTagsBar').addEventListener('click', function (e) {
+          if (e.target.closest('#btnClearAllFilters')) {
+            clearAllSlipFilters();
+            return;
+          }
+          var rm = e.target.closest('[data-clear-slip-filter]');
+          if (!rm) return;
+          var which = rm.getAttribute('data-clear-slip-filter');
+          if (which === 'search') state.slipSearch = '';
+          else if (which === 'type') state.slipTypeFilter = 'ALL';
+          else if (which === 'status') state.slipStatusFilter = 'ALL';
+          syncFilterControlsFromState();
+          persistFilterState();
+          renderSlipsWorkspace();
+        });
+
+        document.getElementById('btnSlipEmptyClear').addEventListener('click', clearAllSlipFilters);
+        document.getElementById('btnSlipEmptyNew').addEventListener('click', function () {
+          navigateRoute('broadcast-slip-drawer');
+        });
+
+        // Delegated Clicks inside Panel 1 (Campaign Cards, Compact Table, Right Rail)
+        document.getElementById('panelSlips').addEventListener('click', function (e) {
+          var navLink = e.target.closest('[data-nav-route]');
+          if (navLink) {
+            e.preventDefault();
+            persistFilterState();
+            navigateRoute(navLink.getAttribute('data-nav-route'), navLink.getAttribute('data-nav-id'));
+            return;
+          }
+          var focusBtn = e.target.closest('[data-focus-slip]');
+          if (focusBtn) {
+            state.focusedSlipId = focusBtn.getAttribute('data-focus-slip');
+            renderSlipsWorkspace();
+            return;
+          }
+          var remindBtn = e.target.closest('[data-remind-slip]');
+          if (remindBtn) {
+            openRemindDialog(remindBtn.getAttribute('data-remind-slip'));
+            return;
+          }
+          var editBtn = e.target.closest('[data-edit-slip]');
+          if (editBtn) {
+            navigateRoute('broadcast-slip-drawer', editBtn.getAttribute('data-edit-slip'));
+            return;
+          }
+          var delBtn = e.target.closest('[data-delete-slip]');
+          if (delBtn) {
+            var sid = delBtn.getAttribute('data-delete-slip');
+            var s = state.slips.find(function (x) { return x.id === sid; });
+            openConfirmDelete('EduPermissionSlip', sid, s ? s.title : 'Permission Slip');
+            return;
+          }
+          var volBtn = e.target.closest('[data-manage-vol]');
+          if (volBtn) {
+            openVolunteerManageDialog(volBtn.getAttribute('data-manage-vol'));
+          }
+        });
+
+        // Save Coordinator Phone (<rapider-phone-input>)
+        document.getElementById('btnSaveCoordinatorPhone').addEventListener('click', async function () {
+          var focused = getFocusedSlip();
+          if (!focused) return;
+          var phone = getPhoneElValue(document.getElementById('coordinatorPhoneInput'));
+          if (!phone) {
+            showToast('Enter a valid coordinator phone number.', 'error');
+            return;
+          }
+          var btn = document.getElementById('btnSaveCoordinatorPhone');
+          var orig = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving...</span>';
+          try {
+            focused.coordinatorPhone = phone;
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function' && focused.id.indexOf('slip-') !== 0) {
+              await window.rapiderApi.updateById('EduPermissionSlip', focused.id, { coordinatorPhone: phone });
+              clearSwrKeys('EduPermissionSlip');
+            }
+            showToast('Updated coordinator masked phone for ' + focused.slipCode + ' to ' + phone + '.', 'ok');
+          } catch (err) {
+            showToast('Failed to update coordinator contact: ' + (err && err.message ? err.message : 'Error'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = orig;
+          }
+        });
+
+        // Tab 2 Filters
+        document.getElementById('confSearchInput').addEventListener('input', function (e) {
+          state.confSearch = e.target.value || '';
+          persistFilterState();
+          renderConferencesWorkspace();
+        });
+        document.querySelectorAll('[data-conf-day]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.confDayFilter = btn.getAttribute('data-conf-day') || 'ALL';
+            syncFilterControlsFromState();
+            persistFilterState();
+            renderConferencesWorkspace();
+          });
+        });
+        document.getElementById('confStatusFilter').addEventListener('change', function (e) {
+          state.confStatusFilter = e.target.value || 'ALL';
+          persistFilterState();
+          renderConferencesWorkspace();
+        });
+        document.getElementById('confSectionFilter').addEventListener('change', function (e) {
+          state.confSectionFilter = e.target.value || 'ALL';
+          persistFilterState();
+          renderConferencesWorkspace();
+        });
+        document.getElementById('btnFilterInterpreterOnly').addEventListener('click', function () {
+          state.confInterpreterOnly = !state.confInterpreterOnly;
+          syncFilterControlsFromState();
+          persistFilterState();
+          renderConferencesWorkspace();
+        });
+
+        document.getElementById('confActiveFilterTagsBar').addEventListener('click', function (e) {
+          if (e.target.closest('#btnClearConfFilters')) {
+            clearAllConfFilters();
+            return;
+          }
+          var rm = e.target.closest('[data-clear-conf-filter]');
+          if (!rm) return;
+          var which = rm.getAttribute('data-clear-conf-filter');
+          if (which === 'search') state.confSearch = '';
+          else if (which === 'day') state.confDayFilter = 'ALL';
+          else if (which === 'status') state.confStatusFilter = 'ALL';
+          else if (which === 'section') state.confSectionFilter = 'ALL';
+          else if (which === 'interpreter') state.confInterpreterOnly = false;
+          syncFilterControlsFromState();
+          persistFilterState();
+          renderConferencesWorkspace();
+        });
+
+        document.getElementById('btnConfEmptyClear').addEventListener('click', clearAllConfFilters);
+        document.getElementById('btnConfEmptyGenerate').addEventListener('click', function () {
+          navigateRoute('portfolio-conference-drawer');
+        });
+
+        // Delegated Clicks inside Panel 2 (Conference Timeline & Right Rail)
+        document.getElementById('panelConferences').addEventListener('click', function (e) {
+          var navLink = e.target.closest('[data-nav-route]');
+          if (navLink) {
+            e.preventDefault();
+            persistFilterState();
+            navigateRoute(navLink.getAttribute('data-nav-route'), navLink.getAttribute('data-nav-id'));
+            return;
+          }
+          var bookBtn = e.target.closest('[data-book-slot]');
+          if (bookBtn) {
+            openBookSlotDialog(bookBtn.getAttribute('data-book-slot'));
+            return;
+          }
+          var aiBtn = e.target.closest('[data-ai-prep-slot]');
+          if (aiBtn) {
+            openAiDialogForSlot(aiBtn.getAttribute('data-ai-prep-slot'));
+            return;
+          }
+          var delBtn = e.target.closest('[data-delete-slot]');
+          if (delBtn) {
+            var slotId = delBtn.getAttribute('data-delete-slot');
+            var sl = state.conferenceSlots.find(function (x) { return x.id === slotId; });
+            openConfirmDelete('EduConferenceSlot', slotId, sl ? (sl.slotCode + ' (' + formatUtcTimeRange(sl.startAt, sl.endAt) + ')') : 'Conference Slot');
+          }
+        });
+
+        // Remind Pending Dialog
+        document.getElementById('btnCloseRemindDialog').addEventListener('click', function () {
+          document.getElementById('remindPendingDialog').close();
+        });
+        document.getElementById('btnCancelRemind').addEventListener('click', function () {
+          document.getElementById('remindPendingDialog').close();
+        });
+        document.getElementById('btnConfirmRemind').addEventListener('click', async function () {
+          var btn = document.getElementById('btnConfirmRemind');
+          var orig = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Sending...</span>';
+          try {
+            var slip = state.slips.find(function (s) { return s.id === state.pendingRemindSlipId; });
+            var note = document.getElementById('remindCustomNote').value.trim();
+            if (window.rapiderApi && typeof window.rapiderApi.startWorkflow === 'function') {
+              await window.rapiderApi.startWorkflow('permissionSlipFeeAndReminderWorkflow', {
+                permissionSlipId: slip ? slip.id : state.pendingRemindSlipId,
+                slipCode: slip ? slip.slipCode : '',
+                customMessage: note
+              }).catch(function () {});
+            }
+            document.getElementById('remindPendingDialog').close();
+            showToast('Dispatched translated reminder to ' + (slip ? slip.pendingCount : 0) + ' pending household(s) on ' + (slip ? slip.slipCode : 'slip') + '.', 'ok');
+          } catch (err) {
+            showToast('Reminder dispatch error: ' + (err && err.message ? err.message : 'Error'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = orig;
+          }
+        });
+
+        // Book / Edit Slot Dialog
+        document.getElementById('btnCloseBookSlotDialog').addEventListener('click', function () {
+          document.getElementById('bookSlotDialog').close();
+        });
+        document.getElementById('btnCancelBookSlot').addEventListener('click', function () {
+          document.getElementById('bookSlotDialog').close();
+        });
+        document.getElementById('bookSlotForm').addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var slot = state.conferenceSlots.find(function (s) { return s.id === state.editingSlotId; });
+          if (!slot) return;
+
+          var btn = document.getElementById('btnSubmitBookSlot');
+          var orig = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Locking Slot...</span>';
+
+          try {
+            var nextStatus = document.getElementById('bookSlotStatusSelect').value;
+            var gid = document.getElementById('bookSlotGuardianSelect').value;
+            var g = state.guardians.find(function (x) { return x.id === gid; });
+            var mode = document.getElementById('bookSlotModeSelect').value;
+            var room = document.getElementById('bookSlotRoomInput').value.trim();
+            var interp = document.getElementById('bookSlotInterpreterSelect').value;
+            var nextVersion = Number(slot.version || 1) + 1;
+
+            var patch = {
+              meetingMode: mode,
+              locationOrRoom: room,
+              status: nextStatus,
+              version: nextVersion,
+              bookedStudentId: nextStatus === 'AVAILABLE' ? '' : (g ? g.studentId : slot.bookedStudentId),
+              bookedStudentName: nextStatus === 'AVAILABLE' ? 'Open Slot — Available' : (g ? g.studentName : slot.bookedStudentName),
+              bookedGuardianLinkId: nextStatus === 'AVAILABLE' ? '' : (g ? g.id : slot.bookedGuardianLinkId),
+              bookedGuardianName: nextStatus === 'AVAILABLE' ? '' : (g ? g.guardianName : slot.bookedGuardianName),
+              interpreterLanguageCode: nextStatus === 'AVAILABLE' ? 'On-Demand Interpreter Eligible' : interp
+            };
+
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function' && slot.id.indexOf('slot-') !== 0) {
+              await window.rapiderApi.updateById('EduConferenceSlot', slot.id, patch);
+              clearSwrKeys('EduConferenceSlot');
+              if (typeof window.rapiderApi.broadcast === 'function') {
+                window.rapiderApi.broadcast('RECORD_UPDATED', { entity: 'EduConferenceSlot', id: slot.id });
+              }
+            }
+
+            Object.assign(slot, patch);
+            document.getElementById('bookSlotDialog').close();
+            renderTopCoordStrip();
+            renderConferencesWorkspace();
+            showToast(nextStatus === 'AVAILABLE'
+              ? 'Released ' + slot.slotCode + ' back to AVAILABLE (v' + nextVersion + ').'
+              : 'Locked ' + slot.slotCode + ' for ' + slot.bookedStudentName + ' (v' + nextVersion + ').', 'ok');
+          } catch (err) {
+            showToast('Failed to update conference slot: ' + (err && err.message ? err.message : 'Conflict'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = orig;
+          }
+        });
+
+        // Volunteer Slot Manager Dialog
+        document.getElementById('btnCloseVolDialog').addEventListener('click', function () {
+          document.getElementById('volunteerManageDialog').close();
+        });
+        document.getElementById('btnCloseVolFooter').addEventListener('click', function () {
+          document.getElementById('volunteerManageDialog').close();
+        });
+        document.getElementById('volSlotsEditorList').addEventListener('click', function (e) {
+          var stepBtn = e.target.closest('[data-vol-step]');
+          if (!stepBtn) return;
+          var slip = state.slips.find(function (s) { return s.id === state.managingVolSlipId; });
+          if (!slip || !Array.isArray(slip.volunteerSlotsJson)) return;
+          var idx = Number(stepBtn.getAttribute('data-vol-idx'));
+          var delta = Number(stepBtn.getAttribute('data-vol-step'));
+          var item = slip.volunteerSlotsJson[idx];
+          if (!item) return;
+          item.filled = Math.max(0, Math.min(Number(item.capacity || 1), Number(item.filled || 0) + delta));
+          var valEl = document.getElementById('volFilledVal_' + idx);
+          if (valEl) valEl.textContent = item.filled + ' / ' + item.capacity;
+        });
+        document.getElementById('btnSaveVolQuotas').addEventListener('click', async function () {
+          var slip = state.slips.find(function (s) { return s.id === state.managingVolSlipId; });
+          if (!slip) return;
+          var btn = document.getElementById('btnSaveVolQuotas');
+          var orig = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving...</span>';
+          try {
+            var vs = getVolunteerStats(slip);
+            slip.volunteerSlotsFilled = vs.filled + ' / ' + vs.capacity + ' Slots Filled';
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function' && slip.id.indexOf('slip-') !== 0) {
+              await window.rapiderApi.updateById('EduPermissionSlip', slip.id, {
+                volunteerSlotsJson: slip.volunteerSlotsJson,
+                volunteerSlotsFilled: slip.volunteerSlotsFilled
+              });
+              clearSwrKeys('EduPermissionSlip');
+            }
+            document.getElementById('volunteerManageDialog').close();
+            renderTopCoordStrip();
+            renderSlipsWorkspace();
+            showToast('Updated volunteer slot coverage for ' + slip.slipCode + '.', 'ok');
+          } catch (err) {
+            showToast('Could not save volunteer slots: ' + (err && err.message ? err.message : 'Error'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = orig;
+          }
+        });
+
+        // AI Prep Dialog
+        document.getElementById('btnCloseAiDialog').addEventListener('click', function () {
+          document.getElementById('aiPrepDialog').close();
+        });
+        document.getElementById('btnCloseAiFooter').addEventListener('click', function () {
+          document.getElementById('aiPrepDialog').close();
+        });
+        document.getElementById('btnCopyAiSummary').addEventListener('click', function () {
+          if (navigator.clipboard && state.aiSummaryClipboard) {
+            navigator.clipboard.writeText(state.aiSummaryClipboard).catch(function () {});
+          }
+          showToast('Copied grounded summary to clipboard.', 'ok');
+        });
+        document.getElementById('aiDialogBody').addEventListener('click', function (e) {
+          var navLink = e.target.closest('[data-nav-route]');
+          if (navLink) {
+            e.preventDefault();
+            document.getElementById('aiPrepDialog').close();
+            navigateRoute(navLink.getAttribute('data-nav-route'), navLink.getAttribute('data-nav-id'));
+          }
+        });
+
+        // Confirm Delete Dialog
+        document.getElementById('btnCloseDeleteDialog').addEventListener('click', function () {
+          document.getElementById('confirmDeleteDialog').close();
+        });
+        document.getElementById('btnCancelDelete').addEventListener('click', function () {
+          document.getElementById('confirmDeleteDialog').close();
+        });
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async function () {
+          var target = state.pendingDelete;
+          if (!target) return;
+          var btn = document.getElementById('rapiderConfirmOkBtn');
+          var orig = btn.innerHTML;
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Deleting...</span>';
+          try {
+            if (target.entityType === 'EduPermissionSlip') {
+              state.slips = state.slips.filter(function (s) { return s.id !== target.id; });
+              if (state.focusedSlipId === target.id) {
+                state.focusedSlipId = state.slips[0] ? state.slips[0].id : '';
+              }
+              if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function' && target.id.indexOf('slip-') !== 0) {
+                await window.rapiderApi.deleteById('EduPermissionSlip', target.id);
+              }
+              clearSwrKeys('EduPermissionSlip');
+            } else if (target.entityType === 'EduConferenceSlot') {
+              state.conferenceSlots = state.conferenceSlots.filter(function (c) { return c.id !== target.id; });
+              if (window.rapiderApi && typeof window.rapiderApi.deleteById === 'function' && target.id.indexOf('slot-') !== 0) {
+                await window.rapiderApi.deleteById('EduConferenceSlot', target.id);
+              }
+              clearSwrKeys('EduConferenceSlot');
+            }
+            document.getElementById('confirmDeleteDialog').close();
+            renderTopCoordStrip();
+            renderSlipsWorkspace();
+            renderConferencesWorkspace();
+            showToast('Deleted "' + target.label + '".', 'ok');
+          } catch (err) {
+            showToast('Delete failed: ' + (err && err.message ? err.message : 'Error'), 'error');
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = orig;
+            state.pendingDelete = null;
+          }
+        });
+
+        // Cross-iframe refresh listener
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          var reloadHandler = async function () {
+            await hydrateDomainData();
+            renderTopCoordStrip();
+            renderSlipsWorkspace();
+            renderConferencesWorkspace();
+          };
+          window.rapiderApi.on('RECORD_CREATED', reloadHandler);
+          window.rapiderApi.on('RECORD_UPDATED', reloadHandler);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', async function () {
+        setupDialogLightDismiss();
+        restoreFilterState();
+        bindEvents();
+        await hydrateDomainData();
+        syncFilterControlsFromState();
+        switchTab(state.activeTab, false);
+        renderTopCoordStrip();
+        renderSlipsWorkspace();
+        renderConferencesWorkspace();
+        setTimeout(ensurePhoneComponentFallback, 160);
+      });
+    })();
+  </script>
+</body>
+</html>

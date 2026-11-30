@@ -1,0 +1,4037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portfolio &amp; Family View — Rapider Education</title>
+  <script src="https://kit.fontawesome.com/5b23df26dc.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --accent: #6854df;
+      --accent-hover: #5641cc;
+      --accent-soft: #f0ecfb;
+      --accent-border: #dcd5fa;
+      --hero-bg: #252840;
+      --hero-border: #333756;
+      --canvas: #f5f6fa;
+      --card: #ffffff;
+      --subtle: #f8f9fc;
+      --ink: #172137;
+      --muted: #6e798f;
+      --border: #e9ecf3;
+      --border-strong: #d8deea;
+      --ok: #16805c;
+      --ok-soft: #e7f6f0;
+      --warn: #b4690e;
+      --warn-soft: #fff4e5;
+      --danger: #c2364a;
+      --danger-soft: #fdecee;
+      --info: #2d6ca8;
+      --info-soft: #ebf3fb;
+      --radius-card: 14px;
+      --radius-sm: 9px;
+      --radius-tag: 5px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100vh;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    :where(a:any-link, button, select, input, textarea):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Shell & Sidebar */
+    .shell {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    .sidebar {
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 18px 14px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      z-index: 30;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+    }
+
+    .suite-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--accent-border);
+    }
+
+    .suite-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.2px;
+      line-height: 1.2;
+    }
+
+    .suite-sub {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-group-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 0 10px 6px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #67728a;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--subtle);
+      color: var(--ink);
+    }
+
+    .nav-item.active {
+      background: #f3f0ff;
+      color: #53389e;
+      font-weight: 600;
+    }
+
+    .nav-item svg, .nav-item i {
+      width: 15px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-foot {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 11px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .sidebar-foot strong {
+      display: block;
+      color: var(--ink);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 33, 55, 0.36);
+      z-index: 25;
+    }
+
+    /* Main Workspace */
+    main {
+      min-width: 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1580px;
+      margin: 0 auto;
+      padding: 24px 32px 48px;
+      box-sizing: border-box;
+    }
+
+    /* Top Breadcrumb + Back Bar */
+    .crumb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .crumb-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: var(--subtle);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .crumb-trail {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .crumb-trail strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .student-switcher-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .head-select {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Page Head */
+    .page-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .head-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    h1.page-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.9px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 5px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 36px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover { background: var(--subtle); border-color: #c7d0e0; }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff !important;
+    }
+    .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff !important;
+    }
+
+    .btn.soft-accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .btn.soft-accent:hover { background: #e6defa; }
+
+    .btn.soft-ok {
+      background: var(--ok-soft);
+      border-color: #bfe7d8;
+      color: var(--ok);
+    }
+
+    .btn.soft-warn {
+      background: var(--warn-soft);
+      border-color: #f3d7ad;
+      color: var(--warn);
+    }
+
+    .btn-sm {
+      min-height: 30px;
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    /* Semantic Tags */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.45;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag-ok { background: var(--ok-soft); color: var(--ok); }
+    .tag-warn { background: var(--warn-soft); color: var(--warn); }
+    .tag-danger { background: var(--danger-soft); color: var(--danger); }
+    .tag-info { background: var(--info-soft); color: var(--info); }
+    .tag-neutral { background: #eef1f7; color: #556177; }
+
+    /* Dark Executive Profile Hero (.profilehero) */
+    .profilehero {
+      background: var(--hero-bg);
+      border: 1px solid var(--hero-border);
+      border-radius: var(--radius-card);
+      padding: 22px 24px;
+      color: #ffffff;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.25fr);
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .profile-id-cluster {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .avatar.big {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #6854df 0%, #8e7cf0 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      flex-shrink: 0;
+    }
+
+    .profile-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .profile-name-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .profile-name {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .hero-code-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-tag);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .profile-subline {
+      margin-top: 5px;
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.78);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .profile-shields {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .hero-shield {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: var(--radius-tag);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .hero-shield.ok {
+      background: rgba(22, 128, 92, 0.25);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      color: #a7f3d0;
+    }
+
+    .hero-shield.warn {
+      background: rgba(180, 105, 14, 0.3);
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      color: #fde68a;
+    }
+
+    .hero-shield.danger {
+      background: rgba(194, 54, 74, 0.32);
+      border: 1px solid rgba(253, 164, 175, 0.45);
+      color: #fecdd3;
+    }
+
+    .hero-shield.info {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e0e7ff;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .hero-tile {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 11px 12px;
+      min-width: 0;
+    }
+
+    .hero-tile-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 4px;
+    }
+
+    .hero-tile-val {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: #ffffff;
+      line-height: 1.15;
+    }
+
+    .hero-tile-val.pos { color: #6ee7b7; }
+    .hero-tile-val.neg { color: #fda4af; }
+
+    .hero-tile-meta {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Record-Scoped Tabs */
+    .ds-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      margin-bottom: 18px;
+    }
+
+    .ds-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .ds-tab-btn:hover {
+      background: var(--subtle);
+      color: var(--ink);
+    }
+
+    .ds-tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #eef1f7;
+      color: #556177;
+    }
+
+    .ds-tab-btn.active .tab-count {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Detail Grid (1.72fr / 360px Sticky AI Rail) */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.72fr) 360px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .panel-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--ink);
+    }
+
+    .panel-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pill-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 9px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+    }
+
+    .pill-opt {
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .pill-opt.active {
+      background: var(--card);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    /* Portfolio Showcase Cards */
+    .portfolio-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .artifact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+
+    .artifact-card.ferpa-hold {
+      border-color: #f3c1c8;
+    }
+
+    .artifact-top {
+      display: grid;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 18px;
+      padding: 18px 20px;
+    }
+
+    .media-preview {
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, #f3f0ff 0%, #eef4fb 100%);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 152px;
+      position: relative;
+    }
+
+    .media-preview.video {
+      background: linear-gradient(145deg, #252840 0%, #373d66 100%);
+      color: #ffffff;
+      border-color: #333756;
+    }
+
+    .media-preview.audio {
+      background: linear-gradient(145deg, #fff4e5 0%, #fef9f0 100%);
+      border-color: #f3d7ad;
+    }
+
+    .media-preview.journal {
+      background: linear-gradient(145deg, #e7f6f0 0%, #f4fbf8 100%);
+      border-color: #bfe7d8;
+    }
+
+    .media-icon-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(104, 84, 223, 0.14);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    .media-preview.video .media-icon-circle {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+    }
+
+    .media-preview.audio .media-icon-circle {
+      background: rgba(180, 105, 14, 0.14);
+      color: var(--warn);
+    }
+
+    .media-preview.journal .media-icon-circle {
+      background: rgba(22, 128, 92, 0.14);
+      color: var(--ok);
+    }
+
+    .media-ref-chip {
+      font-size: 10.5px;
+      padding: 4px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      word-break: break-all;
+      line-height: 1.3;
+    }
+
+    .media-preview.video .media-ref-chip {
+      background: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.9);
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .artifact-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .artifact-head-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .artifact-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.25px;
+    }
+
+    .artifact-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .skill-chips-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .quote-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .quote-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.48;
+    }
+
+    .quote-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ferpa-banner {
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--danger-soft);
+      border: 1px solid #f3c1c8;
+      color: var(--danger);
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .artifact-foot {
+      border-top: 1px solid var(--border);
+      background: var(--subtle);
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .reaction-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .encouragement-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .encouragement-item {
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .encouragement-form {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .field-control {
+      width: 100%;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 13px;
+    }
+
+    /* Timeline (Tab 2) */
+    .timeline-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .timeline-item.private-sel {
+      background: #fcfbfe;
+      border-color: var(--accent-border);
+    }
+
+    .timeline-item.escalated {
+      border-color: #f3c1c8;
+    }
+
+    .tl-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .tl-badge.pos { background: var(--ok-soft); color: var(--ok); }
+    .tl-badge.neg { background: var(--danger-soft); color: var(--danger); }
+    .tl-badge.sel { background: var(--accent-soft); color: var(--accent); }
+
+    .tl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+    }
+
+    .tl-title {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .tl-note {
+      margin: 4px 0 8px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .tl-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .enrollment-strip {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .enrollment-card {
+      padding: 13px 15px;
+      border-radius: 11px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+    }
+
+    /* Guardians & Custody (Tab 3) */
+    .policy-banner {
+      padding: 13px 16px;
+      border-radius: 11px;
+      background: var(--info-soft);
+      border: 1px solid #c9dff5;
+      color: #1f4e7e;
+      font-size: 12.5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .guardian-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .guardian-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .guardian-card.blocked {
+      border-color: #e89fa9;
+      background: #fff9fa;
+    }
+
+    .guardian-card.unreached {
+      border-color: #f0ca8e;
+      background: #fffcf7;
+    }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .kv-label {
+      color: var(--muted);
+      font-size: 11px;
+      display: block;
+    }
+
+    .kv-val {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Conference & Permission Slips (Tab 4) */
+    .split-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .slot-card {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .slip-item-card {
+      padding: 15px 17px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slip-title-link {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .slip-title-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Right Sticky Rail (Grounded AI Conference Prep CMP-028) */
+    .rightstack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .ai-card {
+      background: var(--card);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ai-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ai-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ai-title i { color: var(--accent); }
+
+    .ai-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ai-section-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .ai-bullet-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ai-bullet {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .cite-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 6px;
+      margin-left: 4px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cite-chip:hover {
+      background: #e3dbfa;
+    }
+
+    .ai-guardrail-box {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--warn-soft);
+      border: 1px solid #f3d7ad;
+      color: #824906;
+      font-size: 12px;
+      line-height: 1.42;
+    }
+
+    .ai-guardrail-box.ok {
+      background: var(--ok-soft);
+      border-color: #bfe7d8;
+      color: var(--ok);
+    }
+
+    .sis-context-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 34px 20px;
+      text-align: center;
+      background: var(--subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+    }
+
+    .empty-icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 10px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* Modals */
+    dialog.modal-dialog {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      width: min(560px, calc(100vw - 28px));
+      background: var(--card);
+      color: var(--ink);
+      box-shadow: 0 22px 48px rgba(23, 33, 55, 0.22);
+    }
+
+    dialog.modal-dialog::backdrop {
+      background: rgba(23, 33, 55, 0.45);
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .modal-head p {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-row {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .detail-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .modal-foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .ai-prompt-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    /* Toast Host */
+    .toast-host {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+    }
+
+    .toast {
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--hero-bg);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 24px rgba(23, 33, 55, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .toast.ok { background: #13684a; }
+    .toast.warn { background: #9c5b0b; }
+    .toast.danger { background: #a82d3f; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1180px) {
+      .profilehero { grid-template-columns: 1fr; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .rightstack { position: static; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .artifact-top { grid-template-columns: 1fr; }
+      .quote-grid { grid-template-columns: 1fr; }
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .shell { grid-template-columns: 1fr !important; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 248px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .sidebar-backdrop.open { display: block; }
+      .mobile-menu { display: inline-flex; }
+      .page { padding: 18px 16px 36px !important; }
+    }
+
+    /* Host-Width Compatibility Guards */
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+  <style data-stage1-host-fix>
+    html, body { margin: 0; width: 100%; min-height: 100vh; }
+    .shade, #sidebarOverlay, .sidebar-overlay { display: none !important; }
+    .frame { width: 100% !important; container-type: normal !important; }
+    .shell, .ext-shell, .ds-shell, .layout { width: 100% !important; }
+    [data-rapider-external-sidebar-parent="true"] { display: block !important; grid-template-columns: minmax(0, 1fr) !important; }
+    main, .ds-main, .main, .ext-main, [data-rapider-external-sidebar-main="true"] {
+      display: block !important; width: 100% !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box !important;
+    }
+    main:has(> .topbar), main:has(> .page), main:has(> .ext-top), main:has(> .ext-page), .ds-main:has(> .topbar), .ds-main:has(> .page), .ext-main:has(> .ext-top), .ext-main:has(> .ext-page) { padding: 0 !important; margin: 0 !important; }
+    .topbar, .ext-top { width: 100% !important; box-sizing: border-box !important; }
+    .page, .ext-page, section.page, #content.page {
+      width: 100% !important; max-width: 1580px !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell" style="display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;width:100%">
+    <aside class="sidebar" id="sidebar" aria-label="Application navigation">
+      <div class="brand-row">
+        <span class="suite-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+        </span>
+        <div>
+          <div class="suite-title">Classroom &amp; Family</div>
+          <div class="suite-sub">Oakridge EDU Suite</div>
+        </div>
+      </div>
+
+      <nav class="nav-group" aria-label="Classroom">
+        <div class="nav-group-label">Classroom</div>
+        <a class="nav-item" href="#/classroom-pulse" data-route="classroom-pulse">
+          <i class="fas fa-bolt" aria-hidden="true"></i><span>Classroom &amp; PBIS Live</span>
+        </a>
+        <a class="nav-item" href="#/portfolio-moderation" data-route="portfolio-moderation">
+          <i class="fas fa-layer-group" aria-hidden="true"></i><span>Student Portfolios</span>
+        </a>
+        <a class="nav-item active" href="#/behavior-ledger" data-route="behavior-ledger">
+          <i class="fas fa-clipboard-list" aria-hidden="true"></i><span>Behavior &amp; SEL History</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Family Engagement">
+        <div class="nav-group-label">Family Engagement</div>
+        <a class="nav-item" href="#/stories-broadcasts" data-route="stories-broadcasts">
+          <i class="fas fa-bullhorn" aria-hidden="true"></i><span>Class &amp; School Stories</span>
+        </a>
+        <a class="nav-item" href="#/family-messages" data-route="family-messages">
+          <i class="fas fa-comments" aria-hidden="true"></i><span>Two-Way Family Inbox</span>
+        </a>
+        <a class="nav-item" href="#/slips-conferences" data-route="slips-conferences">
+          <i class="fas fa-file-signature" aria-hidden="true"></i><span>Slips, Sign-Ups &amp; Conferences</span>
+        </a>
+      </nav>
+
+      <nav class="nav-group" aria-label="Governance">
+        <div class="nav-group-label">Governance</div>
+        <a class="nav-item" href="#/engagement-analytics" data-route="engagement-analytics">
+          <i class="fas fa-chart-line" aria-hidden="true"></i><span>Walk-the-Halls Analytics</span>
+        </a>
+        <a class="nav-item" href="#/rubrics-templates" data-route="rubrics-templates">
+          <i class="fas fa-award" aria-hidden="true"></i><span>PBIS Rubrics &amp; Templates</span>
+        </a>
+        <a class="nav-item" href="#/comm-safety-policies" data-route="comm-safety-policies">
+          <i class="fas fa-shield-alt" aria-hidden="true"></i><span>Quiet Hours &amp; Safety Audit</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <strong>Student 360° FERPA View</strong>
+        Custodial restrictions &amp; private SEL shielding are enforced server-side from #161 SIS.
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <main style="min-width:0;width:100%;box-sizing:border-box">
+      <div class="page" style="width:100%;max-width:1580px;margin:0 auto;padding:24px 32px 48px;box-sizing:border-box">
+        <!-- Breadcrumb & Student Switcher Bar -->
+        <div class="crumb-bar">
+          <div class="crumb-left">
+            <button type="button" class="mobile-menu" id="btnMobileMenu" aria-label="Open navigation">
+              <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="back-btn" id="btnGoBack">
+              <i class="fas fa-arrow-left" aria-hidden="true"></i>
+              <span id="backBtnLabel">Back to list</span>
+            </button>
+            <div class="crumb-trail" aria-label="Breadcrumb">
+              <span>Classroom &amp; Family</span>
+              <i class="fas fa-chevron-right" style="font-size:10px;" aria-hidden="true"></i>
+              <strong id="crumbStudentName">Student Portfolio &amp; Family View</strong>
+            </div>
+          </div>
+
+          <div class="student-switcher-wrap">
+            <label for="studentSwitcherSelect">Inspect Student:</label>
+            <select id="studentSwitcherSelect" class="head-select" aria-label="Switch student profile"></select>
+          </div>
+        </div>
+
+        <!-- Editorial Page Header -->
+        <header class="page-head">
+          <div class="head-left">
+            <div>
+              <span class="eyebrow">EDU · 360° STUDENT PORTFOLIO &amp; CUSTODIAL FAMILY VIEW</span>
+              <h1 class="page-title" id="pageStudentTitle">Sofia Rivera</h1>
+              <p class="subtitle" id="pageStudentSubtitle">Moderated portfolio showcase, PBIS &amp; private SEL history, verified guardian reachability, and conference prep.</p>
+            </div>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn" id="btnAskRapider">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span>Ask Rapider</span>
+            </button>
+            <button type="button" class="btn" id="btnHeaderMessageGuardian">
+              <i class="fas fa-comment-dots" aria-hidden="true"></i><span>Message Guardian</span>
+            </button>
+            <button type="button" class="btn primary" id="btnOpenQuickBehaviorModal" style="color: #ffffff !important;">
+              <i class="fas fa-plus" aria-hidden="true"></i><span>Log PBIS / SEL</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Dark Executive Student Profile Hero -->
+        <section class="profilehero" aria-label="Student 360 overview">
+          <div class="profile-id-cluster">
+            <div class="avatar big" id="heroAvatarInitials">SR</div>
+            <div class="profile-meta">
+              <div class="profile-name-row">
+                <h2 class="profile-name" id="heroStudentName">Sofia Rivera</h2>
+                <span class="hero-code-chip mono" id="heroStudentNumber">STU-2026-401</span>
+                <span class="hero-code-chip" id="heroStandingChip">GOOD_STANDING</span>
+              </div>
+              <div class="profile-subline" id="heroSubline">
+                Grade 4 · Grade 4 Homeroom — Rm 204 · 3.90 Unweighted GPA · 12 Credits
+              </div>
+              <div class="profile-shields" id="heroShieldsRow"></div>
+            </div>
+          </div>
+
+          <div class="hero-metrics tabular" aria-label="Student key engagement metrics">
+            <div class="hero-tile">
+              <div class="hero-tile-label">Published Portfolio</div>
+              <div class="hero-tile-val" id="heroPortfolioVal">1</div>
+              <div class="hero-tile-meta" id="heroPortfolioMeta">3 family reactions</div>
+            </div>
+            <div class="hero-tile">
+              <div class="hero-tile-label">PBIS Net Score</div>
+              <div class="hero-tile-val pos" id="heroPbisVal">+2.00 pts</div>
+              <div class="hero-tile-meta" id="heroPbisMeta">1 praise · 1 private SEL</div>
+            </div>
+            <div class="hero-tile">
+              <div class="hero-tile-label">#161 Course Avg</div>
+              <div class="hero-tile-val" id="heroCourseAvgVal">96.8%</div>
+              <div class="hero-tile-meta" id="heroCourseAvgMeta">2 enrolled sections</div>
+            </div>
+            <div class="hero-tile">
+              <div class="hero-tile-label">Household Reach</div>
+              <div class="hero-tile-val" id="heroReachVal">1 Reachable</div>
+              <div class="hero-tile-meta" id="heroReachMeta">Spanish (es) · 1 blocked</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Record-Scoped In-Page Tabs -->
+        <nav class="ds-tabs" role="tablist" aria-label="Student profile sections">
+          <button type="button" class="ds-tab-btn active" role="tab" aria-selected="true" data-tab="portfolio">
+            <i class="fas fa-images" aria-hidden="true"></i>
+            <span>Portfolio Showcase</span>
+            <span class="tab-count tabular" id="tabCountPortfolio">0</span>
+          </button>
+          <button type="button" class="ds-tab-btn" role="tab" aria-selected="false" data-tab="timeline">
+            <i class="fas fa-stream" aria-hidden="true"></i>
+            <span>PBIS &amp; SEL Timeline</span>
+            <span class="tab-count tabular" id="tabCountTimeline">0</span>
+          </button>
+          <button type="button" class="ds-tab-btn" role="tab" aria-selected="false" data-tab="guardians">
+            <i class="fas fa-user-shield" aria-hidden="true"></i>
+            <span>Custodial Households &amp; Reachability</span>
+            <span class="tab-count tabular" id="tabCountGuardians">0</span>
+          </button>
+          <button type="button" class="ds-tab-btn" role="tab" aria-selected="false" data-tab="conference">
+            <i class="fas fa-calendar-check" aria-hidden="true"></i>
+            <span>Conference &amp; Slips</span>
+            <span class="tab-count tabular" id="tabCountConference">0</span>
+          </button>
+        </nav>
+
+        <!-- 2-Column Detail Workspace + Sticky AI Conference Prep Rail -->
+        <div class="detail-grid">
+          <div>
+            <!-- TAB 1: PORTFOLIO SHOWCASE -->
+            <section class="tab-panel active" id="panel-portfolio" role="tabpanel" aria-label="Portfolio Showcase">
+              <div class="card" style="margin-bottom:14px;">
+                <div class="panel-head" style="margin-bottom:0;">
+                  <div>
+                    <h2>Multimodal Portfolio Artifacts (<span class="tabular" id="portfolioScopeHeadingCount">0</span>)</h2>
+                    <div class="panel-sub">Guardians only see <code class="mono">PUBLISHED_TO_FAMILY</code> work cleared for FERPA directory rules.</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <div class="pill-switch" role="group" aria-label="Portfolio visibility filter">
+                      <button type="button" class="pill-opt active" data-portfolio-mode="PUBLISHED">Published Only</button>
+                      <button type="button" class="pill-opt" data-portfolio-mode="ALL">All Stages</button>
+                    </div>
+                    <a class="btn btn-sm primary" href="#/portfolio-conference-drawer" id="btnSubmitArtifactLink" style="color: #ffffff !important;">
+                      <i class="fas fa-plus" aria-hidden="true"></i><span>Submit Artifact</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="portfolio-list" id="portfolioShowcaseList"></div>
+            </section>
+
+            <!-- TAB 2: PBIS & SEL TIMELINE -->
+            <section class="tab-panel" id="panel-timeline" role="tabpanel" aria-label="PBIS and SEL Timeline">
+              <div class="card" style="margin-bottom:14px;">
+                <div class="panel-head" style="margin-bottom:0;">
+                  <div>
+                    <h2>PBIS Recognition &amp; Private SEL Reflect Timeline</h2>
+                    <div class="panel-sub">Private <code class="mono">SEL_CHECKIN</code> reflections stay hidden from peers and default guardian feeds.</div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <div class="pill-switch" role="group" aria-label="Timeline event type filter">
+                      <button type="button" class="pill-opt active" data-timeline-filter="ALL">All</button>
+                      <button type="button" class="pill-opt" data-timeline-filter="PBIS_POINT">PBIS</button>
+                      <button type="button" class="pill-opt" data-timeline-filter="SEL_CHECKIN">Private SEL</button>
+                      <button type="button" class="pill-opt" data-timeline-filter="INCIDENT_REFERRAL">Referrals</button>
+                    </div>
+                    <button type="button" class="btn btn-sm primary" id="btnTimelineLogBehavior" style="color: #ffffff !important;">
+                      <i class="fas fa-plus" aria-hidden="true"></i><span>Log Event</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="timeline-feed" id="behaviorTimelineList"></div>
+
+              <div class="card" style="margin-top:16px;">
+                <div class="panel-head">
+                  <div>
+                    <h2>#161 SIS Course Enrollments &amp; Attendance</h2>
+                    <div class="panel-sub">Live academic standing and Period 1 / Homeroom attendance synced from #161 SIS.</div>
+                  </div>
+                </div>
+                <div class="enrollment-strip" id="sisEnrollmentGrid"></div>
+              </div>
+            </section>
+
+            <!-- TAB 3: CUSTODIAL HOUSEHOLDS & REACHABILITY -->
+            <section class="tab-panel" id="panel-guardians" role="tabpanel" aria-label="Custodial Households and Reachability">
+              <div class="policy-banner">
+                <i class="fas fa-shield-alt" style="margin-top:2px;font-size:15px;" aria-hidden="true"></i>
+                <div>
+                  <strong>#161 Custody &amp; FERPA Pre-Flight Gate (CMP-021 / CMP-022):</strong>
+                  Any <code class="mono">EduGuardianLink</code> marked <code class="mono">nonContactRestriction = true</code> automatically disables portal access and pickup authorization and blocks all #163 &amp; MKT dispatches. Unreached households (<code class="mono">UNREACHED_BOUNCED</code>) route to Bilingual Liaison outreach.
+                </div>
+              </div>
+              <div class="guardian-grid" id="guardianCardsGrid"></div>
+            </section>
+
+            <!-- TAB 4: CONFERENCE & PERMISSION SLIPS -->
+            <section class="tab-panel" id="panel-conference" role="tabpanel" aria-label="Conference and Permission Slips">
+              <div class="split-stack">
+                <div class="card">
+                  <div class="panel-head">
+                    <div>
+                      <h2>Parent-Teacher Conference Schedule (CMP-018)</h2>
+                      <div class="panel-sub">15-minute goal-setting slots with optimistic concurrency locking and interpreter support.</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <button type="button" class="btn btn-sm primary" id="btnOpenBookSlotModal" style="color: #ffffff !important;">
+                        <i class="fas fa-calendar-plus" aria-hidden="true"></i><span>Book Open Slot</span>
+                      </button>
+                      <a class="btn btn-sm" href="#/slips-conferences" id="btnViewAllSlotsLink">
+                        <span>All Campus Slots</span>
+                      </a>
+                    </div>
+                  </div>
+                  <div id="studentConferenceSlotList" class="split-stack"></div>
+                </div>
+
+                <div class="card">
+                  <div class="panel-head">
+                    <div>
+                      <h2>Permission Slips, Volunteer Roles &amp; FIN Fees (CMP-017 / CMP-020)</h2>
+                      <div class="panel-sub">Signed custodial consent receipts, chaperone claims, and canonical FIN invoice status.</div>
+                    </div>
+                    <a class="btn btn-sm" href="#/slips-conferences" id="btnViewAllSlipsLink">
+                      <span>Slips Directory</span>
+                    </a>
+                  </div>
+                  <div id="studentSlipResponsesList" class="split-stack"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- RIGHT STICKY RAIL: GROUNDED AI CONFERENCE TALKING POINTS (CMP-028) -->
+          <aside class="rightstack" aria-label="AI Conference Talking Points and SIS Context">
+            <section class="ai-card" aria-label="Grounded AI Conference Talking Points">
+              <div class="ai-header">
+                <div>
+                  <h2 class="ai-title"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i><span>AI Conference Talking Points</span></h2>
+                  <div class="panel-sub" id="aiSlotContextSub">Grounded in live student records (CMP-028)</div>
+                </div>
+                <span class="tag">CMP-028</span>
+              </div>
+
+              <div class="ai-controls">
+                <div class="pill-switch" role="group" aria-label="Talking points language toggle">
+                  <button type="button" class="pill-opt active" data-ai-lang="en" id="btnAiLangEn">English</button>
+                  <button type="button" class="pill-opt" data-ai-lang="home" id="btnAiLangHome">Home Lang</button>
+                </div>
+                <select id="aiFocusSelect" class="head-select" style="height:30px;font-size:12px;padding:0 8px;" aria-label="Conference focus angle">
+                  <option value="BALANCED">Balanced Prep</option>
+                  <option value="PORTFOLIO">Portfolio &amp; Academic</option>
+                  <option value="SEL">SEL &amp; Family Support</option>
+                </select>
+              </div>
+
+              <div>
+                <div class="ai-section-label">Cited Strengths &amp; Growth Evidence</div>
+                <ul class="ai-bullet-list" id="aiStrengthBullets"></ul>
+              </div>
+
+              <div>
+                <div class="ai-section-label">Collaborative Next-Step Goal</div>
+                <div class="ai-bullet" id="aiNextStepBox"></div>
+              </div>
+
+              <div>
+                <div class="ai-section-label">Custody, FERPA &amp; Attendance Guardrail</div>
+                <div class="ai-guardrail-box" id="aiGuardrailBox"></div>
+              </div>
+
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-sm primary" id="btnCopyPrepCard" style="flex:1;color: #ffffff !important;">
+                  <i class="fas fa-copy" aria-hidden="true"></i><span>Copy Prep Card</span>
+                </button>
+                <button type="button" class="btn btn-sm" id="btnRailMessageGuardian">
+                  <i class="fas fa-paper-plane" aria-hidden="true"></i><span>Message</span>
+                </button>
+              </div>
+            </section>
+
+            <section class="card" aria-label="SIS Success Cases and Quick Links">
+              <div class="panel-head" style="margin-bottom:10px;">
+                <div>
+                  <h2 style="font-size:14.5px;">#161 SIS Context &amp; Quick Links</h2>
+                  <div class="panel-sub">Active cases, attendance &amp; sibling workflows</div>
+                </div>
+              </div>
+              <div id="railSisCasesList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <a class="btn btn-sm" href="#/portfolio-moderation" id="btnRailPortfolioQueue" style="justify-content:space-between;">
+                  <span><i class="fas fa-layer-group" aria-hidden="true"></i> Portfolio Moderation Queue</span>
+                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+                <a class="btn btn-sm" href="#/behavior-ledger" id="btnRailBehaviorLedger" style="justify-content:space-between;">
+                  <span><i class="fas fa-clipboard-list" aria-hidden="true"></i> Behavior &amp; SEL Ledger</span>
+                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+                <a class="btn btn-sm" href="#/engagement-analytics" id="btnRailAnalytics" style="justify-content:space-between;">
+                  <span><i class="fas fa-chart-line" aria-hidden="true"></i> Walk-the-Halls Analytics</span>
+                  <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Quick Log Behavior / SEL Event Modal -->
+  <dialog class="modal-dialog" id="quickBehaviorModal" aria-labelledby="quickBehaviorTitle">
+    <form id="quickBehaviorForm">
+      <div class="modal-head">
+        <div>
+          <h2 id="quickBehaviorTitle">Log Behavior / SEL Event</h2>
+          <p id="quickBehaviorSubtitle">Record PBIS recognition, coaching feedback, or a private SEL Reflect check-in.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnCloseQuickBehaviorModal" aria-label="Close modal">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label class="field-label" for="qbEventType">Event Type</label>
+          <select class="field-control" id="qbEventType" required>
+            <option value="PBIS_POINT">PBIS Point (Positive / Coaching)</option>
+            <option value="SEL_CHECKIN">SEL Reflect Check-In (Private Default)</option>
+            <option value="INCIDENT_REFERRAL">Incident Referral / Redirection</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="field-label" for="qbRubricSelect">PBIS Rubric</label>
+          <select class="field-control" id="qbRubricSelect"></select>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label class="field-label" for="qbPoints">Points (Decimal128)</label>
+          <input class="field-control tabular" id="qbPoints" type="number" step="0.5" value="2">
+        </div>
+        <div class="form-row">
+          <label class="field-label" for="qbSelMood">SEL Mood</label>
+          <select class="field-control" id="qbSelMood">
+            <option value="ENERGIZED">Energized</option>
+            <option value="CALM">Calm</option>
+            <option value="TIRED">Tired</option>
+            <option value="FRUSTRATED">Frustrated</option>
+            <option value="ANXIOUS">Anxious</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label class="field-label" for="qbNote">Observation / Reflection Note</label>
+        <textarea class="field-control" id="qbNote" rows="3" placeholder="Describe the learning moment, collaboration, or SEL observation..." required></textarea>
+      </div>
+
+      <div class="form-row">
+        <label class="check-row" for="qbVisibleToGuardian">
+          <input type="checkbox" id="qbVisibleToGuardian" checked>
+          <span>
+            <strong>Share with Verified Custodial Guardian (Auto-Translated)</strong><br>
+            <span style="color: var(--muted); font-size: 12px;">Private SEL check-ins default unchecked; non-contact restricted contacts remain hard-blocked.</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btnCancelQuickBehavior">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSaveQuickBehavior" style="color: #ffffff !important;">Save Event</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Escalate to #161 Success Case Modal -->
+  <dialog class="modal-dialog" id="escalateCaseModal" aria-labelledby="escalateCaseTitle">
+    <form id="escalateCaseForm">
+      <div class="modal-head">
+        <div>
+          <h2 id="escalateCaseTitle">Escalate to #161 Counselor Case</h2>
+          <p>Creates a linked #161 EduSuccessCase and notifies the Campus Counselor via Home WorkItem.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnCloseEscalateModal" aria-label="Close modal">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="detail-box" id="escalatePreviewBox"></div>
+      <div class="form-grid-2">
+        <div class="form-row">
+          <label class="field-label" for="escAlertSource">Alert Source</label>
+          <select class="field-control" id="escAlertSource">
+            <option value="BEHAVIOR_REFERRAL_163">Behavioral Referral (#163)</option>
+            <option value="SEL_REFLECT_TREND">SEL Reflect Trend Alert</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label class="field-label" for="escSeverity">Severity</label>
+          <select class="field-control" id="escSeverity">
+            <option value="MEDIUM" selected>MEDIUM — Counselor Monitoring</option>
+            <option value="HIGH">HIGH — Immediate Restorative Review</option>
+            <option value="LOW">LOW — Advisor Check-In</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <label class="field-label" for="escSummary">Restorative Handoff Summary</label>
+        <textarea class="field-control" id="escSummary" rows="3" required></textarea>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btnCancelEscalate">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSubmitEscalate" style="color: #ffffff !important;">Create #161 Case</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Book Open Conference Slot Modal -->
+  <dialog class="modal-dialog" id="bookConferenceModal" aria-labelledby="bookConferenceTitle">
+    <form id="bookConferenceForm">
+      <div class="modal-head">
+        <div>
+          <h2 id="bookConferenceTitle">Book Parent-Teacher Conference Slot</h2>
+          <p>Claims an AVAILABLE slot using optimistic version locking with optional interpreter coordination.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="btnCloseBookModal" aria-label="Close modal">
+          <i class="fas fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="form-row">
+        <label class="field-label" for="bookSlotSelect">Available Conference Slots</label>
+        <select class="field-control" id="bookSlotSelect" required></select>
+      </div>
+      <div class="form-row">
+        <label class="field-label" for="bookGuardianSelect">Custodial Guardian (Verified Only)</label>
+        <select class="field-control" id="bookGuardianSelect" required></select>
+      </div>
+      <div class="form-row">
+        <label class="field-label" for="bookInterpreterSelect">On-Demand Interpreter Support</label>
+        <select class="field-control" id="bookInterpreterSelect">
+          <option value="Spanish (es) — Requested">Spanish (es) — Request Interpreter</option>
+          <option value="Mandarin (zh) — Requested">Mandarin (zh) — Request Interpreter</option>
+          <option value="Vietnamese (vi) — Requested">Vietnamese (vi) — Request Interpreter</option>
+          <option value="Arabic (ar) — Requested">Arabic (ar) — Request Interpreter</option>
+          <option value="None Required">None Required</option>
+        </select>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btnCancelBookModal">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSubmitBookSlot" style="color: #ffffff !important;">Confirm Booking</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Ask Rapider AI Modal -->
+  <dialog class="modal-dialog" id="askRapiderModal" aria-labelledby="askRapiderTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="askRapiderTitle"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Ask Rapider · Student 360° Brief</h2>
+        <p>Grounded analysis citing verified portfolios, PBIS/SEL records, custody flags, and #161 context.</p>
+      </div>
+      <button type="button" class="btn btn-sm" id="btnCloseAiModal" aria-label="Close modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="ai-prompt-chips">
+      <button type="button" class="btn btn-sm soft-accent" data-ai-preset="conference">Conference Talking Points</button>
+      <button type="button" class="btn btn-sm soft-accent" data-ai-preset="custody">Custody &amp; FERPA Audit</button>
+      <button type="button" class="btn btn-sm soft-accent" data-ai-preset="pbis">PBIS &amp; SEL Summary</button>
+    </div>
+    <div class="detail-box" id="aiModalOutputBox"></div>
+    <form id="aiModalForm" class="form-row" style="margin-bottom:0;">
+      <label class="field-label" for="aiModalInput">Ask a grounded follow-up question</label>
+      <div style="display:flex;gap:8px;">
+        <input class="field-control" id="aiModalInput" type="text" placeholder="e.g. What interpreter language is confirmed for Thursday?">
+        <button type="submit" class="btn primary" id="btnSubmitAiModal" style="color: #ffffff !important;">Ask</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Custom Confirmation Modal (Zero Native alert/confirm/prompt) -->
+  <dialog class="modal-dialog" id="rapiderConfirmModal" aria-labelledby="rapiderConfirmTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="rapiderConfirmTitle">Confirm Action</h2>
+        <p id="rapiderConfirmSub">Review privacy and custodial implications before proceeding.</p>
+      </div>
+      <button type="button" class="btn btn-sm" id="btnCloseConfirmModal" aria-label="Close modal">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="detail-box" id="rapiderConfirmMessage"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn" id="btnCancelConfirmModal">Cancel</button>
+      <button type="button" class="btn primary" id="rapiderConfirmOkBtn" style="color: #ffffff !important;">Confirm</button>
+    </div>
+  </dialog>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const FILTER_STORAGE_KEY = 'rapider_edu_behavior_ledger_filters';
+      const REFERRER_STORAGE_KEY = 'rapider_edu_detail_referrer';
+
+      const SLUG_ALIASES = {
+        'stu-401': 'STU-2026-401',
+        'stu-sofia-401': 'STU-2026-401',
+        'stu-sofia-rivera': 'STU-2026-401',
+        'stu-402': 'STU-2026-402',
+        'stu-liam-chen': 'STU-2026-402',
+        'stu-403': 'STU-2026-403',
+        'stu-noah-kowalski': 'STU-2026-403',
+        'stu-404': 'STU-2026-404',
+        'stu-maya-linata': 'STU-2026-404',
+        'stu-701': 'STU-2026-701',
+        'stu-amira-almansoor': 'STU-2026-701',
+        'stu-702': 'STU-2026-702',
+        'stu-jayden-brooks': 'STU-2026-702',
+        'stu-703': 'STU-2026-703',
+        'stu-mateo-delgado': 'STU-2026-703'
+      };
+
+      const LANG_LABELS = {
+        es: 'Spanish (es)',
+        zh: 'Mandarin (zh)',
+        ar: 'Arabic (ar)',
+        vi: 'Vietnamese (vi)',
+        en: 'English (en)'
+      };
+
+      const DOMAIN_PREVIEW_SEED = {
+        EduCourseSection: [
+          { id: 'sec-g4-hr-204', sectionCode: 'G4-HR-204', title: 'Grade 4 Homeroom — Rm 204', leadTeacherName: 'Ms. Elena Rostova', isDeleted: false },
+          { id: 'sec-g7-stem-112', sectionCode: 'G7-STEM-112', title: 'Grade 7 STEM Robotics — Rm 112', leadTeacherName: 'Mr. Marcus Vance', isDeleted: false },
+          { id: 'sec-g4-sci-206', sectionCode: 'G4-SCI-206', title: 'Grade 4 Earth Science Lab — Rm 206', leadTeacherName: 'Ms. Elena Rostova', isDeleted: false },
+          { id: 'sec-g7-ela-118', sectionCode: 'G7-ELA-118', title: 'Grade 7 Humanities & Civic Debate — Rm 118', leadTeacherName: 'Ms. Hannah Park', isDeleted: false }
+        ],
+        EduStudentProfile: [
+          {
+            id: 'stu-sofia-rivera', studentNumber: 'STU-2026-401', fullName: 'Sofia Rivera', gradeLevelOrYear: 'Grade 4',
+            enrollmentStatus: 'ENROLLED', ferpaDirectoryOptOut: false, custodyAlertFlag: true,
+            specialProgramCodes: ['DUAL_LANGUAGE_ES'], cumulativeUnweightedGpa: 3.9, cumulativeWeightedGpa: 3.9,
+            earnedCredits: 12, academicStanding: 'GOOD_STANDING', primarySectionName: 'Grade 4 Homeroom — Rm 204', isDeleted: false
+          },
+          {
+            id: 'stu-liam-chen', studentNumber: 'STU-2026-402', fullName: 'Liam Chen', gradeLevelOrYear: 'Grade 4',
+            enrollmentStatus: 'ENROLLED', ferpaDirectoryOptOut: false, custodyAlertFlag: false,
+            specialProgramCodes: ['STEM_ENRICHMENT'], cumulativeUnweightedGpa: 3.85, cumulativeWeightedGpa: 3.85,
+            earnedCredits: 12, academicStanding: 'GOOD_STANDING', primarySectionName: 'Grade 4 Homeroom — Rm 204', isDeleted: false
+          },
+          {
+            id: 'stu-amira-almansoor', studentNumber: 'STU-2026-701', fullName: 'Amira Al-Mansoor', gradeLevelOrYear: 'Grade 7',
+            enrollmentStatus: 'ENROLLED', ferpaDirectoryOptOut: false, custodyAlertFlag: false,
+            specialProgramCodes: ['ROBOTICS_HONORS'], cumulativeUnweightedGpa: 3.98, cumulativeWeightedGpa: 4.12,
+            earnedCredits: 21, academicStanding: 'HONOR_ROLL', primarySectionName: 'Grade 7 STEM Robotics — Rm 112', isDeleted: false
+          },
+          {
+            id: 'stu-noah-kowalski', studentNumber: 'STU-2026-403', fullName: 'Noah Kowalski', gradeLevelOrYear: 'Grade 4',
+            enrollmentStatus: 'ENROLLED', ferpaDirectoryOptOut: false, custodyAlertFlag: false,
+            specialProgramCodes: ['SEL_TIER2_SUPPORT'], cumulativeUnweightedGpa: 3.55, cumulativeWeightedGpa: 3.55,
+            earnedCredits: 12, academicStanding: 'GOOD_STANDING', primarySectionName: 'Grade 4 Homeroom — Rm 204', isDeleted: false
+          },
+          {
+            id: 'stu-jayden-brooks', studentNumber: 'STU-2026-702', fullName: 'Jayden Brooks', gradeLevelOrYear: 'Grade 7',
+            enrollmentStatus: 'ENROLLED', ferpaDirectoryOptOut: false, custodyAlertFlag: false,
+            specialProgramCodes: ['MTSS_ADVISORY'], cumulativeUnweightedGpa: 3.1, cumulativeWeightedGpa: 3.1,
+            earnedCredits: 20, academicStanding: 'MONITORING', primarySectionName: 'Grade 7 STEM Robotics — Rm 112', isDeleted: false
+          },
+          {
+            id: 'stu-maya-linata', studentNumber: 'STU-2026-404', fullName: 'Maya Lin-ata', gradeLevelOrYear: 'Grade 4',
+            enrollmentStatus: 'ENROLLED', ferpaDirectoryOptOut: false, custodyAlertFlag: false,
+            specialProgramCodes: ['ELL_VI'], cumulativeUnweightedGpa: 3.72, cumulativeWeightedGpa: 3.72,
+            earnedCredits: 12, academicStanding: 'GOOD_STANDING', primarySectionName: 'Grade 4 Homeroom — Rm 204', isDeleted: false
+          },
+          {
+            id: 'stu-mateo-delgado', studentNumber: 'STU-2026-703', fullName: 'Mateo Delgado', gradeLevelOrYear: 'Grade 7',
+            enrollmentStatus: 'ENROLLED', ferpaDirectoryOptOut: true, custodyAlertFlag: false,
+            specialProgramCodes: ['ELL_ES', 'FERPA_PHOTO_RESTRICTED'], cumulativeUnweightedGpa: 3.45, cumulativeWeightedGpa: 3.45,
+            earnedCredits: 21, academicStanding: 'GOOD_STANDING', primarySectionName: 'Grade 7 STEM Robotics — Rm 112', isDeleted: false
+          }
+        ],
+        EduGuardianLink: [
+          {
+            id: 'gua-rivera-maria', studentId: 'stu-sofia-rivera', studentName: 'Sofia Rivera', guardianName: 'Maria Elena Rivera',
+            relationshipType: 'MOTHER', householdTier: 'PRIMARY', phoneE164: '+14155550141', email: 'maria.rivera@example.org',
+            hasCustody: true, pickupAuthorized: true, nonContactRestriction: false, portalAccessEnabled: true,
+            preferredLanguageCode: 'es', reachabilityStatus: 'REACHABLE', feeSplitPercent: 100, status: 'ACTIVE', isDeleted: false
+          },
+          {
+            id: 'gua-rivera-carlos', studentId: 'stu-sofia-rivera', studentName: 'Sofia Rivera', guardianName: 'Carlos Rivera',
+            relationshipType: 'FATHER', householdTier: 'RESTRICTED', phoneE164: '+14155550199', email: 'carlos.rivera@example.org',
+            hasCustody: false, pickupAuthorized: false, nonContactRestriction: true, portalAccessEnabled: false,
+            preferredLanguageCode: 'es', reachabilityStatus: 'CUSTODY_BLOCKED', feeSplitPercent: 0, status: 'RESTRICTED', isDeleted: false
+          },
+          {
+            id: 'gua-chen-wei', studentId: 'stu-liam-chen', studentName: 'Liam Chen', guardianName: 'Wei Chen',
+            relationshipType: 'FATHER', householdTier: 'PRIMARY', phoneE164: '+14155550142', email: 'wei.chen@example.org',
+            hasCustody: true, pickupAuthorized: true, nonContactRestriction: false, portalAccessEnabled: true,
+            preferredLanguageCode: 'zh', reachabilityStatus: 'REACHABLE', feeSplitPercent: 100, status: 'ACTIVE', isDeleted: false
+          },
+          {
+            id: 'gua-almansoor-nadia', studentId: 'stu-amira-almansoor', studentName: 'Amira Al-Mansoor', guardianName: 'Nadia Al-Mansoor',
+            relationshipType: 'MOTHER', householdTier: 'PRIMARY', phoneE164: '+14155550143', email: 'nadia.almansoor@example.org',
+            hasCustody: true, pickupAuthorized: true, nonContactRestriction: false, portalAccessEnabled: true,
+            preferredLanguageCode: 'ar', reachabilityStatus: 'REACHABLE', feeSplitPercent: 100, status: 'ACTIVE', isDeleted: false
+          },
+          {
+            id: 'gua-kowalski-hannah', studentId: 'stu-noah-kowalski', studentName: 'Noah Kowalski', guardianName: 'Hannah Kowalski',
+            relationshipType: 'MOTHER', householdTier: 'PRIMARY', phoneE164: '+14155550144', email: 'hannah.kowalski@example.org',
+            hasCustody: true, pickupAuthorized: true, nonContactRestriction: false, portalAccessEnabled: true,
+            preferredLanguageCode: 'en', reachabilityStatus: 'REACHABLE', feeSplitPercent: 100, status: 'ACTIVE', isDeleted: false
+          },
+          {
+            id: 'gua-brooks-derek', studentId: 'stu-jayden-brooks', studentName: 'Jayden Brooks', guardianName: 'Derek Brooks',
+            relationshipType: 'FATHER', householdTier: 'PRIMARY', phoneE164: '+14155550145', email: 'derek.brooks@example.org',
+            hasCustody: true, pickupAuthorized: true, nonContactRestriction: false, portalAccessEnabled: true,
+            preferredLanguageCode: 'en', reachabilityStatus: 'REACHABLE', feeSplitPercent: 100, status: 'ACTIVE', isDeleted: false
+          },
+          {
+            id: 'gua-linata-linh', studentId: 'stu-maya-linata', studentName: 'Maya Lin-ata', guardianName: 'Linh Nguyen',
+            relationshipType: 'MOTHER', householdTier: 'PRIMARY', phoneE164: '+14155550146', email: 'linh.nguyen@example.org',
+            hasCustody: true, pickupAuthorized: true, nonContactRestriction: false, portalAccessEnabled: true,
+            preferredLanguageCode: 'vi', reachabilityStatus: 'REACHABLE', feeSplitPercent: 100, status: 'ACTIVE', isDeleted: false
+          },
+          {
+            id: 'gua-delgado-rosa', studentId: 'stu-mateo-delgado', studentName: 'Mateo Delgado', guardianName: 'Rosa Delgado',
+            relationshipType: 'MOTHER', householdTier: 'PRIMARY', phoneE164: '+14155550147', email: 'rosa.delgado.old@bounced.invalid',
+            hasCustody: true, pickupAuthorized: true, nonContactRestriction: false, portalAccessEnabled: false,
+            preferredLanguageCode: 'es', reachabilityStatus: 'UNREACHED_BOUNCED', feeSplitPercent: 100, status: 'NEEDS_CONTACT_UPDATE', isDeleted: false
+          }
+        ],
+        EduSectionEnrollment: [
+          { id: 'enr-1', studentId: 'stu-sofia-rivera', sectionId: 'sec-g4-hr-204', status: 'ENROLLED', lastDateOfAttendance: '2026-05-12', currentNumericAverage: 96.4, midtermGrade: 'A', isDeleted: false },
+          { id: 'enr-2', studentId: 'stu-liam-chen', sectionId: 'sec-g4-hr-204', status: 'ENROLLED', lastDateOfAttendance: '2026-05-12', currentNumericAverage: 94.8, midtermGrade: 'A', isDeleted: false },
+          { id: 'enr-3', studentId: 'stu-noah-kowalski', sectionId: 'sec-g4-hr-204', status: 'ENROLLED', lastDateOfAttendance: '2026-05-12', currentNumericAverage: 88.2, midtermGrade: 'B+', isDeleted: false },
+          { id: 'enr-4', studentId: 'stu-maya-linata', sectionId: 'sec-g4-hr-204', status: 'ENROLLED', lastDateOfAttendance: '2026-05-12', currentNumericAverage: 91.5, midtermGrade: 'A-', isDeleted: false },
+          { id: 'enr-5', studentId: 'stu-sofia-rivera', sectionId: 'sec-g4-sci-206', status: 'ENROLLED', lastDateOfAttendance: '2026-05-12', currentNumericAverage: 97.1, midtermGrade: 'A', isDeleted: false },
+          { id: 'enr-6', studentId: 'stu-amira-almansoor', sectionId: 'sec-g7-stem-112', status: 'ENROLLED', lastDateOfAttendance: '2026-05-12', currentNumericAverage: 98.2, midtermGrade: 'A+', isDeleted: false },
+          { id: 'enr-7', studentId: 'stu-jayden-brooks', sectionId: 'sec-g7-stem-112', status: 'ENROLLED', lastDateOfAttendance: '2026-05-11', currentNumericAverage: 83.6, midtermGrade: 'B', isDeleted: false },
+          { id: 'enr-8', studentId: 'stu-mateo-delgado', sectionId: 'sec-g7-stem-112', status: 'ENROLLED', lastDateOfAttendance: '2026-05-12', currentNumericAverage: 89.4, midtermGrade: 'B+', isDeleted: false }
+        ],
+        EduAttendanceRecord: [
+          { id: 'att-1', studentId: 'stu-sofia-rivera', sectionId: 'sec-g4-hr-204', attendanceDate: '2026-05-12', periodOrMode: 'Homeroom AM', status: 'PRESENT', minutesMissed: 0, excuseReasonCode: '', isDeleted: false },
+          { id: 'att-2', studentId: 'stu-liam-chen', sectionId: 'sec-g4-hr-204', attendanceDate: '2026-05-12', periodOrMode: 'Homeroom AM', status: 'PRESENT', minutesMissed: 0, excuseReasonCode: '', isDeleted: false },
+          { id: 'att-3', studentId: 'stu-noah-kowalski', sectionId: 'sec-g4-hr-204', attendanceDate: '2026-05-12', periodOrMode: 'Homeroom AM', status: 'PRESENT', minutesMissed: 0, excuseReasonCode: '', isDeleted: false },
+          { id: 'att-4', studentId: 'stu-maya-linata', sectionId: 'sec-g4-hr-204', attendanceDate: '2026-05-12', periodOrMode: 'Homeroom AM', status: 'TARDY', minutesMissed: 12, excuseReasonCode: 'TRANSIT_DELAY', isDeleted: false },
+          { id: 'att-5', studentId: 'stu-amira-almansoor', sectionId: 'sec-g7-stem-112', attendanceDate: '2026-05-12', periodOrMode: 'Period 1', status: 'PRESENT', minutesMissed: 0, excuseReasonCode: '', isDeleted: false },
+          { id: 'att-6', studentId: 'stu-jayden-brooks', sectionId: 'sec-g7-stem-112', attendanceDate: '2026-05-12', periodOrMode: 'Period 1', status: 'UNEXCUSED_ABSENT', minutesMissed: 55, excuseReasonCode: 'AWAITING_GUARDIAN_REPLY', isDeleted: false }
+        ],
+        LrnSkillDefinition: [
+          { id: 'skl-ngss-4', code: 'NGSS-4-ESS2-1', label: 'NGSS 4-ESS2-1 Earth Systems & Scientific Inquiry', category: 'SCIENCE', localeLabels: { es: 'Indagación Científica', zh: '科学探究', vi: 'Tìm hiểu khoa học' }, isDeleted: false },
+          { id: 'skl-ccss-m4', code: 'CCSS-MATH-4-NF-A1', label: 'CCSS.MATH.4.NF.A.1 Equivalent Fractions', category: 'MATHEMATICS', localeLabels: { es: 'Fracciones Equivalentes', zh: '等值分数' }, isDeleted: false },
+          { id: 'skl-csta-2', code: 'CSTA-2-AP-12', label: 'CSTA 2-AP-12 Control Structures & Engineering Design', category: 'COMPUTER_SCIENCE', localeLabels: { ar: 'هندسة التحكم والروبوتات', es: 'Diseño de Ingeniería' }, isDeleted: false },
+          { id: 'skl-ccss-ela', code: 'CCSS-ELA-W4-1', label: 'CCSS.ELA-LITERACY.W.4.1 Opinion Writing & Oral Fluency', category: 'LITERACY', localeLabels: { es: 'Escritura Persuasiva' }, isDeleted: false },
+          { id: 'skl-ngss-ms', code: 'NGSS-MS-ETS1-4', label: 'NGSS MS-ETS1-4 Iterative Testing & Structural Analysis', category: 'ENGINEERING', localeLabels: { es: 'Pruebas Iterativas' }, isDeleted: false },
+          { id: 'skl-sel-01', code: 'SEL-REL-01', label: 'SEL: Relationship Skills & Lab Collaboration', category: 'SEL_PBIS', localeLabels: { es: 'Trabajo en Equipo', vi: 'Hợp tác nhóm' }, isDeleted: false }
+        ],
+        EduPortfolioArtifact: [
+          {
+            id: 'port-2026-301', artifactCode: 'PORT-2026-301', studentId: 'stu-sofia-rivera', studentName: 'Sofia Rivera',
+            sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204',
+            title: 'Watershed Filtration Lab Model & pH Data Chart', mediaType: 'IMAGE',
+            driveFileId: 'drive://edu-portfolios/2026/sofia-watershed-lab.jpg',
+            skillIds: ['skl-ngss-4'], skillTags: 'NGSS 4-ESS2-1 Earth Systems, Scientific Inquiry',
+            studentReflection: 'We tested gravel, sand, and activated charcoal layers. Our charcoal filter reduced turbidity from 85 NTU to 12 NTU!',
+            teacherFeedback: 'Exemplary data table and clear hypothesis testing, Sofia! Ready to share at Thursday parent conferences.',
+            moderationStage: 'PUBLISHED_TO_FAMILY', ferpaCleared: true,
+            ferpaWarningNote: 'Single student work — Custodial Guardian (Maria Rivera) verified',
+            familyReactionCount: 3, publishedAt: '2026-05-12T14:30:00Z', status: 'PUBLISHED_TO_FAMILY', version: 2, isDeleted: false
+          },
+          {
+            id: 'port-2026-302', artifactCode: 'PORT-2026-302', studentId: 'stu-liam-chen', studentName: 'Liam Chen',
+            sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204',
+            title: 'Visual Fractions & Equivalent Denominators Explainer', mediaType: 'VIDEO',
+            driveFileId: 'drive://edu-portfolios/2026/liam-fractions-explainer.mp4',
+            skillIds: ['skl-ccss-m4'], skillTags: 'CCSS.MATH.4.NF.A.1 Equivalent Fractions, Mathematical Communication',
+            studentReflection: 'I recorded a 90-second screencast showing why 3/4 equals 9/12 using fraction bar models.',
+            teacherFeedback: 'Pending final teacher review before publishing to family feed.',
+            moderationStage: 'SUBMITTED_FOR_REVIEW', ferpaCleared: true,
+            ferpaWarningNote: 'FERPA Cleared — No other students visible in video',
+            familyReactionCount: 0, publishedAt: null, status: 'SUBMITTED_FOR_REVIEW', version: 1, isDeleted: false
+          },
+          {
+            id: 'port-2026-303', artifactCode: 'PORT-2026-303', studentId: 'stu-amira-almansoor', studentName: 'Amira Al-Mansoor',
+            sectionId: 'sec-g7-stem-112', sectionName: 'Grade 7 STEM Robotics — Rm 112',
+            title: 'Autonomous Line-Follower PID Sensor Code & Demo', mediaType: 'VIDEO',
+            driveFileId: 'drive://edu-portfolios/2026/amira-robotics-pid.mp4',
+            skillIds: ['skl-csta-2'], skillTags: 'CSTA 2-AP-12 Control Structures, Engineering Design',
+            studentReflection: 'Our robot overshot sharp corners until we tuned the proportional sensor gain from 1.8 to 1.2.',
+            teacherFeedback: 'Outstanding root-cause debugging and engineering reflection!',
+            moderationStage: 'PUBLISHED_TO_FAMILY', ferpaCleared: true,
+            ferpaWarningNote: 'FERPA Cleared — Custodial household verified',
+            familyReactionCount: 4, publishedAt: '2026-05-11T16:45:00Z', status: 'PUBLISHED_TO_FAMILY', version: 2, isDeleted: false
+          },
+          {
+            id: 'port-2026-304', artifactCode: 'PORT-2026-304', studentId: 'stu-noah-kowalski', studentName: 'Noah Kowalski',
+            sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204',
+            title: 'Persuasive Essay Audio Reading: Protecting Local Pollinators', mediaType: 'AUDIO',
+            driveFileId: 'drive://edu-portfolios/2026/noah-pollinators-audio.m4a',
+            skillIds: ['skl-ccss-ela'], skillTags: 'CCSS.ELA-LITERACY.W.4.1 Opinion Writing, Oral Fluency',
+            studentReflection: 'I practiced reading my three evidence paragraphs aloud with expression.',
+            teacherFeedback: 'Great hook and vocal pacing! Please add your concluding call-to-action sentence and resubmit.',
+            moderationStage: 'NEEDS_REVISION', ferpaCleared: true,
+            ferpaWarningNote: 'Audio only — FERPA directory opt-out check passed',
+            familyReactionCount: 0, publishedAt: null, status: 'NEEDS_REVISION', version: 1, isDeleted: false
+          },
+          {
+            id: 'port-2026-305', artifactCode: 'PORT-2026-305', studentId: 'stu-jayden-brooks', studentName: 'Jayden Brooks',
+            sectionId: 'sec-g7-stem-112', sectionName: 'Grade 7 STEM Robotics — Rm 112',
+            title: 'Group Bridge Truss Stress-Test Photo & Lab Journal', mediaType: 'IMAGE',
+            driveFileId: 'drive://edu-portfolios/2026/jayden-bridge-truss.jpg',
+            skillIds: ['skl-ngss-ms'], skillTags: 'NGSS MS-ETS1-4 Iterative Testing, Structural Load Analysis',
+            studentReflection: 'Our balsa wood Pratt truss held 14.5 kg before buckling at the center joint.',
+            teacherFeedback: 'HOLD: Background photo includes Mateo Delgado (#161 ferpaDirectoryOptOut = true). Crop to bridge structure before publishing.',
+            moderationStage: 'SUBMITTED_FOR_REVIEW', ferpaCleared: false,
+            ferpaWarningNote: 'FERPA PHOTO HOLD: Tagged peer Mateo Delgado has Directory Opt-Out active',
+            familyReactionCount: 0, publishedAt: null, status: 'SUBMITTED_FOR_REVIEW', version: 1, isDeleted: false
+          },
+          {
+            id: 'port-2026-306', artifactCode: 'PORT-2026-306', studentId: 'stu-maya-linata', studentName: 'Maya Lin-ata',
+            sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204',
+            title: 'California Missions Historical Primary Source Journal', mediaType: 'JOURNAL_TEXT',
+            driveFileId: 'drive://edu-portfolios/2026/maya-history-journal.pdf',
+            skillIds: ['skl-ccss-ela'], skillTags: 'HSS-4.2 Historical Inquiry, Primary Source Analysis',
+            studentReflection: 'Drafting my comparison of daily agricultural tools and irrigation systems.',
+            teacherFeedback: 'Student is still drafting paragraph 2.',
+            moderationStage: 'DRAFT', ferpaCleared: true,
+            ferpaWarningNote: 'FERPA Cleared',
+            familyReactionCount: 0, publishedAt: null, status: 'DRAFT', version: 1, isDeleted: false
+          }
+        ],
+        EduBehaviorRubric: [
+          { id: 'rub-pbis-01', rubricCode: 'PBIS-01', name: 'Collaborative Teamwork', category: 'POSITIVE_PRAISE', defaultPoints: 2, shareWithGuardiansDefault: true, status: 'ACTIVE', isDeleted: false },
+          { id: 'rub-pbis-02', rubricCode: 'PBIS-02', name: 'Scientific Curiosity & Inquiry', category: 'POSITIVE_PRAISE', defaultPoints: 2, shareWithGuardiansDefault: true, status: 'ACTIVE', isDeleted: false },
+          { id: 'rub-pbis-03', rubricCode: 'PBIS-03', name: 'Perseverance Through Challenge', category: 'POSITIVE_PRAISE', defaultPoints: 3, shareWithGuardiansDefault: true, status: 'ACTIVE', isDeleted: false },
+          { id: 'rub-pbis-04', rubricCode: 'PBIS-04', name: 'Digital Citizenship & Lab Safety', category: 'POSITIVE_PRAISE', defaultPoints: 1, shareWithGuardiansDefault: true, status: 'ACTIVE', isDeleted: false },
+          { id: 'rub-coach-01', rubricCode: 'COACH-01', name: 'Off-Task Device / Redirection Needed', category: 'COACHING_NEEDS_WORK', defaultPoints: -1, shareWithGuardiansDefault: false, status: 'ACTIVE', isDeleted: false }
+        ],
+        EduBehaviorEvent: [
+          {
+            id: 'bev-2026-881', eventCode: 'BEV-2026-881', studentId: 'stu-sofia-rivera', studentName: 'Sofia Rivera',
+            sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204', rubricId: 'rub-pbis-02',
+            rubricName: 'Scientific Curiosity & Inquiry', eventType: 'PBIS_POINT', pointsAwarded: 2, selMoodCode: 'ENERGIZED',
+            note: 'Led Table Group B during the watershed filtration experiment and helped peers record pH observations.',
+            visibleToGuardian: true, guardianLanguage: 'Spanish (es) — Auto-Translated',
+            occurredAt: '2026-05-12T10:15:00Z', recordedByTeacher: 'Ms. Elena Rostova', escalatedSuccessCaseId: '', status: 'SHARED_WITH_FAMILY', isDeleted: false
+          },
+          {
+            id: 'bev-2026-888', eventCode: 'BEV-2026-888', studentId: 'stu-sofia-rivera', studentName: 'Sofia Rivera',
+            sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204', rubricId: 'rub-pbis-01',
+            rubricName: 'Morning SEL Reflect Check-In', eventType: 'SEL_CHECKIN', pointsAwarded: 0, selMoodCode: 'ENERGIZED',
+            note: 'Excited for science filtration build and Friday museum trip.',
+            visibleToGuardian: false, guardianLanguage: 'Spanish (es)',
+            occurredAt: '2026-05-12T08:30:00Z', recordedByTeacher: 'Ms. Elena Rostova', escalatedSuccessCaseId: '', status: 'COUNSELOR_PRIVATE', isDeleted: false
+          },
+          {
+            id: 'bev-2026-882', eventCode: 'BEV-2026-882', studentId: 'stu-liam-chen', studentName: 'Liam Chen',
+            sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204', rubricId: 'rub-pbis-03',
+            rubricName: 'Perseverance Through Challenge', eventType: 'PBIS_POINT', pointsAwarded: 3, selMoodCode: 'CALM',
+            note: 'Completed multi-step fraction word problems independently and explained common denominators at the board.',
+            visibleToGuardian: true, guardianLanguage: 'Mandarin (zh) — Auto-Translated',
+            occurredAt: '2026-05-12T11:05:00Z', recordedByTeacher: 'Ms. Elena Rostova', escalatedSuccessCaseId: '', status: 'SHARED_WITH_FAMILY', isDeleted: false
+          },
+          {
+            id: 'bev-2026-883', eventCode: 'BEV-2026-883', studentId: 'stu-amira-almansoor', studentName: 'Amira Al-Mansoor',
+            sectionId: 'sec-g7-stem-112', sectionName: 'Grade 7 STEM Robotics — Rm 112', rubricId: 'rub-pbis-01',
+            rubricName: 'Collaborative Teamwork', eventType: 'PBIS_POINT', pointsAwarded: 2, selMoodCode: 'ENERGIZED',
+            note: 'Debugged autonomous line-follower sensor loop with her partner and documented wiring changes.',
+            visibleToGuardian: true, guardianLanguage: 'Arabic (ar) — Auto-Translated',
+            occurredAt: '2026-05-12T13:20:00Z', recordedByTeacher: 'Mr. Marcus Vance', escalatedSuccessCaseId: '', status: 'SHARED_WITH_FAMILY', isDeleted: false
+          },
+          {
+            id: 'bev-2026-884', eventCode: 'BEV-2026-884', studentId: 'stu-noah-kowalski', studentName: 'Noah Kowalski',
+            sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204', rubricId: 'rub-pbis-01',
+            rubricName: 'Morning SEL Reflect Check-In', eventType: 'SEL_CHECKIN', pointsAwarded: 0, selMoodCode: 'ANXIOUS',
+            note: 'Student checked in feeling anxious about upcoming reading presentation; teacher scheduled quiet prep time.',
+            visibleToGuardian: false, guardianLanguage: 'English (en)',
+            occurredAt: '2026-05-12T08:35:00Z', recordedByTeacher: 'Ms. Elena Rostova', escalatedSuccessCaseId: 'case-161-410', status: 'COUNSELOR_PRIVATE', isDeleted: false
+          },
+          {
+            id: 'bev-2026-885', eventCode: 'BEV-2026-885', studentId: 'stu-jayden-brooks', studentName: 'Jayden Brooks',
+            sectionId: 'sec-g7-stem-112', sectionName: 'Grade 7 STEM Robotics — Rm 112', rubricId: 'rub-coach-01',
+            rubricName: 'Off-Task Device / Redirection Needed', eventType: 'INCIDENT_REFERRAL', pointsAwarded: -1, selMoodCode: 'FRUSTRATED',
+            note: 'Repeated lab safety redirection needed during soldering station prep; referred to Grade 7 Advisor for restorative check-in.',
+            visibleToGuardian: true, guardianLanguage: 'English (en)',
+            occurredAt: '2026-05-12T14:10:00Z', recordedByTeacher: 'Mr. Marcus Vance', escalatedSuccessCaseId: 'case-161-409', status: 'ESCALATED_TO_SIS_CASE', isDeleted: false
+          },
+          {
+            id: 'bev-2026-886', eventCode: 'BEV-2026-886', studentId: 'stu-maya-linata', studentName: 'Maya Lin-ata',
+            sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204', rubricId: 'rub-pbis-01',
+            rubricName: 'Collaborative Teamwork', eventType: 'PBIS_POINT', pointsAwarded: 2, selMoodCode: 'CALM',
+            note: 'Shared bilingual vocabulary cards with Table Group A during California history primary-source reading.',
+            visibleToGuardian: true, guardianLanguage: 'Vietnamese (vi) — Auto-Translated',
+            occurredAt: '2026-05-12T09:40:00Z', recordedByTeacher: 'Ms. Hannah Park', escalatedSuccessCaseId: '', status: 'SHARED_WITH_FAMILY', isDeleted: false
+          },
+          {
+            id: 'bev-2026-887', eventCode: 'BEV-2026-887', studentId: 'stu-mateo-delgado', studentName: 'Mateo Delgado',
+            sectionId: 'sec-g7-stem-112', sectionName: 'Grade 7 STEM Robotics — Rm 112', rubricId: 'rub-pbis-04',
+            rubricName: 'Digital Citizenship & Lab Safety', eventType: 'PBIS_POINT', pointsAwarded: 1, selMoodCode: 'ENERGIZED',
+            note: 'Completed full safety-goggle and battery storage inspection for the robotics pit team.',
+            visibleToGuardian: true, guardianLanguage: 'Spanish (es) — Unreached Household',
+            occurredAt: '2026-05-12T13:55:00Z', recordedByTeacher: 'Mr. Marcus Vance', escalatedSuccessCaseId: '', status: 'SHARED_WITH_FAMILY', isDeleted: false
+          }
+        ],
+        EduSuccessCase: [
+          {
+            id: 'case-161-402', caseCode: 'CASE-161-402', studentId: 'stu-sofia-rivera', studentName: 'Sofia Rivera',
+            alertSource: 'CUSTODY_ORDER_VERIFICATION', stage: 'VERIFIED_LOCKED', severity: 'LOW',
+            summary: 'Court-ordered non-contact restriction active on non-custodial contact; outbound #163 messaging hard-blocked.',
+            postedAt: '2026-01-15T09:00:00Z', status: 'CLOSED', isDeleted: false
+          },
+          {
+            id: 'case-161-409', caseCode: 'CASE-161-409', studentId: 'stu-jayden-brooks', studentName: 'Jayden Brooks',
+            alertSource: 'BEHAVIOR_REFERRAL_163', stage: 'OPEN_COUNSELOR_REVIEW', severity: 'HIGH',
+            summary: 'Lab safety redirection escalation from Grade 7 STEM Robotics; restorative check-in scheduled with Ms. Priya Nair.',
+            postedAt: '2026-05-12T14:15:00Z', status: 'OPEN', isDeleted: false
+          },
+          {
+            id: 'case-161-410', caseCode: 'CASE-161-410', studentId: 'stu-noah-kowalski', studentName: 'Noah Kowalski',
+            alertSource: 'SEL_REFLECT_TREND', stage: 'COUNSELOR_MONITORING', severity: 'MEDIUM',
+            summary: 'Morning SEL Reflect check-ins flagged anxiety before oral reading presentations; quiet prep support active.',
+            postedAt: '2026-05-12T08:45:00Z', status: 'ACTIVE', isDeleted: false
+          },
+          {
+            id: 'case-161-411', caseCode: 'CASE-161-411', studentId: 'stu-mateo-delgado', studentName: 'Mateo Delgado',
+            alertSource: 'UNREACHED_HOUSEHOLD_163', stage: 'REGISTRAR_OUTREACH', severity: 'MEDIUM',
+            summary: 'Primary guardian email bounced and portal inactive for 30+ days; Bilingual Liaison follow-up open.',
+            postedAt: '2026-05-10T10:30:00Z', status: 'OPEN', isDeleted: false
+          }
+        ],
+        EduConferenceSlot: [
+          {
+            id: 'conf-thu-1540', slotCode: 'CONF-THU-1540', sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204',
+            hostTeacherName: 'Ms. Elena Rostova', startAt: '2026-05-14T15:40:00Z', endAt: '2026-05-14T15:55:00Z',
+            meetingMode: 'VIDEO_LINK', locationOrRoom: 'Rapider Meet Video Room',
+            bookedStudentId: 'stu-maya-linata', bookedStudentName: 'Maya Lin-ata', bookedGuardianLinkId: 'gua-linata-linh',
+            bookedGuardianName: 'Linh Nguyen', interpreterLanguageCode: 'Vietnamese (vi) — Completed', status: 'COMPLETED', version: 3, isDeleted: false
+          },
+          {
+            id: 'conf-thu-1600', slotCode: 'CONF-THU-1600', sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204',
+            hostTeacherName: 'Ms. Elena Rostova', startAt: '2026-05-14T16:00:00Z', endAt: '2026-05-14T16:15:00Z',
+            meetingMode: 'IN_PERSON', locationOrRoom: 'Room 204',
+            bookedStudentId: 'stu-sofia-rivera', bookedStudentName: 'Sofia Rivera', bookedGuardianLinkId: 'gua-rivera-maria',
+            bookedGuardianName: 'Maria Elena Rivera', interpreterLanguageCode: 'Spanish (es) — Confirmed', status: 'BOOKED', version: 2, isDeleted: false
+          },
+          {
+            id: 'conf-thu-1620', slotCode: 'CONF-THU-1620', sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204',
+            hostTeacherName: 'Ms. Elena Rostova', startAt: '2026-05-14T16:20:00Z', endAt: '2026-05-14T16:35:00Z',
+            meetingMode: 'VIDEO_LINK', locationOrRoom: 'Rapider Meet Video Room',
+            bookedStudentId: 'stu-liam-chen', bookedStudentName: 'Liam Chen', bookedGuardianLinkId: 'gua-chen-wei',
+            bookedGuardianName: 'Wei Chen', interpreterLanguageCode: 'Mandarin (zh) — Confirmed', status: 'BOOKED', version: 2, isDeleted: false
+          },
+          {
+            id: 'conf-thu-1640', slotCode: 'CONF-THU-1640', sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204',
+            hostTeacherName: 'Ms. Elena Rostova', startAt: '2026-05-14T16:40:00Z', endAt: '2026-05-14T16:55:00Z',
+            meetingMode: 'IN_PERSON', locationOrRoom: 'Room 204',
+            bookedStudentId: 'stu-noah-kowalski', bookedStudentName: 'Noah Kowalski', bookedGuardianLinkId: 'gua-kowalski-hannah',
+            bookedGuardianName: 'Hannah Kowalski', interpreterLanguageCode: 'None Required', status: 'BOOKED', version: 2, isDeleted: false
+          },
+          {
+            id: 'conf-thu-1700', slotCode: 'CONF-THU-1700', sectionId: 'sec-g4-hr-204', sectionName: 'Grade 4 Homeroom — Rm 204',
+            hostTeacherName: 'Ms. Elena Rostova', startAt: '2026-05-14T17:00:00Z', endAt: '2026-05-14T17:15:00Z',
+            meetingMode: 'IN_PERSON', locationOrRoom: 'Room 204',
+            bookedStudentId: '', bookedStudentName: 'Open Slot — Available', bookedGuardianLinkId: '',
+            bookedGuardianName: '', interpreterLanguageCode: 'On-Demand Interpreter Eligible', status: 'AVAILABLE', version: 1, isDeleted: false
+          },
+          {
+            id: 'conf-fri-1600', slotCode: 'CONF-FRI-1600', sectionId: 'sec-g7-stem-112', sectionName: 'Grade 7 STEM Robotics — Rm 112',
+            hostTeacherName: 'Mr. Marcus Vance', startAt: '2026-05-15T16:00:00Z', endAt: '2026-05-15T16:15:00Z',
+            meetingMode: 'IN_PERSON', locationOrRoom: 'Room 112',
+            bookedStudentId: '', bookedStudentName: 'Open Slot — Available', bookedGuardianLinkId: '',
+            bookedGuardianName: '', interpreterLanguageCode: 'On-Demand Interpreter Eligible', status: 'AVAILABLE', version: 1, isDeleted: false
+          }
+        ],
+        EduPermissionSlip: [
+          { id: 'slip-2026-041', slipCode: 'SLIP-2026-041', title: 'Natural History Museum & Planetarium Field Trip (May 15)', slipType: 'FIELD_TRIP', eventDate: '2026-05-15', dueDate: '2026-05-14', requiresFee: true, feeAmount: 25, currency: 'USD', status: 'OPEN', isDeleted: false },
+          { id: 'slip-2026-042', slipCode: 'SLIP-2026-042', title: 'District Robotics Tournament Media & Livestream Release', slipType: 'MEDIA_CONSENT', eventDate: '2026-05-20', dueDate: '2026-05-18', requiresFee: false, feeAmount: 0, currency: 'USD', status: 'OPEN', isDeleted: false }
+        ],
+        EduGuardianSlipResponse: [
+          {
+            id: 'resp-sofia-041', permissionSlipId: 'slip-2026-041', slipTitle: 'Natural History Museum & Planetarium Field Trip (May 15)',
+            studentId: 'stu-sofia-rivera', studentName: 'Sofia Rivera', guardianLinkId: 'gua-rivera-maria',
+            guardianName: 'Maria Rivera (Custodial Mother)', custodyVerified: true, decision: 'APPROVED',
+            signedFullName: 'Maria Elena Rivera', signedAt: '2026-05-10T19:14:00Z', emergencyPhoneE164: '+14155550141',
+            selectedVolunteerSlotKey: 'Bus Chaperone Group A', feeWaiverRequested: false, paymentStatus: 'PAID',
+            finInvoiceId: 'inv-fin-991', finInvoiceCode: 'INV-FIN-2026-991 ($25.00)', status: 'APPROVED', isDeleted: false
+          },
+          {
+            id: 'resp-liam-041', permissionSlipId: 'slip-2026-041', slipTitle: 'Natural History Museum & Planetarium Field Trip (May 15)',
+            studentId: 'stu-liam-chen', studentName: 'Liam Chen', guardianLinkId: 'gua-chen-wei',
+            guardianName: 'Wei Chen (Custodial Father)', custodyVerified: true, decision: 'APPROVED',
+            signedFullName: 'Wei Chen', signedAt: '2026-05-11T08:22:00Z', emergencyPhoneE164: '+14155550142',
+            selectedVolunteerSlotKey: 'Planetarium Group Chaperone', feeWaiverRequested: false, paymentStatus: 'PAID',
+            finInvoiceId: 'inv-fin-992', finInvoiceCode: 'INV-FIN-2026-992 ($25.00)', status: 'APPROVED', isDeleted: false
+          },
+          {
+            id: 'resp-noah-041', permissionSlipId: 'slip-2026-041', slipTitle: 'Natural History Museum & Planetarium Field Trip (May 15)',
+            studentId: 'stu-noah-kowalski', studentName: 'Noah Kowalski', guardianLinkId: 'gua-kowalski-hannah',
+            guardianName: 'Hannah Kowalski (Custodial Mother)', custodyVerified: true, decision: 'APPROVED',
+            signedFullName: 'Hannah Kowalski', signedAt: '2026-05-11T20:05:00Z', emergencyPhoneE164: '+14155550144',
+            selectedVolunteerSlotKey: 'None', feeWaiverRequested: true, paymentStatus: 'WAIVED',
+            finInvoiceId: 'inv-fin-997', finInvoiceCode: 'Principal Waiver WorkItem #WI-802 Approved', status: 'APPROVED', isDeleted: false
+          },
+          {
+            id: 'resp-maya-041', permissionSlipId: 'slip-2026-041', slipTitle: 'Natural History Museum & Planetarium Field Trip (May 15)',
+            studentId: 'stu-maya-linata', studentName: 'Maya Lin-ata', guardianLinkId: 'gua-linata-linh',
+            guardianName: 'Linh Nguyen (Custodial Mother)', custodyVerified: true, decision: 'PENDING',
+            signedFullName: '', signedAt: null, emergencyPhoneE164: '+14155550146',
+            selectedVolunteerSlotKey: 'None', feeWaiverRequested: false, paymentStatus: 'INVOICED',
+            finInvoiceId: 'inv-fin-996', finInvoiceCode: 'INV-FIN-2026-996 ($25.00 Pending)', status: 'PENDING', isDeleted: false
+          },
+          {
+            id: 'resp-amira-042', permissionSlipId: 'slip-2026-042', slipTitle: 'District Robotics Tournament Media & Livestream Release',
+            studentId: 'stu-amira-almansoor', studentName: 'Amira Al-Mansoor', guardianLinkId: 'gua-almansoor-nadia',
+            guardianName: 'Nadia Al-Mansoor (Custodial Mother)', custodyVerified: true, decision: 'APPROVED',
+            signedFullName: 'Nadia Al-Mansoor', signedAt: '2026-05-11T17:30:00Z', emergencyPhoneE164: '+14155550143',
+            selectedVolunteerSlotKey: 'Pit Safety Judge Shift 1', feeWaiverRequested: false, paymentStatus: 'NOT_REQUIRED',
+            finInvoiceId: '', finInvoiceCode: 'No Fee Required', status: 'APPROVED', isDeleted: false
+          },
+          {
+            id: 'resp-mateo-042', permissionSlipId: 'slip-2026-042', slipTitle: 'District Robotics Tournament Media & Livestream Release',
+            studentId: 'stu-mateo-delgado', studentName: 'Mateo Delgado', guardianLinkId: 'gua-delgado-rosa',
+            guardianName: 'Rosa Delgado (Custodial Mother)', custodyVerified: true, decision: 'DECLINED',
+            signedFullName: 'Rosa Delgado', signedAt: '2026-05-11T18:10:00Z', emergencyPhoneE164: '+14155550147',
+            selectedVolunteerSlotKey: 'None', feeWaiverRequested: false, paymentStatus: 'NOT_REQUIRED',
+            finInvoiceId: '', finInvoiceCode: 'FERPA Media Opt-Out Active', status: 'DECLINED', isDeleted: false
+          }
+        ],
+        FinInvoice: [
+          { id: 'inv-fin-991', invoiceNumber: 'INV-FIN-2026-991', totalAmount: 25, openAmount: 0, currency: 'USD', status: 'PAID', isDeleted: false },
+          { id: 'inv-fin-992', invoiceNumber: 'INV-FIN-2026-992', totalAmount: 25, openAmount: 0, currency: 'USD', status: 'PAID', isDeleted: false },
+          { id: 'inv-fin-997', invoiceNumber: 'INV-FIN-2026-997', totalAmount: 25, openAmount: 0, currency: 'USD', status: 'WAIVED', isDeleted: false },
+          { id: 'inv-fin-996', invoiceNumber: 'INV-FIN-2026-996', totalAmount: 25, openAmount: 25, currency: 'USD', status: 'OPEN', isDeleted: false },
+          { id: 'inv-fin-998', invoiceNumber: 'INV-FIN-2026-998', totalAmount: 25, openAmount: 0, currency: 'USD', status: 'PAID', isDeleted: false }
+        ]
+      };
+
+      const state = {
+        students: [],
+        sections: [],
+        enrollments: [],
+        attendance: [],
+        skills: [],
+        portfolios: [],
+        rubrics: [],
+        behaviors: [],
+        guardians: [],
+        cases: [],
+        slots: [],
+        slips: [],
+        slipResponses: [],
+        invoices: [],
+        currentStudentId: null,
+        activeTab: 'portfolio',
+        portfolioMode: 'PUBLISHED',
+        timelineFilter: 'ALL',
+        aiLang: 'en',
+        aiFocus: 'BALANCED',
+        encouragementsByArtifact: {
+          'port-2026-301': [
+            { author: 'Maria Elena Rivera (Custodial Mother · es)', text: '¡Qué orgullo Sofía! Nos encantó ver tu tabla de pH y el filtro de carbón.', at: '2026-05-12T17:15:00Z' }
+          ],
+          'port-2026-303': [
+            { author: 'Nadia Al-Mansoor (Custodial Mother · ar)', text: 'رائع يا أميرة! ضبط مستشعر الروبوت أظهر إصرارك وتفكيرك الهندسي.', at: '2026-05-11T19:10:00Z' }
+          ]
+        },
+        pendingConfirmCb: null,
+        escalatingEventId: null
+      };
+
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function toast(message, tone) {
+        if (window.rapiderApi && typeof window.rapiderApi.showNotification === 'function') {
+          window.rapiderApi.showNotification({ type: tone === 'danger' ? 'error' : (tone === 'warn' ? 'warning' : 'success'), message });
+        }
+        const host = document.getElementById('toastHost');
+        if (!host) return;
+        const item = document.createElement('div');
+        item.className = 'toast ' + (tone || 'ok');
+        const icon = tone === 'danger' ? 'fa-circle-exclamation' : (tone === 'warn' ? 'fa-triangle-exclamation' : 'fa-check-circle');
+        item.innerHTML = `<i class="fas ${icon}" aria-hidden="true"></i><span>${esc(message)}</span>`;
+        host.appendChild(item);
+        setTimeout(() => { item.remove(); }, 3400);
+      }
+
+      function clearSwrCache(entityName) {
+        try {
+          if (window.rapiderApi && typeof window.rapiderApi.clearCache === 'function') {
+            window.rapiderApi.clearCache(entityName);
+          }
+          for (let i = sessionStorage.length - 1; i >= 0; i--) {
+            const k = sessionStorage.key(i);
+            if (k && (k.includes(`swr_find_${entityName}`) || k.includes(`swr_count_${entityName}`))) {
+              sessionStorage.removeItem(k);
+            }
+          }
+        } catch (_) {}
+      }
+
+      function navigateToRoute(segments, fallbackHash) {
+        if (window.rapiderApi && typeof window.rapiderApi.navigate === 'function') {
+          window.rapiderApi.navigate(segments);
+        } else {
+          window.location.hash = fallbackHash;
+        }
+      }
+
+      function extractRouteParams() {
+        let paramId = null;
+        let paramTab = null;
+
+        if (window.rapiderApi && typeof window.rapiderApi.getRouteParam === 'function') {
+          paramId = window.rapiderApi.getRouteParam('id') || null;
+          paramTab = window.rapiderApi.getRouteParam('tab') || null;
+        }
+
+        const hash = window.location.hash || '';
+        const qIdx = hash.indexOf('?');
+        const hashPath = qIdx >= 0 ? hash.slice(0, qIdx) : hash;
+        const hashParts = hashPath.replace(/^#\/?/, '').split('/').filter(Boolean);
+        if (!paramId && hashParts.length >= 2 && hashParts[0] === 'student-engagement-detail') {
+          paramId = decodeURIComponent(hashParts[1]);
+        }
+
+        if (!paramId) {
+          const pathParts = (window.location.pathname || '').split('/').filter(Boolean);
+          const idx = pathParts.indexOf('student-engagement-detail');
+          if (idx >= 0 && pathParts[idx + 1]) {
+            paramId = decodeURIComponent(pathParts[idx + 1]);
+          }
+        }
+
+        const searchStr = qIdx >= 0 ? hash.slice(qIdx + 1) : (window.location.search || '');
+        if (searchStr) {
+          const sp = new URLSearchParams(searchStr);
+          if (!paramTab && sp.get('tab')) paramTab = sp.get('tab');
+        }
+
+        return { id: paramId, tab: paramTab };
+      }
+
+      function resolveStudentFromParam(paramId) {
+        if (!state.students.length) return null;
+        if (!paramId) return state.students[0];
+        const lower = String(paramId).trim().toLowerCase();
+        const aliasNum = SLUG_ALIASES[lower];
+        return state.students.find(s =>
+          String(s.id).toLowerCase() === lower ||
+          String(s.studentNumber || '').toLowerCase() === lower ||
+          (aliasNum && String(s.studentNumber || '').toLowerCase() === aliasNum.toLowerCase()) ||
+          String(s.fullName || '').toLowerCase() === lower
+        ) || state.students[0];
+      }
+
+      function getCurrentStudent() {
+        return state.students.find(s => s.id === state.currentStudentId) || state.students[0] || null;
+      }
+
+      function formatShortDate(iso) {
+        if (!iso) return '—';
+        try {
+          const d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return String(iso);
+          return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' · ' +
+            d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+        } catch (_) {
+          return String(iso);
+        }
+      }
+
+      function formatSlotTimeRange(startIso, endIso) {
+        if (!startIso) return 'TBD';
+        try {
+          const s = new Date(startIso);
+          const e = endIso ? new Date(endIso) : null;
+          const day = s.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+          const t1 = s.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+          const t2 = e ? e.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' }) : '';
+          return `${day} · ${t1}${t2 ? '–' + t2 : ''}`;
+        } catch (_) {
+          return String(startIso);
+        }
+      }
+
+      function getInitials(name) {
+        return String(name || 'ST').split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0].toUpperCase()).join('');
+      }
+
+      function getStudentContext(student) {
+        if (!student) return null;
+        const sid = student.id;
+        const portfolios = state.portfolios.filter(p => p.studentId === sid);
+        const publishedPortfolios = portfolios.filter(p => p.moderationStage === 'PUBLISHED_TO_FAMILY');
+        const behaviors = state.behaviors
+          .filter(b => b.studentId === sid)
+          .slice()
+          .sort((a, b) => new Date(b.occurredAt || 0) - new Date(a.occurredAt || 0));
+        const guardians = state.guardians.filter(g => g.studentId === sid);
+        const reachableGuardians = guardians.filter(g => !g.nonContactRestriction && g.hasCustody && g.reachabilityStatus === 'REACHABLE');
+        const blockedGuardians = guardians.filter(g => g.nonContactRestriction === true || g.reachabilityStatus === 'CUSTODY_BLOCKED');
+        const unreachedGuardians = guardians.filter(g => g.reachabilityStatus === 'UNREACHED_BOUNCED');
+        const enrollments = state.enrollments.filter(e => e.studentId === sid);
+        const attendance = state.attendance.filter(a => a.studentId === sid);
+        const cases = state.cases.filter(c => c.studentId === sid);
+        const slots = state.slots.filter(sl => sl.bookedStudentId === sid);
+        const slipResponses = state.slipResponses.filter(r => r.studentId === sid);
+
+        const pbisEvents = behaviors.filter(b => b.eventType !== 'SEL_CHECKIN');
+        const selEvents = behaviors.filter(b => b.eventType === 'SEL_CHECKIN');
+        const pbisNet = pbisEvents.reduce((sum, b) => sum + Number(b.pointsAwarded || 0), 0);
+        const totalReactions = publishedPortfolios.reduce((sum, p) => sum + Number(p.familyReactionCount || 0), 0);
+        const avgNumeric = enrollments.length
+          ? (enrollments.reduce((sum, e) => sum + Number(e.currentNumericAverage || 0), 0) / enrollments.length)
+          : null;
+
+        return {
+          student,
+          portfolios,
+          publishedPortfolios,
+          behaviors,
+          pbisEvents,
+          selEvents,
+          pbisNet,
+          totalReactions,
+          guardians,
+          reachableGuardians,
+          blockedGuardians,
+          unreachedGuardians,
+          enrollments,
+          attendance,
+          cases,
+          slots,
+          slipResponses,
+          avgNumeric
+        };
+      }
+
+      async function fetchModelSWR(modelName) {
+        let rows = [];
+        if (window.rapiderApi && typeof window.rapiderApi.findSWR === 'function') {
+          try {
+            const res = await window.rapiderApi.findSWR(modelName, {});
+            if (Array.isArray(res)) rows = res;
+            else if (res && Array.isArray(res.data)) rows = res.data;
+          } catch (_) {}
+        }
+        const cleaned = rows.filter(r => r && r.isDeleted !== true);
+        if (cleaned.length > 0) return cleaned;
+        return (DOMAIN_PREVIEW_SEED[modelName] || []).map(r => Object.assign({}, r));
+      }
+
+      async function loadAllData() {
+        const [
+          students, sections, enrollments, attendance, skills,
+          portfolios, rubrics, behaviors, guardians, cases,
+          slots, slips, slipResponses, invoices
+        ] = await Promise.all([
+          fetchModelSWR('EduStudentProfile'),
+          fetchModelSWR('EduCourseSection'),
+          fetchModelSWR('EduSectionEnrollment'),
+          fetchModelSWR('EduAttendanceRecord'),
+          fetchModelSWR('LrnSkillDefinition'),
+          fetchModelSWR('EduPortfolioArtifact'),
+          fetchModelSWR('EduBehaviorRubric'),
+          fetchModelSWR('EduBehaviorEvent'),
+          fetchModelSWR('EduGuardianLink'),
+          fetchModelSWR('EduSuccessCase'),
+          fetchModelSWR('EduConferenceSlot'),
+          fetchModelSWR('EduPermissionSlip'),
+          fetchModelSWR('EduGuardianSlipResponse'),
+          fetchModelSWR('FinInvoice')
+        ]);
+
+        state.students = students;
+        state.sections = sections;
+        state.enrollments = enrollments;
+        state.attendance = attendance;
+        state.skills = skills;
+        state.portfolios = portfolios;
+        state.rubrics = rubrics;
+        state.behaviors = behaviors;
+        state.guardians = guardians;
+        state.cases = cases;
+        state.slots = slots;
+        state.slips = slips;
+        state.slipResponses = slipResponses;
+        state.invoices = invoices;
+
+        const { id, tab } = extractRouteParams();
+        const resolved = resolveStudentFromParam(id);
+        state.currentStudentId = resolved ? resolved.id : null;
+        if (tab && ['portfolio', 'timeline', 'guardians', 'conference'].includes(tab)) {
+          state.activeTab = tab;
+        }
+        // Automatically show all moderation stages if student has 0 published artifacts but has drafts/pending
+        const ctx = getStudentContext(resolved);
+        if (ctx && ctx.publishedPortfolios.length === 0 && ctx.portfolios.length > 0) {
+          state.portfolioMode = 'ALL';
+        } else {
+          state.portfolioMode = 'PUBLISHED';
+        }
+
+        populateStudentSwitcher();
+        populateRubricSelect();
+        updateBackButtonLabel();
+        renderAll();
+      }
+
+      function updateBackButtonLabel() {
+        const labelEl = document.getElementById('backBtnLabel');
+        if (!labelEl) return;
+        let hasSavedFilters = false;
+        try {
+          const raw = sessionStorage.getItem(FILTER_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && (parsed.search || (parsed.eventType && parsed.eventType !== 'ALL') || (parsed.sectionId && parsed.sectionId !== 'ALL') || (parsed.mood && parsed.mood !== 'ALL'))) {
+              hasSavedFilters = true;
+            }
+          }
+        } catch (_) {}
+        labelEl.textContent = hasSavedFilters ? 'Back to list (filters saved)' : 'Back to list';
+      }
+
+      function populateStudentSwitcher() {
+        const sel = document.getElementById('studentSwitcherSelect');
+        if (!sel) return;
+        sel.innerHTML = state.students.map(s =>
+          `<option value="${esc(s.id)}" ${s.id === state.currentStudentId ? 'selected' : ''}>${esc(s.fullName)} (${esc(s.studentNumber || '')} · ${esc(s.gradeLevelOrYear || '')})</option>`
+        ).join('');
+      }
+
+      function populateRubricSelect() {
+        const sel = document.getElementById('qbRubricSelect');
+        if (!sel) return;
+        sel.innerHTML = state.rubrics
+          .filter(r => r.status !== 'ARCHIVED')
+          .map(r => `<option value="${esc(r.id)}" data-points="${Number(r.defaultPoints || 0)}">${esc(r.name)} (${Number(r.defaultPoints) >= 0 ? '+' : ''}${Number(r.defaultPoints).toFixed(1)})</option>`)
+          .join('');
+      }
+
+      function switchTab(tabKey) {
+        state.activeTab = tabKey;
+        document.querySelectorAll('.ds-tab-btn').forEach(btn => {
+          const active = btn.getAttribute('data-tab') === tabKey;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.querySelectorAll('.tab-panel').forEach(panel => {
+          panel.classList.toggle('active', panel.id === 'panel-' + tabKey);
+        });
+      }
+
+      function renderAll() {
+        const student = getCurrentStudent();
+        const ctx = getStudentContext(student);
+        if (!ctx) return;
+
+        renderHeaderAndHero(ctx);
+        renderTabCounts(ctx);
+        renderPortfolioTab(ctx);
+        renderTimelineTab(ctx);
+        renderGuardiansTab(ctx);
+        renderConferenceTab(ctx);
+        renderAiConferenceRail(ctx);
+        switchTab(state.activeTab);
+      }
+
+      function renderHeaderAndHero(ctx) {
+        const { student, publishedPortfolios, totalReactions, pbisNet, pbisEvents, selEvents, avgNumeric, enrollments, reachableGuardians, blockedGuardians, unreachedGuardians, attendance } = ctx;
+
+        document.getElementById('crumbStudentName').textContent = `${student.fullName} (${student.studentNumber || 'STU'})`;
+        document.getElementById('pageStudentTitle').textContent = student.fullName;
+        document.getElementById('pageStudentSubtitle').textContent =
+          `${student.gradeLevelOrYear || ''} · ${student.primarySectionName || ''} — Moderated portfolio showcase, PBIS & SEL history, custodial reachability, and conference prep.`;
+
+        document.getElementById('heroAvatarInitials').textContent = getInitials(student.fullName);
+        document.getElementById('heroStudentName').textContent = student.fullName;
+        document.getElementById('heroStudentNumber').textContent = student.studentNumber || 'STU-2026';
+        document.getElementById('heroStandingChip').textContent = String(student.academicStanding || 'GOOD_STANDING').replace(/_/g, ' ');
+        document.getElementById('heroSubline').textContent =
+          `${student.gradeLevelOrYear || ''} · ${student.primarySectionName || ''} · ${(Number(student.cumulativeUnweightedGpa || 0)).toFixed(2)} GPA · ${student.earnedCredits || 0} Credits`;
+
+        const shields = [];
+        if (student.custodyAlertFlag || blockedGuardians.length > 0) {
+          shields.push(`<span class="hero-shield danger"><i class="fas fa-user-lock" aria-hidden="true"></i><span>Custody Shield Active (${blockedGuardians.length} Restricted)</span></span>`);
+        } else {
+          shields.push(`<span class="hero-shield ok"><i class="fas fa-check-shield" aria-hidden="true"></i><span>Custody Verified</span></span>`);
+        }
+        if (student.ferpaDirectoryOptOut) {
+          shields.push(`<span class="hero-shield danger"><i class="fas fa-eye-slash" aria-hidden="true"></i><span>FERPA Directory Opt-Out</span></span>`);
+        }
+        if (unreachedGuardians.length > 0) {
+          shields.push(`<span class="hero-shield warn"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>Unreached Household Alert</span></span>`);
+        }
+        const att = attendance[0];
+        if (att) {
+          const attTone = att.status === 'PRESENT' ? 'ok' : (att.status === 'TARDY' ? 'warn' : 'danger');
+          const attLabel = att.status === 'UNEXCUSED_ABSENT' ? 'P1 Unexcused Absent' : (att.status === 'TARDY' ? `Tardy (${att.minutesMissed}m)` : 'Present Today');
+          shields.push(`<span class="hero-shield ${attTone}"><i class="fas fa-calendar-day" aria-hidden="true"></i><span>${esc(attLabel)}</span></span>`);
+        }
+        (student.specialProgramCodes || []).forEach(code => {
+          shields.push(`<span class="hero-shield info">${esc(code)}</span>`);
+        });
+        document.getElementById('heroShieldsRow').innerHTML = shields.join('');
+
+        document.getElementById('heroPortfolioVal').textContent = String(publishedPortfolios.length);
+        document.getElementById('heroPortfolioMeta').textContent = `${totalReactions} family reaction${totalReactions === 1 ? '' : 's'} · ${ctx.portfolios.length} total`;
+
+        const pbisEl = document.getElementById('heroPbisVal');
+        pbisEl.textContent = `${pbisNet >= 0 ? '+' : ''}${pbisNet.toFixed(2)} pts`;
+        pbisEl.className = 'hero-tile-val ' + (pbisNet >= 0 ? 'pos' : 'neg');
+        document.getElementById('heroPbisMeta').textContent = `${pbisEvents.length} PBIS/ref · ${selEvents.length} private SEL`;
+
+        document.getElementById('heroCourseAvgVal').textContent = avgNumeric != null ? `${avgNumeric.toFixed(1)}%` : '—';
+        document.getElementById('heroCourseAvgMeta').textContent = enrollments.length ? `${enrollments.length} #161 section${enrollments.length > 1 ? 's' : ''}` : 'No active enrollments';
+
+        const primaryReach = reachableGuardians[0] || ctx.guardians[0];
+        const langName = primaryReach ? (LANG_LABELS[primaryReach.preferredLanguageCode] || primaryReach.preferredLanguageCode || 'en') : '—';
+        document.getElementById('heroReachVal').textContent = reachableGuardians.length > 0 ? `${reachableGuardians.length} Reachable` : '0 Reachable';
+        document.getElementById('heroReachMeta').textContent = `${langName}${blockedGuardians.length ? ` · ${blockedGuardians.length} blocked` : (unreachedGuardians.length ? ' · email bounced' : '')}`;
+
+        const msgBtn = document.getElementById('btnHeaderMessageGuardian');
+        const railMsgBtn = document.getElementById('btnRailMessageGuardian');
+        const canMessage = reachableGuardians.length > 0;
+        [msgBtn, railMsgBtn].forEach(btn => {
+          if (!btn) return;
+          btn.disabled = !canMessage;
+          btn.title = canMessage
+            ? `Open masked thread with ${reachableGuardians[0].guardianName}`
+            : (unreachedGuardians.length ? 'Primary household email bounced — route via Bilingual Liaison' : 'No reachable custodial guardian');
+        });
+      }
+
+      function renderTabCounts(ctx) {
+        document.getElementById('tabCountPortfolio').textContent = String(ctx.portfolios.length);
+        document.getElementById('tabCountTimeline').textContent = String(ctx.behaviors.length);
+        document.getElementById('tabCountGuardians').textContent = String(ctx.guardians.length);
+        document.getElementById('tabCountConference').textContent = String(ctx.slots.length + ctx.slipResponses.length);
+      }
+
+      function renderPortfolioTab(ctx) {
+        const listEl = document.getElementById('portfolioShowcaseList');
+        const items = state.portfolioMode === 'PUBLISHED' ? ctx.publishedPortfolios : ctx.portfolios;
+        document.getElementById('portfolioScopeHeadingCount').textContent = String(items.length);
+
+        document.querySelectorAll('[data-portfolio-mode]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-portfolio-mode') === state.portfolioMode);
+        });
+
+        if (items.length === 0) {
+          listEl.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon"><i class="fas fa-images" aria-hidden="true"></i></div>
+              <h3>No published portfolio items for this student yet</h3>
+              <p>${ctx.portfolios.length > 0
+                ? `${esc(ctx.student.fullName)} has ${ctx.portfolios.length} artifact(s) currently in moderation or draft stages.`
+                : `Submit a photo, video, audio reflection, or journal entry to start ${esc(ctx.student.fullName)}'s showcase.`}</p>
+              <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+                ${ctx.portfolios.length > 0 ? `<button type="button" class="btn" id="btnEmptyShowAllStages">Show All Moderation Stages (${ctx.portfolios.length})</button>` : ''}
+                <a class="btn primary" href="#/portfolio-conference-drawer" id="btnEmptySubmitPortfolio" style="color:#ffffff !important;">
+                  <i class="fas fa-plus" aria-hidden="true"></i><span>Submit Portfolio Artifact</span>
+                </a>
+              </div>
+            </div>
+          `;
+          const showAllBtn = document.getElementById('btnEmptyShowAllStages');
+          if (showAllBtn) {
+            showAllBtn.addEventListener('click', () => {
+              state.portfolioMode = 'ALL';
+              renderPortfolioTab(getStudentContext(getCurrentStudent()));
+            });
+          }
+          return;
+        }
+
+        const primaryReach = ctx.reachableGuardians[0];
+        const homeLang = primaryReach ? primaryReach.preferredLanguageCode : 'es';
+
+        listEl.innerHTML = items.map(art => {
+          const mediaLower = String(art.mediaType || 'IMAGE').toLowerCase();
+          const previewCls = mediaLower === 'video' ? 'video' : (mediaLower === 'audio' ? 'audio' : (mediaLower === 'journal_text' ? 'journal' : ''));
+          const mediaIcon = mediaLower === 'video' ? 'fa-video' : (mediaLower === 'audio' ? 'fa-microphone-lines' : (mediaLower === 'journal_text' ? 'fa-book-open' : 'fa-image'));
+          const stageMap = {
+            PUBLISHED_TO_FAMILY: { cls: 'tag-ok', label: 'Published to Family' },
+            SUBMITTED_FOR_REVIEW: { cls: 'tag-info', label: 'Submitted for Review' },
+            NEEDS_REVISION: { cls: 'tag-warn', label: 'Needs Revision' },
+            DRAFT: { cls: 'tag-neutral', label: 'Student Draft' }
+          };
+          const st = stageMap[art.moderationStage] || { cls: 'tag-neutral', label: art.moderationStage || 'Draft' };
+          const skillBadges = (art.skillIds || []).map(skId => {
+            const sk = state.skills.find(s => s.id === skId || s.code === skId);
+            if (!sk) return '';
+            const locLabel = sk.localeLabels && sk.localeLabels[homeLang] ? ` · ${sk.localeLabels[homeLang]}` : '';
+            return `<span class="tag" title="${esc(sk.label)}"><i class="fas fa-graduation-cap" aria-hidden="true"></i>${esc(sk.code)}${esc(locLabel)}</span>`;
+          }).filter(Boolean).join('') || (art.skillTags ? `<span class="tag">${esc(art.skillTags)}</span>` : '');
+
+          const encouragements = state.encouragementsByArtifact[art.id] || [];
+          const isPublished = art.moderationStage === 'PUBLISHED_TO_FAMILY';
+          const canEncourage = isPublished && Boolean(primaryReach);
+
+          return `
+            <article class="artifact-card ${art.ferpaCleared === false ? 'ferpa-hold' : ''}">
+              <div class="artifact-top">
+                <div class="media-preview ${previewCls}">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                    <span class="media-icon-circle"><i class="fas ${mediaIcon}" aria-hidden="true"></i></span>
+                    <span class="tag ${previewCls === 'video' ? 'tag-info' : 'tag-neutral'}">${esc(art.mediaType || 'IMAGE')}</span>
+                  </div>
+                  <div style="margin-top:14px;">
+                    <div style="font-size:11px;font-weight:700;opacity:0.8;margin-bottom:4px;" class="mono">${esc(art.artifactCode || 'PORTFOLIO')}</div>
+                    <div class="media-ref-chip mono">${esc(art.driveFileId || 'drive://edu-portfolios/artifact')}</div>
+                  </div>
+                </div>
+
+                <div class="artifact-body">
+                  <div class="artifact-head-row">
+                    <div>
+                      <h3 class="artifact-title">${esc(art.title)}</h3>
+                      <div class="artifact-meta-row">
+                        <span>${esc(art.sectionName || ctx.student.primarySectionName || '')}</span>
+                        <span>·</span>
+                        <span>${art.publishedAt ? 'Published ' + esc(formatShortDate(art.publishedAt)) : 'Awaiting family release'}</span>
+                      </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <span class="tag ${st.cls}">${esc(st.label)}</span>
+                      ${art.ferpaCleared === false
+                        ? '<span class="tag tag-danger"><i class="fas fa-ban" aria-hidden="true"></i> FERPA Photo Hold</span>'
+                        : '<span class="tag tag-ok"><i class="fas fa-shield-check" aria-hidden="true"></i> FERPA Cleared</span>'}
+                    </div>
+                  </div>
+
+                  <div class="skill-chips-row">${skillBadges}</div>
+
+                  ${art.ferpaCleared === false ? `
+                    <div class="ferpa-banner">
+                      <span><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> ${esc(art.ferpaWarningNote || 'Multi-student FERPA photo opt-out gate active.')}</span>
+                      <a class="btn btn-sm danger" href="#/portfolio-moderation" style="color:#ffffff !important;">Review in Moderation</a>
+                    </div>
+                  ` : ''}
+
+                  <div class="quote-grid">
+                    <div class="quote-box">
+                      <div class="quote-label"><i class="fas fa-comment-alt" aria-hidden="true"></i> Student Reflection</div>
+                      <div>${esc(art.studentReflection || 'No student reflection recorded.')}</div>
+                    </div>
+                    <div class="quote-box">
+                      <div class="quote-label"><i class="fas fa-chalkboard-teacher" aria-hidden="true"></i> Educator Feedback</div>
+                      <div>${esc(art.teacherFeedback || 'Pending educator feedback.')}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="artifact-foot">
+                <div class="reaction-bar">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <button type="button" class="btn btn-sm ${isPublished ? 'soft-accent' : ''}" data-applaud-id="${esc(art.id)}" ${isPublished ? '' : 'disabled title="Publish to family before guardian reactions"'}>
+                      <i class="fas fa-heart" aria-hidden="true"></i>
+                      <span>Applaud / Encourage (<span class="tabular">${Number(art.familyReactionCount || 0)}</span>)</span>
+                    </button>
+                    <span style="font-size:12px;color:var(--muted);">
+                      ${esc(art.ferpaWarningNote || 'Verified custodial family visibility')}
+                    </span>
+                  </div>
+                  <a class="btn btn-sm" href="#/portfolio-conference-drawer/${encodeURIComponent(art.id)}" data-edit-artifact="${esc(art.id)}">
+                    <i class="fas fa-pen" aria-hidden="true"></i><span>Open in Drawer</span>
+                  </a>
+                </div>
+
+                ${encouragements.length > 0 ? `
+                  <div class="encouragement-list">
+                    ${encouragements.map(c => `
+                      <div class="encouragement-item">
+                        <div>
+                          <strong style="font-size:12px;">${esc(c.author)}</strong>
+                          <div style="margin-top:2px;">${esc(c.text)}</div>
+                        </div>
+                        <span style="font-size:11px;color:var(--muted);white-space:nowrap;">${esc(formatShortDate(c.at))}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : ''}
+
+                ${canEncourage ? `
+                  <form class="encouragement-form" data-encourage-form="${esc(art.id)}">
+                    <input type="text" class="field-control" data-encourage-input="${esc(art.id)}" placeholder="Add moderated family encouragement note as ${esc(primaryReach.guardianName)} (${esc(primaryReach.preferredLanguageCode)})..." required>
+                    <button type="submit" class="btn btn-sm primary" style="color:#ffffff !important;">Post Note</button>
+                  </form>
+                ` : ''}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-applaud-id]').forEach(btn => {
+          btn.addEventListener('click', () => handleApplaudArtifact(btn.getAttribute('data-applaud-id'), btn));
+        });
+        listEl.querySelectorAll('[data-encourage-form]').forEach(form => {
+          form.addEventListener('submit', e => {
+            e.preventDefault();
+            handleAddEncouragement(form.getAttribute('data-encourage-form'));
+          });
+        });
+        listEl.querySelectorAll('[data-edit-artifact]').forEach(link => {
+          link.addEventListener('click', e => {
+            e.preventDefault();
+            const artId = link.getAttribute('data-edit-artifact');
+            if (window.rapiderApi && typeof window.rapiderApi.showPageDrawer === 'function') {
+              window.rapiderApi.showPageDrawer({ route: 'portfolio-conference-drawer', payload: { id: artId }, title: 'Moderate Portfolio Artifact', width: '760px' });
+            } else {
+              navigateToRoute(['portfolio-conference-drawer', artId], `#/portfolio-conference-drawer/${encodeURIComponent(artId)}`);
+            }
+          });
+        });
+      }
+
+      async function handleApplaudArtifact(artifactId, btn) {
+        const art = state.portfolios.find(p => p.id === artifactId);
+        if (!art) return;
+        const prevCount = Number(art.familyReactionCount || 0);
+        const nextCount = prevCount + 1;
+        art.familyReactionCount = nextCount;
+        renderAll();
+
+        const origHtml = btn.innerHTML;
+        try {
+          btn.disabled = true;
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('EduPortfolioArtifact', art.id, { familyReactionCount: nextCount });
+            clearSwrCache('EduPortfolioArtifact');
+            window.rapiderApi.broadcast?.('RECORD_UPDATED', { entity: 'EduPortfolioArtifact', id: art.id });
+          }
+          toast(`Encouragement reaction recorded on ${art.artifactCode || art.title}`, 'ok');
+        } catch (err) {
+          art.familyReactionCount = prevCount;
+          renderAll();
+          toast('Unable to save family reaction right now.', 'danger');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      function handleAddEncouragement(artifactId) {
+        const input = document.querySelector(`[data-encourage-input="${artifactId}"]`);
+        if (!input) return;
+        const text = input.value.trim();
+        if (!text) return;
+        const ctx = getStudentContext(getCurrentStudent());
+        const primaryReach = ctx?.reachableGuardians[0];
+        const author = primaryReach
+          ? `${primaryReach.guardianName} (Custodial ${primaryReach.relationshipType || 'Guardian'} · ${primaryReach.preferredLanguageCode || 'en'})`
+          : 'Custodial Family';
+        if (!state.encouragementsByArtifact[artifactId]) {
+          state.encouragementsByArtifact[artifactId] = [];
+        }
+        state.encouragementsByArtifact[artifactId].push({ author, text, at: new Date().toISOString() });
+        input.value = '';
+        renderPortfolioTab(ctx);
+        toast('Moderated family encouragement posted.', 'ok');
+      }
+
+      function renderTimelineTab(ctx) {
+        document.querySelectorAll('[data-timeline-filter]').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-timeline-filter') === state.timelineFilter);
+        });
+
+        const feedEl = document.getElementById('behaviorTimelineList');
+        const items = ctx.behaviors.filter(ev => state.timelineFilter === 'ALL' || ev.eventType === state.timelineFilter);
+
+        if (items.length === 0) {
+          feedEl.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon"><i class="fas fa-clipboard-list" aria-hidden="true"></i></div>
+              <h3>No behavior or SEL events in this filter</h3>
+              <p>Switch filter pills or log a new PBIS praise / private SEL check-in for ${esc(ctx.student.fullName)}.</p>
+            </div>
+          `;
+        } else {
+          feedEl.innerHTML = items.map(ev => {
+            const isSel = ev.eventType === 'SEL_CHECKIN';
+            const pts = Number(ev.pointsAwarded || 0);
+            const badgeCls = isSel ? 'sel' : (pts < 0 ? 'neg' : 'pos');
+            const badgeLabel = isSel ? '<i class="fas fa-heart-pulse" aria-hidden="true"></i>' : `${pts >= 0 ? '+' : ''}${pts.toFixed(0)}`;
+            const linkedCase = ev.escalatedSuccessCaseId
+              ? state.cases.find(c => c.id === ev.escalatedSuccessCaseId || c.caseCode === ev.escalatedSuccessCaseId)
+              : null;
+
+            return `
+              <article class="timeline-item ${isSel && !ev.visibleToGuardian ? 'private-sel' : ''} ${ev.eventType === 'INCIDENT_REFERRAL' ? 'escalated' : ''}">
+                <div class="tl-badge ${badgeCls} tabular">${badgeLabel}</div>
+                <div>
+                  <div class="tl-head">
+                    <div>
+                      <span class="tl-title">${esc(ev.rubricName || ev.eventType)}</span>
+                      <span class="tag tag-neutral mono" style="margin-left:6px;">${esc(ev.eventCode || 'EVENT')}</span>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      ${ev.selMoodCode ? `<span class="tag tag-info">${esc(ev.selMoodCode)}</span>` : ''}
+                      ${ev.visibleToGuardian
+                        ? `<span class="tag tag-ok"><i class="fas fa-language" aria-hidden="true"></i> ${esc(ev.guardianLanguage || 'Shared with Family')}</span>`
+                        : `<span class="tag"><i class="fas fa-lock" aria-hidden="true"></i> Counselor Private</span>`}
+                      ${linkedCase ? `<span class="tag tag-danger"><i class="fas fa-folder-open" aria-hidden="true"></i> ${esc(linkedCase.caseCode)} · ${esc(linkedCase.stage)}</span>` : ''}
+                    </div>
+                  </div>
+                  <p class="tl-note">${esc(ev.note || 'No observation note recorded.')}</p>
+                  <div class="tl-meta">
+                    <span>${esc(ev.sectionName || '')} · Recorded by ${esc(ev.recordedByTeacher || 'Educator')} · ${esc(formatShortDate(ev.occurredAt))}</span>
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      ${isSel ? `
+                        <button type="button" class="btn btn-sm" data-toggle-sel-share="${esc(ev.id)}">
+                          <i class="fas ${ev.visibleToGuardian ? 'fa-lock' : 'fa-share-nodes'}" aria-hidden="true"></i>
+                          <span>${ev.visibleToGuardian ? 'Make Private' : 'Share with Guardian'}</span>
+                        </button>
+                      ` : ''}
+                      ${!linkedCase && (pts < 0 || isSel) ? `
+                        <button type="button" class="btn btn-sm soft-warn" data-escalate-event="${esc(ev.id)}">
+                          <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                          <span>Escalate to #161 Case</span>
+                        </button>
+                      ` : ''}
+                    </div>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          feedEl.querySelectorAll('[data-escalate-event]').forEach(btn => {
+            btn.addEventListener('click', () => openEscalateModal(btn.getAttribute('data-escalate-event')));
+          });
+          feedEl.querySelectorAll('[data-toggle-sel-share]').forEach(btn => {
+            btn.addEventListener('click', () => confirmToggleSelVisibility(btn.getAttribute('data-toggle-sel-share')));
+          });
+        }
+
+        const sisGrid = document.getElementById('sisEnrollmentGrid');
+        if (ctx.enrollments.length === 0) {
+          sisGrid.innerHTML = '<div style="font-size:13px;color:var(--muted);">No #161 section enrollments loaded for this student.</div>';
+        } else {
+          sisGrid.innerHTML = ctx.enrollments.map(enr => {
+            const sec = state.sections.find(s => s.id === enr.sectionId) || {};
+            const att = ctx.attendance.find(a => a.sectionId === enr.sectionId) || ctx.attendance[0];
+            return `
+              <div class="enrollment-card">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+                  <strong style="font-size:13.5px;">${esc(sec.title || ctx.student.primarySectionName || 'Course Section')}</strong>
+                  <span class="tag tag-ok tabular">${Number(enr.currentNumericAverage || 0).toFixed(1)}% (${esc(enr.midtermGrade || 'A')})</span>
+                </div>
+                <div style="font-size:12px;color:var(--muted);">
+                  <span class="mono">${esc(sec.sectionCode || 'SEC')}</span> · ${esc(sec.leadTeacherName || 'Faculty')} · Last attended ${esc(enr.lastDateOfAttendance || '2026-05-12')}
+                  ${att ? ` · Attendance: <strong>${esc(att.status)}</strong>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      function renderGuardiansTab(ctx) {
+        const grid = document.getElementById('guardianCardsGrid');
+        if (ctx.guardians.length === 0) {
+          grid.innerHTML = `
+            <div class="empty-state" style="grid-column:1 / -1;">
+              <div class="empty-icon"><i class="fas fa-user-shield" aria-hidden="true"></i></div>
+              <h3>No guardian contacts linked in #161 SIS</h3>
+              <p>Registrar verification in #161 SIS is required before outbound messaging or portfolio sharing.</p>
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = ctx.guardians.map(g => {
+          const isBlocked = g.nonContactRestriction === true || g.reachabilityStatus === 'CUSTODY_BLOCKED';
+          const isUnreached = g.reachabilityStatus === 'UNREACHED_BOUNCED';
+          const linkedCase = ctx.cases.find(c =>
+            (isBlocked && c.alertSource === 'CUSTODY_ORDER_VERIFICATION') ||
+            (isUnreached && c.alertSource === 'UNREACHED_HOUSEHOLD_163')
+          );
+          const langDisplay = LANG_LABELS[g.preferredLanguageCode] || g.preferredLanguageCode || 'English (en)';
+
+          return `
+            <article class="guardian-card ${isBlocked ? 'blocked' : (isUnreached ? 'unreached' : '')}">
+              <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <div>
+                  <h3 style="margin:0;font-size:16px;font-weight:700;">${esc(g.guardianName)}</h3>
+                  <div style="font-size:12px;color:var(--muted);margin-top:2px;">
+                    ${esc(g.relationshipType || 'GUARDIAN')} · ${esc(g.householdTier || 'PRIMARY')} Household
+                  </div>
+                </div>
+                ${isBlocked
+                  ? '<span class="tag tag-danger"><i class="fas fa-ban" aria-hidden="true"></i> NON-CONTACT RESTRICTED</span>'
+                  : (isUnreached
+                    ? '<span class="tag tag-warn"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> UNREACHED BOUNCED</span>'
+                    : '<span class="tag tag-ok"><i class="fas fa-check-circle" aria-hidden="true"></i> VERIFIED REACHABLE</span>')}
+              </div>
+
+              <div class="kv-grid">
+                <div>
+                  <span class="kv-label">Custody / Pickup</span>
+                  <span class="kv-val">${g.hasCustody ? 'Has Custody' : 'No Custody'} · ${g.pickupAuthorized ? 'Pickup OK' : 'No Pickup'}</span>
+                </div>
+                <div>
+                  <span class="kv-label">Portal &amp; Fee Split</span>
+                  <span class="kv-val">${g.portalAccessEnabled ? 'Portal Active' : 'Portal Disabled'} · ${Number(g.feeSplitPercent || 0)}%</span>
+                </div>
+                <div>
+                  <span class="kv-label">Preferred Language</span>
+                  <span class="kv-val">${esc(langDisplay)}</span>
+                </div>
+                <div>
+                  <span class="kv-label">Masked Relay Phone</span>
+                  <span class="kv-val mono">${isBlocked ? 'BLOCKED' : esc(g.phoneE164 || '—')}</span>
+                </div>
+                <div style="grid-column:1 / -1;">
+                  <span class="kv-label">Email Channel</span>
+                  <span class="kv-val">${esc(g.email || '—')}</span>
+                </div>
+              </div>
+
+              ${isBlocked ? `
+                <div class="ferpa-banner">
+                  <span><i class="fas fa-lock" aria-hidden="true"></i> Court-ordered non-contact restriction active (${esc(linkedCase ? linkedCase.caseCode : 'CASE-161-402')}). Zero feeds, SMS, slips, or invites dispatched.</span>
+                </div>
+              ` : ''}
+
+              ${isUnreached ? `
+                <div class="ai-guardrail-box">
+                  <strong><i class="fas fa-radar" aria-hidden="true"></i> Unreached Household Radar (CMP-022):</strong>
+                  Email bounced and portal inactive 30+ days (${esc(linkedCase ? linkedCase.caseCode : 'CASE-161-411')}).
+                </div>
+              ` : ''}
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:auto;">
+                ${isBlocked ? `
+                  <button type="button" class="btn btn-sm" disabled title="Blocked by nonContactRestriction = true">
+                    <i class="fas fa-ban" aria-hidden="true"></i><span>Messaging Hard-Blocked</span>
+                  </button>
+                ` : isUnreached ? `
+                  <button type="button" class="btn btn-sm soft-warn" data-assign-liaison="${esc(g.id)}">
+                    <i class="fas fa-hands-helping" aria-hidden="true"></i><span>Assign Bilingual Liaison (David Morales)</span>
+                  </button>
+                  <a class="btn btn-sm" href="#/engagement-analytics">Inspect Radar</a>
+                ` : `
+                  <a class="btn btn-sm soft-accent" href="#/family-messages" data-open-thread="${esc(g.id)}">
+                    <i class="fas fa-comments" aria-hidden="true"></i><span>Open Masked Thread</span>
+                  </a>
+                  <span style="font-size:11.5px;color:var(--ok);font-weight:600;"><i class="fas fa-shield-check" aria-hidden="true"></i> Auto-Translated</span>
+                `}
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('[data-assign-liaison]').forEach(btn => {
+          btn.addEventListener('click', () => handleAssignLiaison(btn.getAttribute('data-assign-liaison'), btn));
+        });
+      }
+
+      async function handleAssignLiaison(guardianId, btn) {
+        const g = state.guardians.find(x => x.id === guardianId);
+        if (!g) return;
+        const c = state.cases.find(cs => cs.studentId === g.studentId && cs.alertSource === 'UNREACHED_HOUSEHOLD_163');
+        const origHtml = btn.innerHTML;
+        try {
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Assigning...</span>';
+          if (c) {
+            c.summary = `Assigned to Mr. David Morales (Bilingual Family Liaison) for ${g.guardianName} phone/portal verification.`;
+            c.stage = 'LIAISON_OUTREACH_ACTIVE';
+            if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+              await window.rapiderApi.updateById('EduSuccessCase', c.id, { summary: c.summary, stage: c.stage });
+              clearSwrCache('EduSuccessCase');
+            }
+          }
+          renderAll();
+          toast(`Assigned Mr. David Morales to reach ${g.guardianName} (${g.preferredLanguageCode || 'es'}).`, 'ok');
+        } catch (_) {
+          toast('Unable to update liaison assignment right now.', 'danger');
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+
+      function renderConferenceTab(ctx) {
+        const slotHost = document.getElementById('studentConferenceSlotList');
+        if (ctx.slots.length === 0) {
+          slotHost.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon"><i class="fas fa-calendar" aria-hidden="true"></i></div>
+              <h3>No parent-teacher conference slot booked yet</h3>
+              <p>Claim an available 15-minute conference slot with optional on-demand interpreter support.</p>
+            </div>
+          `;
+        } else {
+          slotHost.innerHTML = ctx.slots.map(sl => {
+            const stCls = sl.status === 'COMPLETED' ? 'tag-ok' : (sl.status === 'BOOKED' ? 'tag-info' : 'tag-neutral');
+            return `
+              <div class="slot-card">
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <strong style="font-size:14.5px;">${esc(sl.slotCode || 'CONF')}</strong>
+                    <span class="tag ${stCls}">${esc(sl.status)}</span>
+                    <span class="tag tag-neutral">${esc(sl.meetingMode || 'IN_PERSON')}</span>
+                  </div>
+                  <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">
+                    ${esc(formatSlotTimeRange(sl.startAt, sl.endAt))} · ${esc(sl.locationOrRoom || '')} · Host: ${esc(sl.hostTeacherName || 'Educator')}
+                  </div>
+                  <div style="font-size:12px;margin-top:4px;">
+                    Custodial Guardian: <strong>${esc(sl.bookedGuardianName || 'Verified Guardian')}</strong> · Interpreter: <span class="tag">${esc(sl.interpreterLanguageCode || 'None Required')}</span>
+                  </div>
+                </div>
+                <span class="mono" style="font-size:11.5px;color:var(--muted);">v${Number(sl.version || 1)}</span>
+              </div>
+            `;
+          }).join('');
+        }
+
+        const slipHost = document.getElementById('studentSlipResponsesList');
+        if (ctx.slipResponses.length === 0) {
+          slipHost.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon"><i class="fas fa-file-signature" aria-hidden="true"></i></div>
+              <h3>No permission slip responses recorded for this student</h3>
+              <p>Active section field trips, media releases, and volunteer lists appear here once dispatched.</p>
+            </div>
+          `;
+        } else {
+          slipHost.innerHTML = ctx.slipResponses.map(resp => {
+            const decCls = resp.decision === 'APPROVED' ? 'tag-ok' : (resp.decision === 'DECLINED' ? 'tag-danger' : 'tag-warn');
+            const payCls = resp.paymentStatus === 'PAID' ? 'tag-ok' : (resp.paymentStatus === 'WAIVED' ? 'tag-info' : (resp.paymentStatus === 'INVOICED' ? 'tag-warn' : 'tag-neutral'));
+            return `
+              <div class="slip-item-card">
+                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                  <div>
+                    <a class="slip-title-link" href="#/permission-slip-detail/${encodeURIComponent(resp.permissionSlipId)}" data-slip-detail="${esc(resp.permissionSlipId)}">
+                      ${esc(resp.slipTitle || 'Permission Slip')}
+                    </a>
+                    <div style="font-size:12px;color:var(--muted);margin-top:3px;">
+                      Guardian: ${esc(resp.guardianName || '—')} · ${resp.signedAt ? 'Signed ' + esc(formatShortDate(resp.signedAt)) + ` (${esc(resp.signedFullName)})` : 'Signature Pending'}
+                    </div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span class="tag ${decCls}">${esc(resp.decision)}</span>
+                    <span class="tag ${payCls}">${esc(resp.paymentStatus || 'NOT_REQUIRED')}</span>
+                  </div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12px;">
+                  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                    <span>Volunteer Role: <strong>${esc(resp.selectedVolunteerSlotKey || 'None')}</strong></span>
+                    <span>FIN Ledger: <strong class="mono">${esc(resp.finInvoiceCode || 'No Fee Required')}</strong></span>
+                  </div>
+                  ${resp.decision === 'PENDING' ? `
+                    <button type="button" class="btn btn-sm soft-warn" data-remind-slip="${esc(resp.id)}">
+                      <i class="fas fa-bell" aria-hidden="true"></i><span>Send Translated Reminder</span>
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          slipHost.querySelectorAll('[data-slip-detail]').forEach(link => {
+            link.addEventListener('click', e => {
+              e.preventDefault();
+              const slipId = link.getAttribute('data-slip-detail');
+              navigateToRoute(['permission-slip-detail', slipId], `#/permission-slip-detail/${encodeURIComponent(slipId)}`);
+            });
+          });
+          slipHost.querySelectorAll('[data-remind-slip]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const rId = btn.getAttribute('data-remind-slip');
+              const rObj = state.slipResponses.find(x => x.id === rId);
+              toast(`Translated non-responder nudge queued for ${rObj ? rObj.guardianName : 'guardian'}.`, 'ok');
+            });
+          });
+        }
+      }
+
+      function buildConferencePrepData(ctx) {
+        const { student, publishedPortfolios, portfolios, pbisEvents, selEvents, pbisNet, avgNumeric, enrollments, reachableGuardians, blockedGuardians, unreachedGuardians, attendance, slots, slipResponses, cases } = ctx;
+        const primaryReach = reachableGuardians[0] || ctx.guardians[0];
+        const homeLangCode = primaryReach ? primaryReach.preferredLanguageCode : 'es';
+        const isHomeLang = state.aiLang === 'home';
+
+        const topArt = publishedPortfolios[0] || portfolios[0];
+        const topPbis = pbisEvents.find(b => Number(b.pointsAwarded || 0) > 0) || pbisEvents[0];
+        const topEnr = enrollments[0];
+        const bookedSlot = slots[0];
+        const activeSlip = slipResponses[0];
+        const att = attendance[0];
+
+        const slotLabel = bookedSlot
+          ? `${bookedSlot.slotCode} · ${bookedSlot.interpreterLanguageCode || 'Confirmed'}`
+          : 'No slot booked yet';
+
+        const bullets = [];
+        if (topArt) {
+          bullets.push({
+            tab: 'portfolio',
+            cite: topArt.artifactCode || 'Portfolio',
+            en: `<strong>Portfolio Evidence:</strong> Highlight <em>${esc(topArt.title)}</em> (${topArt.moderationStage === 'PUBLISHED_TO_FAMILY' ? `${Number(topArt.familyReactionCount || 0)} family reactions` : esc(topArt.moderationStage)}).`,
+            es: `<strong>Evidencia del Portafolio:</strong> Destacar <em>${esc(topArt.title)}</em> (${Number(topArt.familyReactionCount || 0)} reacciones familiares).`,
+            zh: `<strong>作品集亮点：</strong> 展示《${esc(topArt.title)}》（家长互动 ${Number(topArt.familyReactionCount || 0)} 次）。`,
+            ar: `<strong>إنجاز ملف الأعمال:</strong> تسليط الضوء على <em>${esc(topArt.title)}</em>.`,
+            vi: `<strong>Hồ sơ học tập:</strong> Giới thiệu bài <em>${esc(topArt.title)}</em>.`
+          });
+        } else {
+          bullets.push({
+            tab: 'portfolio',
+            cite: 'Portfolio',
+            en: `<strong>Portfolio Onboarding:</strong> Invite ${esc(student.fullName)} to upload a reflection artifact tagged to current ${esc(student.gradeLevelOrYear)} standards.`,
+            es: `<strong>Inicio de Portafolio:</strong> Invitar a ${esc(student.fullName)} a subir una reflexión de aprendizaje.`,
+            zh: `<strong>作品集起步：</strong> 鼓励 ${esc(student.fullName)} 上传本学期学习反思作品。`,
+            ar: `<strong>بدء ملف الأعمال:</strong> تشجيع ${esc(student.fullName)} على رفع نموذج عمل.`,
+            vi: `<strong>Hồ sơ học tập:</strong> Khuyến khích ${esc(student.fullName)} tải lên bài phản hồi đầu tiên.`
+          });
+        }
+
+        if (state.aiFocus === 'SEL' && selEvents.length > 0) {
+          const latestSel = selEvents[0];
+          bullets.push({
+            tab: 'timeline',
+            cite: latestSel.eventCode || 'SEL',
+            en: `<strong>SEL Reflect Climate:</strong> Private check-in logged mood <strong>${esc(latestSel.selMoodCode)}</strong> (counselor-private; discuss supportive routines constructively without exposing peer notes).`,
+            es: `<strong>Clima Socioemocional (SEL):</strong> Registro confidencial (${esc(latestSel.selMoodCode)}); conversar sobre rutinas de apoyo en casa.`,
+            zh: `<strong>社会情感 (SEL) 状态：</strong> 校内私密情绪记录为 ${esc(latestSel.selMoodCode)}，建议温和沟通支持策略。`,
+            ar: `<strong>الدعم الاجتماعي والعاطفي:</strong> مراجعة الدعم الهادئ دون مشاركة ملاحظات خاصة.`,
+            vi: `<strong>Cảm xúc học đường (SEL):</strong> Ghi nhận trạng thái riêng tư ${esc(latestSel.selMoodCode)}, trao đổi nhẹ nhàng cùng gia đình.`
+          });
+        } else if (topPbis) {
+          bullets.push({
+            tab: 'timeline',
+            cite: topPbis.eventCode || 'PBIS',
+            en: `<strong>Classroom PBIS Momentum:</strong> Net score <strong>${pbisNet >= 0 ? '+' : ''}${pbisNet.toFixed(2)} pts</strong> led by <em>${esc(topPbis.rubricName)}</em> (${esc(topPbis.note ? topPbis.note.slice(0, 88) + (topPbis.note.length > 88 ? '…' : '') : '')}).`,
+            es: `<strong>Cultura PBIS:</strong> Puntaje neto <strong>${pbisNet >= 0 ? '+' : ''}${pbisNet.toFixed(2)} pts</strong> destacado en <em>${esc(topPbis.rubricName)}</em>.`,
+            zh: `<strong>PBIS 课堂表现：</strong> 净得分 <strong>${pbisNet >= 0 ? '+' : ''}${pbisNet.toFixed(2)} 分</strong>，在“${esc(topPbis.rubricName)}”表现突出。`,
+            ar: `<strong>التميز السلوكي (PBIS):</strong> رصيد <strong>${pbisNet >= 0 ? '+' : ''}${pbisNet.toFixed(2)}</strong> نقطة في ${esc(topPbis.rubricName)}.`,
+            vi: `<strong>Điểm tích cực PBIS:</strong> Tổng điểm <strong>${pbisNet >= 0 ? '+' : ''}${pbisNet.toFixed(2)}</strong> nổi bật ở ${esc(topPbis.rubricName)}.`
+          });
+        }
+
+        bullets.push({
+          tab: 'timeline',
+          cite: topEnr ? (state.sections.find(s => s.id === topEnr.sectionId)?.sectionCode || '#161 SIS') : '#161 SIS',
+          en: `<strong>#161 Academic &amp; Attendance Standing:</strong> ${avgNumeric != null ? `${avgNumeric.toFixed(1)}% course average (${esc(topEnr?.midtermGrade || 'A')})` : esc(student.academicStanding)} · Attendance: <strong>${esc(att ? att.status : 'PRESENT')}</strong>.`,
+          es: `<strong>Rendimiento Académico (#161):</strong> Promedio de ${avgNumeric != null ? avgNumeric.toFixed(1) + '%' : 'buen nivel'} · Asistencia: <strong>${esc(att ? att.status : 'PRESENT')}</strong>.`,
+          zh: `<strong>学业与出勤 (#161)：</strong> 课程均分 ${avgNumeric != null ? avgNumeric.toFixed(1) + '%' : '良好'} · 出勤状态：<strong>${esc(att ? att.status : 'PRESENT')}</strong>。`,
+          ar: `<strong>المستوى الأكاديمي والحضور (#161):</strong> المعدل ${avgNumeric != null ? avgNumeric.toFixed(1) + '%' : 'جيد'}.`,
+          vi: `<strong>Học tập &amp; Chuyên cần (#161):</strong> Điểm trung bình ${avgNumeric != null ? avgNumeric.toFixed(1) + '%' : 'Tốt'}.`
+        });
+
+        let nextGoalEn = '';
+        if (activeSlip && activeSlip.decision === 'PENDING') {
+          nextGoalEn = `Complete digital consent &amp; $25.00 FIN check-out (or waiver) for <strong>${esc(activeSlip.slipTitle)}</strong> before the due date.`;
+        } else if (cases.some(c => c.status === 'OPEN' || c.status === 'ACTIVE')) {
+          const openCase = cases.find(c => c.status === 'OPEN' || c.status === 'ACTIVE');
+          nextGoalEn = `Align home-school restorative plan around <strong>${esc(openCase.caseCode)}</strong> (${esc(openCase.summary)}).`;
+        } else {
+          nextGoalEn = `Co-set a spring mastery goal connecting ${esc(student.primarySectionName || 'classroom inquiry')} artifacts with upcoming family showcase dates.`;
+        }
+
+        const guardParts = [];
+        if (blockedGuardians.length > 0) {
+          guardParts.push(`Custody block active on ${blockedGuardians.map(g => esc(g.guardianName)).join(', ')} (nonContactRestriction = true). Share prep only with ${reachableGuardians.map(g => esc(g.guardianName)).join(', ') || 'verified custodial contacts'}.`);
+        }
+        if (student.ferpaDirectoryOptOut) {
+          guardParts.push('FERPA Directory Opt-Out is active: exclude student from group photos and public rosters.');
+        }
+        if (unreachedGuardians.length > 0) {
+          guardParts.push(`Household email bounced (${esc(unreachedGuardians[0].guardianName)}): coordinate outreach via Bilingual Liaison David Morales.`);
+        }
+        if (att && att.status === 'UNEXCUSED_ABSENT') {
+          guardParts.push('Period 1 Unexcused Absence logged today — verify excuse reply for #161 SIS.');
+        }
+
+        return {
+          slotLabel,
+          homeLangCode,
+          isHomeLang,
+          bullets,
+          nextGoalEn,
+          guardrailText: guardParts.join(' '),
+          guardrailOk: guardParts.length === 0
+        };
+      }
+
+      function renderAiConferenceRail(ctx) {
+        const prep = buildConferencePrepData(ctx);
+        document.getElementById('aiSlotContextSub').textContent = prep.slotLabel;
+
+        const homeLangBtn = document.getElementById('btnAiLangHome');
+        const langLabel = LANG_LABELS[prep.homeLangCode] || 'Home Lang';
+        homeLangBtn.textContent = langLabel.split(' ')[0];
+        document.getElementById('btnAiLangEn').classList.toggle('active', state.aiLang === 'en');
+        homeLangBtn.classList.toggle('active', state.aiLang === 'home');
+
+        const bulletsEl = document.getElementById('aiStrengthBullets');
+        bulletsEl.innerHTML = prep.bullets.map(b => {
+          const html = state.aiLang === 'home' ? (b[prep.homeLangCode] || b.es || b.en) : b.en;
+          return `
+            <li class="ai-bullet">
+              ${html}
+              <button type="button" class="cite-chip" data-cite-tab="${esc(b.tab)}">
+                <i class="fas fa-link" aria-hidden="true"></i><span>${esc(b.cite)}</span>
+              </button>
+            </li>
+          `;
+        }).join('');
+
+        bulletsEl.querySelectorAll('[data-cite-tab]').forEach(chip => {
+          chip.addEventListener('click', () => switchTab(chip.getAttribute('data-cite-tab')));
+        });
+
+        document.getElementById('aiNextStepBox').innerHTML = prep.nextGoalEn;
+
+        const guardEl = document.getElementById('aiGuardrailBox');
+        if (prep.guardrailOk) {
+          guardEl.className = 'ai-guardrail-box ok';
+          guardEl.innerHTML = '<i class="fas fa-shield-check" aria-hidden="true"></i> All custodial contacts verified reachable; no FERPA photo restrictions or attendance holds.';
+        } else {
+          guardEl.className = 'ai-guardrail-box';
+          guardEl.innerHTML = `<i class="fas fa-shield-halved" aria-hidden="true"></i> ${prep.guardrailText}`;
+        }
+
+        const railCasesEl = document.getElementById('railSisCasesList');
+        if (ctx.cases.length === 0) {
+          railCasesEl.innerHTML = '<div class="sis-context-row"><span>No open #161 Success Cases</span><span class="tag tag-ok">Clear</span></div>';
+        } else {
+          railCasesEl.innerHTML = ctx.cases.map(c => {
+            const cCls = c.severity === 'HIGH' ? 'tag-danger' : (c.severity === 'MEDIUM' ? 'tag-warn' : 'tag-neutral');
+            return `
+              <div class="sis-context-row">
+                <div>
+                  <strong class="mono">${esc(c.caseCode)}</strong>
+                  <div style="font-size:11px;color:var(--muted);">${esc(c.stage)}</div>
+                </div>
+                <span class="tag ${cCls}">${esc(c.status)}</span>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+
+      function openQuickBehaviorModal() {
+        const student = getCurrentStudent();
+        if (!student) return;
+        document.getElementById('quickBehaviorSubtitle').textContent = `Logging event directly for ${student.fullName} (${student.primarySectionName || ''}).`;
+        document.getElementById('qbNote').value = '';
+        document.getElementById('qbEventType').value = 'PBIS_POINT';
+        document.getElementById('qbVisibleToGuardian').checked = true;
+        const firstRubric = state.rubrics.find(r => r.status !== 'ARCHIVED');
+        if (firstRubric) {
+          document.getElementById('qbRubricSelect').value = firstRubric.id;
+          document.getElementById('qbPoints').value = Number(firstRubric.defaultPoints || 2);
+        }
+        document.getElementById('quickBehaviorModal').showModal();
+      }
+
+      async function handleSaveQuickBehavior(e) {
+        e.preventDefault();
+        const student = getCurrentStudent();
+        if (!student) return;
+        const btn = document.getElementById('btnSaveQuickBehavior');
+        const origText = btn.textContent;
+        const eventType = document.getElementById('qbEventType').value;
+        const rubricId = document.getElementById('qbRubricSelect').value;
+        const rubric = state.rubrics.find(r => r.id === rubricId);
+        const pointsAwarded = eventType === 'SEL_CHECKIN' ? 0 : Number(document.getElementById('qbPoints').value || 0);
+        const selMoodCode = document.getElementById('qbSelMood').value;
+        const note = document.getElementById('qbNote').value.trim();
+        const visibleToGuardian = document.getElementById('qbVisibleToGuardian').checked;
+        const sec = state.sections.find(s => s.title === student.primarySectionName) || state.sections[0] || {};
+        const ctx = getStudentContext(student);
+        const primaryReach = ctx?.reachableGuardians[0];
+
+        const payload = {
+          eventCode: 'BEV-2026-' + Math.floor(890 + Math.random() * 99),
+          studentId: student.id,
+          studentName: student.fullName,
+          gradeLevel: student.gradeLevelOrYear || 'Grade 4',
+          sectionId: sec.id || '',
+          sectionName: student.primarySectionName || sec.title || '',
+          rubricId: rubric ? rubric.id : '',
+          rubricName: eventType === 'SEL_CHECKIN' ? 'SEL Reflect Check-In' : (rubric ? rubric.name : 'Classroom Recognition'),
+          eventType,
+          pointsAwarded,
+          selMoodCode,
+          note,
+          visibleToGuardian,
+          guardianLanguage: primaryReach ? `${LANG_LABELS[primaryReach.preferredLanguageCode] || primaryReach.preferredLanguageCode} — Auto-Translated` : 'English (en)',
+          occurredAt: new Date().toISOString(),
+          recordedByTeacher: sec.leadTeacherName || 'Ms. Elena Rostova',
+          escalatedSuccessCaseId: '',
+          status: visibleToGuardian ? 'SHARED_WITH_FAMILY' : 'COUNSELOR_PRIVATE',
+          version: 1,
+          isDeleted: false
+        };
+
+        try {
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Saving...</span>';
+          let created = Object.assign({ id: 'bev-local-' + Date.now() }, payload);
+          if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+            const res = await window.rapiderApi.create('EduBehaviorEvent', payload);
+            if (res && res.id) created = res;
+            clearSwrCache('EduBehaviorEvent');
+            window.rapiderApi.broadcast?.('RECORD_CREATED', { entity: 'EduBehaviorEvent', id: created.id });
+          }
+          state.behaviors.unshift(created);
+          document.getElementById('quickBehaviorModal').close();
+          state.activeTab = 'timeline';
+          renderAll();
+          toast(`${created.eventCode} recorded for ${student.fullName}.`, 'ok');
+        } catch (_) {
+          toast('Could not save behavior event right now.', 'danger');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+
+      function openEscalateModal(eventId) {
+        const ev = state.behaviors.find(b => b.id === eventId);
+        if (!ev) return;
+        state.escalatingEventId = eventId;
+        document.getElementById('escalatePreviewBox').innerHTML =
+          `<strong>${esc(ev.studentName)}</strong> · <span class="mono">${esc(ev.eventCode || '')}</span><br>${esc(ev.rubricName)}: ${esc(ev.note)}`;
+        document.getElementById('escSummary').value = `${ev.rubricName} (${ev.eventCode}): ${ev.note}`;
+        document.getElementById('escalateCaseModal').showModal();
+      }
+
+      async function handleConfirmEscalate(e) {
+        e.preventDefault();
+        const ev = state.behaviors.find(b => b.id === state.escalatingEventId);
+        if (!ev) return;
+        const btn = document.getElementById('btnSubmitEscalate');
+        const origText = btn.textContent;
+        const summary = document.getElementById('escSummary').value.trim();
+        const alertSource = document.getElementById('escAlertSource').value;
+        const severity = document.getElementById('escSeverity').value;
+
+        const casePayload = {
+          caseCode: 'CASE-161-' + Math.floor(420 + Math.random() * 70),
+          studentId: ev.studentId,
+          studentName: ev.studentName,
+          alertSource,
+          stage: 'OPEN_COUNSELOR_REVIEW',
+          severity,
+          summary,
+          postedAt: new Date().toISOString(),
+          status: 'OPEN',
+          version: '1',
+          isDeleted: false
+        };
+
+        try {
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Escalating...</span>';
+          let createdCase = Object.assign({ id: 'case-local-' + Date.now() }, casePayload);
+          if (window.rapiderApi && typeof window.rapiderApi.create === 'function') {
+            const res = await window.rapiderApi.create('EduSuccessCase', casePayload);
+            if (res && res.id) createdCase = res;
+            await window.rapiderApi.updateById('EduBehaviorEvent', ev.id, { escalatedSuccessCaseId: createdCase.id, status: 'ESCALATED_TO_SIS_CASE' });
+            clearSwrCache('EduSuccessCase');
+            clearSwrCache('EduBehaviorEvent');
+          }
+          state.cases.unshift(createdCase);
+          ev.escalatedSuccessCaseId = createdCase.id;
+          ev.status = 'ESCALATED_TO_SIS_CASE';
+          document.getElementById('escalateCaseModal').close();
+          renderAll();
+          toast(`Escalated to ${createdCase.caseCode} and routed WorkItem to Ms. Priya Nair.`, 'ok');
+        } catch (_) {
+          toast('Unable to create #161 counselor case.', 'danger');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+
+      function confirmToggleSelVisibility(eventId) {
+        const ev = state.behaviors.find(b => b.id === eventId);
+        if (!ev) return;
+        const nextShare = !ev.visibleToGuardian;
+        state.pendingConfirmCb = async () => {
+          ev.visibleToGuardian = nextShare;
+          ev.status = nextShare ? 'SHARED_WITH_FAMILY' : 'COUNSELOR_PRIVATE';
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('EduBehaviorEvent', ev.id, { visibleToGuardian: nextShare, status: ev.status });
+            clearSwrCache('EduBehaviorEvent');
+          }
+          renderAll();
+          toast(nextShare ? 'SEL reflection shared with verified custodial guardian.' : 'SEL reflection locked to Counselor Private.', 'ok');
+        };
+        document.getElementById('rapiderConfirmTitle').textContent = nextShare ? 'Share SEL Check-In with Custodial Guardian?' : 'Return SEL Check-In to Counselor Private?';
+        document.getElementById('rapiderConfirmMessage').textContent = nextShare
+          ? `This will share ${ev.studentName}'s reflection (${ev.eventCode}) with verified custodial guardians only. Non-contact restricted contacts remain excluded.`
+          : `This will shield ${ev.eventCode} from family feeds and retain visibility for teachers and counselors only.`;
+        document.getElementById('rapiderConfirmModal').showModal();
+      }
+
+      function openBookConferenceModal() {
+        const ctx = getStudentContext(getCurrentStudent());
+        if (!ctx) return;
+        const availableSlots = state.slots.filter(s => s.status === 'AVAILABLE');
+        const slotSel = document.getElementById('bookSlotSelect');
+        const guardSel = document.getElementById('bookGuardianSelect');
+        const submitBtn = document.getElementById('btnSubmitBookSlot');
+
+        if (availableSlots.length === 0) {
+          slotSel.innerHTML = '<option value="">No AVAILABLE slots open — create in Drawer</option>';
+          submitBtn.disabled = true;
+        } else {
+          slotSel.innerHTML = availableSlots.map(s =>
+            `<option value="${esc(s.id)}">${esc(s.slotCode)} · ${esc(formatSlotTimeRange(s.startAt, s.endAt))} · ${esc(s.hostTeacherName || '')} (${esc(s.locationOrRoom || '')})</option>`
+          ).join('');
+          submitBtn.disabled = ctx.reachableGuardians.length === 0;
+        }
+
+        if (ctx.reachableGuardians.length === 0) {
+          guardSel.innerHTML = '<option value="">No reachable custodial guardian verified</option>';
+        } else {
+          guardSel.innerHTML = ctx.reachableGuardians.map(g =>
+            `<option value="${esc(g.id)}">${esc(g.guardianName)} (${esc(LANG_LABELS[g.preferredLanguageCode] || g.preferredLanguageCode)})</option>`
+          ).join('');
+        }
+
+        document.getElementById('bookConferenceModal').showModal();
+      }
+
+      async function handleConfirmBookSlot(e) {
+        e.preventDefault();
+        const slotId = document.getElementById('bookSlotSelect').value;
+        const guardId = document.getElementById('bookGuardianSelect').value;
+        const interp = document.getElementById('bookInterpreterSelect').value;
+        const slot = state.slots.find(s => s.id === slotId);
+        const guard = state.guardians.find(g => g.id === guardId);
+        const student = getCurrentStudent();
+        if (!slot || !guard || !student) return;
+
+        const btn = document.getElementById('btnSubmitBookSlot');
+        const origText = btn.textContent;
+        const nextVersion = Number(slot.version || 1) + 1;
+        const patch = {
+          bookedStudentId: student.id,
+          bookedStudentName: student.fullName,
+          bookedGuardianLinkId: guard.id,
+          bookedGuardianName: guard.guardianName,
+          interpreterLanguageCode: interp,
+          status: 'BOOKED',
+          version: nextVersion
+        };
+
+        try {
+          btn.disabled = true;
+          btn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i><span>Booking...</span>';
+          Object.assign(slot, patch);
+          if (window.rapiderApi && typeof window.rapiderApi.updateById === 'function') {
+            await window.rapiderApi.updateById('EduConferenceSlot', slot.id, patch);
+            clearSwrCache('EduConferenceSlot');
+          }
+          document.getElementById('bookConferenceModal').close();
+          state.activeTab = 'conference';
+          renderAll();
+          toast(`Booked ${slot.slotCode} for ${student.fullName} (v${nextVersion}).`, 'ok');
+        } catch (_) {
+          toast('Unable to book conference slot.', 'danger');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = origText;
+        }
+      }
+
+      function runAskRapiderQuery(presetOrText) {
+        const ctx = getStudentContext(getCurrentStudent());
+        if (!ctx) return;
+        const prep = buildConferencePrepData(ctx);
+        let html = '';
+
+        if (presetOrText === 'custody') {
+          html = `<strong>Custody &amp; FERPA Audit — ${esc(ctx.student.fullName)} (${esc(ctx.student.studentNumber)}):</strong><br>` +
+            `• <strong>Reachable Custodial Contacts:</strong> ${ctx.reachableGuardians.map(g => `${esc(g.guardianName)} (${esc(g.preferredLanguageCode)})`).join(', ') || 'None'}<br>` +
+            `• <strong>Non-Contact Blocks:</strong> ${ctx.blockedGuardians.length ? ctx.blockedGuardians.map(g => `${esc(g.guardianName)} — HARD BLOCKED`).join(', ') : 'None'}<br>` +
+            `• <strong>FERPA Directory Opt-Out:</strong> ${ctx.student.ferpaDirectoryOptOut ? 'ACTIVE — group photo sharing blocked' : 'Cleared'}`;
+        } else if (presetOrText === 'pbis') {
+          html = `<strong>PBIS &amp; Private SEL Summary — ${esc(ctx.student.fullName)}:</strong><br>` +
+            `• <strong>PBIS Net Score:</strong> ${ctx.pbisNet >= 0 ? '+' : ''}${ctx.pbisNet.toFixed(2)} pts across ${ctx.pbisEvents.length} event(s).<br>` +
+            `• <strong>Private SEL Check-Ins:</strong> ${ctx.selEvents.length} recorded (${ctx.selEvents.map(s => esc(s.selMoodCode)).join(', ') || 'None'}).`;
+        } else {
+          html = `<strong>Conference Talking Points (${esc(prep.slotLabel)}):</strong><br>` +
+            prep.bullets.map(b => `• ${b.en}`).join('<br>') +
+            `<br>• <strong>Next-Step Goal:</strong> ${prep.nextGoalEn}`;
+          if (presetOrText && !['conference', 'custody', 'pbis'].includes(presetOrText)) {
+            html = `<strong>Answer for "${esc(presetOrText)}":</strong><br>` + html;
+          }
+        }
+
+        document.getElementById('aiModalOutputBox').innerHTML = html;
+        if (window.rapiderApi && typeof window.rapiderApi.broadcast === 'function') {
+          window.rapiderApi.broadcast('RAPIDER_AI_ASSISTANT_QUERY', {
+            appSlug: 'classroom-management-and-parent-communication',
+            route: 'student-engagement-detail',
+            recordId: ctx.student.id,
+            prompt: presetOrText
+          });
+        }
+      }
+
+      function bindEvents() {
+        // Mobile Drawer
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
+        document.getElementById('btnMobileMenu').addEventListener('click', () => {
+          sidebar.classList.add('open');
+          backdrop.classList.add('open');
+        });
+        backdrop.addEventListener('click', () => {
+          sidebar.classList.remove('open');
+          backdrop.classList.remove('open');
+        });
+
+        // Sidebar links
+        document.querySelectorAll('.nav-item[data-route]').forEach(link => {
+          link.addEventListener('click', e => {
+            e.preventDefault();
+            const r = link.getAttribute('data-route');
+            navigateToRoute([r], `#/${r}`);
+          });
+        });
+
+        // Back button (Journey 5.6)
+        document.getElementById('btnGoBack').addEventListener('click', () => {
+          let targetRoute = 'behavior-ledger';
+          try {
+            const ref = sessionStorage.getItem(REFERRER_STORAGE_KEY);
+            if (ref && ['behavior-ledger', 'portfolio-moderation', 'classroom-pulse', 'engagement-analytics', 'slips-conferences', 'family-messages'].includes(ref)) {
+              targetRoute = ref;
+            }
+          } catch (_) {}
+          navigateToRoute([targetRoute], `#/${targetRoute}`);
+        });
+
+        // Student Switcher
+        document.getElementById('studentSwitcherSelect').addEventListener('change', e => {
+          state.currentStudentId = e.target.value;
+          const ctx = getStudentContext(getCurrentStudent());
+          state.portfolioMode = (ctx && ctx.publishedPortfolios.length === 0 && ctx.portfolios.length > 0) ? 'ALL' : 'PUBLISHED';
+          renderAll();
+        });
+
+        // Record-scoped tabs
+        document.querySelectorAll('.ds-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+        });
+
+        // Portfolio mode switch
+        document.querySelectorAll('[data-portfolio-mode]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.portfolioMode = btn.getAttribute('data-portfolio-mode');
+            renderPortfolioTab(getStudentContext(getCurrentStudent()));
+          });
+        });
+
+        // Timeline filter pills
+        document.querySelectorAll('[data-timeline-filter]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.timelineFilter = btn.getAttribute('data-timeline-filter');
+            renderTimelineTab(getStudentContext(getCurrentStudent()));
+          });
+        });
+
+        // AI Language & Focus controls
+        document.getElementById('btnAiLangEn').addEventListener('click', () => {
+          state.aiLang = 'en';
+          renderAiConferenceRail(getStudentContext(getCurrentStudent()));
+        });
+        document.getElementById('btnAiLangHome').addEventListener('click', () => {
+          state.aiLang = 'home';
+          renderAiConferenceRail(getStudentContext(getCurrentStudent()));
+        });
+        document.getElementById('aiFocusSelect').addEventListener('change', e => {
+          state.aiFocus = e.target.value;
+          renderAiConferenceRail(getStudentContext(getCurrentStudent()));
+        });
+
+        // Copy Prep Card
+        document.getElementById('btnCopyPrepCard').addEventListener('click', async () => {
+          const ctx = getStudentContext(getCurrentStudent());
+          const prep = buildConferencePrepData(ctx);
+          const plain = [
+            `Conference Talking Points — ${ctx.student.fullName} (${ctx.student.studentNumber})`,
+            `Slot: ${prep.slotLabel}`,
+            ...prep.bullets.map(b => '- ' + b.en.replace(/<[^>]+>/g, '')),
+            'Next Goal: ' + prep.nextGoalEn.replace(/<[^>]+>/g, ''),
+            'Guardrail: ' + (prep.guardrailOk ? 'All custodial contacts verified.' : prep.guardrailText)
+          ].join('\n');
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(plain);
+            }
+            toast(`Copied 1-page conference prep card for ${ctx.student.fullName}.`, 'ok');
+          } catch (_) {
+            toast('Conference prep card ready.', 'ok');
+          }
+        });
+
+        // Message Guardian buttons
+        const goFamilyInbox = () => navigateToRoute(['family-messages'], '#/family-messages');
+        document.getElementById('btnHeaderMessageGuardian').addEventListener('click', goFamilyInbox);
+        document.getElementById('btnRailMessageGuardian').addEventListener('click', goFamilyInbox);
+
+        // Quick Behavior Modal
+        document.getElementById('btnOpenQuickBehaviorModal').addEventListener('click', openQuickBehaviorModal);
+        document.getElementById('btnTimelineLogBehavior').addEventListener('click', openQuickBehaviorModal);
+        document.getElementById('btnCloseQuickBehaviorModal').addEventListener('click', () => document.getElementById('quickBehaviorModal').close());
+        document.getElementById('btnCancelQuickBehavior').addEventListener('click', () => document.getElementById('quickBehaviorModal').close());
+        document.getElementById('qbEventType').addEventListener('change', e => {
+          const isSel = e.target.value === 'SEL_CHECKIN';
+          document.getElementById('qbVisibleToGuardian').checked = !isSel;
+          if (isSel) document.getElementById('qbPoints').value = 0;
+        });
+        document.getElementById('qbRubricSelect').addEventListener('change', e => {
+          const opt = e.target.selectedOptions[0];
+          if (opt && document.getElementById('qbEventType').value !== 'SEL_CHECKIN') {
+            document.getElementById('qbPoints').value = opt.getAttribute('data-points') || '2';
+          }
+        });
+        document.getElementById('quickBehaviorForm').addEventListener('submit', handleSaveQuickBehavior);
+
+        // Escalate Case Modal
+        document.getElementById('btnCloseEscalateModal').addEventListener('click', () => document.getElementById('escalateCaseModal').close());
+        document.getElementById('btnCancelEscalate').addEventListener('click', () => document.getElementById('escalateCaseModal').close());
+        document.getElementById('escalateCaseForm').addEventListener('submit', handleConfirmEscalate);
+
+        // Book Conference Modal
+        document.getElementById('btnOpenBookSlotModal').addEventListener('click', openBookConferenceModal);
+        document.getElementById('btnCloseBookModal').addEventListener('click', () => document.getElementById('bookConferenceModal').close());
+        document.getElementById('btnCancelBookModal').addEventListener('click', () => document.getElementById('bookConferenceModal').close());
+        document.getElementById('bookConferenceForm').addEventListener('submit', handleConfirmBookSlot);
+
+        // Ask Rapider Modal
+        document.getElementById('btnAskRapider').addEventListener('click', () => {
+          runAskRapiderQuery('conference');
+          document.getElementById('askRapiderModal').showModal();
+        });
+        document.getElementById('btnCloseAiModal').addEventListener('click', () => document.getElementById('askRapiderModal').close());
+        document.querySelectorAll('[data-ai-preset]').forEach(btn => {
+          btn.addEventListener('click', () => runAskRapiderQuery(btn.getAttribute('data-ai-preset')));
+        });
+        document.getElementById('aiModalForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const inp = document.getElementById('aiModalInput');
+          if (inp.value.trim()) {
+            runAskRapiderQuery(inp.value.trim());
+            inp.value = '';
+          }
+        });
+
+        // Custom Confirm Modal
+        document.getElementById('btnCloseConfirmModal').addEventListener('click', () => document.getElementById('rapiderConfirmModal').close());
+        document.getElementById('btnCancelConfirmModal').addEventListener('click', () => document.getElementById('rapiderConfirmModal').close());
+        document.getElementById('rapiderConfirmOkBtn').addEventListener('click', async () => {
+          const btn = document.getElementById('rapiderConfirmOkBtn');
+          const orig = btn.textContent;
+          try {
+            btn.disabled = true;
+            if (typeof state.pendingConfirmCb === 'function') {
+              await state.pendingConfirmCb();
+            }
+            document.getElementById('rapiderConfirmModal').close();
+          } finally {
+            btn.disabled = false;
+            btn.textContent = orig;
+            state.pendingConfirmCb = null;
+          }
+        });
+
+        // Cross-page internal links
+        ['btnSubmitArtifactLink', 'btnViewAllSlotsLink', 'btnViewAllSlipsLink', 'btnRailPortfolioQueue', 'btnRailBehaviorLedger', 'btnRailAnalytics'].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('click', e => {
+            e.preventDefault();
+            const href = el.getAttribute('href') || '';
+            const route = href.replace(/^#\/?/, '').split('/')[0];
+            if (route) navigateToRoute([route], `#/${route}`);
+          });
+        });
+
+        // Cross-iframe refresh listener
+        if (window.rapiderApi && typeof window.rapiderApi.on === 'function') {
+          window.rapiderApi.on('RECORD_CREATED', () => loadAllData());
+          window.rapiderApi.on('RECORD_UPDATED', () => loadAllData());
+        }
+      }
+
+      bindEvents();
+      loadAllData();
+    })();
+  </script>
+</body>
+</html>
